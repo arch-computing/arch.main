@@ -28,7 +28,7 @@ const CAPABILITIES = [
   },
   {
     title: "Implementation",
-    desc: "We connect ERP, CRM, MES, legacy applications, and cloud tools with minimal disruption and no loss of business continuity.",
+    desc: "We connect ERP, CRM, legacy applications, and cloud tools with minimal disruption and no loss of business continuity.",
     icon: Cpu,
   },
   {
@@ -58,6 +58,7 @@ const INDUSTRIES = [
 const TECHNOLOGIES = [
   "API integration",
   "ERP / CRM ",
+  "Cloud architecture",
   "Legacy modernization",
   "Data migration",
   "Process automation",
@@ -65,11 +66,11 @@ const TECHNOLOGIES = [
   "Cybersecurity",
 ];
 
-const NeonPill = ({ children, color = "red" }: { children: React.ReactNode; color?: "red" | "slate" }) => (
+const NeonPill = ({ children, color = "purple" }: { children: React.ReactNode; color?: "purple" | "slate" }) => (
   <span
     className={`rounded-full border px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] backdrop-blur-md ${
-      color === "red"
-        ? "border-[#4e26ff]/20 bg-[#4e26ff]/5 text-[#4e26ff]"
+      color === "purple"
+        ? "border-[#4f46e5]/20 bg-[#4f46e5]/5 text-[#4f46e5]"
         : "border-slate-300 bg-white/5 text-slate-700"
     }`}
   >
@@ -91,9 +92,9 @@ export function SoftwareDevelopment() {
 
   return (
     <LazyMotion features={domAnimation}>
-      <main className="w-full min-h-screen overflow-hidden bg-white text-[#111111] font-sans selection:bg-[#4e26ff] selection:text-white">
-        <div className="fixed left-0 top-0 z-0 h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#4e26ff]/10 blur-[150px] pointer-events-none" />
-        <div className="fixed bottom-0 right-0 z-0 h-[600px] w-[600px] translate-x-1/4 translate-y-1/4 rounded-full bg-[#111111]/10 blur-[120px] pointer-events-none" />
+      <main className="w-full min-h-screen overflow-hidden bg-white text-[#111111] font-sans selection:bg-[#4f46e5] selection:text-white">
+        <div className="fixed left-0 top-0 z-0 h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#4f46e5]/10 blur-[150px] pointer-events-none" />
+        <div className="fixed bottom-0 right-0 z-0 h-[600px] w-[600px] translate-x-1/4 translate-y-1/4 rounded-full bg-[#a78bfa]/10 blur-[120px] pointer-events-none" />
         <div
           className="fixed inset-0 z-0 pointer-events-none opacity-[0.03]"
           style={{
@@ -111,21 +112,21 @@ export function SoftwareDevelopment() {
           >
             <div className="w-full flex-1">
               <div className="mb-6 flex items-center gap-4 md:mb-8">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#4e26ff] shadow-[0_0_18px_rgba(78,38,255,0.55)]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#4f46e5] shadow-[0_0_18px_rgba(79,70,229,0.55)]" />
                 <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-black/50 sm:text-xs">
-                  01 – capabilities // software development
+                  01 – capabilities // software integration
                 </span>
               </div>
 
-              <h1 className="mb-6 text-[clamp(30px,6vw,100px)] font-bold leading-[0.88] tracking-[-0.04em] text-black md:mb-8">
-                software development <br />
-                <span className="bg-gradient-to-r from-[#4e26ff] to-[#111111] bg-clip-text text-transparent">
-                  & intergration
+              <h1 className="mb-6 text-[clamp(38px,10vw,140px)] font-bold leading-[0.88] tracking-[-0.04em] text-black md:mb-8">
+                software integration <br />
+                <span className="bg-gradient-to-r from-[#4f46e5] to-[#8b5cf6] bg-clip-text text-transparent">
+                  & development
                 </span>
               </h1>
 
               <p className="max-w-2xl text-[clamp(16px,2.3vw,24px)] font-light leading-[1.5] text-black/60 md:leading-[1.6]">
-                Arch Computing helps organizations connect platforms, software, and business units into a single, high-performing environment — built for continuity, clarity, and sustainable growth.
+                Arch computing helps organizations connect platforms, software, and business units into a single, high-performing environment — built for continuity, clarity, and sustainable growth.
               </p>
             </div>
 
@@ -134,7 +135,7 @@ export function SoftwareDevelopment() {
                 <div className="w-full rounded-[28px] border border-slate-200 bg-white/80 p-5 shadow-[0_18px_50px_rgba(15,23,42,0.06)] backdrop-blur-sm sm:p-6 lg:w-[320px]">
                   <div className="mb-4 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
                     <span>impact</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#4e26ff]" />
+                    <ArrowUpRight className="h-4 w-4 text-[#4f46e5]" />
                   </div>
                   <div className="text-[2.6rem] font-semibold tracking-[-0.06em] text-slate-900">2–12</div>
                   <p className="mt-4 text-sm leading-6 text-slate-600">
@@ -176,13 +177,13 @@ export function SoftwareDevelopment() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.8, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                  className="group relative flex flex-col overflow-hidden rounded-[32px] border border-slate-300 bg-white/[0.03] p-6 transition-all duration-500 hover:-translate-y-1 hover:border-[#4e26ff]/40 hover:bg-white/[0.06] sm:p-8"
+                  className="group relative flex flex-col overflow-hidden rounded-[32px] border border-slate-300 bg-white/[0.03] p-6 transition-all duration-500 hover:-translate-y-1 hover:border-[#4f46e5]/40 hover:bg-white/[0.06] sm:p-8"
                 >
                   <div className="absolute right-0 top-0 p-6 opacity-10 transition-all duration-500 group-hover:scale-110 group-hover:opacity-100">
-                    <Icon className="h-16 w-16 text-[#4e26ff]" />
+                    <Icon className="h-16 w-16 text-[#4f46e5]" />
                   </div>
 
-                  <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 text-[#4e26ff] transition-colors duration-300 group-hover:bg-[#4e26ff]/10">
+                  <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 text-[#4f46e5] transition-colors duration-300 group-hover:bg-[#4f46e5]/10">
                     <Icon className="h-5 w-5" />
                   </div>
 
@@ -212,7 +213,7 @@ export function SoftwareDevelopment() {
                   key={benefit}
                   className="rounded-[24px] border border-slate-200 bg-white/80 p-5 shadow-[0_12px_28px_rgba(15,23,42,0.04)]"
                 >
-                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#4e26ff]/8 text-[#4e26ff]">
+                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#4f46e5]/8 text-[#4f46e5]">
                     <CheckCircle2 className="h-5 w-5" />
                   </div>
                   <p className="text-base leading-7 text-slate-700">{benefit}</p>
@@ -220,25 +221,6 @@ export function SoftwareDevelopment() {
               ))}
             </div>
           </div>
-        </section>
-
-        <section className="py-[140px] px-6 lg:px-16 w-full max-w-[1600px] mx-auto relative z-10 border-t border-slate-300 mt-[100px]">
-          <div className=" items-center gap-4 mb-20">
-            <h2 className="text-[clamp(20px,3vw,30px)] font-bold leading-[0.85] tracking-[-0.04em]">
-              Don't settle from minimum viable - lets build it right.
-            </h2>
-            <p className="text-black/60 text-lg leading-relaxed font-light mt-6">
-                Move beyond prototypes and disconnected tools. Design a system that holds in production.
-            </p>
-          </div>
-          <button onClick={() => navigate("?contact=true")} className="bg-gradient-primary text-white px-8 py-4 rounded-full font-bold text-[14px] flex items-center justify-center gap-3 hover:shadow-[0_0_25px_rgba(78,38,255,0.5)] hover:-translate-y-1 transition-all duration-300 group">
-                Discuss Architecture 
-                <span className="bg-white/20 backdrop-blur-md text-black w-6 h-6 rounded-full flex items-center justify-center group-hover:bg-white/40 transition-colors">
-                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                </span>
-          </button>
-
-          
         </section>
 
         <section className="relative z-10 mx-auto w-full max-w-[1600px] px-4 py-12 sm:px-6 md:py-16 lg:px-16">
@@ -281,7 +263,7 @@ export function SoftwareDevelopment() {
         </section>
 
         <section className="relative z-10 mx-auto w-full max-w-[1600px] px-4 pb-20 pt-12 sm:px-6 md:pb-24 md:pt-16 lg:px-16">
-          <div className="flex flex-col gap-6 rounded-[28px] border border-slate-200 bg-gradient-to-r from-[#4e26ff] to-[#111111] p-8 text-white shadow-[0_24px_60px_rgba(78,38,255,0.15)] md:flex-row md:items-center md:justify-between md:p-10">
+          <div className="flex flex-col gap-6 rounded-[28px] border border-slate-200 bg-gradient-to-r from-[#4f46e5] to-[#312e81] p-8 text-white shadow-[0_24px_60px_rgba(79,70,229,0.2)] md:flex-row md:items-center md:justify-between md:p-10">
             <div>
               <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-indigo-100">06 — next step</p>
               <h2 className="mt-3 text-[clamp(2rem,4vw,4rem)] font-medium leading-[0.96] tracking-[-0.06em] text-white">

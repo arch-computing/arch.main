@@ -109,8 +109,8 @@ const STATS = [
   { value: "160+", label: "in-house specialists" }
 ];
 
-const NeonPill = ({ children, color = "red" }: { children: React.ReactNode; color?: "red" | "dark" }) => (
-  <span className={`px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest border border-slate-300 bg-white/5 backdrop-blur-md ${color === "red" ? "text-[#4e26ff]" : "text-[#111111]"}`}>
+const NeonPill = ({ children, color = "red" }: { children: React.ReactNode; color?: "red" | "dark" | "yellow" }) => (
+  <span className={`px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest border border-slate-300 bg-white/5 backdrop-blur-md ${color === "red" ? "text-[#4e26ff]" : color === "yellow" ? "text-amber-600" : "text-[#111111]"}`}>
     {children}
   </span>
 );

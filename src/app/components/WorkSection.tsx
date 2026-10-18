@@ -1,226 +1,142 @@
 import { motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useNavigate } from "react-router";
-import { CampusSystemMockup } from "./mockups/CampusSystemMockup";
-import { BakeryMockup } from "./mockups/BakeryMockup";
-import { AuraAIMockup } from "./mockups/AuraAIMockup";
-import { IndigoAIMockup } from "./mockups/IndigoAIMockup";
 
-const FEATURED = {
-  category: "Brand Identity + Web",
-  name: "Kampala Commerce Hub",
-  metric: "↑ 340% organic traffic in 90 days",
-  bg: "#0A0A0C",
-};
-
-const GRID_CARDS = [
+const PROJECTS = [
   {
-    category: "E-Commerce",
-    name: "Nile Digital Store",
-    metric: "↑ 220% conversion rate",
-    bg: "#050B14",
+    eyebrow: "SYSTEM CLASSIFIED: HEALTHCARE",
+    title: "Many United - Smart Health\nSystems",
+    challenge:
+      "A health-tech platform built to streamline coordination between doctors and community health workers, with scheduling and communication flows designed to improve outpatient care.",
+    metrics: [
+      { value: "85%", label: "PATIENT ENGAGEMENT" },
+      { value: "12K", label: "MONTHLY CONSULTATIONS" },
+    ],
+    image: "/images/uc_healthcare_1_1782481955830.png",
+    cta: "DECRYPT CASE STUDY",
   },
   {
-    category: "AI Product",
-    name: "Arch AI Beta",
-    metric: "2,400+ waitlist signups",
-    bg: "#110A1F",
+    eyebrow: "SYSTEM CLASSIFIED: CUSTOMER EXPERIENCE",
+    title: "upserve - Autonomous clinical\nAppointment Scheduling",
+    challenge:
+      "An interoperable appointment scheduling system that integrates with existing EMR platforms, automating patient bookings and reducing administrative overhead.",
+    metrics: [
+      { value: "99.9%", label: "SYSTEM UPTIME" },
+      { value: "R3.5M", label: "ANNUAL SAVINGS" },
+    ],
+    image: "/images/uc_education_1_1782481941967.png",
+    cta: "DECRYPT CASE STUDY",
   },
   {
-    category: "Fintech",
-    name: "East Africa Fintech",
-    metric: "Launched in 6 markets",
-    bg: "#050510",
+    eyebrow: "SYSTEM CLASSIFIED: MARKET RESEARCH",
+    title: "Replay - Field Research",
+    badge: "Automation",
+    challenge:
+      "A distributed system that automates field research data collection, processing, and reporting, enabling real-time insights for market research teams.",
+    metrics: [
+      { value: "4.2x", label: "DATA COLLECTION SPEED" },
+      { value: "94.5%", label: "QUALITY ASSURANCE SCORE" },
+    ],
+    image: "/images/pro_bg.png",
+    cta: "DECRYPT CASE STUDY",
   },
 ];
 
 export function WorkSection() {
   const navigate = useNavigate();
+
   return (
-    <section
-      id="work"
-      className="min-h-screen flex items-center py-20 w-full"
-      style={{ background: "#000000" }}
-    >
-      <div className="max-w-[1400px] mx-auto px-6 md:px-20">
-        <div
-          className="mb-4"
-          style={{
-            fontFamily: "'Inter', sans-serif",
-            fontSize: "11px", fontWeight: 700,
-            textTransform: "uppercase", letterSpacing: "0.16em",
-            color: "#F7A521",
-          }}
-        >
-          03 — Selected Work
-        </div>
-        <h2
-          className="mb-16"
-          style={{
-            fontFamily: "'Inter', sans-serif",
-            fontWeight: 900,
-            fontSize: "clamp(56px, 8vw, 110px)",
-            letterSpacing: "-0.03em",
-            lineHeight: 0.90,
-            color: "#FFFFFF",
-            textTransform: "uppercase"
-          }}
-        >
-          Work That Moves Markets
-        </h2>
-
-        {/* Featured card */}
-        <motion.div
-          className="relative overflow-hidden flex items-end cursor-pointer mb-6 group"
-          style={{
-            background: FEATURED.bg,
-            borderRadius: "32px",
-            height: "clamp(400px, 50vw, 640px)",
-            border: "1px solid #111"
-          }}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          whileHover={{ y: -4, boxShadow: "0 30px 60px rgba(0,0,0,0.15)" }}
-        >
-          {/* Mockup Container */}
-          <div className="absolute inset-0 flex items-center justify-center p-8 overflow-hidden pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity duration-500 scale-125 md:scale-100">
-            <CampusSystemMockup />
-          </div>
-
-          <div
-            className="absolute inset-0 z-10 pointer-events-none"
-            style={{ background: "linear-gradient(to top, rgba(10,10,12,0.95) 0%, rgba(10,10,12,0.4) 40%, transparent 100%)" }}
-          />
-          <div className="relative z-20 p-8 md:p-12 w-full">
-            <span
-              className="inline-flex items-center rounded-full mb-4"
-              style={{
-                background: "#F7A521",
-                padding: "6px 14px",
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "11px", fontWeight: 700,
-                textTransform: "uppercase", letterSpacing: "0.12em",
-                color: "white",
-              }}
-            >
-              {FEATURED.category}
+    <section id="work" className="relative overflow-hidden bg-[#f5f5f3] py-16 md:py-20 text-[#171717]">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
+        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <span className="mb-3 inline-block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4e26ff]">
+              Selected work
             </span>
-            <div
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontWeight: 900,
-                fontSize: "clamp(32px, 4vw, 48px)",
-                color: "white",
-                marginBottom: "8px",
-                letterSpacing: "-0.02em"
-              }}
-            >
-              {FEATURED.name}
-            </div>
-            <div
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "14px",
-                color: "#F7A521",
-                marginBottom: "12px",
-              }}
-            >
-              {FEATURED.metric}
-            </div>
-            <button
-              onClick={() => navigate("/work")}
-              className="group flex items-center gap-1 bg-transparent border-none cursor-pointer p-0"
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "14px", fontWeight: 700,
-                color: "white",
-              }}
-            >
-              View Case
-              <span className="group-hover:translate-x-1 transition-transform duration-200"> →</span>
-            </button>
+            <h2 className="text-[clamp(2.5rem,5vw,5rem)] font-medium leading-[0.9] tracking-[-0.06em] text-[#171717]">
+              Built for clarity,
+              <span className="block text-[#777777]">momentum, and trust.</span>
+            </h2>
           </div>
-        </motion.div>
 
-        {/* 3-card grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-12">
-          {GRID_CARDS.map((card, i) => (
-            <motion.div
-              key={card.name}
-              className="relative overflow-hidden flex items-end cursor-pointer group"
-              style={{
-                background: card.bg,
-                borderRadius: "24px",
-                height: "clamp(320px, 35vw, 400px)",
-                border: "1px solid #111"
-              }}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.65, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -6, boxShadow: "0 20px 40px rgba(0,0,0,0.12)" }}
-            >
-              {/* Mockup Container */}
-              <div className="absolute inset-0 flex items-center justify-center overflow-hidden pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity duration-500 scale-150">
-                {i === 0 ? <BakeryMockup /> : i === 1 ? <AuraAIMockup /> : <IndigoAIMockup />}
-              </div>
-
-              <div
-                className="absolute inset-0 z-10 pointer-events-none"
-                style={{ background: "linear-gradient(to top, rgba(10,10,12,0.95) 0%, rgba(10,10,12,0.4) 50%, transparent 100%)" }}
-              />
-              <div className="relative z-20 p-6 w-full">
-                <span
-                  className="inline-flex items-center rounded-full mb-3"
-                  style={{
-                    background: "rgba(247,165,33,0.20)",
-                    border: "1px solid rgba(247,165,33,0.35)",
-                    padding: "4px 12px",
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: "10px", fontWeight: 700,
-                    textTransform: "uppercase", letterSpacing: "0.12em",
-                    color: "#F7A521",
-                  }}
-                >
-                  {card.category}
-                </span>
-                <div
-                  style={{
-                    fontFamily: "'Inter', sans-serif",
-                    fontWeight: 900,
-                    fontSize: "clamp(18px, 2vw, 22px)",
-                    color: "white",
-                    marginBottom: "6px",
-                  }}
-                >
-                  {card.name}
-                </div>
-                <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "13px", color: "#F7A521" }}>
-                  {card.metric}
-                </div>
-              </div>
-            </motion.div>
-          ))}
+          <button
+            type="button"
+            onClick={() => navigate("/resources/case-studies")}
+            className="inline-flex items-center gap-2 self-start rounded-full border border-black/10 bg-white px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#171717] transition-colors duration-200 hover:border-black/20 hover:bg-[#f8f8f8]"
+          >
+            View Case Studies <ArrowRight size={14} className="shrink-0" />
+          </button>
         </div>
 
-        {/* View All CTA */}
-        <div className="flex justify-center">
-          <motion.button
-            onClick={() => navigate("/work")}
-            className="flex items-center gap-2 bg-transparent border-none cursor-pointer group"
-            style={{
-              fontFamily: "'Inter', sans-serif",
-              fontSize: "15px", fontWeight: 700,
-              color: "#F7A521",
-            }}
-            whileHover={{ x: 4 }}
-            transition={{ duration: 0.2 }}
-          >
-            View All Work
-            <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-200" />
-          </motion.button>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {PROJECTS.map((project, index) => (
+            <motion.article
+              key={project.title}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.55, delay: index * 0.08 }}
+              className="group flex min-h-[560px] flex-col overflow-hidden border border-black/10 bg-white text-[#171717] shadow-[0_10px_28px_rgba(0,0,0,0.06)] transition-transform duration-300 hover:-translate-y-1 hover:border-[#4e26ff]/50"
+            >
+              <div className="overflow-hidden border-b border-black/10 bg-[#f5f5f3] p-1">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="h-[220px] w-full object-cover grayscale transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+              </div>
+
+              <div className="flex flex-1 flex-col p-5 md:p-6">
+                <span className="mb-4 inline-block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4e26ff]">
+                  {project.eyebrow}
+                </span>
+
+                {project.badge ? (
+                  <div className="mb-4 flex justify-start">
+                    <span className="inline-flex items-center rounded-md border border-black/10 bg-[#eeeeec] px-3 py-1.5 text-[12px] font-medium text-[#333333]">
+                      {project.badge}
+                    </span>
+                  </div>
+                ) : null}
+
+                <h3 className="mb-4 font-medium text-[clamp(2.2rem,2.2vw,3.2rem)] leading-[0.95] tracking-[-0.06em] text-[#171717]">
+                  {project.title.split("\n").map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </h3>
+
+                <p className="mb-6 text-[0.95rem] leading-[1.7] text-[#626262]">
+                  {project.challenge}
+                </p>
+
+                <div className="mt-auto border-t border-black/10 pt-5">
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+                    {project.metrics.map((metric) => (
+                      <div key={metric.label} className="min-h-[52px]">
+                        <div className="text-[1.3rem] font-semibold text-[#171717] md:text-[1.7rem]">
+                          {metric.value}
+                        </div>
+                        <div className="mt-1 text-[8px] font-medium uppercase tracking-[0.14em] text-[#777777]">
+                          {metric.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => navigate("/resources/case-studies")}
+                    className="mt-6 flex w-full items-center justify-between border border-black/15 bg-white px-4 py-3 text-left text-[10px] font-semibold uppercase tracking-[0.16em] text-[#171717] transition-colors duration-200 hover:border-black/30 hover:bg-[#f5f5f3]"
+                  >
+                    <span>{project.cta}</span>
+                    <ArrowUpRight size={14} className="shrink-0" />
+                  </button>
+                </div>
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>

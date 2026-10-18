@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import './AntigravityHero.css';
 
+
 const serviceLinks = [
   { label: 'Software Development', href: '/services/software-development' },
   { label: 'Custom AI Agents', href: '/services/aura-ai' },
@@ -13,6 +14,8 @@ const serviceLinks = [
 ];
 
 const fullHeadline = 'Architecting intelligent digital ecosystems.';
+const subtitleTerms = ['systems', 'platforms', 'architecture', 'infrastructure', 'governance'];
+
 
 const waveLines = Array.from({ length: 18 }, (_, index) => ({
   id: index,
@@ -27,6 +30,7 @@ export const AntigravityHero = () => {
   const navigate = useNavigate();
   const [typedText, setTypedText] = useState('');
   const [isTyping, setIsTyping] = useState(true);
+  const [subtitleTermIndex, setSubtitleTermIndex] = useState(0);
 
   useEffect(() => {
     const startTypingDelay = window.setTimeout(() => {
@@ -46,6 +50,16 @@ export const AntigravityHero = () => {
 
     return () => window.clearTimeout(startTypingDelay);
   }, []);
+
+  useEffect(() => {
+    if (isTyping) return;
+
+    const intervalId = window.setInterval(() => {
+      setSubtitleTermIndex((currentIndex) => (currentIndex + 1) % subtitleTerms.length);
+    }, 2400);
+
+    return () => window.clearInterval(intervalId);
+  }, [isTyping]);
 
   return (
     <section className="antigravity-hero">
@@ -127,8 +141,12 @@ export const AntigravityHero = () => {
         {!isTyping && (
           <>
             <p className="hero-subtitle hero-subtitle-reveal">
-              We build custom AI agents, workflow automations, ecommerce platforms, and business
-              software that help growing companies and enterprise teams move faster with confidence.
+              From tangled to handled.  We build {' '}
+              <span key={subtitleTermIndex} className="hero-subtitle-term">
+                {subtitleTerms[subtitleTermIndex]}
+              </span>
+              .<br />
+               around your worflows.
             </p>
 
             <div className="hero-actions hero-actions-reveal">
@@ -143,6 +161,8 @@ export const AntigravityHero = () => {
                 <span>See Capabilities</span>
               </button>
             </div>
+
+           
           </>
         )}
       </div>

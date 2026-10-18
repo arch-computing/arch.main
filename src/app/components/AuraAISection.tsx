@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { MessageSquare, Zap, BookOpen, Link2 } from "lucide-react";
+import { MessageSquare, Zap, BookOpen, BrainCircuit, Link2 } from "lucide-react";
 import { useNavigate } from "react-router";
 
 const FEATURES = [
@@ -14,7 +14,7 @@ const FEATURES = [
     desc: "Zero manual overhead. Maximum operational scale.",
   },
   {
-    Icon: BookOpen,
+    Icon:  BrainCircuit,
     title: "Custom Knowledge Base",
     desc: "AI trained on your specific business context and data.",
   },

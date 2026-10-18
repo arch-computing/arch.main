@@ -8,7 +8,7 @@
   background:#000000;
   color: #ffffff;
   padding: 80px 0 0;
-  font-family: 'Google Sans Flex', 'Inter', 'DM Sans', sans-serif;
+  font-family: 'Roboto', sans-serif;
   overflow: hidden;
 }
 
@@ -27,7 +27,7 @@
 }
 
 .sk-footer-tagline h2 {
-  font-family: 'Google Sans Flex', 'Inter', sans-serif;
+  font-family: 'Roboto', sans-serif;
   font-size: 32px;
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -104,7 +104,7 @@
 .sk-footer-brand-text {
   display: flex;
   align-items: center;
-  font-family: 'Google Sans Flex', 'Inter', sans-serif;
+  font-family: 'Roboto', sans-serif;
   font-size: clamp(60px, 15vw, 300px);
   letter-spacing: -0.05em;
   color: #ffffff;
@@ -114,6 +114,7 @@
 .brand-sk {
   font-weight: 500;
   background: linear-gradient(90deg, #ffffff, #ffffff);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -140,7 +141,7 @@
 }
 
 .sk-footer-bottom-logo {
-  font-family: 'Google Sans Flex', 'Inter', sans-serif;
+  font-family: 'Roboto', sans-serif;
   font-size: 22px;
   letter-spacing: -0.04em;
   display: flex;

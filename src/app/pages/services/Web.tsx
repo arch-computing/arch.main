@@ -2,6 +2,7 @@ import { useReducedMotion, LazyMotion, domAnimation, m, useScroll, useTransform 
 import { useRef } from "react";
 import { useNavigate } from "react-router";
 import { ArrowRight, ArrowUpRight, Code, Layout, Globe, Server, Layers, Cpu, Smartphone, ShoppingCart, Share2 } from "lucide-react";
+import { TechSection } from "../../components/TechSection";
 
 // ═══════════════════════════════════════════════════════════════════════
 // arch: cyber-luxury web engineering
@@ -79,23 +80,35 @@ const PRICING_FACTORS = [
 const CASES = [
   {
     title: "CMMZE",
+    category: "Web Design",
     date: "07.24",
-    img: "/images/pro_bg.png"
+    img: "/images/pro_bg.png",
+    challenge: "The digital experience needed a clearer way to present its offer and build confidence with visitors.",
+    solution: "We shaped the page around a direct content hierarchy, cohesive visual language, and focused calls to action."
   },
   {
     title: "Zero E",
+    category: "Web Design",
     date: "07.24",
-    img: "/images/web_bg.png"
+    img: "/images/web_bg.png",
+    challenge: "Visitors needed a faster path from discovering the brand to understanding its offer and taking action.",
+    solution: "We streamlined the page structure, made key information easier to scan, and brought calls to action into the main journey."
   },
   {
     title: "Revo Analytics",
+    category: "Web Design",
     date: "06.24",
-    img: "/images/bakery_landing.png"
+    img: "/images/bakery_landing.png",
+    challenge: "The product story needed to make a complex analytics offer easier to understand at a glance.",
+    solution: "We organized the content into a clearer narrative with stronger hierarchy and a more purposeful page flow."
   },
   {
     title: "Lamar Enterprise",
+    category: "Web Design",
     date: "05.24",
-    img: "/images/team_artifact_1782480085547.png"
+    img: "/images/team_artifact_1782480085547.png",
+    challenge: "The website needed to communicate enterprise capabilities without overwhelming prospective clients.",
+    solution: "We clarified the information architecture and gave the core services and next steps more visible placement."
   }
 ];
 
@@ -318,40 +331,99 @@ export function Web() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 gap-y-16">
-            {CASES.map((item, i) => (
-              <m.div 
-                key={i} 
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+          <div className="grid grid-cols-1 gap-6">
+            {CASES.slice(0, 2).map((item, i) => (
+              <m.div
+                key={item.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 1, delay: (i % 2) * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative cursor-pointer"
+                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="group flex flex-col overflow-hidden rounded-[18px] border border-slate-200/80 bg-white/80 p-2 shadow-[0_10px_28px_rgba(15,23,42,0.035)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300/80 hover:shadow-[0_18px_38px_rgba(79,70,229,0.08)] md:min-h-[280px] md:flex-row md:items-stretch md:p-1.5"
               >
-                <div className="w-full aspect-[4/3] rounded-[24px] overflow-hidden mb-6 relative border border-slate-200 bg-white/5">
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-700 z-10" />
-                  <img 
-                    src={item.img} 
-                    alt={item.title} 
-                    className="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-transform duration-[1500ms] ease-[0.16,1,0.3,1]"
+                <div className="overflow-hidden rounded-[14px] border border-slate-200 bg-slate-100 md:w-[42%] md:flex-shrink-0">
+                  <img
+                    src={item.img}
+                    alt={item.title}
+                    className="h-[160px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] md:h-full"
                   />
-                  
-                  {/* Floating Action Button */}
-                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-black/40 backdrop-blur-xl border border-slate-300 flex items-center justify-center opacity-0 scale-50 group-hover:opacity-100 group-hover:scale-100 transition-all duration-500 z-20">
-                    <ArrowUpRight className="w-6 h-6 text-[#4e26ff]" />
-                  </div>
                 </div>
-                
-                <div className="flex justify-between items-center px-2">
-                  <h3 className="font-bold text-[24px] tracking-[-0.02em] group-hover:text-[#4e26ff] transition-colors duration-300">
+
+                <div className="flex flex-1 flex-col px-1 pb-1 pt-2.5 md:px-2.5 md:py-2">
+                  <span className="mb-2 inline-block font-['Inter'] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563eb]">
+                    {item.category}
+                  </span>
+
+                  <h3 className="mb-3 font-bold text-[clamp(1.5rem,1.8vw,2.1rem)] leading-[1.05] tracking-[-0.04em] text-[#111111] transition-colors duration-300 group-hover:text-[#4e26ff]">
                     {item.title}
                   </h3>
-                  <span className="font-mono text-[14px] text-black/40 uppercase tracking-widest">{item.date}</span>
+
+                  <div className="mb-4 grid gap-2.5 md:content-center">
+                    <div className="rounded-[12px] border border-slate-200 bg-slate-50/90 p-2.5">
+                      <p className="mb-1.5 font-['Inter'] text-[10px] font-semibold uppercase tracking-[0.12em] text-[#626b78]">
+                        Challenge
+                      </p>
+                      <p className="font-['Inter'] text-[1rem] leading-[1.55] text-[#3f4650]">
+                        {item.challenge}
+                      </p>
+                    </div>
+
+                    <div className="rounded-[12px] border border-indigo-100 bg-indigo-50/80 p-2.5">
+                      <p className="mb-1.5 font-['Inter'] text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4e26ff]">
+                        How we solved it
+                      </p>
+                      <p className="font-['Inter'] text-[1rem] leading-[1.55] text-[#3f4650]">
+                        {item.solution}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-auto border-t border-slate-200 pt-3.5">
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-2.5">
+                      <div className="min-h-[40px]">
+                        <div className="font-['Inter'] text-[1.1rem] font-semibold text-[#111111]">
+                          98%
+                        </div>
+                        <div className="mt-1 font-['Inter'] text-[9px] font-medium uppercase tracking-[0.1em] text-[#626b78]">
+                          CLIENT WIN RATE
+                        </div>
+                      </div>
+                      <div className="min-h-[40px]">
+                        <div className="font-['Inter'] text-[1.1rem] font-semibold text-[#111111]">
+                          {item.date}
+                        </div>
+                        <div className="mt-1 font-['Inter'] text-[9px] font-medium uppercase tracking-[0.1em] text-[#626b78]">
+                          RELEASED
+                        </div>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="mt-4 flex w-full items-center justify-between rounded-full border border-slate-200 bg-[#f8f8f7] px-3 py-2.5 text-left font-['Inter'] text-[10px] font-semibold uppercase tracking-[0.12em] text-[#111111] transition-colors duration-200 hover:border-slate-300 hover:bg-white"
+                    >
+                      <span>Explore</span>
+                      <ArrowUpRight size={14} className="shrink-0" />
+                    </button>
+                  </div>
                 </div>
               </m.div>
             ))}
           </div>
+
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => navigate('/resources/case-studies')}
+              className="inline-flex items-center gap-2 rounded-full bg-[#111111] px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white transition-colors duration-200 hover:bg-[#4e26ff]"
+            >
+              Explore all case studies
+              <ArrowUpRight size={14} className="shrink-0" />
+            </button>
+          </div>
         </section>
+
+        <TechSection />
 
       </main>
     </LazyMotion>

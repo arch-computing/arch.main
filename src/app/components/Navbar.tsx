@@ -104,7 +104,7 @@ const desktopNavItems: { key: keyof typeof desktopDropdownContent; label: string
 ];
 
 function MobileBrandMark() {
- 
+  return <img src={BRAND_LOGO} alt="" className="h-6 w-auto object-contain" />;
 }
 
 export function Navbar() {
@@ -315,7 +315,7 @@ export function Navbar() {
               src={BRAND_LOGO}
               alt={`${BRAND.name} logo`}
               className="object-contain"
-              style={{ height: "1px" }}
+              style={{ height: "40px", width: "auto" }}
             />
           </button>
 

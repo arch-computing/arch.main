@@ -1,118 +1,65 @@
 ---
 name: ui-ux-coding
-description: "Use when building or fixing frontend UI/UX in React/Vite/Tailwind apps. Covers product analysis, component design, implementation, accessibility, and validation before shipping."
+description: "Use when assessing, designing, implementing, or fixing UI/UX for the Arch Computing website, or improving frontend interfaces in this React/Vite project. Covers focused visual audits, responsive interactions, accessibility, and build verification."
 ---
 
-# ui-ux-coding
+# UI/UX Coding
 
-Practical skill for turning product goals into polished frontend code. Use this for landing pages, dashboards, marketing sites, and interface improvements that need both visual quality and implementation discipline.
+Assess and improve the Arch Computing website with focused, production-minded UI changes. Use for page and section redesigns, navigation and interaction work, responsive fixes, accessibility improvements, and visual polish. Prefer the smallest coherent change that achieves the requested outcome.
 
-## Core workflow
+## Workflow
 
-### 1. Define the user outcome
+### 1. Establish the target
 
-Before writing code, identify:
-- product type: landing page, dashboard, ecommerce, SaaS, portfolio, app shell
-- primary user action: book, explore, buy, sign up, contact, compare
-- brand tone: minimal, premium, playful, bold, corporate, editorial
-- technical context: React, Vite, Tailwind, Radix, shadcn-like patterns
+- Identify the page or component, intended audience, user goal, and requested outcome.
+- If the target or success criteria are materially unclear, ask a small number of specific questions; otherwise proceed using the existing interface as context.
+- Treat the current app and the user's request as the source of truth. Older design notes may describe past work or another brand and should not override the live site.
 
-If the request is vague, ask a few clarifying questions before implementing.
+### 2. Trace the existing UI
 
-### 2. Inspect the existing codebase
+Before editing, inspect the target component, its stylesheet, its route or parent, and one nearby implementation that establishes local patterns. Start from the code that directly controls the requested behavior. Relevant anchors include `src/app/App.tsx`, `src/app/routes.tsx`, `src/app/brand.ts`, `src/app/components/`, `src/app/pages/`, and `src/styles/`.
 
-Review the current app structure and patterns before editing:
-- look for shared components and styling conventions
-- locate layouts, sections, and navigation structure
-- identify whether the app already uses utility classes, theme tokens, or design-system patterns
-- avoid duplicating patterns already present in the repo
+The project is React + Vite. Reuse its existing component and styling conventions rather than assuming Tailwind or introducing a new design system. Existing dependencies include React Router, Motion, Radix UI, and Lucide React; use them where the target already follows those patterns. Avoid adding dependencies for ordinary UI work.
 
-For this project specifically, prefer existing React + Vite conventions and Tailwind-based utility styling.
+### 3. Assess and shape the change
 
-### 3. Plan the UI structure
+- Check hierarchy, content fit, responsive layout, existing brand assets, interaction states, and accessibility in the target context.
+- Keep the site's established visual language unless the request explicitly calls for a redesign. Avoid unrelated page-wide restyling.
+- Choose a clear visual direction with intentional typography, color, spacing, and imagery. Use real project assets when they help users understand the content; do not add decorative visuals that compete with it.
+- Make controls appropriate to their actions, with semantic elements, clear labels, keyboard access, visible focus, and useful hover/active/disabled states.
+- Keep layouts stable across responsive sizes; check for clipped content, overflow, overlap, and navigation that obscures page content.
+- Respect reduced-motion preferences and avoid animation that interferes with reading or interaction.
 
-Design the view around clear hierarchy:
-- hero with clear message and CTA
-- supporting content blocks with scannable spacing
-- trust signals, proof, and benefits
-- reusable cards, buttons, badges, and sections
-- mobile-first layout with responsive breakpoints
+### 4. Implement narrowly
 
-Keep structure simple and avoid visual noise. Strong interfaces usually have fewer, more intentional elements.
+- Reuse components, tokens, assets, and interaction patterns already present in the target area.
+- Keep the change close to its owning component and stylesheet; preserve existing routes and public behavior unless the request requires a change.
+- Prefer meaningful responsive constraints over viewport-dependent typography or layout hacks.
+- Use Lucide icons for icon-only controls where the project already uses them, and provide accessible names and tooltips when needed.
+- Avoid emoji as UI icons, unnecessary nested cards, gratuitous gradients or decorative blobs, and motion that shifts layout.
+- Do not invent copy, product claims, or destinations when the source content is unknown; ask or preserve existing content.
 
-### 4. Implement in code
+### 5. Verify the result
 
-When building UI:
-- use semantic HTML and accessible control states
-- prefer utility-first classes and shared component composition
-- maintain consistent spacing, alignment, and typography
-- ensure hover, focus, and active states feel intentional
-- avoid layout shifts caused by transforms or unstable sizing
-- use SVG icons instead of emoji-based UI
-- add `cursor-pointer` to clickable elements
-- maintain consistent color contrast in light and dark modes
-
-Use small, reusable components instead of one-off markup whenever possible.
-
-### 5. Apply UX quality standards
-
-Keep the interface polished by following these rules:
-- no emoji as UI icons
-- hover states should provide clear feedback without shifting layout
-- transitions should be smooth and brief
-- cards and buttons should have consistent shadows, radii, and borders
-- fixed navbars must not hide content
-- mobile layouts should not create horizontal overflow
-- forms should have labels, clear state messaging, and visible focus rings
-
-### 6. Validate the implementation
-
-Before finishing a UI task, run the relevant verification:
+Run the available project build:
 
 ```bash
 npm run build
 ```
 
-For visual verification during development:
-
-```bash
-npm run dev
-```
-
-Check:
-- layout at common breakpoints
-- contrast and legibility in light mode
-- focus states and keyboard navigation
-- page flow and CTA prominence
-- no obvious console errors or broken imports
-
-### 7. Final quality gate
+For visible UI changes, run `npm run dev` and inspect the affected page at desktop and mobile widths when browser verification is available. Check the relevant interaction, not just the initial appearance. Fix regressions within the touched area and rerun the focused check.
 
 Before delivery, confirm:
-- [ ] the feature matches the requested product goal
-- [ ] spacing and hierarchy are consistent
-- [ ] the interface is responsive and accessible
-- [ ] text contrast is readable in both modes
-- [ ] all interactivity has clear states
-- [ ] build passes without errors
-
-## Default implementation style for this repo
-
-This workspace is a React + Vite app, so prefer:
-- component-driven structure
-- Tailwind utility classes
-- consistent design tokens and spacing scale
-- polished CTA patterns and marketing section layouts
-- accessible interaction states and semantic structure
+- [ ] The change addresses the requested user goal and stays within scope.
+- [ ] The existing site's visual and implementation conventions are respected.
+- [ ] Layout and text work at desktop and mobile sizes without clipping or overlap.
+- [ ] Interactive controls work by keyboard and expose clear states and names.
+- [ ] Motion respects reduced-motion preferences where applicable.
+- [ ] `npm run build` passes; any unavailable visual checks are disclosed.
 
 ## Example prompts
 
-- “Build a premium SaaS landing page for an AI product company”
-- “Improve this hero section to feel more modern and conversion-focused”
-- “Add a pricing section with better hierarchy and responsiveness”
-- “Refactor this dashboard card layout to be more polished and accessible”
-- “Fix the mobile layout issues in the current homepage”
-
-## Quick rule of thumb
-
-Design first, then implement, then validate. UI quality is not only visual—it is also maintainable, accessible, responsive, and production-ready.
+- “Review the homepage UI and implement the highest-impact improvements.”
+- “Make the navbar easier to use on mobile without changing the desktop design.”
+- “Improve this page's visual hierarchy while keeping its current content and brand.”
+- “Check this interaction for keyboard and reduced-motion issues, then fix them.”

@@ -3,7 +3,7 @@ import { useState, useEffect, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { 
   Network, Search, BrainCircuit, Workflow, MessageSquareText, Zap,
-  Database, LineChart, ShieldCheck, Target, ArrowRight
+  Database, LineChart, ShieldCheck, Target, ArrowRight, ArrowUpRight
 } from "lucide-react";
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -22,34 +22,60 @@ function AuraIntelligenceCore({ navigate }: { navigate: any }) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="min-h-screen pt-[160px] pb-24 px-6 md:px-12 w-full max-w-[1600px] mx-auto flex flex-col justify-center relative border-b border-slate-300 overflow-visible">
-      <div className="flex flex-col lg:flex-row gap-16 lg:gap-8 justify-between relative z-10 items-center">
+    <section className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1600px] flex-col justify-center overflow-hidden px-4 pb-16 pt-24 sm:px-6 md:pb-[100px] md:pt-[200px] lg:px-16">
+      <div className="flex w-full flex-col items-start justify-between gap-10 lg:flex-row lg:items-end lg:gap-16">
         <m.div 
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:w-[45%] pt-8"
+          className="w-full flex-1 pt-8"
         >
-          <div className="flex items-center gap-4 mb-8">
-            <span className="w-2 h-2 bg-[#00ff66] rounded-full animate-pulse shadow-[0_0_15px_#00ff66]" />
-            <span className="font-mono text-xs text-black/50 uppercase tracking-[0.2em]">Arch Core v3.0 / Online</span>
+          <div className="mb-6 flex items-center gap-4 md:mb-8">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#4e26ff] shadow-[0_0_18px_rgba(78,38,255,0.4)]" />
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-black/50 sm:text-xs">Enterprise support // Arch AI</span>
           </div>
 
-          <h1 className="text-[clamp(60px,7vw,120px)] leading-[0.85] tracking-[-0.04em] font-bold text-black mb-8">
-            increase leads<br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ff66] to-[#dfff00]">without limits</span>
+          <h1 className="mb-6 text-[clamp(44px,6.5vw,100px)] font-bold leading-[0.9] tracking-[-0.04em] text-black md:mb-8">
+            Scaling Customer Support on any platform
           </h1>
 
-          <p className="text-black/60 text-lg leading-relaxed max-w-[480px] font-light mb-12">
-            Arch is not a chat wrapper. Its a self-improving ai agent cognitive architecture built to understand deep context, reason through systemic complexity, and execute business-critical actions natively.
+          <p className="max-w-2xl text-[clamp(16px,2.3vw,24px)] font-light leading-[1.5] text-black/60 md:leading-[1.6]">
+            Autonomous AI agent that answer questions, process orders, and handle customer requests 24/7 with human-grade precision.
           </p>
+        </m.div>
 
-          <div className="flex flex-col sm:flex-row gap-4">
+        <m.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          className="flex w-full flex-col items-start gap-6 sm:items-end lg:w-[320px] lg:shrink-0"
+        >
+          <div className="w-full rounded-[28px] border border-slate-200 bg-white/80 p-5 shadow-[0_18px_50px_rgba(15,23,42,0.06)] backdrop-blur-sm sm:p-6">
+            <div className="mb-4 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+              <span>Impact</span>
+              <ArrowUpRight className="h-4 w-4 text-[#4e26ff]" />
+            </div>
+            <div className="text-[2.6rem] font-semibold tracking-[-0.06em] text-slate-900">24/7</div>
+            <p className="mt-4 text-sm leading-6 text-slate-600">Never leave a customer waiting, regardless of timezone.</p>
+          </div>
+
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row lg:w-full lg:flex-col">
             <button
+              type="button"
               onClick={() => navigate("?contact=true")}
-              className="bg-gradient-primary text-white px-8 py-4 rounded-full font-bold text-sm transform-gpu transition duration-300 hover:shadow-[0_0_30px_rgba(78,38,255,0.6)] hover:-translate-y-1 flex items-center justify-center gap-2 group w-max focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4e26ff]/20"
+              className="inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full bg-[#111111] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4e26ff] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4e26ff]"
             >
-              Deploy Intelligence <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              Deploy Agent
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15 text-white">
+                <ArrowRight className="h-3 w-3" />
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate("/docs")}
+              className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-800 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-400 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4e26ff]"
+            >
+              View Documentation
             </button>
           </div>
         </m.div>
@@ -96,6 +122,8 @@ export function AuraAI() {
         <AuraIntelligenceCore navigate={navigate} />
 
 
+        <div className="mx-auto w-full max-w-[1600px] border-t border-slate-300" />
+
         <section className="py-[140px] px-6 md:px-12 max-w-[1600px] mx-auto w-full border-b border-slate-300 relative z-10">
           <div className="flex justify-between items-end mb-20">
             <h2 className="text-[clamp(40px,5vw,80px)] font-bold leading-[0.9] tracking-[-0.03em]">
@@ -125,26 +153,95 @@ export function AuraAI() {
           </div>
         </section>
 
-        
+        <div className="mx-auto w-full max-w-[1600px] border-t border-slate-300" />
 
-        
+        <section className="relative z-10 mx-auto w-full max-w-[1600px] bg-[#f7f7f5] px-6 py-[140px] md:px-12">
+          <div className="mx-auto max-w-[1400px]">
+            <div className="mb-12 text-center">
+              <span className="text-[11px] font-medium uppercase tracking-[0.28em] text-slate-500 md:text-[12px]">
+                see arch AI in action
+              </span>
+            </div>
 
-        {/* Business Outcomes */}
-        <section className="py-[140px] px-6 md:px-12 max-w-[1600px] mx-auto w-full border-b border-slate-300 relative z-10">
-          <div className="align lg:center gap-16 lg:gap-32">
-            <div className="w-full items-center ">
-              <h2 className="text-[clamp(30px,6vw,70px)] font-bold leading-[0.9] tracking-[-0.04em] mb-8">
-                Built for teams that need scalable   <br />
-                <span className="text-black/20"> systems </span>
-                without unnecessary complexity
-              </h2>
-              <p className="text-lg text-black/70 font-light max-w-sm leading-relaxed align-center">
-                Avoid technical jargon overload. We deploy intelligence to solve specific operational bottlenecks and drive immediate ROI.
-              </p>
+            <div className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
+              <div className="flex items-center justify-between border-b border-slate-200 bg-[#fafaf9] px-5 py-4 text-[11px] uppercase tracking-[0.18em] text-slate-600">
+                <span>Agent Console</span>
+                <span className="rounded-full border border-[#00ff66]/30 bg-[#ecfff3] px-2 py-1 text-[10px] text-[#0a8c40]">Live Demo</span>
+              </div>
+
+              <div className="grid gap-0 lg:grid-cols-[1.15fr_0.85fr]">
+                <div className="border-b border-slate-200 p-5 lg:border-b-0 lg:border-r lg:p-8">
+                  <div className="mb-6 flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Customer support</p>
+                      <h3 className="mt-2 text-3xl font-bold tracking-[-0.04em] text-slate-900">Order issue recovery</h3>
+                    </div>
+                    <div className="rounded-full border border-[#00ff66]/30 bg-[#ebfff1] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0d8d41]">
+                      Resolved in 42s
+                    </div>
+                  </div>
+
+                  <div className="space-y-4 rounded-[22px] border border-slate-200 bg-[#f9fafb] p-5">
+                    <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                      <p className="mb-2 text-[10px] uppercase tracking-[0.18em] text-slate-500">Customer</p>
+                      <p className="text-base leading-7 text-slate-700">“My order is marked shipped but I still haven’t gotten the tracking email.”</p>
+                    </div>
+
+                    <div className="rounded-2xl border border-[#00ff66]/20 bg-[#ecfff3] p-4">
+                      <p className="mb-2 text-[10px] uppercase tracking-[0.18em] text-[#0d8d41]">Arch AI</p>
+                      <p className="text-base leading-7 text-slate-800">I checked the shipment status, found the carrier label was created 3 hours ago, and sent the customer the real-time tracking link while confirming the delivery window.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-5 lg:p-8">
+                  <div className="mb-6">
+                    <p className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Workflow health</p>
+                    <h3 className="mt-2 text-3xl font-bold tracking-[-0.04em] text-slate-900">Live system actions</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    {[
+                      { label: "Intent recognized", value: "Order tracking", tone: "text-[#0d8d41]" },
+                      { label: "Data sync", value: "Carrier API + CRM", tone: "text-[#b58400]" },
+                      { label: "Resolution sent", value: "Tracking link + ETA", tone: "text-[#4e26ff]" },
+                    ].map((item) => (
+                      <div key={item.label} className="rounded-2xl border border-slate-200 bg-[#f9fafb] p-4">
+                        <div className="flex items-center justify-between gap-4">
+                          <span className="text-[10px] uppercase tracking-[0.18em] text-slate-500">{item.label}</span>
+                          <span className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${item.tone}`}>{item.value}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
+
+        <div className="mx-auto w-full max-w-[1600px] border-t border-slate-300" />
+
+        {/* Business Outcomes */}
+        <section className="relative z-10 mx-auto w-full max-w-[1600px] border-b border-slate-300 bg-[#f3f4f6] px-6 py-[140px] md:px-12">
+          <div className="mx-auto max-w-[1400px] text-center">
+            <div className="mb-8 text-[11px] font-medium uppercase tracking-[0.28em] text-slate-500 md:text-[12px]">
+              delivery signals
+            </div>
+
+            <h2 className="mx-auto max-w-[1500px] text-[clamp(44px,5vw,112px)] font-bold leading-[0.92] tracking-[-0.06em] text-slate-900">
+              Built for teams that need scalable systems without
+              <span className="mt-2 block text-slate-900">unnecessary complexity</span>
+            </h2>
+
+            <p className="mx-auto mt-10 max-w-[980px] text-[clamp(18px,2vw,32px)] font-light leading-[1.5] text-slate-600">
+              Our work combines product thinking, technical depth, and operational pragmatism so startups can launch well and larger teams can scale with confidence.
+            </p>
+          </div>
+        </section>
         
+
+        <div className="mx-auto w-full max-w-[1600px] border-t border-slate-300" />
 
         <section className="py-[140px] px-6 md:px-12 max-w-[1600px] mx-auto w-full border-b border-slate-300 relative z-10">
           <div className="flex flex-col lg:flex-row gap-16 lg:gap-32">
@@ -194,13 +291,13 @@ export function AuraAI() {
             <div className="flex flex-col sm:flex-row gap-6 w-full sm:w-auto relative z-10">
               <button
                 onClick={() => navigate("?contact=true")}
-                className="w-full sm:w-auto px-10 py-5 bg-gradient-primary text-white rounded-full  text-lg transform-gpu transition duration-300 hover:shadow-[0_0_30px_rgba(78,38,255,0.6)] hover:-translate-y-1 shadow-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4e26ff]/20"
+                className="w-full sm:w-auto min-h-[52px] rounded-full bg-[#111111] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4e26ff] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4e26ff]/20"
               >
                 Book a Strategy Session
               </button>
               <button
                 onClick={() => navigate("/services/web")}
-                className="w-full sm:w-auto px-10 py-5 bg-slate-50 border border-slate-300 text-[#111111] rounded-full  text-lg hover:bg-white transition-colors backdrop-blur-md focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4e26ff]/8"
+                className="w-full sm:w-auto min-h-[52px] rounded-full border border-slate-300 bg-white px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-800 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-400 hover:bg-slate-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4e26ff]/8"
               >
                 Explore Integrations
               </button>

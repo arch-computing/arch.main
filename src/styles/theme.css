@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --font-size: 16px;
   --background: #f9f9f9;
   --foreground: #111827;
@@ -6,20 +7,20 @@
   /* Unified Brand Palette */
   --primary-action: #4e26ff;
   --primary-action-foreground: #ffffff;
-  --brand-indigo: #111111;
-  --brand-indigo-mid: #4e26ff;
-  --brand-indigo-deep: #1f1b3a;
-  --brand-indigo-cosmic: #120f23;
-  --energy-amber: #f7a521;
-  --energy-amber-hot: #e08d16;
-  --energy-amber-soft: #f7d7a0;
-  --violet-soft: #efe9ff;
-  --space-black: #101010;
-  --card-dark: #171717;
-  --warm-white: #f7f7f7;
-  --warm-white-card: #ffffff;
-  --text-on-dark: #f4f4f4;
-  --text-dim-dark: rgba(244,244,244,0.7);
+  --brand-indigo: #2E2A6B;
+  --brand-indigo-mid: #4F46E5;
+  --brand-indigo-deep: #1B1640;
+  --brand-indigo-cosmic: #0E122C;
+  --energy-amber: #F7A521;
+  --energy-amber-hot: #E58B00;
+  --energy-amber-soft: #FFD38A;
+  --violet-soft: #8B5CF6;
+  --space-black: #0B1020;
+  --card-dark: #101827;
+  --warm-white: #F5F3FF;
+  --warm-white-card: #F8F7FF;
+  --text-on-dark: #EDF2FF;
+  --text-dim-dark: rgba(237,242,255,0.7);
   --text-on-light: #111827;
   --text-dim-light: rgba(17,24,39,0.66);
 
@@ -31,16 +32,16 @@
 
   /* Unified UI Tokens */
     --grad-start: #4e26ff;
-    --grad-mid: #7c3aed;
-    --grad-end: #111111;
-  --accent-1: #4e26ff;
-  --accent-2: #111111;
+    --grad-mid: #4e26ff;
+    --grad-end: #4e26ff;
+  --accent-1: #F7A521;
+  --accent-2: #4F46E5;
   --text-1: #111827;
   --text-2: rgba(17,24,39,0.68);
   --surface: rgba(255,255,255,0.72);
   --surface-strong: rgba(255,255,255,0.94);
   --border: rgba(15, 23, 42, 0.12);
-  --shadow-soft: 0 18px 50px rgba(17, 17, 17, 0.08);
+  --shadow-soft: 0 18px 50px rgba(59, 41, 122, 0.08);
 
   --card: #FFFFFF;
   --card-foreground: var(--text-on-light);
@@ -63,10 +64,10 @@
   --font-weight-normal: 400;
   --ring: var(--brand-indigo-mid);
     --chart-1: #4e26ff;
-    --chart-2: #111111;
-  --chart-3: #7c3aed;
-  --chart-4: #111111;
-  --chart-5: #4e26ff;
+    --chart-2: #4e26ff;
+  --chart-3: #F7A521;
+  --chart-4: #1EA7D6;
+  --chart-5: #34D399;
   --radius: 0.875rem;
   --sidebar: #F9FAFF;
   --sidebar-foreground: var(--text-on-light);
@@ -136,9 +137,9 @@
     @apply bg-background text-foreground;
     font-family: 'Google Sans Flex', 'Inter', sans-serif;
     background-image:
-      radial-gradient(circle at top left, rgba(78, 38, 255, 0.08), transparent 28%),
-      radial-gradient(circle at bottom right, rgba(17, 17, 17, 0.06), transparent 32%),
-      linear-gradient(180deg, #ffffff 0%, #f9f9f9 100%);
+      radial-gradient(circle at top left, rgba(79, 70, 229, 0.08), transparent 28%),
+      radial-gradient(circle at bottom right, rgba(247, 165, 33, 0.08), transparent 32%),
+      linear-gradient(180deg, #f6f4ff 0%, #f4f7ff 100%);
     color: var(--foreground);
     overflow-x: hidden;
     width: 100%;
@@ -158,7 +159,7 @@
   }
 
   ::selection {
-    background: rgba(78, 38, 255, 0.14);
+    background: rgba(79, 70, 229, 0.18);
     color: var(--foreground);
   }
 
@@ -216,7 +217,7 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #0B0F19; /* Matched to dark premium theme */
+    background: #f1f1f1;
   }
 
   ::-webkit-scrollbar-thumb {

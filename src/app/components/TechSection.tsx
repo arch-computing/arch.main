@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 
 const technologies = [
-  "React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Python", 
+  "React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Python",
   "GraphQL", "PostgreSQL", "Framer Motion", "Figma", "WebGL", "AWS"
 ];
 
