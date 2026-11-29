@@ -1,13 +1,37 @@
 # Arch Computing (`arch.main`) — Project State Ledger (`STATE.md`)
 
-**Last Updated:** 29 November 2026 (Day 2 — Hotfix Queue & Merged Prototype D Completed)
+**Last Updated:** 29 November 2026 (Task 003 — Three.js Purge & Design Tokens Integration)
 **Active Branch:** `phase2/hotfix`
-**Active Phase:** Phase 2 Hotfix Lane + Prototype D Completed (Ready for Gate B Site Spec & Build Sprint)
-**Source Code Status (`src/`):** All 8 hotfix commits (H1–H8) landed cleanly on `phase2/hotfix`.
+**Active Phase:** Phase 2 Hotfix Lane & Design Tokens (M0 Hotfix Complete, Design Tokens In Progress)
+**Source Code Status (`src/`):** Three.js fully purged; dead particle files removed; Prototype D tokens extracted.
 
 ---
 
-## 1. Locked Decisions (Recorded from Founder ID: 002 & Charter)
+## 1. Epic Status Overview
+
+| Epic / Milestone | Status | Details / Metrics |
+| :--- | :--- | :--- |
+| **M0 Hotfix** | **DONE** | H1–H8 completed, prohibited content purged, 404 active, brand coordinates consolidated. |
+| **R1 Three.js Purge** | **DONE** | Three.js removed from `Capabilities.tsx` and `Support.tsx`; `CTASection.tsx`, `ParticleEngine.ts`, and `SupportParticleEngine.ts` deleted. `three` and `@types/three` uninstalled. **510.92 kB** bundle reduction achieved. |
+| **Day 2 Design Tokens** | **IN PROGRESS** | Extracted Prototype D tokens (Plus Jakarta Sans, Instrument Serif, #0b0f17 canvas, #fbf9f4 / #f3ede2 warm paper surfaces, #cd5e33 keystone accent) into CSS/Tailwind configuration. |
+| **Gate B: Site Spec** | **PENDING** | Drafting `13-site-spec.md` based on Merged Prototype D. |
+| **Day 3 Build Sprint** | **PENDING** | Canonical component builds for Home, Services, and Contact. |
+
+---
+
+## 2. Bundle Reduction & Performance Ledger
+
+- **Baseline Three.js Chunk:** `SupportParticleEngine-3dooIbFU.js` — **510.92 kB** minified (129.58 kB gzip).
+- **Post-Purge Status:** Chunk eliminated entirely.
+- **`three` & `@types/three`:** Absent from `package.json` and `node_modules`.
+- **Build Warning:** Eliminated `(!) Some chunks are larger than 500 kB after minification`.
+- **Build Duration:** Reduced from **13.73s** to **9.78s**.
+- **Capabilities Route Chunk:** Dropped from 4.52 kB to 3.96 kB.
+- **Support Route Chunk:** Dropped from 4.59 kB to 4.02 kB.
+
+---
+
+## 3. Locked Decisions (Recorded from Founder ID: 002 & Charter)
 
 1. **Direction:** **C + B Merged** (Probe C's live WhatsApp / MTN MoMo product-first structure + Probe B's warmth: editorial voice, warm paper alternating sections, human tone). Probe A is dropped.
 2. **Audience:** Primary = businesses in Uganda; Secondary = remote clients and larger organisations, served by the same pages without fragmentation.
@@ -33,7 +57,7 @@
 
 ---
 
-## 2. Completed Tasks (Day 2 Hotfix Queue)
+## 4. Completed Tasks (Day 2 Hotfix Queue & Task 003)
 
 - [x] **H1:** Delete `SK_DIGITECH_STATUS.md` after verifying no imports or links (commit `eaec207`).
 - [x] **H2:** Clean `policies.tsx` (remove 152-FZ, Yandex, neutral Uganda text, email `archcomputing3@gmail.com`) (commit `2469a7c`).
@@ -43,13 +67,17 @@
 - [x] **H6:** Add catch-all 404 route and minimal 404 page; fix dead links (/case-studies, /docs, /infrastructure, /careers, etc.) to `/contact` or `/resources/case-studies` (commit `70045f0`).
 - [x] **H7:** Put contact details in `src/app/brand.ts`; purge foreign/placeholder contact strings across `src/` (`Hassan`, `hardinderuz@gmail.com`, `Mukono`, `Along Kampala-Jinja Road`) (commit `c93c254`).
 - [x] **H8:** Confirm `noindex` is ON site-wide and add `public/robots.txt` Disallow: / (commit `078398e`).
-- [x] **R1:** Read-only recon on Three.js & particle engines (routes affected, 510 kB bundle impact, safe deletion plan documented in REPORT-002).
+- [x] **R1 Recon:** Documented Three.js bundle impact and deletion order.
 - [x] **Prototype D:** Built merged C+B prototype with Navbar, Hero, Who We Help (3 paths), Automation, Arch AI Beta, Footer, and sticky mobile bar in `docs/plan/prototypes/probe-d-merged.html`.
+- [x] **Task 003 (Three.js Purge & Tokens):**
+  - Removed canvas mounts and particle imports from `Capabilities.tsx` and `Support.tsx`.
+  - Deleted dead files `CTASection.tsx`, `ParticleEngine.ts`, `SupportParticleEngine.ts`.
+  - Uninstalled `three` and `@types/three` from `package.json`.
+  - Extracted Prototype D tokens (fonts, dark background `#0b0f17`, warm paper surfaces `#fbf9f4` / `#f3ede2`, `#cd5e33` keystone accent) into `fonts.css`, `theme.css`, and `tailwind.css`.
 
 ---
 
-## 3. Next Actions
+## 5. Next Actions
 
-1. Founder / Supervisor review of `REPORT-002.md` and Prototype D.
-2. Formulate `13-site-spec.md` (Gate B specification for Home, Automation & AI, Web & E-commerce, Software Systems, Design, Contact).
-3. Proceed to Day 3 build sprint according to the Charter roadmap.
+1. Complete Gate B `13-site-spec.md` with page-by-page token and component breakdown.
+2. Proceed to Day 3 canonical component build sprint.

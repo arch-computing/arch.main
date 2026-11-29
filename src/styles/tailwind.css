@@ -11,6 +11,39 @@
   background: linear-gradient(90deg, rgba(247, 165, 33, 0.15), rgba(156, 39, 176, 0.15));
 }
 
+/* Prototype D Utilities */
+@utility font-editorial {
+  font-family: var(--font-editorial);
+}
+
+@utility font-sans-app {
+  font-family: var(--font-sans);
+}
+
+@utility bg-paper-canvas {
+  background-color: var(--bg-paper);
+}
+
+@utility bg-paper-warm-canvas {
+  background-color: var(--bg-paper-warm);
+}
+
+@utility bg-dark-canvas {
+  background-color: var(--bg-dark);
+}
+
+@utility text-accent-keystone {
+  color: var(--accent-keystone);
+}
+
+@utility bg-accent-keystone {
+  background-color: var(--accent-keystone);
+}
+
+@utility border-accent-keystone {
+  border-color: var(--accent-keystone);
+}
+
 @utility bg-gradient-primary {
   background: var(--primary-action);
 }

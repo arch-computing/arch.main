@@ -1,14 +1,10 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { SupportParticleEngine } from '../utils/SupportParticleEngine';
 import './Support.css';
 
 export const Support = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [engine, setEngine] = useState<SupportParticleEngine | null>(null);
   const [text, setText] = useState('');
   const fullText = "Find answers in our docs\nor go to our community";
-  const [showCanvas, setShowCanvas] = useState(false);
   const [isTyping, setIsTyping] = useState(true);
 
   useEffect(() => {
@@ -21,7 +17,6 @@ export const Support = () => {
         if (i >= fullText.length) {
           clearInterval(intervalId);
           setIsTyping(false);
-          setTimeout(() => setShowCanvas(true), 200);
         }
       }, 30); // Typing speed
 
@@ -31,40 +26,10 @@ export const Support = () => {
     return () => clearTimeout(startTypingDelay);
   }, []);
 
-  useEffect(() => {
-    if (!showCanvas || !canvasRef.current || engine) return;
-
-    try {
-      const newEngine = new SupportParticleEngine(canvasRef.current);
-      setEngine(newEngine);
-    } catch (error) {
-      console.warn('WebGL support background unavailable; switching to static layout.', error);
-      setShowCanvas(false);
-      if (canvasRef.current) {
-        canvasRef.current.style.display = 'none';
-      }
-    }
-
-    return () => {
-      if (engine) {
-        engine.destroy();
-      }
-    };
-  }, [showCanvas, engine]);
-
-  const handleSocialHover = (platform: 'x' | 'youtube' | 'linkedin' | 'default') => {
-    if (engine) {
-      engine.setShape(platform);
-    }
-  };
+  const handleSocialHover = (_platform: 'x' | 'youtube' | 'linkedin' | 'default') => {};
 
   return (
     <div className="support-page">
-      {/* Particle Canvas */}
-      <div className={`support-canvas-container ${showCanvas ? 'visible' : ''}`}>
-        <canvas ref={canvasRef} />
-      </div>
-
       {/* Main Content */}
       <main className="support-main">
         <div className="support-hero">

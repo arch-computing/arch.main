@@ -1,35 +1,12 @@
-import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ServicesSection } from "../components/ServicesSection";
 import { ProcessSection } from "../components/ProcessSection";
-import { SupportParticleEngine } from "../utils/SupportParticleEngine";
 import { ArrowRight, ArrowUpRight, Code, PenTool, Layout, Box, MonitorSmartphone, PenLine } from "lucide-react";
 
 export function Capabilities() {
+  const navigate = useNavigate();
   const fullText = "Building reliable systems for intelligent operations.";
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [engine, setEngine] = useState<SupportParticleEngine | null>(null);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (!canvasRef.current || engine) return;
-
-      try {
-        const newEngine = new SupportParticleEngine(canvasRef.current);
-        setEngine(newEngine);
-      } catch (error) {
-        console.warn('WebGL particle background unavailable on this device; continuing without it.', error);
-        if (canvasRef.current) {
-          canvasRef.current.style.display = 'none';
-        }
-      }
-    }, 100);
-
-    return () => {
-      clearTimeout(timer);
-      if (engine) engine.destroy();
-    };
-  }, [engine]);
 
   return (
     <div className="flex flex-col bg-[#F5F5F7] relative overflow-hidden">
@@ -62,10 +39,7 @@ export function Capabilities() {
         className="absolute bottom-[10%] left-[30%] w-[30vw] h-[30vw] bg-[#F7A521]/10 rounded-full blur-[100px] pointer-events-none z-0"
       />
 
-      {/* Premium Canvas Particle Engine Background */}
-      <div className="fixed inset-0 z-0 pointer-events-none opacity-100 mix-blend-multiply">
-        <canvas ref={canvasRef} className="w-full h-full" />
-      </div>
+      {/* Background Container */}
 
       <section className="pt-28 pb-4 px-4 md:px-8 max-w-[1400px] mx-auto w-full relative z-10">
         <motion.div
