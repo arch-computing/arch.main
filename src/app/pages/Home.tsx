@@ -6,7 +6,6 @@ import { ProcessSection } from "../components/ProcessSection";
 import { AuraAISection } from "../components/AuraAISection";
 import { TargetAudienceSection } from "../components/TargetAudienceSection";
 import { NewsSection } from "../components/NewsSection";
-import { CTASection } from "../components/CTASection";
 
 const VideoShowcase = lazy(() => import("../components/VideoShowcase").then(module => ({ default: module.VideoShowcase })));
 
@@ -50,7 +49,6 @@ export function Home() {
       <AuraAISection />
       <TargetAudienceSection />
       <NewsSection />
-      <CTASection />
     </div>
   );
 }
