@@ -18,15 +18,15 @@ const CAPABILITY_LINKS = [
 ];
 
 const RESOURCE_LINKS = [
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "Documentation & APIs", href: "/docs" },
+  { label: "Case Studies", href: "/resources/case-studies" },
+  { label: "Documentation & APIs", href: "/contact" },
   { label: "AI & Tech Blog", href: "/blog" },
-  { label: "System Infrastructure", href: "/infrastructure" },
+  { label: "System Infrastructure", href: "/services/database" },
 ];
 
 const COMPANY_LINKS = [
   { label: "About Arch", href: "/about" },
-  { label: "Careers", href: "/careers", badge: "Hiring" },
+  { label: "Careers", href: "/contact", badge: "Hiring" },
   { label: "Contact Us", href: "/contact" },
   { label: "Consultation", href: "/contact", highlight: true },
 ];

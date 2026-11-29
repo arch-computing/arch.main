@@ -22,7 +22,12 @@ export const router = createBrowserRouter([
       { path: "services/software-development", lazy: async () => ({ Component: (await import("./pages/services/SoftwareDevelopment")).SoftwareDevelopment }) },
       { path: "services/pro", element: <Navigate to="/services/software-development" replace /> },
       { path: "services/database", lazy: async () => ({ Component: (await import("./pages/services/Database")).Database }) },
+      { path: "case-studies", element: <Navigate to="/resources/case-studies" replace /> },
+      { path: "docs", element: <Navigate to="/contact" replace /> },
+      { path: "infrastructure", element: <Navigate to="/contact" replace /> },
+      { path: "careers", element: <Navigate to="/contact" replace /> },
       { path: "support", lazy: async () => ({ Component: (await import("./pages/Support")).Support }) },
+      { path: "*", lazy: async () => ({ Component: (await import("./pages/NotFound")).NotFound }) },
     ],
   },
 ]);

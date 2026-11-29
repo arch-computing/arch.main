@@ -72,10 +72,10 @@ function AuraIntelligenceCore({ navigate }: { navigate: any }) {
             </button>
             <button
               type="button"
-              onClick={() => navigate("/docs")}
+              onClick={() => navigate("/contact")}
               className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-800 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-400 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4e26ff]"
             >
-              View Documentation
+              Contact Team
             </button>
           </div>
         </m.div>
