@@ -2,6 +2,7 @@ import { useReducedMotion, LazyMotion, domAnimation, m, useScroll, useTransform 
 import { useRef } from "react";
 import { useNavigate } from "react-router";
 import { ArrowRight, ArrowUpRight, Code, Layout, Globe, Server, Layers, Cpu, Smartphone, ShoppingCart, Share2 } from "lucide-react";
+import archMarkDark from "../../../assets/arch-mark-dark.svg";
 import { TechSection } from "../../components/TechSection";
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -153,7 +154,7 @@ export function Web() {
           >
             <div className="flex-1">
               <div className="flex items-center gap-4 mb-8">
-                <span className="w-2 h-2 bg-[#4e26ff] rounded-full animate-pulse shadow-[0_0_10px_rgba(78,38,255,0.7)]" />
+                <img src={archMarkDark} alt="Arch Computing Logo" className="w-8 h-8 object-contain" />
                 <span className="font-mono text-xs text-black/50 uppercase tracking-[0.2em]">01 – Capabilities - Web</span>
               </div>
               
