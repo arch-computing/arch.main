@@ -225,13 +225,7 @@ export function About() {
                   Uganda
                 </h2>
                 <p className="text-2xl md:text-3xl text-gray-300 font-['Inter'] font-light">
-                  Mukono
-                </p>
-              </div>
-              
-              <div className="bg-white/10 backdrop-blur-xl border border-white/20 px-6 py-4 rounded-2xl transition-transform duration-500 group-hover:-translate-y-2">
-                <p className="font-['Inter'] text-lg font-medium tracking-wide">
-                  Along Kampala-Jinja Road
+                  East Africa
                 </p>
               </div>
             </div>

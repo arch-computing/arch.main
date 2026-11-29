@@ -373,8 +373,8 @@ export function ContactSection({ onClose }: Props) {
                     className="grid grid-cols-1 md:grid-cols-2 gap-6 h-full"
                   >
                     <div className="flex flex-col gap-3">
-                      <InputEl label="name*" placeholder="Hassan" required />
-                      <InputEl label="email*" placeholder="hardinderuz@gmail.com" type="email" required />
+                      <InputEl label="name*" placeholder="Your Name" required />
+                      <InputEl label="email*" placeholder="your@email.com" type="email" required />
                       <CustomPhoneInput value={phoneValue} onChange={setPhoneValue} />
                       <div className="mt-2 pl-1">
                         <CheckboxEl label="I agree with terms of Privacy Policy" checked={agreed} onChange={() => setAgreed(!agreed)} />
@@ -382,7 +382,7 @@ export function ContactSection({ onClose }: Props) {
                     </div>
                     <div className="flex flex-col h-full">
                       <div className="flex-1 min-h-[140px]">
-                        <TextareaEl label="comments" placeholder="cool" />
+                        <TextareaEl label="comments" placeholder="Describe your project requirements..." />
                       </div>
                     </div>
                   </motion.div>
