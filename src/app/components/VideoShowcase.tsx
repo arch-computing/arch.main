@@ -17,7 +17,7 @@ const SERVICES = [
 ];
 
 const SERVICE_INTERVAL_MS = 2500;
-const YOUTUBE_EMBED_URL = "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1";
+const YOUTUBE_EMBED_URL = "";
 
 const ParticleStarfield = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
