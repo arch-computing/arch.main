@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Founder Discovery Hub — 3 Taste Probes &amp; Input Kit | Arch Computing</title>
+  <style>
+    :root {
+      --bg: #0A0A0C;
+      --surface: #14161D;
+      --surface-light: #F5F5F3;
+      --text: #F5F5F3;
+      --text-muted: #B6BAC7;
+      --ink: #0A0A0C;
+      --accent: #CD5E33;
+      --accent-hover: #E06D40;
+      --border: #282C3A;
+      --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      padding-bottom: 72px;
+    }
+
+    a, button, input, textarea {
+      font-family: inherit;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .top-header {
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0;
+      background: #0F1117;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      max-width: 68ch;
+      font-size: 1rem;
+    }
+
+    .section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Probe Launcher Grid */
+    .probe-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .probe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .probe-card.paper-preview {
+      background: var(--surface-light);
+      color: var(--ink);
+      border-color: #D2CFC6;
+    }
+
+    .probe-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .probe-card.paper-preview .probe-tag {
+      color: #9E3F19;
+    }
+
+    .probe-card h3 {
+      font-size: 1.35rem;
+      margin: 6px 0 8px;
+    }
+
+    .probe-list {
+      list-style: none;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Pairs Picker */
+    .pairs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .pair-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pair-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .pair-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pair-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .pair-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--ink);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Founder Input Kit Box */
+    .voice-kit {
+      background: var(--surface-light);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-top: 22px;
+    }
+
+    .voice-kit ol {
+      padding-left: 20px;
+      margin: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    @media (min-width: 768px) {
+      .probe-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .pairs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="container brand-row">
+      <div class="brand-lockup">
+        <svg width="40" height="40" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="200" height="200" rx="36" fill="#0A0A0C" stroke="#282C3A" stroke-width="4"/>
+          <path d="M 100 30 L 124 72 L 83 143 Q 75 156 60 160 L 20 169 Z" fill="#FFFFFF" />
+          <path d="M 133 88 L 180 169 L 116 147 Q 101 142 109 129 Z" fill="#CD5E33" />
+        </svg>
+        <div>
+          <strong style="font-size: 1.1rem; display: block;">ARCH COMPUTING // PHASE 2 DISCOVERY HUB</strong>
+          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">Day 1 Taste Probes, Pairs Picker &amp; Founder Voice-Note Kit</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SECTION 1: THE 3 CLICKABLE TASTE PROBES -->
+    <section class="section" aria-labelledby="probes-heading">
+      <span class="eyebrow">Step 1 of 3 // Visual &amp; Tone Taste Probes</span>
+      <h1 id="probes-heading">Open the 3 prototypes. Tell us which one feels like Arch Computing (or mix and match).</h1>
+      <p class="lead">
+        All three prototypes show the exact same two sections—the <strong>Home Hero</strong> and the <strong>Automation &amp; AI Service + Product Catalogue (Arch AI)</strong>—built specifically for Ugandan startups, SMEs, and professionals with WhatsApp, MTN MoMo, Airtel Money, and UGX pricing.
+      </p>
+
+      <div style="background: rgba(205,94,51,0.12); border: 2px solid var(--accent); border-radius: 16px; padding: 24px; margin-bottom: 28px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;">
+          <div>
+            <span class="eyebrow" style="margin-bottom: 4px;">FOUNDER SELECTION // MERGED PROTOTYPE D</span>
+            <h2 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 4px;">Probe D — Merged (Signal Structure + Editorial Warmth)</h2>
+            <p style="color: var(--text-muted); font-size: 0.94rem; max-width: 60ch;">
+              Combines Probe C's live simulated WhatsApp + MTN MoMo sales flow with Probe B's warm paper alternating sections, plus Navbar, 3-path "Who We Help" strip, custom quote policy, and sticky mobile bar.
+            </p>
+          </div>
+          <a href="probe-d-merged.html" class="btn btn-primary" style="font-size: 1rem; padding: 14px 28px;">
+            Open Prototype D (Merged) →
+          </a>
+        </div>
+      </div>
+
+      <div class="probe-grid">
+        <article class="probe-card">
+          <div>
+            <span class="probe-tag">Probe A // Blueprint</span>
+            <h3>Architectural Precision</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              <strong>Tagline:</strong> “The structure behind your growth.”
+            </p>
+            <ul class="probe-list" style="color: var(--text-muted);">
+              <li>• Dark obsidian architectural drawing sheet + crisp paper contrast box</li>
+              <li>• 60°/19.1° Arch logo construction lines &amp; SVG draw</li>
+              <li>• Step-by-step schematic diagram (Step 01 → 02 → 03)</li>
+              <li>• Tone: Measured, technical, dependable</li>
+            </ul>
+          </div>
+          <a href="probe-a-blueprint.html" class="btn btn-primary">Open Probe A: Blueprint →</a>
+        </article>
+
+        <article class="probe-card paper-preview">
+          <div>
+            <span class="probe-tag">Probe B // Editorial</span>
+            <h3>Warm Kampala Craft</h3>
+            <p style="font-size: 0.9rem; color: #3D3F47;">
+              <strong>Tagline:</strong> “Built to carry weight.”
+            </p>
+            <ul class="probe-list" style="color: #2A2B30;">
+              <li>• Warm daylight paper canvas (#F5F5F3) with deep ink &amp; terracotta</li>
+              <li>• Editorial magazine headlines + calm breathing room</li>
+              <li>• Warm terracotta-duotone artwork frame</li>
+              <li>• Tone: Human, story-driven, approachable</li>
+            </ul>
+          </div>
+          <a href="probe-b-editorial.html" class="btn btn-primary">Open Probe B: Editorial →</a>
+        </article>
+
+        <article class="probe-card">
+          <div>
+            <span class="probe-tag">Probe C // Signal</span>
+            <h3>Live Product &amp; WhatsApp Flow</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              <strong>Tagline:</strong> “Digital systems, built to last.”
+            </p>
+            <ul class="probe-list" style="color: var(--text-muted);">
+              <li>• Product-first layout starring a live simulated WhatsApp + MTN MoMo chat</li>
+              <li>• Shows a 9:42 PM Kampala customer getting an instant Arch AI quote</li>
+              <li>• Kinetic bento cards + multi-product catalogue</li>
+              <li>• Tone: Direct, commercial, outcome-focused</li>
+            </ul>
+          </div>
+          <a href="probe-c-signal.html" class="btn btn-primary">Open Probe C: Signal →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE 6-PAIR PICKER -->
+    <section class="section" aria-labelledby="pairs-heading">
+      <span class="eyebrow">Step 2 of 3 // 30-Second Pairs Picker</span>
+      <h2 id="pairs-heading">Tap the side of each pair that feels closer to Arch Computing</h2>
+      <p class="lead">You don’t need to overthink it—just tap your gut instinct on each of the 6 pairs below.</p>
+
+      <div class="pairs-grid">
+        <div class="pair-row">
+          <span class="pair-title">1. Precise vs. Playful</span>
+          <div class="pair-buttons" role="group" aria-label="Pair 1">
+            <button type="button" class="pair-btn" aria-pressed="true" onclick="pickPair(this)">Precise</button>
+            <button type="button" class="pair-btn" aria-pressed="false" onclick="pickPair(this)">Balanced</button>
+            <button type="button" class="pair-btn" aria-pressed="false" onclick="pickPair(this)">Playful</button>
+          </div>
+        </div>
+
+        <div class="pair-row">
+          <span class="pair-title">2. Bold vs. Calm</span>
+          <div class="pair-buttons" role="group" aria-label="Pair 2">
+            <button type="button" class="pair-btn" aria-pressed="true" onclick="pickPair(this)">Bold</button>
+            <button type="button" class="pair-btn" aria-pressed="false" onclick="pickPair(this)">Balanced</button>
+            <button type="button" class="pair-btn" aria-pressed="false" onclick="pickPair(this)">Calm</button>
+          </div>
+        </div>
+
+        <div class="pair-row">
+          <span class="pair-title">3. Technical vs. Human</span>
+          <div class="pair-buttons" role="group" aria-label="Pair 3">
+            <button type="button" class="pair-btn" aria-pressed="false" onclick="pickPair(this)">Technical</button>
+            <button type="button" class="pair-btn" aria-pressed="true" onclick="pickPair(this)">Balanced</button>
+            <button type="button" class="pair-btn" aria-pressed="false" onclick="pickPair(this)">Human</button>
+          </div>
+        </div>
+
+        <div class="pair-row">
+          <span class="pair-title">4. Premium vs. Accessible</span>
+          <div class="pair-buttons" role="group" aria-label="Pair 4">
+            <button type="button" class="pair-btn" aria-pressed="false" onclick="pickPair(this)">Premium</button>
+            <button type="button" class="pair-btn" aria-pressed="true" onclick="pickPair(this)">Balanced</button>
+            <button type="button" class="pair-btn" aria-pressed="false" onclick="pickPair(this)">Accessible</button>
+          </div>
+        </div>
+
+        <div class="pair-row">
+          <span class="pair-title">5. Local-Rooted (Uganda) vs. Global</span>
+          <div class="pair-buttons" role="group" aria-label="Pair 5">
+            <button type="button" class="pair-btn" aria-pressed="true" onclick="pickPair(this)">Local-Rooted First</button>
+            <button type="button" class="pair-btn" aria-pressed="false" onclick="pickPair(this)">Both Equally</button>
+            <button type="button" class="pair-btn" aria-pressed="false" onclick="pickPair(this)">Global First</button>
+          </div>
+        </div>
+
+        <div class="pair-row">
+          <span class="pair-title">6. Minimal vs. Rich</span>
+          <div class="pair-buttons" role="group" aria-label="Pair 6">
+            <button type="button" class="pair-btn" aria-pressed="true" onclick="pickPair(this)">Minimal &amp; Fast</button>
+            <button type="button" class="pair-btn" aria-pressed="false" onclick="pickPair(this)">Balanced</button>
+            <button type="button" class="pair-btn" aria-pressed="false" onclick="pickPair(this)">Rich &amp; Detailed</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FOUNDER INPUT KIT -->
+    <section class="section" aria-labelledby="kit-heading">
+      <span class="eyebrow">Step 3 of 3 // Founder Input Kit (2-Minute Voice Note or Reply)</span>
+      <h2 id="kit-heading">One short message is all we need from you</h2>
+      <div class="voice-kit">
+        <strong>Reply with a quick 2-minute voice note or short text covering these 5 points:</strong>
+        <ol>
+          <li><strong>Hotfix Approval:</strong> Say <strong>“Approved”</strong> if we can immediately delete the Russian legal text (<code>152-FZ</code> / <code>Yandex</code>) and replace the 3 colored pills on <code>/services/web</code> with your real Arch “A” logo.</li>
+          <li><strong>Your Favourite Probe (or Mix):</strong> Which prototype felt most like Arch Computing—<strong>A (Blueprint)</strong>, <strong>B (Editorial)</strong>, or <strong>C (Signal)</strong>? (e.g., <em>“I like Probe C’s live WhatsApp demo mixed with Probe A’s clean dark/light look”</em>).</li>
+          <li><strong>Your Real Contact &amp; Pricing Info:</strong> What is your real business WhatsApp number (<code>+256...</code>), real email, Kampala address/area, and do you want starting prices shown (e.g., <em>“From UGX 1,800,000”</em>) or <em>“Ask on WhatsApp for a fixed quote”</em>?</li>
+          <li><strong>Arch AI &amp; Products:</strong> What does <strong>Arch AI</strong> do today, is its status <code>Live</code>, <code>Beta</code>, <code>Pilot</code>, or <code>Coming soon</code>, and are there any other in-house products to list in the Product Catalogue?</li>
+          <li><strong>Real Past Projects &amp; Founders:</strong> Name 1 to 3 real projects or systems you have built (even small pilots or personal track record) + the names/roles of the founders you want on the About page.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function pickPair(btn) {
+      var group = btn.parentElement.querySelectorAll('.pair-btn');
+      for (var i = 0; i < group.length; i++) {
+        group[i].setAttribute('aria-pressed', 'false');
+      }
+      btn.setAttribute('aria-pressed', 'true');
+    }
+  </script>
+</body>
+</html>

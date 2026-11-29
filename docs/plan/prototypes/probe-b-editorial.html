@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taste Probe B — Editorial | Arch Computing (Kampala, Uganda)</title>
+  <style>
+    :root {
+      --bg-paper: #F5F5F3;
+      --bg-warm: #EBE7DF;
+      --bg-card: #FFFFFF;
+      --bg-ink: #0A0A0C;
+      --text-ink: #0A0A0C;
+      --text-body: #2A2B30;
+      --text-muted: #52545E;
+      --accent: #CD5E33;
+      --accent-hover: #E06D40;
+      --accent-text: #9E3F19;
+      --border: #D5D0C5;
+      --border-strong: #1A1B20;
+      --font-serif: 'Instrument Serif', 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      background-color: var(--bg-paper);
+    }
+
+    a, button, input {
+      font-family: inherit;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 3px;
+    }
+
+    /* Probe Switcher Banner */
+    .probe-banner {
+      background: var(--bg-ink);
+      color: #F5F5F3;
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .probe-banner-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .probe-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .probe-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .probe-nav-links a {
+      color: #F5F5F3;
+      text-decoration: none;
+      padding: 8px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #323542;
+      background: #14151A;
+      font-size: 0.75rem;
+    }
+
+    .probe-nav-links a.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #0A0A0C;
+      font-weight: 700;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(245, 245, 243, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-ink);
+      min-height: 44px;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-location {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .main-nav {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .main-nav a {
+      color: var(--text-body);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 10px 14px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .main-nav a:hover {
+      color: var(--accent-text);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 24px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--text-ink);
+      border-color: var(--text-ink);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-ink);
+      border-color: var(--text-ink);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-warm);
+    }
+
+    /* Keystone Reveal Animation */
+    @keyframes keystoneReveal {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal-block {
+      animation: keystoneReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-block {
+        animation: none;
+      }
+    }
+
+    /* Editorial Hero */
+    .hero {
+      padding: 56px 0 72px;
+      border-bottom: 1.5px solid var(--text-ink);
+    }
+
+    .editorial-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 20px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .editorial-kicker {
+      font-weight: 700;
+      color: var(--accent-text);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.5rem, 5.6vw, 4.6rem);
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+      color: var(--text-ink);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent-text);
+    }
+
+    .hero-lead {
+      font-size: clamp(1.04rem, 1.35vw, 1.2rem);
+      color: var(--text-body);
+      max-width: 52ch;
+      margin-bottom: 30px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .editorial-ledger {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 20px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .ledger-num {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-style: italic;
+      color: var(--accent-text);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .ledger-caption {
+      font-size: 0.85rem;
+      color: var(--text-body);
+      font-weight: 600;
+    }
+
+    /* Warm Terracotta Duotone Editorial Artwork Card */
+    .duotone-frame {
+      background: var(--bg-ink);
+      color: #F5F5F3;
+      padding: 26px;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(10, 10, 12, 0.12);
+    }
+
+    .duotone-art {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .duotone-quote {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      line-height: 1.25;
+      color: #F5F5F3;
+      margin-bottom: 10px;
+    }
+
+    .duotone-sub {
+      font-size: 0.84rem;
+      color: #C7C9D1;
+    }
+
+    /* Slice 2: Editorial Automation Stories */
+    .section-stories {
+      padding: 72px 0;
+      border-bottom: 1.5px solid var(--text-ink);
+    }
+
+    .stories-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+
+    .stories-header h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.08;
+      max-width: 22ch;
+    }
+
+    .currency-switch {
+      display: inline-flex;
+      border: 1.5px solid var(--text-ink);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+
+    .currency-btn {
+      min-height: 44px;
+      min-width: 72px;
+      padding: 8px 18px;
+      border: none;
+      background: transparent;
+      color: var(--text-ink);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .currency-btn[aria-pressed="true"] {
+      background: var(--text-ink);
+      color: var(--bg-paper);
+    }
+
+    .story-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .story-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .story-num {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-style: italic;
+      color: var(--accent-text);
+      line-height: 1;
+    }
+
+    .story-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 6px;
+      color: var(--text-ink);
+    }
+
+    .story-industry {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .story-contrast {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .story-pane {
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--bg-paper);
+      font-size: 0.92rem;
+    }
+
+    .story-pane.after {
+      background: #FDF1EB;
+      border: 1px solid #E9B9A3;
+    }
+
+    .story-pane strong {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+
+    .story-pane.after strong {
+      color: var(--accent-text);
+    }
+
+    /* Editorial Product Feature: Arch AI */
+    .editorial-feature {
+      background: var(--bg-warm);
+      border: 1.5px solid var(--text-ink);
+      border-radius: 18px;
+      padding: 32px 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .feature-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--text-ink);
+      color: var(--bg-paper);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .editorial-feature h3 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+
+    .feature-price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .feature-price-val {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--text-ink);
+      display: block;
+      margin: 4px 0 8px;
+    }
+
+    /* Slice 3: Tone Comparison Strip */
+    .tone-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tone-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .tone-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .tone-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-text);
+      margin-bottom: 6px;
+    }
+
+    /* Reaction Card */
+    .reaction-section {
+      padding: 56px 0 80px;
+    }
+
+    .reaction-box {
+      background: var(--bg-card);
+      border: 2px solid var(--text-ink);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+
+    .reaction-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .reaction-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-ink);
+    }
+
+    .reaction-field input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #9D988E;
+      background: var(--bg-paper);
+      color: var(--text-ink);
+      font-size: 0.92rem;
+    }
+
+    @media (min-width: 768px) {
+      .story-row {
+        grid-template-columns: 0.9fr 1.6fr;
+        align-items: center;
+      }
+      .story-contrast {
+        grid-template-columns: 1fr 1fr;
+      }
+      .editorial-feature {
+        grid-template-columns: 1.5fr 1fr;
+      }
+      .tone-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .reaction-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .main-nav {
+        display: flex;
+      }
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 52px;
+      }
+      .tone-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .reaction-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <aside class="probe-banner" aria-label="Prototype Switcher">
+    <div class="probe-banner-tag">
+      <span class="probe-dot" aria-hidden="true"></span>
+      <span>TASTE PROBE B // EDITORIAL (Warm Kampala Craft &amp; Human Story)</span>
+    </div>
+    <nav class="probe-nav-links" aria-label="Taste Probe Switcher">
+      <a href="index.html">All 3 Probes &amp; Picker</a>
+      <a href="probe-a-blueprint.html">Probe A: Blueprint</a>
+      <a href="probe-b-editorial.html" class="active" aria-current="page">Probe B: Editorial</a>
+      <a href="probe-c-signal.html">Probe C: Signal</a>
+    </nav>
+  </aside>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup">
+        <svg width="36" height="36" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="200" height="200" rx="36" fill="#0A0A0C"/>
+          <path d="M 100 30 L 124 72 L 83 143 Q 75 156 60 160 L 20 169 Z" fill="#F5F5F3" />
+          <path d="M 133 88 L 180 169 L 116 147 Q 101 142 109 129 Z" fill="#CD5E33" />
+        </svg>
+        <div>
+          <span class="brand-name">Arch Computing</span>
+          <span class="brand-location">Kampala, Uganda</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#stories">Automation &amp; AI</a>
+        <a href="#catalogue">Web &amp; E-commerce</a>
+        <a href="#catalogue">Software Systems</a>
+        <a href="#tone">Design</a>
+        <a href="#reaction">About Us</a>
+      </nav>
+
+      <a href="https://wa.me/256700000000?text=Hi%20Arch%20Computing%2C%20I%27d%20love%20to%20talk%20about%20a%20project." class="btn btn-primary">
+        <span>Talk to Us on WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SLICE 1: EDITORIAL HOME HERO -->
+    <section class="hero reveal-block" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="editorial-meta-row">
+          <span class="editorial-kicker">Brand Platform 02 — “Built to carry weight.”</span>
+          <span>For Uganda’s ambitious businesses, clinics, schools &amp; founders</span>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <h1 id="hero-heading">Give your business a digital backbone that <em>never drops a customer.</em></h1>
+            <p class="hero-lead">
+              Your team works hard enough without chasing lost WhatsApp messages or typing Mobile Money receipts into spreadsheets at night. We design fast websites, online shops, and practical automations rooted in how Kampala actually does business.
+            </p>
+
+            <div class="cta-row">
+              <a href="https://wa.me/256700000000?text=Hi%20Arch%20Computing%2C%20can%20we%20chat%20on%20WhatsApp%3F" class="btn btn-primary">
+                <span>Start a WhatsApp Conversation</span>
+              </a>
+              <a href="#stories" class="btn btn-secondary">
+                <span>Read 3 Real Business Workflows</span>
+              </a>
+            </div>
+
+            <div class="editorial-ledger" aria-label="How we work with you">
+              <div>
+                <div class="ledger-num">MTN &amp; Airtel</div>
+                <div class="ledger-caption">Local Mobile Money &amp; card checkout built in from day one</div>
+              </div>
+              <div>
+                <div class="ledger-num">2 to 4 Weeks</div>
+                <div class="ledger-caption">Focused build cycles with weekly live walkthroughs</div>
+              </div>
+              <div>
+                <div class="ledger-num" data-ugx="UGX 1.8M+" data-usd="USD 490+">UGX 1.8M+</div>
+                <div class="ledger-caption">Honest starting packages—no surprise agency retainers</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Warm Duotone Studio Frame -->
+          <div class="duotone-frame">
+            <svg class="duotone-art" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Warm terracotta editorial illustration of the Arch keystone supporting a business workflow">
+              <defs>
+                <linearGradient id="warmSky" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#231612"/>
+                  <stop offset="55%" stop-color="#6E2E16"/>
+                  <stop offset="100%" stop-color="#CD5E33"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="260" rx="10" fill="url(#warmSky)"/>
+              <circle cx="310" cy="70" r="90" fill="rgba(245, 245, 243, 0.08)"/>
+              <!-- Architectural arch curve -->
+              <path d="M 40 230 Q 200 120 360 230" stroke="rgba(245,245,243,0.35)" stroke-width="2" fill="none"/>
+              <!-- Arch A mark centerpiece -->
+              <g transform="translate(115, 28) scale(0.88)">
+                <path d="M 100 30 L 124 72 L 83 143 Q 75 156 60 160 L 20 169 Z" fill="#F5F5F3" />
+                <path d="M 133 88 L 180 169 L 116 147 Q 101 142 109 129 Z" fill="#0A0A0C" stroke="#F5F5F3" stroke-width="3"/>
+              </g>
+              <rect x="24" y="196" width="352" height="44" rx="8" fill="rgba(10, 10, 12, 0.78)"/>
+              <text x="40" y="222" fill="#F5F5F3" font-family="Georgia, serif" font-size="14" font-style="italic">“A keystone locks the arch so the whole structure stands.”</text>
+            </svg>
+            <p class="duotone-quote">“We don’t sell buzzwords. We build the quiet machinery behind your daily sales.”</p>
+            <p class="duotone-sub">Arch Computing Studio — Audit → Build → Launch → Care</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLICE 2: AUTOMATION & AI EDITORIAL STORIES -->
+    <section id="stories" class="section-stories" aria-labelledby="stories-heading">
+      <div class="container">
+        <div class="stories-header">
+          <div>
+            <span class="editorial-kicker">Flagship Service — Automation &amp; AI</span>
+            <h2 id="stories-heading">Three hours saved every day is a whole new business by year’s end.</h2>
+          </div>
+
+          <div class="currency-switch" role="group" aria-label="Currency selector">
+            <button type="button" class="currency-btn" id="btn-ugx" aria-pressed="true" onclick="setCurrency('ugx')">UGX</button>
+            <button type="button" class="currency-btn" id="btn-usd" aria-pressed="false" onclick="setCurrency('usd')">USD</button>
+          </div>
+        </div>
+
+        <div class="story-list">
+          <article class="story-row">
+            <div>
+              <span class="story-num">01.</span>
+              <div class="story-industry">Retail, Clinics &amp; Hospitality</div>
+              <h3 class="story-title">Never Leave a WhatsApp Buyer Waiting Overnight</h3>
+            </div>
+            <div class="story-contrast">
+              <div class="story-pane">
+                <strong>The Everyday Friction</strong>
+                A customer messages at 8:30 PM asking if an item is in stock or if Tuesday morning is open. Nobody replies until 9:00 AM—by then, they have bought elsewhere.
+              </div>
+              <div class="story-pane after">
+                <strong>After Arch Automation</strong>
+                Your WhatsApp Business line answers politely in seconds with live availability, books the slot, and flags VIP conversations for your morning call.
+              </div>
+            </div>
+          </article>
+
+          <article class="story-row">
+            <div>
+              <span class="story-num">02.</span>
+              <div class="story-industry">Wholesale, Schools &amp; Services</div>
+              <h3 class="story-title">Automatic Mobile Money Receipting &amp; Follow-Ups</h3>
+            </div>
+            <div class="story-contrast">
+              <div class="story-pane">
+                <strong>The Everyday Friction</strong>
+                Clients send screenshots of MTN MoMo or Airtel Money messages on WhatsApp, and your accountant spends hours cross-checking transaction IDs.
+              </div>
+              <div class="story-pane after">
+                <strong>After Arch Automation</strong>
+                Payments are verified, a branded PDF receipt is sent back on WhatsApp automatically, and your sales ledger updates without typing a single digit.
+              </div>
+            </div>
+          </article>
+
+          <article class="story-row">
+            <div>
+              <span class="story-num">03.</span>
+              <div class="story-industry">Founders &amp; Operations Leads</div>
+              <h3 class="story-title">Your Morning Business Pulse at 7:00 AM</h3>
+            </div>
+            <div class="story-contrast">
+              <div class="story-pane">
+                <strong>The Everyday Friction</strong>
+                You have to call three different staff members just to find out yesterday’s sales total, unpaid invoices, and which products are running low.
+              </div>
+              <div class="story-pane after">
+                <strong>After Arch Automation</strong>
+                One clear message arrives on your phone every morning at 7:00 AM with yesterday’s numbers and today’s priorities.
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Product Catalogue Block: Arch AI -->
+        <div id="catalogue" class="editorial-feature">
+          <div>
+            <span class="feature-tag">In-House Product Catalogue • Status: Pilot / Beta</span>
+            <h3>Meet Arch AI — trained on your prices, your policies, and your tone of voice.</h3>
+            <p style="color: var(--text-body); margin-bottom: 20px; max-width: 58ch;">
+              Alongside custom client builds, we develop our own tools. <strong>Arch AI</strong> sits inside your team’s WhatsApp and web dashboard—answering common customer questions from your real price list and handing over to a human whenever a conversation needs personal care.
+            </p>
+            <a href="https://wa.me/256700000000?text=Hi%20Arch%20Computing%2C%20I%27d%20like%20to%20see%20how%20Arch%20AI%20works." class="btn btn-primary">
+              <span>Ask About an Arch AI Pilot</span>
+            </a>
+          </div>
+          <div class="feature-price-card">
+            <span class="editorial-kicker">Transparent Starting Point</span>
+            <span class="feature-price-val" data-ugx="From UGX 1,800,000" data-usd="From USD 490">From UGX 1,800,000</span>
+            <p style="font-size: 0.86rem; color: var(--text-body);">
+              We start with a focused 1-week audit of how information flows through your business, build one high-impact workflow, and train your staff in person or on video.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLICE 3: TONE COMPARISON STRIP -->
+    <section id="tone" class="tone-section" aria-labelledby="tone-heading">
+      <div class="container">
+        <span class="editorial-kicker">Voice &amp; Tone Check</span>
+        <h2 id="tone-heading" style="font-family: var(--font-serif); font-size: 1.9rem; font-weight: 400; margin-top: 4px;">How Probe B (Warm Editorial) sounds across 5 everyday moments</h2>
+        <div class="tone-grid">
+          <div class="tone-card">
+            <div class="tone-label">01 • Hero Line</div>
+            <p style="font-size: 0.88rem;">“Give your business a digital backbone that never drops a customer.”</p>
+          </div>
+          <div class="tone-card">
+            <div class="tone-label">02 • Primary CTA</div>
+            <p style="font-size: 0.88rem;">“Start a WhatsApp Conversation”</p>
+          </div>
+          <div class="tone-card">
+            <div class="tone-label">03 • Service Blurb</div>
+            <p style="font-size: 0.88rem;">“We sit with your team, map where orders get stuck, and build a clean system that works on every phone.”</p>
+          </div>
+          <div class="tone-card">
+            <div class="tone-label">04 • Form Error</div>
+            <p style="font-size: 0.88rem;">“That phone number looks incomplete—add your +256 number so we can reply on WhatsApp.”</p>
+          </div>
+          <div class="tone-card">
+            <div class="tone-label">05 • 404 Message</div>
+            <p style="font-size: 0.88rem;">“We moved or retired this page (404). Head back home or message us on WhatsApp and we’ll point you right there.”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REACTION CARD -->
+    <section id="reaction" class="reaction-section" aria-labelledby="reaction-heading">
+      <div class="container">
+        <div class="reaction-box">
+          <span class="editorial-kicker">Founder Reaction Card — Probe B (Editorial)</span>
+          <h2 id="reaction-heading" style="font-family: var(--font-serif); font-size: 1.8rem; font-weight: 400; margin-top: 4px;">What should we Keep, Kill, do More of, or do Less of from Probe B?</h2>
+          <div class="reaction-grid">
+            <div class="reaction-field">
+              <label for="keep-b">KEEP (What feels right?)</label>
+              <input id="keep-b" type="text" placeholder="e.g. Warm light background, easy to read..." />
+            </div>
+            <div class="reaction-field">
+              <label for="kill-b">KILL (What feels wrong?)</label>
+              <input id="kill-b" type="text" placeholder="e.g. Magazine serif font feels too soft..." />
+            </div>
+            <div class="reaction-field">
+              <label for="more-b">MORE OF (Turn up...)</label>
+              <input id="more-b" type="text" placeholder="e.g. More human stories about real Kampala shops..." />
+            </div>
+            <div class="reaction-field">
+              <label for="less-b">LESS OF (Turn down...)</label>
+              <input id="less-b" type="text" placeholder="e.g. Less italic headlines..." />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function setCurrency(curr) {
+      var isUgx = curr === 'ugx';
+      document.getElementById('btn-ugx').setAttribute('aria-pressed', isUgx ? 'true' : 'false');
+      document.getElementById('btn-usd').setAttribute('aria-pressed', !isUgx ? 'true' : 'false');
+      var els = document.querySelectorAll('[data-ugx]');
+      for (var i = 0; i < els.length; i++) {
+        els[i].textContent = isUgx ? els[i].getAttribute('data-ugx') : els[i].getAttribute('data-usd');
+      }
+    }
+  </script>
+</body>
+</html>

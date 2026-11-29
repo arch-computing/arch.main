@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" fill="none" role="img" aria-label="Arch Computing Horizontal Lockup (Dark Mode)">
+  <title>Arch Computing — Horizontal Lockup (Dark Surface)</title>
+  <rect width="640" height="200" rx="16" fill="#0A0A0C"/>
+  <g transform="translate(16, 0)">
+    <path d="M 100 30 L 124 72 L 83 143 Q 75 156 60 160 L 20 169 Z" fill="#FFFFFF"/>
+    <path d="M 133 88 L 180 169 L 116 147 Q 101 142 109 129 Z" fill="#CD5E33"/>
+  </g>
+  <text x="228" y="122" fill="#F5F5F3" font-family="'Space Grotesk', 'Inter', system-ui, sans-serif" font-size="88" font-weight="700" letter-spacing="-0.04em">arch</text>
+  <text x="424" y="122" fill="#CD5E33" font-family="'Space Grotesk', 'Inter', system-ui, sans-serif" font-size="88" font-weight="700">.</text>
+  <text x="232" y="154" fill="#A1A1AA" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="500" letter-spacing="0.28em">COMPUTING</text>
+</svg>

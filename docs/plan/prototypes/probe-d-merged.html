@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taste Probe D — Merged (Signal + Editorial) | Arch Computing (Uganda)</title>
+  <style>
+    :root {
+      /* Locked Brand Palette */
+      --bg-canvas: #0A0A0C;
+      --bg-surface: #13151D;
+      --bg-surface-elevated: #1B1E28;
+      --bg-paper: #F5F5F3;
+      --bg-paper-warm: #EBE7DF;
+      --bg-paper-card: #FFFFFF;
+      --text-white: #F5F5F3;
+      --text-muted: #B4B8C5;
+      --text-ink: #0A0A0C;
+      --text-body: #2B2C33;
+      --accent-keystone: #CD5E33;
+      --accent-keystone-hover: #E06D40;
+      --accent-text-dark: #F0855B;
+      --accent-text-light: #9E3F19;
+      --border-dark: #262A38;
+      --border-dark-subtle: #1C202B;
+      --border-paper: #D8D4CA;
+      --success: #34D399;
+      --momo-gold: #FFCC00;
+      --wa-green: #25D366;
+      --wa-bubble-in: #202C33;
+      --wa-bubble-out: #005C4B;
+      
+      /* Typography Fallback Stacks */
+      --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-editorial: 'Instrument Serif', 'Playfair Display', Georgia, serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-white);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      background-color: var(--bg-canvas);
+      padding-bottom: 72px; /* space for sticky mobile bar */
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    a, button, input {
+      font-family: inherit;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent-keystone);
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Probe Header Switcher Banner */
+    .probe-banner {
+      background: #0F1117;
+      border-bottom: 1px solid var(--border-dark);
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .probe-banner-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-white);
+      font-weight: 700;
+    }
+
+    .probe-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-keystone);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .probe-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .probe-nav-links a {
+      color: var(--text-white);
+      text-decoration: none;
+      padding: 8px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-dark);
+      border-radius: 6px;
+      background: var(--bg-canvas);
+      font-size: 0.75rem;
+    }
+
+    .probe-nav-links a.active {
+      border-color: var(--accent-keystone);
+      background: var(--accent-keystone);
+      color: var(--text-ink);
+      font-weight: 700;
+    }
+
+    /* Site Navbar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 10, 12, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-white);
+      min-height: 44px;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-location {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent-text-dark);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .main-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 8px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .main-nav a:hover {
+      color: var(--text-white);
+      background: var(--bg-surface);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-keystone);
+      color: var(--text-ink);
+      border-color: var(--accent-keystone);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-keystone-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-white);
+      border-color: var(--border-dark);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface-elevated);
+      border-color: var(--text-muted);
+    }
+
+    .btn-paper {
+      background-color: var(--text-ink);
+      color: var(--bg-paper);
+      border-color: var(--text-ink);
+    }
+
+    .btn-paper:hover {
+      background-color: #26272E;
+    }
+
+    /* Section 1: Merged Hero (Signal Structure + Editorial Voice) */
+    .hero {
+      padding: 48px 0 68px;
+      border-bottom: 1px solid var(--border-dark);
+      position: relative;
+      background: radial-gradient(circle at 85% 10%, rgba(205, 94, 51, 0.12), transparent 45%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 20px;
+    }
+
+    .hero-eyebrow .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--wa-green);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.8vw, 4rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 em {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent-text-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.02rem, 1.32vw, 1.18rem);
+      color: var(--text-muted);
+      max-width: 54ch;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .hero-proof-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-dark-subtle);
+    }
+
+    .hero-proof-item {
+      font-size: 0.85rem;
+      color: var(--text-white);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-proof-item span.check {
+      color: var(--accent-text-dark);
+      font-weight: 800;
+    }
+
+    /* Live Simulated WhatsApp + MTN MoMo Card */
+    .wa-simulator {
+      background: #111B21;
+      border: 1px solid #2A3942;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .wa-topbar {
+      background: #202C33;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #2A3942;
+    }
+
+    .wa-contact {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wa-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #0A0A0C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--accent-keystone);
+    }
+
+    .wa-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #E9EDEF;
+    }
+
+    .wa-status {
+      font-size: 0.72rem;
+      color: #53BDEB;
+    }
+
+    .wa-thread {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .wa-msg {
+      max-width: 88%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      position: relative;
+    }
+
+    .wa-msg.customer {
+      align-self: flex-start;
+      background: var(--wa-bubble-in);
+      color: #E9EDEF;
+      border-top-left-radius: 2px;
+    }
+
+    .wa-msg.arch-ai {
+      align-self: flex-end;
+      background: var(--wa-bubble-out);
+      color: #FFFFFF;
+      border-top-right-radius: 2px;
+    }
+
+    .wa-msg-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: #E2ECE9;
+      margin-bottom: 4px;
+    }
+
+    .momo-receipt-box {
+      background: #0B141A;
+      border: 1px solid #2A3942;
+      border-left: 4px solid var(--momo-gold);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #E9EDEF;
+    }
+
+    .wa-footer-bar {
+      background: #202C33;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #AEBAC1;
+    }
+
+    /* Section 2: 'Who We Help' 3-Path Strip (Warm Paper Alternation) */
+    .section-who {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      padding: 64px 0;
+      border-bottom: 1.5px solid #DDD8CC;
+    }
+
+    .who-header {
+      margin-bottom: 32px;
+    }
+
+    .who-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-text-light);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .who-header h2 {
+      font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--text-ink);
+    }
+
+    .paths-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .path-card {
+      background: var(--bg-paper-card);
+      border: 1.5px solid var(--border-paper);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .path-num {
+      font-family: var(--font-editorial);
+      font-size: 1.9rem;
+      font-style: italic;
+      color: var(--accent-text-light);
+      line-height: 1;
+    }
+
+    .path-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-ink);
+      margin: 4px 0 6px;
+    }
+
+    .path-desc {
+      font-size: 0.92rem;
+      color: var(--text-body);
+      line-height: 1.55;
+    }
+
+    .path-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-text-light);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      min-height: 44px;
+    }
+
+    .path-cta:hover {
+      text-decoration: underline;
+    }
+
+    /* Section 3: Flagship Automation & AI (Dark-First with Bento Stories) */
+    .section-automation {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .auto-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 38px;
+    }
+
+    .auto-header h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+      line-height: 1.1;
+      font-weight: 800;
+      max-width: 23ch;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+
+    .bento-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .bento-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-text-dark);
+      font-weight: 700;
+    }
+
+    .bento-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .ba-contrast {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
+    .ba-pane {
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
+    .ba-pane.before {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-dark);
+      color: var(--text-muted);
+    }
+
+    .ba-pane.after {
+      background: rgba(205, 94, 51, 0.12);
+      border: 1px solid var(--accent-keystone);
+      color: var(--text-white);
+    }
+
+    /* Product Catalogue Card: Arch AI (Warm Paper Alternating Block) */
+    .catalogue-block {
+      background: var(--bg-paper);
+      color: var(--text-ink);
+      border-radius: 16px;
+      padding: 30px 24px;
+      border: 1.5px solid var(--border-paper);
+    }
+
+    .catalogue-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-paper);
+      margin-bottom: 22px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #FCE8DE;
+      color: var(--accent-text-light);
+      border: 1px solid #E4B9A4;
+    }
+
+    .catalogue-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .catalogue-block h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text-ink);
+    }
+
+    .catalogue-block p {
+      font-size: 0.94rem;
+      color: var(--text-body);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .quote-box {
+      background: #E8E5DD;
+      border: 1px solid #CDC8BC;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .quote-box strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--text-ink);
+      margin-bottom: 4px;
+    }
+
+    .quote-box p {
+      font-size: 0.85rem;
+      color: #3C3E47;
+      margin-bottom: 14px;
+    }
+
+    /* Font Proposal Comparison Strip */
+    .fonts-section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .fonts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .font-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .font-card-meta {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--accent-text-dark);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    /* Site Footer */
+    .site-footer {
+      background: #08090C;
+      border-top: 1px solid var(--border-dark);
+      padding: 52px 0 32px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+
+    .footer-brand h4 {
+      color: var(--text-white);
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .footer-links-group h5 {
+      color: var(--text-white);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .footer-links-group ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links-group a {
+      color: var(--text-muted);
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .footer-links-group a:hover {
+      color: var(--text-white);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-dark-subtle);
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.78rem;
+    }
+
+    /* Sticky Mobile Bottom Bar */
+    .mobile-sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10, 10, 12, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-dark);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mobile-sticky-btn {
+      flex: 1;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .mobile-sticky-btn.wa {
+      background-color: var(--accent-keystone);
+      color: var(--text-ink);
+    }
+
+    .mobile-sticky-btn.call {
+      background-color: var(--bg-surface);
+      color: var(--text-white);
+      border: 1px solid var(--border-dark);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-sticky-bar {
+        display: none;
+      }
+      .paths-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .bento-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .catalogue-grid {
+        grid-template-columns: 1.4fr 1fr;
+      }
+      .fonts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .main-nav {
+        display: flex;
+      }
+      .hero-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 46px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Prototype Switcher Banner -->
+  <aside class="probe-banner" aria-label="Prototype Navigation">
+    <div class="probe-banner-tag">
+      <span class="probe-dot" aria-hidden="true"></span>
+      <span>PROTOTYPE D // MERGED (Signal Structure + Editorial Warmth)</span>
+    </div>
+    <nav class="probe-nav-links" aria-label="Prototype Switcher">
+      <a href="index.html">Founder Hub</a>
+      <a href="probe-a-blueprint.html">Probe A (Dropped)</a>
+      <a href="probe-b-editorial.html">Probe B (Editorial)</a>
+      <a href="probe-c-signal.html">Probe C (Signal)</a>
+      <a href="probe-d-merged.html" class="active" aria-current="page">Probe D (Merged C+B)</a>
+    </nav>
+  </aside>
+
+  <!-- Navbar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup">
+        <svg width="36" height="36" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="200" height="200" rx="36" fill="#13151D" stroke="#262A38" stroke-width="4"/>
+          <path d="M 100 30 L 124 72 L 83 143 Q 75 156 60 160 L 20 169 Z" fill="#FFFFFF" />
+          <path d="M 133 88 L 180 169 L 116 147 Q 101 142 109 129 Z" fill="#CD5E33" />
+        </svg>
+        <div>
+          <span class="brand-name">Arch Computing</span>
+          <span class="brand-location">Uganda</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="#who">Who We Help</a>
+        <a href="#automation">Automation &amp; AI</a>
+        <a href="#catalogue">Arch AI</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://wa.me/256762336559?text=Hi%20Arch%20Computing%2C%20I%27d%20like%20to%20get%20a%20quote%20for%20my%20business." class="btn btn-primary">
+          <span>Get a quote</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SLICE 1: MERGED HERO (Signal WhatsApp Simulator + Editorial Voice) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="pulse" aria-hidden="true"></span>
+            <span>Uganda First • Serving Startups, Growing SMEs &amp; Remote Teams</span>
+          </div>
+
+          <h1 id="hero-title">
+            Turn your website and WhatsApp line into a <em>system that never drops a customer.</em>
+          </h1>
+          <p class="hero-lead">
+            We build fast websites, online checkout with MTN MoMo and Airtel Money, and practical AI workflows that reply to buyers, verify payments, and keep your books clean around the clock.
+          </p>
+
+          <div class="cta-group">
+            <a href="https://wa.me/256762336559?text=Hi%20Arch%20Computing%2C%20can%20we%20discuss%20a%20project%3F" class="btn btn-primary">
+              <span>Chat on WhatsApp (+256762336559)</span>
+            </a>
+            <a href="#who" class="btn btn-secondary">
+              <span>See Who We Help</span>
+            </a>
+          </div>
+
+          <div class="hero-proof-strip">
+            <div class="hero-proof-item">
+              <span class="check">✓</span>
+              <span>MTN MoMo &amp; Airtel Ready</span>
+            </div>
+            <div class="hero-proof-item">
+              <span class="check">✓</span>
+              <span>24/7 WhatsApp Lead Response</span>
+            </div>
+            <div class="hero-proof-item">
+              <span class="check">✓</span>
+              <span>Custom Quote Before You Start</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulated WhatsApp Business & MoMo Interaction -->
+        <div class="wa-simulator" aria-label="Interactive demonstration of Arch AI and Mobile Money checkout">
+          <div class="wa-topbar">
+            <div class="wa-contact">
+              <div class="wa-avatar" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 200 200" fill="none">
+                  <path d="M 100 30 L 124 72 L 83 143 Q 75 156 60 160 L 20 169 Z" fill="#FFFFFF" />
+                  <path d="M 133 88 L 180 169 L 116 147 Q 101 142 109 129 Z" fill="#CD5E33" />
+                </svg>
+              </div>
+              <div>
+                <div class="wa-title">Kampala Business Line (Powered by Arch AI)</div>
+                <div class="wa-status">● Active Assistant • 24/7 Responder</div>
+              </div>
+            </div>
+            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #AEBAC1;">9:42 PM EAT</span>
+          </div>
+
+          <div class="wa-thread">
+            <div class="wa-msg customer">
+              <div class="wa-msg-meta">
+                <span>Customer (+256 772 ••• •••)</span>
+                <span>21:42</span>
+              </div>
+              Evening! Do you have the solar water heater unit in stock, and what is delivery to Ntinda?
+            </div>
+
+            <div class="wa-msg arch-ai">
+              <div class="wa-msg-meta">
+                <span>Arch AI (Verified Inventory)</span>
+                <span>21:42 (+8s)</span>
+              </div>
+              Good evening! Yes, <strong>3 units</strong> are ready for dispatch from our warehouse.<br/><br/>
+              • Unit Price: <strong>UGX 1,450,000</strong><br/>
+              • Morning Delivery (Ntinda): <strong>UGX 20,000</strong><br/>
+              Tap below to approve via MTN MoMo or Airtel Money, or reply <strong>AGENT</strong> for our morning dispatch lead.
+              <div class="momo-receipt-box">
+                ✓ MoMo Prompt Ready: UGX 1,470,000 • Instant WhatsApp Receipt &amp; Stock Reserved
+              </div>
+            </div>
+          </div>
+
+          <div class="wa-footer-bar">
+            <span>Automated Sales Flow</span>
+            <span style="color: #25D366; font-weight: 700;">0 Missed Night Inquiries</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 'WHO WE HELP' 3-PATH STRIP (Warm Paper Alternating Section) -->
+    <section id="who" class="section-who" aria-labelledby="who-title">
+      <div class="container">
+        <div class="who-header">
+          <span class="who-kicker">Who We Help</span>
+          <h2 id="who-title">Three paths, one standard of craft.</h2>
+          <p style="color: var(--text-body); max-width: 62ch; margin-top: 8px;">
+            Whether you are validating your first launch or connecting high-volume systems, we build the exact digital backbone you need.
+          </p>
+        </div>
+
+        <div class="paths-grid">
+          <!-- Path 1 -->
+          <article class="path-card">
+            <div>
+              <span class="path-num">01.</span>
+              <h3 class="path-title">Starting Out</h3>
+              <p class="path-desc">
+                You are validating a new business or product. You need a fast, sharp website, a clear value proposition, and an easy way for your first buyers to pay or book.
+              </p>
+            </div>
+            <a href="https://wa.me/256762336559?text=Hi%20Arch%20Computing%2C%20I%20am%20starting%20a%20new%20venture%20and%20need%20a%20quote." class="path-cta">
+              Get a quote for starter build →
+            </a>
+          </article>
+
+          <!-- Path 2 -->
+          <article class="path-card">
+            <div>
+              <span class="path-num">02.</span>
+              <h3 class="path-title">Running a Business</h3>
+              <p class="path-desc">
+                Your company is actively trading in Uganda. You are losing evening sales on WhatsApp, chasing payment screenshots, or wrestling with disconnected spreadsheets.
+              </p>
+            </div>
+            <a href="https://wa.me/256762336559?text=Hi%20Arch%20Computing%2C%20I%20run%20a%20business%20in%20Uganda%20and%20need%20an%20automation%20quote." class="path-cta">
+              Get a quote for business systems →
+            </a>
+          </article>
+
+          <!-- Path 3 -->
+          <article class="path-card">
+            <div>
+              <span class="path-num">03.</span>
+              <h3 class="path-title">Larger Organisation or Outside Uganda</h3>
+              <p class="path-desc">
+                You need a dedicated engineering partner for complex web platforms, database architecture, or remote team augmentation that delivers with zero fluff.
+              </p>
+            </div>
+            <a href="https://wa.me/256762336559?text=Hi%20Arch%20Computing%2C%20I%27d%20like%20to%20discuss%20an%20enterprise%20or%20remote%20engineering%20quote." class="path-cta">
+              Get a quote for technical partnership →
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLICE 2: AUTOMATION & AI + ARCH AI (Dark Canvas with Warm Paper Product Card) -->
+    <section id="automation" class="section-automation" aria-labelledby="auto-title">
+      <div class="container">
+        <div class="auto-header">
+          <div>
+            <div class="hero-eyebrow" style="margin-bottom: 8px;">
+              <span>FLAGSHIP SERVICE // AUTOMATION &amp; AI</span>
+            </div>
+            <h2 id="auto-title">Stop losing time to repetitive manual tasks.</h2>
+          </div>
+          <a href="https://wa.me/256762336559?text=Hi%20Arch%20Computing%2C%20I%20want%20to%20get%20a%20quote%20on%20automating%20a%20workflow." class="btn btn-primary">
+            <span>Get an automation quote</span>
+          </a>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="bento-meta">
+              <span>01 // SALES CHANNELS</span>
+              <span>WHATSAPP &amp; WEB</span>
+            </div>
+            <h3>24/7 WhatsApp Lead &amp; Stock Quoter</h3>
+            <div class="ba-contrast">
+              <div class="ba-pane before"><strong>Before:</strong> Evening customer messages wait 8 hours; buyers go to a competitor.</div>
+              <div class="ba-pane after"><strong>After:</strong> Instant stock check, delivery calculation, and MoMo checkout link.</div>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-meta">
+              <span>02 // FINANCE &amp; RECON</span>
+              <span>MTN MOMO &amp; AIRTEL</span>
+            </div>
+            <h3>Automatic Payment &amp; Receipt Ledger</h3>
+            <div class="ba-contrast">
+              <div class="ba-pane before"><strong>Before:</strong> Accountant manually matches SMS alerts to bank statements and notebooks.</div>
+              <div class="ba-pane after"><strong>After:</strong> Transaction IDs verified and receipts issued automatically on WhatsApp.</div>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-meta">
+              <span>03 // OPERATIONS PULSE</span>
+              <span>DAILY REPORTING</span>
+            </div>
+            <h3>7:00 AM Morning Executive Brief</h3>
+            <div class="ba-contrast">
+              <div class="ba-pane before"><strong>Before:</strong> Calling managers on Friday to find out why collections dropped.</div>
+              <div class="ba-pane after"><strong>After:</strong> Clear summary on your phone every morning with yesterday’s sales and priorities.</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Product Catalogue Card: Arch AI (Warm Paper Inset Block) -->
+        <div id="catalogue" class="catalogue-block">
+          <div class="catalogue-top">
+            <div>
+              <span class="status-badge">Status: Beta • In-House Tool</span>
+              <span style="font-family: var(--font-mono); font-size: 0.76rem; color: #555762; margin-left: 10px;">ARCH PRODUCT CATALOGUE</span>
+            </div>
+            <span style="font-size: 0.84rem; color: #555762;">Trained on your real price list, stock, and business policies</span>
+          </div>
+
+          <div class="catalogue-grid">
+            <div>
+              <h3>Arch AI — Intelligent WhatsApp &amp; Workflow Assistant</h3>
+              <p>
+                Alongside custom engineering projects, we build <strong>Arch AI</strong>. It connects your product catalogue, pricing sheet, and company guidelines directly to your WhatsApp Business number and staff dashboard—answering frequent client questions in seconds and routing complex orders to your team.
+              </p>
+              <a href="https://wa.me/256762336559?text=Hi%20Arch%20Computing%2C%20I%27d%20like%20to%20request%20an%20Arch%20AI%20Beta%20quote." class="btn btn-paper">
+                <span>Request Arch AI Beta Quote</span>
+              </a>
+            </div>
+
+            <div class="quote-box">
+              <strong>Custom Quotation Based on Scope</strong>
+              <p>
+                Every workflow is unique. We start with a straightforward discovery call, map where your team loses time, and provide a fixed-scope quotation before any work begins.
+              </p>
+              <a href="mailto:archcomputing3@gmail.com?subject=Project%20Quote%20Inquiry" style="color: var(--accent-text-light); font-weight: 700; text-decoration: none; font-size: 0.88rem; display: inline-flex; min-height: 44px; align-items: center;">
+                Or email archcomputing3@gmail.com →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FONT PROPOSAL SPECIFICATION STRIP -->
+    <section class="fonts-section" aria-labelledby="fonts-title">
+      <div class="container">
+        <span class="hero-eyebrow" style="margin-bottom: 8px;">TECHNICAL CRAFT // TYPOGRAPHY PROPOSAL</span>
+        <h2 id="fonts-title" style="font-size: 1.5rem; font-weight: 800;">Self-Hostable 2-Font System (Measured File Sizes)</h2>
+        <div class="fonts-grid">
+          <div class="font-card">
+            <div class="font-card-meta">01 // Primary UI &amp; Body (Sans-Serif)</div>
+            <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Plus Jakarta Sans (Variable WOFF2)</h3>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 10px;">
+              Modern geometric sans-serif engineered for high legibility on mobile screens at small sizes. Subset Latin glyphs measure <strong>~34 KB</strong> total.
+            </p>
+            <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--success);">Self-hosted: 34 KB • Zero Google Fonts CDN latency</span>
+          </div>
+
+          <div class="font-card">
+            <div class="font-card-meta">02 // Editorial Display Accent (Serif)</div>
+            <h3 style="font-size: 1.15rem; font-family: var(--font-editorial); font-style: italic; margin-bottom: 6px;">Instrument Serif (WOFF2)</h3>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 10px;">
+              High-contrast editorial serif used sparingly for hero keywords and numbered story markers. Subset Latin measures <strong>~18 KB</strong>.
+            </p>
+            <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--success);">Self-hosted: 18 KB • Combined typography budget: &lt; 55 KB</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>Arch Computing</h4>
+          <p style="max-width: 40ch; line-height: 1.6; margin-bottom: 14px;">
+            Uganda-based digital systems, web engineering, and applied AI automation studio.
+          </p>
+          <div style="font-family: var(--font-mono); font-size: 0.78rem;">
+            Location: <span style="color: var(--text-white);">Uganda</span>
+          </div>
+        </div>
+
+        <div class="footer-links-group">
+          <h5>Direct Contact</h5>
+          <ul>
+            <li>
+              <a href="mailto:archcomputing3@gmail.com">archcomputing3@gmail.com</a>
+            </li>
+            <li>
+              <a href="tel:+256762336559">+256 762 336 559</a>
+            </li>
+            <li>
+              <a href="https://wa.me/256762336559">WhatsApp (+256 762 336 559)</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-links-group">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="#who">Who We Help</a></li>
+            <li><a href="#automation">Automation &amp; AI</a></li>
+            <li><a href="#catalogue">Arch AI Beta</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Arch Computing. All rights reserved.
+        </div>
+        <div style="display: flex; gap: 16px;">
+          <span>Privacy &amp; Terms flagged for Ugandan legal review</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Bar (< 768px) -->
+  <aside class="mobile-sticky-bar" aria-label="Quick Mobile Actions">
+    <a href="https://wa.me/256762336559?text=Hi%20Arch%20Computing%2C%20I%27d%20like%20to%20get%20a%20quote%20for%20my%20business." class="mobile-sticky-btn wa">
+      <span>WhatsApp Us</span>
+    </a>
+    <a href="tel:+256762336559" class="mobile-sticky-btn call">
+      <span>Call +256762336559</span>
+    </a>
+  </aside>
+</body>
+</html>

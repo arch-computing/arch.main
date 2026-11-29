@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" role="img" aria-label="Arch Computing App Icon">
+  <rect width="512" height="512" rx="112" fill="#0A0A0C"/>
+  <rect x="16" y="16" width="480" height="480" rx="96" stroke="#27272A" stroke-width="2"/>
+  <g transform="translate(56, 56) scale(2)">
+    <path d="M 100 30 L 124 72 L 83 143 Q 75 156 60 160 L 20 169 Z" fill="#FFFFFF"/>
+    <path d="M 133 88 L 180 169 L 116 147 Q 101 142 109 129 Z" fill="#CD5E33"/>
+  </g>
+</svg>

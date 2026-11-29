@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <style>
+    .pillar { fill: #0A0A0C; }
+    .keystone { fill: #CD5E33; }
+    @media (prefers-color-scheme: dark) {
+      .pillar { fill: #FFFFFF; }
+    }
+  </style>
+  <path class="pillar" d="M 100 24 L 124 66 L 80 142 Q 72 155 56 160 L 16 172 Z"/>
+  <path class="keystone" d="M 138 88 L 186 172 L 120 149 Q 106 144 114 130 Z"/>
+</svg>

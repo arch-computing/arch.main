@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taste Probe A — Blueprint | Arch Computing (Kampala, Uganda)</title>
+  <style>
+    :root {
+      --bg-obsidian: #0A0A0C;
+      --bg-elevated: #121318;
+      --bg-card: #171920;
+      --bg-paper: #F5F5F3;
+      --text-primary: #F5F5F3;
+      --text-secondary: #B8BBC6;
+      --text-muted: #8E92A0;
+      --text-ink: #0A0A0C;
+      --accent: #CD5E33;
+      --accent-text-dark: #F0855B;
+      --accent-hover: #E06D40;
+      --accent-paper: #9E3F19;
+      --border: #262936;
+      --border-strong: #3A3F52;
+      --success: #34D399;
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      background-color: var(--bg-obsidian);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    a, button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Probe Banner */
+    .probe-banner {
+      background: #14161D;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .probe-banner-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .probe-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .probe-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .probe-nav-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+      padding: 8px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      background: var(--bg-obsidian);
+      font-size: 0.75rem;
+    }
+
+    .probe-nav-links a.active {
+      border-color: var(--accent);
+      background: rgba(205, 94, 51, 0.16);
+    }
+
+    /* Site Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 10, 12, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      min-height: 44px;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .main-nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.15s ease;
+    }
+
+    .main-nav a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 20px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--text-ink);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 48px 0 64px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .spec-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      padding: 6px 12px;
+      margin-bottom: 20px;
+    }
+
+    .spec-eyebrow span.coord {
+      color: var(--accent-text-dark);
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.6vw, 3.85rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      margin-bottom: 20px;
+      max-width: 18ch;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--accent-text-dark);
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.35vw, 1.16rem);
+      color: var(--text-secondary);
+      max-width: 56ch;
+      margin-bottom: 28px;
+    }
+
+    .cta-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .proof-cell {
+      background: var(--bg-elevated);
+      padding: 14px 16px;
+    }
+
+    .proof-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .proof-val {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Architectural System Blueprint Card */
+    .schematic-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      padding: 20px;
+      position: relative;
+    }
+
+    .schematic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .status-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .status-live::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    /* Construct the A animation */
+    @keyframes drawStroke {
+      0% { stroke-dashoffset: 480; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .arch-blueprint-svg .construct-line {
+      stroke-dasharray: 480;
+      stroke-dashoffset: 0;
+      animation: drawStroke 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .arch-blueprint-svg .construct-line {
+        animation: none;
+      }
+    }
+
+    .flow-nodes {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .flow-node {
+      border: 1px solid var(--border);
+      background: var(--bg-obsidian);
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .flow-node-id {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-text-dark);
+      font-weight: 700;
+      min-width: 52px;
+    }
+
+    .flow-node-body {
+      flex: 1;
+    }
+
+    .flow-node-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .flow-node-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .flow-node-time {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--success);
+      white-space: nowrap;
+    }
+
+    /* Slice 2: Automation & AI Section */
+    .section-automation {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 24ch;
+    }
+
+    .currency-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .currency-btn {
+      min-height: 44px;
+      min-width: 68px;
+      padding: 8px 16px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .currency-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--text-ink);
+    }
+
+    .usecase-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .usecase-card {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .usecase-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .usecase-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      color: var(--text-primary);
+    }
+
+    .before-after-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .state-box {
+      padding: 12px;
+      font-size: 0.86rem;
+      border-left: 3px solid var(--border-strong);
+      background: var(--bg-obsidian);
+    }
+
+    .state-box.after {
+      border-left-color: var(--accent);
+      background: rgba(205, 94, 51, 0.08);
+    }
+
+    .state-tag {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .state-box.after .state-tag {
+      color: var(--accent-text-dark);
+    }
+
+    /* Paper Contrast Block: Product Catalogue (Arch AI) */
+    .catalogue-paper {
+      background: var(--bg-paper);
+      color: var(--text-ink);
+      border: 1px solid var(--border-strong);
+      padding: 28px 24px;
+    }
+
+    .catalogue-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #D4D4CE;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+
+    .catalogue-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--text-ink);
+      color: var(--bg-paper);
+      padding: 6px 12px;
+    }
+
+    .catalogue-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      background: #FDE6D8;
+      color: var(--accent-paper);
+      border: 1px solid var(--accent-paper);
+      margin-bottom: 10px;
+    }
+
+    .catalogue-paper h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+    }
+
+    .catalogue-paper p {
+      color: #2D2F36;
+      font-size: 0.95rem;
+      max-width: 60ch;
+      margin-bottom: 16px;
+    }
+
+    .price-callout {
+      background: #E8E7E1;
+      border: 1px solid #C7C6BE;
+      padding: 18px;
+      font-family: var(--font-mono);
+    }
+
+    .price-callout .price-figure {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      display: block;
+      margin: 4px 0;
+    }
+
+    /* Slice 3: Tone & Voice Strip */
+    .tone-section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tone-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .tone-item {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      padding: 16px;
+    }
+
+    .tone-item-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-text-dark);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    /* Reaction Card */
+    .reaction-section {
+      padding: 48px 0 72px;
+    }
+
+    .reaction-card {
+      border: 2px solid var(--accent);
+      background: var(--bg-elevated);
+      padding: 24px;
+    }
+
+    .reaction-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .reaction-field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .reaction-field input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .usecase-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .catalogue-grid {
+        grid-template-columns: 1.6fr 1fr;
+      }
+      .tone-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .reaction-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .main-nav {
+        display: flex;
+      }
+      .blueprint-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+      .tone-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .reaction-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <aside class="probe-banner" aria-label="Prototype Switcher">
+    <div class="probe-banner-tag">
+      <span class="probe-dot" aria-hidden="true"></span>
+      <span>TASTE PROBE A // BLUEPRINT (Architectural Precision)</span>
+    </div>
+    <nav class="probe-nav-links" aria-label="Taste Probe Switcher">
+      <a href="index.html">All 3 Probes &amp; Picker</a>
+      <a href="probe-a-blueprint.html" class="active" aria-current="page">Probe A: Blueprint</a>
+      <a href="probe-b-editorial.html">Probe B: Editorial</a>
+      <a href="probe-c-signal.html">Probe C: Signal</a>
+    </nav>
+  </aside>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup">
+        <svg width="36" height="36" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="200" height="200" fill="#0A0A0C" stroke="#262936" stroke-width="4"/>
+          <path d="M 100 30 L 124 72 L 83 143 Q 75 156 60 160 L 20 169 Z" fill="#FFFFFF" />
+          <path d="M 133 88 L 180 169 L 116 147 Q 101 142 109 129 Z" fill="#CD5E33" />
+        </svg>
+        <div>
+          <span class="brand-name">ARCH COMPUTING</span>
+          <span class="brand-sub">KAMPALA // UGANDA</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#automation">Automation &amp; AI</a>
+        <a href="#catalogue">Web &amp; E-commerce</a>
+        <a href="#catalogue">Software Systems</a>
+        <a href="#tone">Design</a>
+        <a href="#reaction">Proof</a>
+      </nav>
+
+      <a href="https://wa.me/256700000000?text=Hi%20Arch%20Computing%2C%20I%27d%20like%20to%20discuss%20a%20system%20for%20my%20business." class="btn btn-primary">
+        <span>Chat on WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SLICE 1: HOME HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container blueprint-grid">
+        <div>
+          <div class="spec-eyebrow">
+            <span class="coord">60.0° APEX // 19.1° ARCH</span>
+            <span>KAMPALA ENGINEERING &amp; AUTOMATION STUDIO</span>
+          </div>
+          <p class="hero-tagline">Brand Platform 01: “The structure behind your growth.”</p>
+          <h1 id="hero-heading">We build the websites, payment systems, and WhatsApp automations your business runs on.</h1>
+          <p class="hero-lead">
+            Built for Ugandan startups, growing SMEs, and working professionals. Stop losing midnight enquiries or reconciling MTN MoMo and Airtel Money receipts by hand—we engineer clear, dependable digital foundations.
+          </p>
+
+          <div class="cta-cluster">
+            <a href="https://wa.me/256700000000?text=Hi%20Arch%20Computing%2C%20I%20want%20to%20automate%20a%20workflow." class="btn btn-primary">
+              <span>Message Us on WhatsApp (+256)</span>
+            </a>
+            <a href="#automation" class="btn btn-secondary">
+              <span>Inspect 3-Step Automation Blueprint</span>
+            </a>
+          </div>
+
+          <div class="proof-strip" aria-label="How we prove our craft">
+            <div class="proof-cell">
+              <div class="proof-label">01 // Payment Ready</div>
+              <div class="proof-val">MTN MoMo, Airtel Money &amp; Visa</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-label">02 // Delivery Method</div>
+              <div class="proof-val">Audit → Build → Launch → Care</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-label">03 // Transparent Scope</div>
+              <div class="proof-val" data-ugx="From UGX 1,800,000" data-usd="From USD 490">From UGX 1,800,000</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architectural Schematic Column -->
+        <div class="schematic-card" aria-label="Architectural System Schematic">
+          <div class="schematic-header">
+            <span>FIG 01 // ARCH WORKFLOW SCHEMATIC</span>
+            <span class="status-live">LIVE BLUEPRINT</span>
+          </div>
+
+          <svg class="arch-blueprint-svg" viewBox="0 0 360 155" width="100%" height="155" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geometric Arch A mark with 60 degree construction lines">
+            <rect width="360" height="155" fill="#0A0A0C" stroke="#262936"/>
+            <line x1="0" y1="35" x2="360" y2="35" stroke="#262936" stroke-dasharray="3 3"/>
+            <line x1="0" y1="135" x2="360" y2="135" stroke="#262936" stroke-dasharray="3 3"/>
+            <line x1="180" y1="0" x2="180" y2="155" stroke="#262936" stroke-dasharray="3 3"/>
+            <!-- Construct the A paths -->
+            <path class="construct-line" d="M 180 20 L 200 56 L 165 116 Q 158 128 145 131 L 112 138 Z" fill="rgba(255,255,255,0.92)" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path class="construct-line" d="M 208 68 L 248 138 L 194 120 Q 181 115 188 104 Z" fill="#CD5E33" stroke="#CD5E33" stroke-width="1.5"/>
+            <text x="14" y="24" fill="#B8BBC6" font-family="monospace" font-size="10">APEX: 60.0° EQUILATERAL</text>
+            <text x="14" y="148" fill="#CD5E33" font-family="monospace" font-size="10">BASE ARCH: 19.1° RISE // KEYSTONE LOCKED</text>
+          </svg>
+
+          <div class="flow-nodes">
+            <div class="flow-node">
+              <span class="flow-node-id">STEP 01</span>
+              <div class="flow-node-body">
+                <div class="flow-node-title">WhatsApp Enquiry Arrives (24/7)</div>
+                <div class="flow-node-desc">Customer asks for price, stock, or clinic appointment slot on WhatsApp.</div>
+              </div>
+              <span class="flow-node-time">0.0s</span>
+            </div>
+            <div class="flow-node">
+              <span class="flow-node-id">STEP 02</span>
+              <div class="flow-node-body">
+                <div class="flow-node-title">Arch AI Checks Live Inventory &amp; Replies</div>
+                <div class="flow-node-desc">Sends exact quote + MTN MoMo / Airtel Money prompt automatically.</div>
+              </div>
+              <span class="flow-node-time">+4.2s</span>
+            </div>
+            <div class="flow-node">
+              <span class="flow-node-id">STEP 03</span>
+              <div class="flow-node-body">
+                <div class="flow-node-title">Receipt Verified &amp; Owner Dashboard Updated</div>
+                <div class="flow-node-desc">Order logged into Google Sheets / ERP; dispatch alert sent to team.</div>
+              </div>
+              <span class="flow-node-time">+11.0s</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLICE 2: AUTOMATION & AI USE-CASE SECTION + PRODUCT CATALOGUE -->
+    <section id="automation" class="section-automation" aria-labelledby="auto-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="spec-eyebrow">
+              <span class="coord">SERVICE 04 // FLAGSHIP</span>
+              <span>AUTOMATION &amp; AI WORKFLOWS</span>
+            </div>
+            <h2 id="auto-heading">Cut repetitive manual admin. Keep the tools your team already knows.</h2>
+          </div>
+
+          <div class="currency-toggle" role="group" aria-label="Currency selector">
+            <button type="button" class="currency-btn" id="btn-ugx" aria-pressed="true" onclick="setCurrency('ugx')">UGX</button>
+            <button type="button" class="currency-btn" id="btn-usd" aria-pressed="false" onclick="setCurrency('usd')">USD</button>
+          </div>
+        </div>
+
+        <div class="usecase-grid">
+          <article class="usecase-card">
+            <div>
+              <div class="usecase-meta">
+                <span>USE CASE 01</span>
+                <span>WHATSAPP SALES &amp; SUPPORT</span>
+              </div>
+              <h3>Instant Lead &amp; Catalogue Responder</h3>
+            </div>
+            <div class="before-after-pair">
+              <div class="state-box">
+                <span class="state-tag">Before (Manual)</span>
+                Staff reply 6 hours late to evening WhatsApp messages; buyers move on to another shop.
+              </div>
+              <div class="state-box after">
+                <span class="state-tag">After (Arch Blueprint)</span>
+                Instant 24/7 response with stock, delivery fee to Ntinda/Entebbe, and human handoff when needed.
+              </div>
+            </div>
+          </article>
+
+          <article class="usecase-card">
+            <div>
+              <div class="usecase-meta">
+                <span>USE CASE 02</span>
+                <span>FINANCE &amp; MOBILE MONEY</span>
+              </div>
+              <h3>MoMo &amp; Airtel Receipt Reconciliation</h3>
+            </div>
+            <div class="before-after-pair">
+              <div class="state-box">
+                <span class="state-tag">Before (Manual)</span>
+                Cashier spends 2 hours every evening matching SMS payment alerts against paper notebooks.
+              </div>
+              <div class="state-box after">
+                <span class="state-tag">After (Arch Blueprint)</span>
+                Every Mobile Money payment is matched, receipted on WhatsApp, and logged to your ledger automatically.
+              </div>
+            </div>
+          </article>
+
+          <article class="usecase-card">
+            <div>
+              <div class="usecase-meta">
+                <span>USE CASE 03</span>
+                <span>OPERATIONS &amp; REPORTING</span>
+              </div>
+              <h3>7:00 AM Executive WhatsApp Brief</h3>
+            </div>
+            <div class="before-after-pair">
+              <div class="state-box">
+                <span class="state-tag">Before (Manual)</span>
+                Founder waits until Friday afternoon to discover stock ran out or collections dropped.
+              </div>
+              <div class="state-box after">
+                <span class="state-tag">After (Arch Blueprint)</span>
+                Daily 7:00 AM summary on your phone showing yesterday’s revenue, pending invoices, and low-stock alerts.
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Product Catalogue Block (Paper Surface Contrast) -->
+        <div id="catalogue" class="catalogue-paper">
+          <div class="catalogue-header">
+            <span class="catalogue-badge">ARCH PRODUCT CATALOGUE // IN-HOUSE TOOLS</span>
+            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: #3D3F47;">HONEST STATUS TAGS: LIVE / BETA / PILOT / COMING SOON</span>
+          </div>
+          <div class="catalogue-grid">
+            <div>
+              <span class="status-pill">Status: Pilot / Beta</span>
+              <h3>Arch AI — Intelligent Workspace &amp; WhatsApp Assistant</h3>
+              <p>
+                Our flagship in-house assistant built for Ugandan teams. Connects your product catalogue, internal SOP documents, and WhatsApp Business line into one fast assistant that drafts replies, checks stock, and escalates complex clients to your staff.
+              </p>
+              <a href="https://wa.me/256700000000?text=Hi%20Arch%20Computing%2C%20I%27d%20like%20to%20request%20a%20pilot%20of%20Arch%20AI." class="btn btn-primary">
+                <span>Request Arch AI Pilot on WhatsApp</span>
+              </a>
+            </div>
+            <div class="price-callout">
+              <div style="font-size: 0.75rem; color: #4A4D57; text-transform: uppercase;">Starter Automation Package</div>
+              <span class="price-figure" data-ugx="From UGX 1,800,000" data-usd="From USD 490">From UGX 1,800,000</span>
+              <div style="font-size: 0.8rem; color: #2D2F36; margin-top: 6px;">
+                Includes 1-week workflow audit, 1 live WhatsApp or ledger automation, staff training, and 30 days of care.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLICE 3: TONE COMPARISON STRIP (Part A 6.2) -->
+    <section id="tone" class="tone-section" aria-labelledby="tone-heading">
+      <div class="container">
+        <div class="spec-eyebrow">
+          <span class="coord">VOICE &amp; TONE</span>
+          <span>PROBE A: TECHNICAL, MEASURED &amp; ARCHITECTURAL</span>
+        </div>
+        <h2 id="tone-heading" style="font-family: var(--font-display); font-size: 1.5rem;">How Probe A sounds across 5 everyday moments</h2>
+        <div class="tone-grid">
+          <div class="tone-item">
+            <div class="tone-item-label">01 // Hero Line</div>
+            <p style="font-size: 0.86rem;">“We engineer the websites, payment systems, and WhatsApp automations your business runs on.”</p>
+          </div>
+          <div class="tone-item">
+            <div class="tone-item-label">02 // Primary CTA</div>
+            <p style="font-size: 0.86rem;">“Message Us on WhatsApp (+256)”</p>
+          </div>
+          <div class="tone-item">
+            <div class="tone-item-label">03 // Service Blurb</div>
+            <p style="font-size: 0.86rem;">“Fixed-scope two-week build. Connects MTN MoMo, Airtel Money, and your stock sheet without changing how your staff work.”</p>
+          </div>
+          <div class="tone-item">
+            <div class="tone-item-label">04 // Form Error</div>
+            <p style="font-size: 0.86rem;">“Please enter a valid Uganda (+256) or international phone number so we can send your blueprint on WhatsApp.”</p>
+          </div>
+          <div class="tone-item">
+            <div class="tone-item-label">05 // 404 Message</div>
+            <p style="font-size: 0.86rem;">“Route not found (404). That URL isn’t on our blueprint—return to the home grid or message us on WhatsApp.”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDER REACTION CARD -->
+    <section id="reaction" class="reaction-section" aria-labelledby="reaction-heading">
+      <div class="container">
+        <div class="reaction-card">
+          <div class="spec-eyebrow">
+            <span class="coord">FOUNDER REACTION CARD // PROBE A (BLUEPRINT)</span>
+          </div>
+          <h2 id="reaction-heading" style="font-family: var(--font-display); font-size: 1.4rem;">Tell us what to Keep, Kill, do More of, or do Less of from Probe A</h2>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">
+            You don’t need design jargon—just tell us in plain words or send a 30-second voice note.
+          </p>
+          <div class="reaction-grid">
+            <div class="reaction-field">
+              <label for="keep-a">KEEP (What feels right?)</label>
+              <input id="keep-a" type="text" placeholder="e.g. The step-by-step system diagram..." />
+            </div>
+            <div class="reaction-field">
+              <label for="kill-a">KILL (What feels wrong?)</label>
+              <input id="kill-a" type="text" placeholder="e.g. Too dark / too many grid numbers..." />
+            </div>
+            <div class="reaction-field">
+              <label for="more-a">MORE OF (Turn up the volume on...)</label>
+              <input id="more-a" type="text" placeholder="e.g. More light paper cards like the Arch AI box..." />
+            </div>
+            <div class="reaction-field">
+              <label for="less-a">LESS OF (Turn down...)</label>
+              <input id="less-a" type="text" placeholder="e.g. Less engineering codes like 60.0°..." />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function setCurrency(curr) {
+      var isUgx = curr === 'ugx';
+      document.getElementById('btn-ugx').setAttribute('aria-pressed', isUgx ? 'true' : 'false');
+      document.getElementById('btn-usd').setAttribute('aria-pressed', !isUgx ? 'true' : 'false');
+      var els = document.querySelectorAll('[data-ugx]');
+      for (var i = 0; i < els.length; i++) {
+        els[i].textContent = isUgx ? els[i].getAttribute('data-ugx') : els[i].getAttribute('data-usd');
+      }
+    }
+  </script>
+</body>
+</html>

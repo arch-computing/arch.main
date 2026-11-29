@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" fill="none" role="img" aria-label="Arch Wordmark 3-Option Comparison">
+  <rect width="900" height="540" rx="20" fill="#0A0A0C"/>
+  <!-- Option A (Recommended) -->
+  <rect x="30" y="25" width="840" height="150" rx="14" fill="#121215" stroke="#CD5E33" stroke-width="1.5"/>
+  <text x="55" y="55" fill="#CD5E33" font-family="monospace" font-size="13" font-weight="700">OPTION A (RECOMMENDED): Space Grotesk Bold lowercase 'arch.' + JetBrains Mono 'COMPUTING'</text>
+  <g transform="translate(45, 35) scale(0.65)">
+    <path d="M 100 30 L 124 72 L 83 143 Q 75 156 60 160 L 20 169 Z" fill="#FFFFFF"/>
+    <path d="M 133 88 L 180 169 L 116 147 Q 101 142 109 129 Z" fill="#CD5E33"/>
+  </g>
+  <text x="185" y="122" fill="#F5F5F3" font-family="'Space Grotesk', sans-serif" font-size="64" font-weight="700" letter-spacing="-0.04em">arch<tspan fill="#CD5E33">.</tspan></text>
+  <text x="355" y="118" fill="#A1A1AA" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="500" letter-spacing="0.28em">COMPUTING</text>
+
+  <!-- Option B -->
+  <rect x="30" y="195" width="840" height="150" rx="14" fill="#121215" stroke="#27272A" stroke-width="1"/>
+  <text x="55" y="225" fill="#A1A1AA" font-family="monospace" font-size="13">OPTION B: Syne ExtraBold uppercase 'ARCH' + IBM Plex Sans 'COMPUTING'</text>
+  <g transform="translate(45, 205) scale(0.65)">
+    <path d="M 100 30 L 124 72 L 83 143 Q 75 156 60 160 L 20 169 Z" fill="#FFFFFF"/>
+    <path d="M 133 88 L 180 169 L 116 147 Q 101 142 109 129 Z" fill="#CD5E33"/>
+  </g>
+  <text x="185" y="292" fill="#F5F5F3" font-family="'Syne', sans-serif" font-size="58" font-weight="800" letter-spacing="0.02em">ARCH</text>
+  <text x="390" y="288" fill="#A1A1AA" font-family="'IBM Plex Sans', sans-serif" font-size="18" font-weight="400" letter-spacing="0.18em">COMPUTING</text>
+
+  <!-- Option C -->
+  <rect x="30" y="365" width="840" height="150" rx="14" fill="#121215" stroke="#27272A" stroke-width="1"/>
+  <text x="55" y="395" fill="#A1A1AA" font-family="monospace" font-size="13">OPTION C: Plus Jakarta Sans SemiBold mixed-case 'Arch Computing'</text>
+  <g transform="translate(45, 375) scale(0.65)">
+    <path d="M 100 30 L 124 72 L 83 143 Q 75 156 60 160 L 20 169 Z" fill="#FFFFFF"/>
+    <path d="M 133 88 L 180 169 L 116 147 Q 101 142 109 129 Z" fill="#CD5E33"/>
+  </g>
+  <text x="185" y="462" fill="#F5F5F3" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="54" font-weight="600" letter-spacing="-0.03em">Arch <tspan fill="#A1A1AA" font-weight="400">Computing</tspan></text>
+</svg>

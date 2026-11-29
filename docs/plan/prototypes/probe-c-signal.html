@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taste Probe C — Signal | Arch Computing (Kampala, Uganda)</title>
+  <style>
+    :root {
+      --bg-canvas: #0E1015;
+      --bg-surface: #171A22;
+      --bg-surface-2: #1E222D;
+      --bg-sand: #F5F5F3;
+      --text-white: #F5F5F3;
+      --text-muted: #B6BAC7;
+      --text-ink: #0A0A0C;
+      --accent: #CD5E33;
+      --accent-text-dark: #F0855B;
+      --accent-hover: #E06D40;
+      --wa-green: #25D366;
+      --wa-bubble-in: #202C33;
+      --wa-bubble-out: #005C4B;
+      --momo-gold: #FFCC00;
+      --border: #2B3040;
+      --font-display: 'Syne', 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-white);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      background-color: var(--bg-canvas);
+    }
+
+    a, button, input {
+      font-family: inherit;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Probe Switcher */
+    .probe-banner {
+      background: #08090C;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .probe-banner-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-white);
+      font-weight: 700;
+    }
+
+    .probe-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background: var(--wa-green);
+      display: inline-block;
+    }
+
+    .probe-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .probe-nav-links a {
+      color: var(--text-white);
+      text-decoration: none;
+      padding: 8px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-surface);
+      font-size: 0.75rem;
+    }
+
+    .probe-nav-links a.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--text-ink);
+      font-weight: 700;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(14, 16, 21, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-white);
+      min-height: 44px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.06rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--accent-text-dark);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .main-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 8px;
+    }
+
+    .main-nav a:hover {
+      color: var(--text-white);
+      background: var(--bg-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--text-ink);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-white);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface-2);
+    }
+
+    /* Signal Hero */
+    .hero {
+      padding: 48px 0 68px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 80% 15%, rgba(205, 94, 51, 0.15), transparent 45%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .signal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 18px;
+    }
+
+    .signal-pill .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--wa-green);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 4.7vw, 3.9rem);
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span.highlight {
+      color: var(--accent-text-dark);
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+      color: var(--text-muted);
+      max-width: 54ch;
+      margin-bottom: 26px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .metric-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .metric-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+    }
+
+    .metric-chip strong {
+      color: var(--text-white);
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    /* Live Simulated WhatsApp + MTN MoMo + Arch AI Simulator */
+    .wa-simulator {
+      background: #111B21;
+      border: 1px solid #2A3942;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .wa-topbar {
+      background: #202C33;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #2A3942;
+    }
+
+    .wa-contact {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wa-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #0A0A0C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--accent);
+    }
+
+    .wa-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #E9EDEF;
+    }
+
+    .wa-status {
+      font-size: 0.72rem;
+      color: #53BDEB;
+    }
+
+    .wa-thread {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .wa-msg {
+      max-width: 88%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      position: relative;
+    }
+
+    .wa-msg.customer {
+      align-self: flex-start;
+      background: var(--wa-bubble-in);
+      color: #E9EDEF;
+      border-top-left-radius: 2px;
+    }
+
+    .wa-msg.arch-ai {
+      align-self: flex-end;
+      background: var(--wa-bubble-out);
+      color: #FFFFFF;
+      border-top-right-radius: 2px;
+    }
+
+    .wa-msg-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: #E2ECE9;
+      margin-bottom: 4px;
+    }
+
+    .momo-receipt-box {
+      background: #0B141A;
+      border: 1px solid #2A3942;
+      border-left: 4px solid var(--momo-gold);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #E9EDEF;
+    }
+
+    .wa-footer-bar {
+      background: #202C33;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #AEBAC1;
+    }
+
+    /* Slice 2: Kinetic Automation Cards + Product Catalogue */
+    .section-signal {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .signal-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .signal-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.4vw, 2.7rem);
+      line-height: 1.12;
+      max-width: 24ch;
+    }
+
+    .currency-toggle {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .currency-btn {
+      min-height: 44px;
+      min-width: 68px;
+      padding: 8px 16px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .currency-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--text-ink);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .bento-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .bento-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-text-dark);
+      font-weight: 700;
+    }
+
+    .bento-card h3 {
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .ba-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .ba-old {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text-muted);
+    }
+
+    .ba-new {
+      background: rgba(205, 94, 51, 0.13);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text-white);
+    }
+
+    /* Product Catalogue Showcase */
+    .product-showcase {
+      background: var(--bg-sand);
+      color: var(--text-ink);
+      border-radius: 18px;
+      padding: 28px 24px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    .product-item {
+      background: #FFFFFF;
+      border: 1px solid #D2D0C8;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .product-status {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #0A0A0C;
+      color: #F5F5F3;
+      width: fit-content;
+    }
+
+    .product-status.beta {
+      background: #CD5E33;
+      color: #0A0A0C;
+    }
+
+    /* Slice 3: Tone Comparison Strip */
+    .tone-section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tone-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .tone-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .tone-box-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-text-dark);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    /* Reaction Card */
+    .reaction-section {
+      padding: 52px 0 76px;
+    }
+
+    .reaction-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 26px 22px;
+    }
+
+    .reaction-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .reaction-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-white);
+    }
+
+    .reaction-field input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      color: var(--text-white);
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .bento-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .product-grid {
+        grid-template-columns: 1.3fr 1fr;
+      }
+      .tone-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .reaction-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .main-nav {
+        display: flex;
+      }
+      .hero-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 44px;
+      }
+      .tone-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .reaction-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <aside class="probe-banner" aria-label="Prototype Switcher">
+    <div class="probe-banner-tag">
+      <span class="probe-dot" aria-hidden="true"></span>
+      <span>TASTE PROBE C // SIGNAL (Live Product &amp; WhatsApp Flow)</span>
+    </div>
+    <nav class="probe-nav-links" aria-label="Taste Probe Switcher">
+      <a href="index.html">All 3 Probes &amp; Picker</a>
+      <a href="probe-a-blueprint.html">Probe A: Blueprint</a>
+      <a href="probe-b-editorial.html">Probe B: Editorial</a>
+      <a href="probe-c-signal.html" class="active" aria-current="page">Probe C: Signal</a>
+    </nav>
+  </aside>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup">
+        <svg width="36" height="36" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="200" height="200" rx="40" fill="#171A22" stroke="#2B3040" stroke-width="4"/>
+          <path d="M 100 30 L 124 72 L 83 143 Q 75 156 60 160 L 20 169 Z" fill="#FFFFFF" />
+          <path d="M 133 88 L 180 169 L 116 147 Q 101 142 109 129 Z" fill="#CD5E33" />
+        </svg>
+        <div>
+          <span class="brand-title">Arch Computing</span>
+          <span class="brand-badge">Brand Platform 03: Digital Systems, Built to Last</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#automation">Automation &amp; AI</a>
+        <a href="#catalogue">Web &amp; E-commerce</a>
+        <a href="#catalogue">Software Systems</a>
+        <a href="#tone">Design</a>
+        <a href="#reaction">Contact</a>
+      </nav>
+
+      <a href="https://wa.me/256700000000?text=Hi%20Arch%20Computing%2C%20I%20want%20to%20see%20a%20live%20WhatsApp%20demo." class="btn btn-primary">
+        <span>WhatsApp Us Now</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SLICE 1: PRODUCT-FORWARD HERO WITH LIVE WHATSAPP + MOMO SIMULATOR -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <div class="signal-pill">
+            <span class="pulse" aria-hidden="true"></span>
+            <span>Built for Kampala SMEs, Startups &amp; Clinics • MTN MoMo &amp; Airtel Money Ready</span>
+          </div>
+
+          <h1 id="hero-heading">Turn your WhatsApp line and website into a <span class="highlight">24/7 sales &amp; operations engine.</span></h1>
+          <p class="hero-lead">
+            See the proof before you hire us. We build fast online shops, internal business dashboards, and AI-powered WhatsApp workflows that quote customers, verify Mobile Money payments, and update your books automatically.
+          </p>
+
+          <div class="cta-group">
+            <a href="https://wa.me/256700000000?text=Hi%20Arch%20Computing%2C%20let%27s%20set%20up%20an%20automation%20for%20our%20business." class="btn btn-primary">
+              <span>Try Live Flow on WhatsApp (+256)</span>
+            </a>
+            <a href="#catalogue" class="btn btn-secondary">
+              <span>Explore Arch AI &amp; Packages</span>
+            </a>
+          </div>
+
+          <div class="metric-chips" aria-label="Practical capabilities">
+            <div class="metric-chip">
+              <strong>Under 10 Seconds</strong>
+              <span>Automated WhatsApp customer reply &amp; stock check</span>
+            </div>
+            <div class="metric-chip">
+              <strong data-ugx="From UGX 1,800,000" data-usd="From USD 490">From UGX 1,800,000</strong>
+              <span>Fixed-scope starter packages</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live WhatsApp + MTN MoMo Conversation Preview -->
+        <div class="wa-simulator" aria-label="Simulated WhatsApp Business and MTN MoMo automation flow">
+          <div class="wa-topbar">
+            <div class="wa-contact">
+              <div class="wa-avatar" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 200 200" fill="none">
+                  <path d="M 100 30 L 124 72 L 83 143 Q 75 156 60 160 L 20 169 Z" fill="#FFFFFF" />
+                  <path d="M 133 88 L 180 169 L 116 147 Q 101 142 109 129 Z" fill="#CD5E33" />
+                </svg>
+              </div>
+              <div>
+                <div class="wa-title">Kampala Solar &amp; Hardware (Powered by Arch AI)</div>
+                <div class="wa-status">● Online • Automated Business Line</div>
+              </div>
+            </div>
+            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #AEBAC1;">9:42 PM EAT</span>
+          </div>
+
+          <div class="wa-thread">
+            <div class="wa-msg customer">
+              <div class="wa-msg-meta">
+                <span>Customer (+256 772 ••• •••)</span>
+                <span>21:42</span>
+              </div>
+              Evening! Do you have the 200Ah Inverter Battery in stock, and how much is delivery to Ntinda tomorrow morning?
+            </div>
+
+            <div class="wa-msg arch-ai">
+              <div class="wa-msg-meta">
+                <span>Arch AI Assistant (Live Stock Checked)</span>
+                <span>21:42 (+6s)</span>
+              </div>
+              Good evening! Yes, we have <strong>4 units</strong> of the 200Ah Gel Battery in our Industrial Area warehouse.<br/><br/>
+              • Battery: <strong>UGX 1,150,000</strong><br/>
+              • Morning Delivery (Ntinda): <strong>UGX 25,000</strong><br/>
+              Tap below to pay via MTN MoMo or Airtel Money, or reply <strong>HUMAN</strong> for our morning sales manager.
+              <div class="momo-receipt-box">
+                ✓ MoMo Prompt Ready: UGX 1,175,000 • Instant PDF Receipt &amp; 8:30 AM Dispatch Slot Reserved
+              </div>
+            </div>
+          </div>
+
+          <div class="wa-footer-bar">
+            <span>Synced with: Google Sheets + POS Inventory</span>
+            <span style="color: #25D366; font-weight: 700;">0 Missed Night Leads</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLICE 2: 6 BEFORE / AFTER USE CASES & PRODUCT CATALOGUE -->
+    <section id="automation" class="section-signal" aria-labelledby="signal-heading">
+      <div class="container">
+        <div class="signal-header">
+          <div>
+            <div class="signal-pill" style="margin-bottom: 10px;">
+              <span>SERVICE 04 // AUTOMATION &amp; AI</span>
+            </div>
+            <h2 id="signal-heading">What we automate for Ugandan businesses every week.</h2>
+          </div>
+
+          <div class="currency-toggle" role="group" aria-label="Currency selector">
+            <button type="button" class="currency-btn" id="btn-ugx" aria-pressed="true" onclick="setCurrency('ugx')">UGX</button>
+            <button type="button" class="currency-btn" id="btn-usd" aria-pressed="false" onclick="setCurrency('usd')">USD</button>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="bento-top">
+              <span>01 // WHATSAPP LEADS</span>
+              <span>RETAIL &amp; E-COMMERCE</span>
+            </div>
+            <h3>24/7 Catalogue &amp; Delivery Quoter</h3>
+            <div class="ba-stack">
+              <div class="ba-old"><strong>Before:</strong> Missed evening messages and slow price checks.</div>
+              <div class="ba-new"><strong>After:</strong> Instant stock check, delivery fee quote, and MoMo checkout link.</div>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-top">
+              <span>02 // PAYMENTS &amp; FINANCE</span>
+              <span>MTN MOMO &amp; AIRTEL</span>
+            </div>
+            <h3>Automated Receipt &amp; Ledger Sync</h3>
+            <div class="ba-stack">
+              <div class="ba-old"><strong>Before:</strong> Manual SMS screenshot checking and Excel typing errors.</div>
+              <div class="ba-new"><strong>After:</strong> Auto-verified transaction IDs, instant PDF receipt, and daily cash summary.</div>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-top">
+              <span>03 // BOOKINGS &amp; CLINICS</span>
+              <span>SERVICES &amp; SCHOOLS</span>
+            </div>
+            <h3>Appointment &amp; Fee Reminder Engine</h3>
+            <div class="ba-stack">
+              <div class="ba-old"><strong>Before:</strong> High no-show rates and staff spending all day making reminder calls.</div>
+              <div class="ba-new"><strong>After:</strong> Polite WhatsApp reminders 24h before with 1-tap reschedule or deposit payment.</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Product Catalogue Block -->
+        <div id="catalogue" class="product-showcase">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+            <div>
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #8F3816;">IN-HOUSE PRODUCT CATALOGUE</span>
+              <h3 style="font-family: var(--font-display); font-size: 1.65rem; margin-top: 2px;">Products Built by Arch Computing</h3>
+            </div>
+            <span style="font-size: 0.85rem; color: #3A3D46;">Every product carries an honest status tag so you know what is ready today.</span>
+          </div>
+
+          <div class="product-grid">
+            <div class="product-item">
+              <div>
+                <span class="product-status beta">Status: Pilot / Beta — Open for Early Ugandan Teams</span>
+                <h4 style="font-size: 1.3rem; margin: 10px 0 6px;">Arch AI — Smart Business &amp; WhatsApp Copilot</h4>
+                <p style="font-size: 0.92rem; color: #2D3039;">
+                  Connects your price list, inventory sheet, and company policies to WhatsApp Business and an internal staff dashboard. Answers routine buyer questions in seconds and hands complex orders to your sales team.
+                </p>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid #E2E0D8;">
+                <span style="font-weight: 800; font-size: 1.05rem;" data-ugx="Starter Setup: From UGX 1,800,000" data-usd="Starter Setup: From USD 490">Starter Setup: From UGX 1,800,000</span>
+                <a href="https://wa.me/256700000000?text=Hi%20Arch%20Computing%2C%20I%27d%20like%20to%20join%20the%20Arch%20AI%20pilot." class="btn btn-primary">
+                  <span>Book Arch AI Pilot on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="product-item">
+              <div>
+                <span class="product-status">Status: Coming Soon</span>
+                <h4 style="font-size: 1.2rem; margin: 10px 0 6px;">Arch Commerce Kit (MoMo + Airtel + Inventory)</h4>
+                <p style="font-size: 0.9rem; color: #2D3039;">
+                  A pre-packaged online storefront and stock tracker for Kampala retailers who want to launch online in 14 days without paying monthly Shopify dollar fees.
+                </p>
+              </div>
+              <div style="padding-top: 12px; border-top: 1px solid #E2E0D8;">
+                <a href="https://wa.me/256700000000?text=Hi%20Arch%20Computing%2C%20please%20add%20me%20to%20the%20Arch%20Commerce%20Kit%20waitlist." class="btn btn-secondary" style="background: #0A0A0C; color: #F5F5F3; width: 100%;">
+                  <span>Join Waitlist on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLICE 3: TONE COMPARISON STRIP -->
+    <section id="tone" class="tone-section" aria-labelledby="tone-heading">
+      <div class="container">
+        <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-text-dark); font-weight: 700; text-transform: uppercase;">VOICE &amp; TONE CHECK</span>
+        <h2 id="tone-heading" style="font-family: var(--font-display); font-size: 1.55rem; margin-top: 4px;">How Probe C (Direct, Commercial &amp; Product-First) sounds across 5 moments</h2>
+        <div class="tone-grid">
+          <div class="tone-box">
+            <div class="tone-box-title">01 // Hero Line</div>
+            <p style="font-size: 0.86rem;">“Turn your WhatsApp line and website into a 24/7 sales &amp; operations engine.”</p>
+          </div>
+          <div class="tone-box">
+            <div class="tone-box-title">02 // Primary CTA</div>
+            <p style="font-size: 0.86rem;">“Try Live Flow on WhatsApp (+256)”</p>
+          </div>
+          <div class="tone-box">
+            <div class="tone-box-title">03 // Service Blurb</div>
+            <p style="font-size: 0.86rem;">“Reply to WhatsApp buyers in 10 seconds, collect MTN MoMo or Airtel Money, and wake up to clean books.”</p>
+          </div>
+          <div class="tone-box">
+            <div class="tone-box-title">04 // Form Error</div>
+            <p style="font-size: 0.86rem;">“Check your WhatsApp number (+256 7•• ••• •••) so we can send your quote right away.”</p>
+          </div>
+          <div class="tone-box">
+            <div class="tone-box-title">05 // 404 Message</div>
+            <p style="font-size: 0.86rem;">“Page missing (404). Jump back to the live demo or message us on WhatsApp.”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REACTION CARD -->
+    <section id="reaction" class="reaction-section" aria-labelledby="reaction-heading">
+      <div class="container">
+        <div class="reaction-card">
+          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-text-dark); font-weight: 700; text-transform: uppercase;">FOUNDER REACTION CARD // PROBE C (SIGNAL)</span>
+          <h2 id="reaction-heading" style="font-family: var(--font-display); font-size: 1.45rem; margin-top: 4px;">What should we Keep, Kill, do More of, or do Less of from Probe C?</h2>
+          <div class="reaction-grid">
+            <div class="reaction-field">
+              <label for="keep-c">KEEP (What feels right?)</label>
+              <input id="keep-c" type="text" placeholder="e.g. The realistic WhatsApp + MoMo chat box..." />
+            </div>
+            <div class="reaction-field">
+              <label for="kill-c">KILL (What feels wrong?)</label>
+              <input id="kill-c" type="text" placeholder="e.g. Too busy or too focused on WhatsApp only..." />
+            </div>
+            <div class="reaction-field">
+              <label for="more-c">MORE OF (Turn up...)</label>
+              <input id="more-c" type="text" placeholder="e.g. More product cards like Arch AI & Commerce Kit..." />
+            </div>
+            <div class="reaction-field">
+              <label for="less-c">LESS OF (Turn down...)</label>
+              <input id="less-c" type="text" placeholder="e.g. Less green WhatsApp bubbles..." />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function setCurrency(curr) {
+      var isUgx = curr === 'ugx';
+      document.getElementById('btn-ugx').setAttribute('aria-pressed', isUgx ? 'true' : 'false');
+      document.getElementById('btn-usd').setAttribute('aria-pressed', !isUgx ? 'true' : 'false');
+      var els = document.querySelectorAll('[data-ugx]');
+      for (var i = 0; i < els.length; i++) {
+        els[i].textContent = isUgx ? els[i].getAttribute('data-ugx') : els[i].getAttribute('data-usd');
+      }
+    }
+  </script>
+</body>
+</html>

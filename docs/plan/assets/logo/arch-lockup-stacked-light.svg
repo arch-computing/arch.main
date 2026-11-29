@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 340" fill="none" role="img" aria-label="Arch Computing Stacked Lockup (Light Mode)">
+  <title>Arch Computing — Stacked Lockup (Light Surface)</title>
+  <rect width="360" height="340" rx="20" fill="#FAF8F5"/>
+  <g transform="translate(80, 12)">
+    <path d="M 100 30 L 124 72 L 83 143 Q 75 156 60 160 L 20 169 Z" fill="#0A0A0C"/>
+    <path d="M 133 88 L 180 169 L 116 147 Q 101 142 109 129 Z" fill="#CD5E33"/>
+  </g>
+  <text x="180" y="264" text-anchor="middle" fill="#0A0A0C" font-family="'Space Grotesk', 'Inter', system-ui, sans-serif" font-size="68" font-weight="700" letter-spacing="-0.04em">arch<tspan fill="#A84620">.</tspan></text>
+  <text x="180" y="298" text-anchor="middle" fill="#52525B" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="500" letter-spacing="0.32em">COMPUTING</text>
+</svg>

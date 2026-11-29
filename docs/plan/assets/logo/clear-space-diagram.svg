@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" role="img" aria-label="Logo Clear Space and Construction Grid">
+  <rect width="400" height="400" fill="#0A0A0C"/>
+  <!-- Outer Clear Space Boundary (0.5X padding around 200x200 mark) -->
+  <rect x="50" y="50" width="300" height="300" stroke="#CD5E33" stroke-width="1.5" stroke-dasharray="6 6" fill="rgba(205,94,51,0.04)"/>
+  <!-- Inner Mark Bounding Box (X = 200) -->
+  <rect x="100" y="100" width="200" height="200" stroke="#52525B" stroke-width="1"/>
+  <!-- 60 degree construction lines -->
+  <line x1="200" y1="130" x2="120" y2="269" stroke="#3F3F46" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="200" y1="130" x2="280" y2="269" stroke="#3F3F46" stroke-width="1" stroke-dasharray="3 3"/>
+  <g transform="translate(100, 100)">
+    <path d="M 100 30 L 124 72 L 83 143 Q 75 156 60 160 L 20 169 Z" fill="#FFFFFF"/>
+    <path d="M 133 88 L 180 169 L 116 147 Q 101 142 109 129 Z" fill="#CD5E33"/>
+  </g>
+  <text x="200" y="35" text-anchor="middle" fill="#CD5E33" font-family="monospace" font-size="12">CLEAR SPACE = 0.5X (MIN SIZE: 20px MARK / 110px LOCKUP)</text>
+  <text x="200" y="375" text-anchor="middle" fill="#A1A1AA" font-family="monospace" font-size="11">60° EQUILATERAL APEX • 19.1° ARCH BASELINE</text>
+</svg>
