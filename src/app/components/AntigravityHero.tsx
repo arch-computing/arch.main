@@ -141,12 +141,11 @@ export const AntigravityHero = () => {
         {!isTyping && (
           <>
             <p className="hero-subtitle hero-subtitle-reveal">
-              From tangled to handled.  We build {' '}
+              From tangled to handled. We build{' '}
               <span key={subtitleTermIndex} className="hero-subtitle-term">
                 {subtitleTerms[subtitleTermIndex]}
-              </span>
-              .<br />
-               around your worflows.
+              </span>{' '}
+              around your workflows.
             </p>
 
             <div className="hero-actions hero-actions-reveal">

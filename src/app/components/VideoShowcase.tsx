@@ -260,7 +260,7 @@ export const VideoShowcase = () => {
         </div>{/* end .t396__artboard */}
       </div>
 
-      {/* Video Modal Overlay */}
+      {/* Video / Showcase Modal Overlay */}
       <AnimatePresence>
         {isPlayingVideo && (
           <motion.div
@@ -271,29 +271,75 @@ export const VideoShowcase = () => {
             onClick={closeVideo}
           >
             <motion.div
-              className="relative w-full max-w-6xl aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl border border-white/10"
+              className="relative w-full max-w-5xl bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-white/10"
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
             >
-              <button
-                className="absolute top-4 right-4 z-50 w-10 h-10 flex items-center justify-center bg-white/10 hover:bg-white/20 rounded-full text-black backdrop-blur-md transition-colors"
-                onClick={closeVideo}
-                aria-label="Close Video"
-              >
-                ✕
-              </button>
-              <iframe
-                width="100%"
-                height="100%"
-                src={YOUTUBE_EMBED_URL}
-                title="arch Intro"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                className="w-full h-full border-0"
-              />
+              {/* Header */}
+              <div className="flex items-center justify-between px-6 py-4 bg-slate-950 border-b border-white/10">
+                <div className="flex items-center gap-3">
+                  <div className="flex gap-1.5">
+                    <span className="w-3 h-3 rounded-full bg-rose-500/80 inline-block" />
+                    <span className="w-3 h-3 rounded-full bg-amber-500/80 inline-block" />
+                    <span className="w-3 h-3 rounded-full bg-emerald-500/80 inline-block" />
+                  </div>
+                  <span className="text-xs font-mono text-slate-400">
+                    arch // Architecture & Production Systems
+                  </span>
+                </div>
+                <button
+                  className="w-8 h-8 flex items-center justify-center bg-white/10 hover:bg-white/20 rounded-full text-white backdrop-blur-md transition-colors text-sm"
+                  onClick={closeVideo}
+                  aria-label="Close Modal"
+                >
+                  ✕
+                </button>
+              </div>
+
+              {/* Showcase Body */}
+              <div className="p-6 md:p-10 text-white">
+                <div className="relative rounded-2xl overflow-hidden border border-white/10 mb-8 aspect-video bg-slate-950">
+                  <img
+                    src="/images/showcase/control-room.jpg"
+                    alt="Production System Telemetry"
+                    className="w-full h-full object-cover object-top opacity-90"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent flex flex-col justify-end p-6 md:p-8">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xs font-mono mb-3 w-fit">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      Live Academic Telemetry Engine
+                    </div>
+                    <h3 className="text-2xl md:text-3xl font-bold tracking-tight mb-2">
+                      Architected for mission-critical reliability.
+                    </h3>
+                    <p className="text-sm md:text-base text-slate-300 max-w-2xl">
+                      Live in active daily use managing 207 enrolled learners, 19 staff, and over 1,600+ assessment records with offline sync and automated bilingual PDF generation.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-white/10">
+                  <div className="flex items-center gap-3 text-xs text-slate-400">
+                    <span className="font-mono bg-white/5 px-2.5 py-1 rounded border border-white/10">React 18</span>
+                    <span className="font-mono bg-white/5 px-2.5 py-1 rounded border border-white/10">Supabase</span>
+                    <span className="font-mono bg-white/5 px-2.5 py-1 rounded border border-white/10">IndexedDB</span>
+                    <span className="font-mono bg-white/5 px-2.5 py-1 rounded border border-white/10">PDF Engine</span>
+                  </div>
+
+                  <button
+                    onClick={() => {
+                      closeVideo();
+                      document.getElementById("proof")?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="w-full sm:w-auto px-6 py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition-all shadow-lg shadow-indigo-600/30"
+                  >
+                    Explore Verified Production Proof ↓
+                  </button>
+                </div>
+              </div>
             </motion.div>
           </motion.div>
         )}

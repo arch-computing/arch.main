@@ -77,7 +77,7 @@ export function AuraAISection() {
               color: "white",
             }}
           >
-            Flagship Product
+            Flagship Product · Beta
           </span>
         </motion.div>
 

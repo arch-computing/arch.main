@@ -406,6 +406,18 @@
   min-width: 0;
 }
 
+@media (min-width: 1024px) {
+  .navbar-brand-mobile {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .navbar-brand {
+    display: none !important;
+  }
+}
+
 .navbar-brand-mobile img {
   height: 40px !important;
   width: auto;

@@ -26,7 +26,7 @@ const ARTICLES = [
   {
     id: 3,
     category: "Design",
-    title: "Brand systems that scale across 24 markets",
+    title: "Brand systems that scale with your growth",
     date: "Feb 14, 2026",
     image: "/images/team_artifact_1782480085547.png",
   },

@@ -66,7 +66,7 @@ export function CTABand() {
                     fontSize: "clamp(56px, 10vw, 130px)",
                     letterSpacing: "-0.03em",
                     lineHeight: 0.95,
-                    background: ")",
+                    background: "linear-gradient(135deg, #6366F1 0%, #A855F7 100%)",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
                     backgroundClip: "text",
