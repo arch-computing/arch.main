@@ -8,6 +8,9 @@ export const router = createBrowserRouter([
     children: [
       { index: true, lazy: async () => ({ Component: (await import("./pages/Home")).Home }) },
       { path: "about", lazy: async () => ({ Component: (await import("./pages/About")).About }) },
+      { path: "work", lazy: async () => ({ Component: (await import("./pages/Work")).Work }) },
+      { path: "faq", lazy: async () => ({ Component: (await import("./pages/FAQs")).FAQs }) },
+      { path: "faqs", element: <Navigate to="/faq" replace /> },
       { path: "blog", element: <Navigate to="/resources/insights" replace /> },
       { path: "resources/insights", lazy: async () => ({ Component: (await import("./pages/resources/Insights")).Insights }) },
       { path: "resources/faqs", lazy: async () => ({ Component: (await import("./pages/resources/FAQs")).FAQs }) },
