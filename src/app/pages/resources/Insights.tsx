@@ -1,76 +1,537 @@
-import { useState } from "react";
-import { motion } from "motion/react";
-import { blogPosts, Category } from "../../data/blogPosts";
-import { FeaturedPostCard } from "../../components/blog/FeaturedPostCard";
-import { BlogCard } from "../../components/blog/BlogCard";
-import { CategoryFilter } from "../../components/blog/CategoryFilter";
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router";
+import { ArrowRight, BookOpen, Calendar, CheckCircle2, Clock, X } from "lucide-react";
+import { CTASection } from "../../components/CTASection";
+
+type InsightCategory = "All" | "Engineering" | "Architecture" | "Arch AI (Beta)";
+
+interface InsightSection {
+  heading: string;
+  body: string;
+}
+
+interface InsightArticle {
+  id: string;
+  category: Exclude<InsightCategory, "All">;
+  date: string;
+  readTime: string;
+  title: string;
+  summary: string;
+  image: string;
+  featured?: boolean;
+  sections: InsightSection[];
+  takeaways: string[];
+}
+
+const ARTICLES: InsightArticle[] = [
+  {
+    id: "school-reporting-engine",
+    category: "Engineering",
+    date: "Oct 2026",
+    readTime: "5 min read",
+    title: "Moving from paper marksheets to an offline-ready bilingual school report engine",
+    summary:
+      "How our Smart Report Engine & Academic Control Room eliminated end-of-term calculation bottlenecks—now 1 system in production serving 207 enrolled learners, 19 active staff, and over 20 teachers.",
+    image: "/images/showcase/control-room.jpg",
+    featured: true,
+    sections: [
+      {
+        heading: "Why spreadsheets break at the end of term",
+        body: "When over 20 teachers enter continuous assessment and exam scores into separate spreadsheets, simple formula drags or mismatched learner names stall report card printing for days. Admins spend nights reconciling columns instead of reviewing academic performance.",
+      },
+      {
+        heading: "Structuring cohorts, subjects, and 1,600+ live marks records",
+        body: "Inside our Smart Report Engine & Academic Control Room, every learner belongs to one canonical record across 19 active cohorts. Teachers enter marks in focused subject views with instant validation, while grades, totals, and class rankings compute deterministically on the server.",
+      },
+      {
+        heading: "Bilingual PDF output built for real Ugandan school hardware",
+        body: "Instead of expecting every staff member to format Word templates, the engine compiles clean, print-ready bilingual PDF report cards on demand—tested across 19 active staff workflows and uneven school connectivity.",
+      },
+    ],
+    takeaways: [
+      "1 system in production handling 207 enrolled learners and 1,600+ live marks records.",
+      "Used by over 20 teachers and 19 active staff across 19 active cohorts.",
+      "Zero manual copy-paste between marks entry and final report card PDFs.",
+    ],
+  },
+  {
+    id: "databases-vs-spreadsheets",
+    category: "Architecture",
+    date: "Oct 2026",
+    readTime: "5 min read",
+    title: "When growing Ugandan businesses outgrow spreadsheets — and what to build instead",
+    summary:
+      "Spotting duplicate records, broken formulas, and permission leaks before they slow down daily operations.",
+    image: "/images/showcase/marks-entry.jpg",
+    sections: [
+      {
+        heading: "Three signs a spreadsheet has become a bottleneck",
+        body: "First, two staff members edit conflicting copies on WhatsApp. Second, deleting one row breaks summary totals across three tabs. Third, everyone can see sensitive payroll or fee balances because sheet-level permissions are too coarse.",
+      },
+      {
+        heading: "Relational tables with role-based access",
+        body: "Moving to a relational database enforces unique identifiers, foreign keys, and role-scoped views. Clerks see daily intake, managers see summaries, and audit timestamps record who changed what—without slowing down data entry.",
+      },
+      {
+        heading: "Shipping the transition in 2–4 weeks",
+        body: "You do not need a six-month enterprise overhaul. By cleaning existing sheets first and scoping the core operational tables, most Ugandan SMEs and schools can move to a custom web portal in 2–4 weeks.",
+      },
+    ],
+    takeaways: [
+      "Eliminates duplicate customer, patient, or learner rows at the database layer.",
+      "Enforces role-based permissions instead of sharing raw master workbooks.",
+    ],
+  },
+  {
+    id: "practical-ai-workflows",
+    category: "Arch AI (Beta)",
+    date: "Sep 2026",
+    readTime: "4 min read",
+    title: "Practical AI for SMEs: WhatsApp enquiry routing, reporting & receipt matching",
+    summary:
+      "Where focused 1–2 week Arch AI (Beta) automations save staff hours without over-engineering or risky autonomy.",
+    image: "/images/aura_ai_chat.png",
+    sections: [
+      {
+        heading: "Anchored to your verified business data",
+        body: "In Arch AI (Beta), we avoid open-ended bots that invent answers. Instead, automated workflows read directly from your structured price lists, cohort schedules, or order tables so responses stay grounded in facts.",
+      },
+      {
+        heading: "Human handoff by design",
+        body: "Routine questions—like fee structures, delivery zones, or office hours—are answered and logged automatically. Complex disputes or custom quotes route straight to a human operator with the conversation summary attached.",
+      },
+      {
+        heading: "Scoped for 1–2 week delivery",
+        body: "Because each Arch AI (Beta) workflow focuses on one clear bottleneck—enquiry routing, intake logging, or receipt matching—teams can validate real time savings within 1–2 weeks.",
+      },
+    ],
+    takeaways: [
+      "Arch AI (Beta) focuses on narrow, verifiable workflows tied to live records.",
+      "Standard automation sprints ship in 1–2 weeks with human escalation rules.",
+    ],
+  },
+  {
+    id: "cohorts-low-bandwidth",
+    category: "Engineering",
+    date: "Sep 2026",
+    readTime: "4 min read",
+    title: "Designing for 19 active cohorts and uneven connectivity in school portals",
+    summary:
+      "Why calm, low-payload UI outlasts heavy animations when teachers submit marks on mobile data.",
+    image: "/images/showcase/classes-cohorts.jpg",
+    sections: [
+      {
+        heading: "Every kilobyte matters on staff mobile data",
+        body: "Many dashboards ship megabytes of JavaScript and heavy 3D canvases that stall on mid-range Android phones or crowded school Wi-Fi. Stripping out decorative bloat keeps page loads predictable and battery-friendly.",
+      },
+      {
+        heading: "Optimistic UI and clear save confirmations",
+        body: "When a teacher enters scores for a class, clear row-level save states and lightweight JSON payloads ensure work is confirmed before moving to the next learner—preventing accidental data loss.",
+      },
+    ],
+    takeaways: [
+      "Lightweight screens stay responsive across 390px phones and desktop control rooms.",
+      "Explicit save states build staff confidence on variable networks.",
+    ],
+  },
+  {
+    id: "source-code-handover",
+    category: "Architecture",
+    date: "Aug 2026",
+    readTime: "3 min read",
+    title: "Why full Source Code & Design File handover should be the default",
+    summary:
+      "How milestone-based ownership protects schools and businesses from vendor lock-in.",
+    image: "/images/showcase/attendance-roster.png",
+    sections: [
+      {
+        heading: "Lock-in slows down growing organizations",
+        body: "Too many local agencies keep clients on opaque platforms where even simple text edits or exports require waiting weeks. When an organization funds custom software, it should own the underlying asset.",
+      },
+      {
+        heading: "Our handover standard at Arch Computing",
+        body: "Projects run on transparent written milestones payable via Mobile Money (MTN MoMo & Airtel Money) or Card. Once full payment is complete, 100% of the Source Code and Design Files are handed over directly to the client.",
+      },
+    ],
+    takeaways: [
+      "Source Code and Design Files are handed over upon full payment.",
+      "Clients stay with Arch Computing for engineering quality—not forced lock-in.",
+    ],
+  },
+  {
+    id: "arch-ai-beta-guardrails",
+    category: "Arch AI (Beta)",
+    date: "Aug 2026",
+    readTime: "4 min read",
+    title: "Guardrails for Arch AI (Beta): Keeping operators in control of customer threads",
+    summary:
+      "Practical patterns for validation, confidence thresholds, and audit trails in automated WhatsApp workflows.",
+    image: "/images/bakery_landing.png",
+    sections: [
+      {
+        heading: "Deterministic steps around probabilistic models",
+        body: "Payment references, Mobile Money confirmations, and inventory counts should never be guessed by a language model. We keep calculations and database writes strictly deterministic in typed application code.",
+      },
+      {
+        heading: "Clear Beta boundaries for clients",
+        body: "Because Arch AI is explicitly in Beta, every workflow launches with clear logging, operator overrides, and daily review summaries so business owners see exactly how every enquiry was handled.",
+      },
+    ],
+    takeaways: [
+      "Deterministic backend logic handles all numbers, inventory, and payment states.",
+      "Every Arch AI (Beta) workflow includes logging and clean human takeover.",
+    ],
+  },
+];
+
+const CATEGORIES: InsightCategory[] = [
+  "All",
+  "Engineering",
+  "Architecture",
+  "Arch AI (Beta)",
+];
 
 export function Insights() {
-  const [activeCategory, setActiveCategory] = useState<Category>("All");
+  const [activeCategory, setActiveCategory] = useState<InsightCategory>("All");
+  const [selectedArticle, setSelectedArticle] = useState<InsightArticle | null>(
+    null
+  );
 
-  const featuredPost = blogPosts.find((post) => post.featured);
-  
-  const filteredPosts = blogPosts.filter((post) => {
-    if (post.featured) return false; // exclude featured post from the grid
-    if (activeCategory === "All") return true;
-    return post.category === activeCategory;
-  });
+  const featuredArticle = ARTICLES.find((a) => a.featured) ?? ARTICLES[0];
+
+  const gridArticles = useMemo(() => {
+    return ARTICLES.filter((article) => {
+      if (article.id === featuredArticle.id) return false;
+      if (activeCategory === "All") return true;
+      return article.category === activeCategory;
+    });
+  }, [activeCategory, featuredArticle.id]);
+
+  useEffect(() => {
+    if (!selectedArticle) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedArticle(null);
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedArticle]);
 
   return (
-    <div className="bg-[#FFFFFF] min-h-screen text-[#111111] pt-40 pb-20 px-6 md:px-20 font-['Space_Grotesk'] selection:bg-[#F7A521] selection:text-black">
-      <div className="max-w-[1400px] mx-auto">
-        
-        {/* Header section */}
-        <div className="mb-16">
-          <span className="text-gray-400 font-['Inter'] text-sm mb-6 block uppercase tracking-widest font-semibold">
-            01 — Insights
-          </span>
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-[64px] md:text-[90px] lg:text-[100px] leading-[0.9] font-medium tracking-tight"
-          >
-            our thinking
-            <span 
-              className="font-bold block lg:inline lg:ml-6"
-              style={{
-                background: "linear-gradient(135deg, #F7A521 0%, #1EA7D6 50%, #5A53C8 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
+    <div className="flex flex-col bg-white overflow-x-clip">
+      {/* Header */}
+      <section className="pt-28 md:pt-36 pb-10 md:pb-14 bg-white">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2.5 mb-5">
+                <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+                <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+                  RESOURCES · ENGINEERING INSIGHTS
+                </span>
+              </div>
+
+              <h1 className="text-4xl sm:text-5xl md:text-[56px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-5">
+                Notes from our engineering desk
+              </h1>
+
+              <p className="text-base sm:text-lg text-[#45474D] leading-[1.6] max-w-2xl">
+                Architecture notes, production lessons from Kampala and Mukono, and practical thinking on software delivery, databases, and Arch AI (Beta).
+              </p>
+            </div>
+
+            <Link
+              to="/resources/guides"
+              className="w-fit px-5 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-sm font-medium text-[#121317] inline-flex items-center gap-2 shrink-0"
             >
-              out loud.
+              <BookOpen size={14} className="text-[#CD5E33]" />
+              <span>Implementation guides</span>
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Insight Card */}
+      <section className="pb-14 md:pb-16 bg-white">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <article className="relative rounded-[28px] md:rounded-[32px] bg-[#121317] text-white border border-white/10 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            {/* Subtle Warm Glow */}
+            <div
+              className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full opacity-20 blur-[90px]"
+              style={{ background: "#CD5E33" }}
+              aria-hidden="true"
+            />
+
+            <div className="relative z-10 lg:col-span-7 p-7 sm:p-10 md:p-12 flex flex-col justify-between">
+              <div>
+                <div className="flex flex-wrap items-center gap-3 mb-5">
+                  <span className="px-3 py-1 rounded-full bg-white/10 border border-white/10 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#F8F9FC]">
+                    FEATURED · {featuredArticle.category}
+                  </span>
+                  <span className="font-['JetBrains_Mono'] text-xs text-[#A1A6B3]">
+                    {featuredArticle.date} · {featuredArticle.readTime}
+                  </span>
+                </div>
+
+                <h2 className="text-2xl sm:text-3xl md:text-[36px] font-[450] tracking-[-0.025em] leading-[1.14] text-white mb-4">
+                  {featuredArticle.title}
+                </h2>
+
+                <p className="text-sm sm:text-base text-[#A1A6B3] leading-[1.65] max-w-2xl mb-8">
+                  {featuredArticle.summary}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => setSelectedArticle(featuredArticle)}
+                  className="px-6 py-3 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-sm font-medium inline-flex items-center gap-2"
+                >
+                  <span>Read engineering note</span>
+                  <ArrowRight size={15} />
+                </button>
+                <span className="font-['JetBrains_Mono'] text-[11px] text-[#A1A6B3]">
+                  19 active cohorts · 1,600+ live marks records
+                </span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-full bg-[#1B1C22] border-t lg:border-t-0 lg:border-l border-white/10">
+              <img
+                src={featuredArticle.image}
+                alt={featuredArticle.title}
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* Category Filter + Grid */}
+      <section className="py-14 md:py-20 bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          {/* Filter Bar */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-10 border-b border-[rgba(18,19,23,0.08)]">
+            <div
+              className="flex flex-wrap gap-2"
+              role="tablist"
+              aria-label="Insight categories"
+            >
+              {CATEGORIES.map((category) => {
+                const active = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveCategory(category)}
+                    className={`px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium transition-colors ${
+                      active
+                        ? "bg-[#121317] text-white"
+                        : "bg-white text-[#45474D] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.2)] hover:text-[#121317]"
+                    }`}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
+
+            <span className="font-['JetBrains_Mono'] text-xs text-[#6B7280]">
+              Showing {gridArticles.length}{" "}
+              {gridArticles.length === 1 ? "note" : "notes"}
             </span>
-          </motion.h1>
-        </div>
-
-        {/* Featured Post */}
-        {featuredPost && (
-          <div className="mb-20">
-            <FeaturedPostCard post={featuredPost} />
           </div>
-        )}
 
-        {/* Category Filter */}
-        <div className="mb-12 border-b border-gray-100 pb-8">
-          <CategoryFilter active={activeCategory} onChange={setActiveCategory} />
-        </div>
+          {/* Article Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {gridArticles.map((article) => (
+              <button
+                key={article.id}
+                type="button"
+                onClick={() => setSelectedArticle(article)}
+                className="group text-left bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.2)] overflow-hidden flex flex-col justify-between transition-colors"
+              >
+                <div className="w-full">
+                  <div className="aspect-[16/10] bg-[#121317] overflow-hidden border-b border-[rgba(18,19,23,0.06)]">
+                    <img
+                      src={article.image}
+                      alt={article.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
 
-        {/* Post Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredPosts.map((post, index) => (
-            <BlogCard key={post.id} post={post} index={index} />
-          ))}
-        </div>
-        
-        {filteredPosts.length === 0 && (
-          <div className="py-20 text-center text-gray-500 font-['Inter'] text-lg">
-            No posts found in this category.
+                  <div className="p-6 md:p-7">
+                    <div className="flex items-center gap-2.5 font-['JetBrains_Mono'] text-[11px] text-[#6B7280] mb-3">
+                      <span className="text-[#CD5E33] font-medium">
+                        {article.category}
+                      </span>
+                      <span>·</span>
+                      <span>{article.readTime}</span>
+                      <span>·</span>
+                      <span>{article.date}</span>
+                    </div>
+
+                    <h3 className="text-lg font-[450] tracking-[-0.015em] text-[#121317] group-hover:text-[#CD5E33] transition-colors leading-snug mb-2.5">
+                      {article.title}
+                    </h3>
+
+                    <p className="text-sm text-[#45474D] leading-relaxed">
+                      {article.summary}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-6 md:px-7 pb-6 pt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#121317]">
+                  <span>Read note</span>
+                  <ArrowRight
+                    size={13}
+                    className="text-[#CD5E33] transition-transform group-hover:translate-x-1"
+                  />
+                </div>
+              </button>
+            ))}
           </div>
-        )}
-      </div>
+        </div>
+      </section>
+
+      {/* Article Reader Drawer/Modal */}
+      {selectedArticle && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#121317]/60 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="insight-modal-title"
+          onClick={() => setSelectedArticle(null)}
+        >
+          <article
+            className="bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-[rgba(18,19,23,0.1)] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Top Bar */}
+            <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-6 sm:px-8 py-4 border-b border-[rgba(18,19,23,0.08)] flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2.5 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.12em] text-[#CD5E33]">
+                <span>{selectedArticle.category}</span>
+                <span className="text-[#6B7280]">·</span>
+                <span className="text-[#6B7280] inline-flex items-center gap-1">
+                  <Calendar size={11} />
+                  {selectedArticle.date}
+                </span>
+                <span className="text-[#6B7280]">·</span>
+                <span className="text-[#6B7280] inline-flex items-center gap-1">
+                  <Clock size={11} />
+                  {selectedArticle.readTime}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedArticle(null)}
+                aria-label="Close article"
+                className="w-9 h-9 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.08)] flex items-center justify-center text-[#121317] shrink-0"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            {/* Cover Image */}
+            <div className="aspect-[16/9] bg-[#121317] border-b border-[rgba(18,19,23,0.08)] overflow-hidden">
+              <img
+                src={selectedArticle.image}
+                alt={selectedArticle.title}
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+
+            {/* Reader Content */}
+            <div className="px-6 sm:px-8 py-7 space-y-6">
+              <div>
+                <h2
+                  id="insight-modal-title"
+                  className="text-2xl sm:text-3xl font-[450] tracking-[-0.025em] leading-[1.15] text-[#121317] mb-3"
+                >
+                  {selectedArticle.title}
+                </h2>
+                <p className="text-base text-[#45474D] leading-[1.65]">
+                  {selectedArticle.summary}
+                </p>
+              </div>
+
+              <div className="space-y-6 pt-4 border-t border-[rgba(18,19,23,0.08)]">
+                {selectedArticle.sections.map((section) => (
+                  <section key={section.heading}>
+                    <h3 className="text-lg font-[450] tracking-[-0.015em] text-[#121317] mb-2">
+                      {section.heading}
+                    </h3>
+                    <p className="text-[15px] text-[#45474D] leading-[1.7]">
+                      {section.body}
+                    </p>
+                  </section>
+                ))}
+              </div>
+
+              <div className="rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.16)] p-5">
+                <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#B54D25] block mb-3">
+                  ENGINEERING TAKEAWAYS
+                </span>
+                <ul className="space-y-2">
+                  {selectedArticle.takeaways.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm text-[#121317] leading-relaxed"
+                    >
+                      <CheckCircle2
+                        size={15}
+                        className="text-[#CD5E33] shrink-0 mt-0.5"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Reader Footer */}
+            <div className="px-6 sm:px-8 py-5 bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span className="text-xs text-[#6B7280]">
+                Arch Computing · Kampala &amp; Mukono, Uganda
+              </span>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  to="/resources/guides"
+                  onClick={() => setSelectedArticle(null)}
+                  className="px-4 py-2 rounded-full bg-white hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-xs font-medium text-[#121317]"
+                >
+                  View checklists
+                </Link>
+                <Link
+                  to="/contact"
+                  onClick={() => setSelectedArticle(null)}
+                  className="px-5 py-2 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-xs font-medium inline-flex items-center gap-1.5"
+                >
+                  <span>Book a consultation</span>
+                  <ArrowRight size={13} />
+                </Link>
+              </div>
+            </div>
+          </article>
+        </div>
+      )}
+
+      <CTASection />
     </div>
   );
 }

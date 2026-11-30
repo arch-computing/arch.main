@@ -1,155 +1,102 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { Link, useNavigate } from "react-router";
+import { ArrowRight, ArrowUpRight, Code2, Globe, Database, Sparkles, Palette } from "lucide-react";
+import { BRAND } from "../brand";
+import { QuickAnswerSection } from "../components/QuickAnswerSection";
 import { ServicesSection } from "../components/ServicesSection";
-import { ProcessSection } from "../components/ProcessSection";
-import { SupportParticleEngine } from "../utils/SupportParticleEngine";
-import { ArrowRight, ArrowUpRight, Code, PenTool, Layout, Box, MonitorSmartphone, PenLine } from "lucide-react";
+import { DeliveryPipelineSection } from "../components/shared/DeliveryPipelineSection";
+import { CommercialTrustSection } from "../components/shared/CommercialTrustSection";
+import { WhatHappensNextSection } from "../components/shared/WhatHappensNextSection";
+import { CTASection } from "../components/CTASection";
+
+const CAPABILITY_PILLS = [
+  { label: "Software & Data Systems", href: "/services/software-development", window: "2–4 wks", Icon: Code2 },
+  { label: "Web & E-Commerce", href: "/services/web", window: "2–4 wks", Icon: Globe },
+  { label: "Database Architecture", href: "/services/database", window: "2–4 wks", Icon: Database },
+  { label: "Automation & Arch AI", href: "/services/aura-ai", window: "Beta · 1–2 wks", Icon: Sparkles },
+  { label: "Brand & Product Design", href: "/services/design", window: "1–3 wks", Icon: Palette },
+];
 
 export function Capabilities() {
-  const fullText = "Building reliable systems for intelligent operations.";
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [engine, setEngine] = useState<SupportParticleEngine | null>(null);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (!canvasRef.current || engine) return;
-
-      try {
-        const newEngine = new SupportParticleEngine(canvasRef.current);
-        setEngine(newEngine);
-      } catch (error) {
-        console.warn('WebGL particle background unavailable on this device; continuing without it.', error);
-        if (canvasRef.current) {
-          canvasRef.current.style.display = 'none';
-        }
-      }
-    }, 100);
-
-    return () => {
-      clearTimeout(timer);
-      if (engine) engine.destroy();
-    };
-  }, [engine]);
+  const navigate = useNavigate();
 
   return (
-    <div className="flex flex-col bg-[#F5F5F7] relative overflow-hidden">
-      
-      {/* Cinematic Glowing Orbs */}
-      <motion.div 
-        animate={{ 
-          x: [0, 100, 0],
-          y: [0, -100, 0],
-          scale: [1, 1.2, 1]
-        }}
-        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-0 left-[-10%] w-[40vw] h-[40vw] bg-[#1EA7D6]/10 rounded-full blur-[100px] pointer-events-none z-0"
-      />
-      <motion.div 
-        animate={{ 
-          x: [0, -100, 0],
-          y: [0, 100, 0],
-          scale: [1, 1.5, 1]
-        }}
-        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[20%] right-[-10%] w-[35vw] h-[35vw] bg-[#5A53C8]/10 rounded-full blur-[100px] pointer-events-none z-0"
-      />
-      <motion.div 
-        animate={{ 
-          x: [0, 50, 0],
-          y: [0, 50, 0],
-        }}
-        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-[10%] left-[30%] w-[30vw] h-[30vw] bg-[#F7A521]/10 rounded-full blur-[100px] pointer-events-none z-0"
-      />
+    <div className="bg-white text-[#121317] pt-24 md:pt-28">
+      {/* 1. Editorial Hero on Pure White */}
+      <section className="py-12 md:py-20 px-6 md:px-12 max-w-7xl mx-auto">
+        <div className="max-w-4xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#45474D] mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#CD5E33]" />
+            <span>CAPABILITIES · 3 YEARS OF ENGINEERING EXPERIENCE</span>
+          </div>
 
-      {/* Premium Canvas Particle Engine Background */}
-      <div className="fixed inset-0 z-0 pointer-events-none opacity-100 mix-blend-multiply">
-        <canvas ref={canvasRef} className="w-full h-full" />
-      </div>
-
-      <section className="pt-28 pb-4 px-4 md:px-8 max-w-[1400px] mx-auto w-full relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 0 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="flex flex-col items-left text-left"
-        >
-          <motion.div 
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-block px-5 py-2 rounded-full border border-gray-200 text-[11px] font-bold tracking-[0.1em] text-gray-500 uppercase mb-8 bg-white/60 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.03)]"
-          >
-            Capabilities
-          </motion.div>
-          
-          <h1 className="text-[clamp(20px,5vw,90px)] font-bold leading-[0.85] tracking-[-0.04em] mb-8">
-            <span>
-              {fullText.split("").map((char, index) => (
-                <motion.span
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.04 + 0.3, ease: "easeOut" }}
-                  style={{
-                    background: "transparent",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "#000",
-                    backgroundClip: "text",
-                  }}
-                >
-                  {char}
-                </motion.span>
-              ))}
-              <motion.span 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: [0, 1, 0] }}
-                transition={{ repeat: Infinity, duration: 0.9, ease: "linear" }}
-                className="inline-block w-[5px] h-[0.75em] ml-3 align-left rounded-full shadow-[0_0_15px_rgba(233,30,99,0.5)]"
-                style={{ background: "transparent" }}
-              />
-            </span>
+          <h1 className="text-4xl sm:text-5xl md:text-[60px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-6">
+            Capabilities built around real workflows.
           </h1>
-          
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 1.5, ease: "easeOut" }}
-            className="text-[18px] md:text-[20px] text-gray-600 font-['Inter'] max-w-3xl mx-auto drop-shadow-sm align-left"
-          >
-            From deep-tech engineering and AI orchestration to immersive digital experiences, we build the infrastructure of tomorrow.
-          </motion.p>
-        </motion.div>
+
+          <p className="text-lg md:text-xl text-[#45474D] leading-[1.55] max-w-2xl mb-9">
+            From custom operational software and relational databases to fast web platforms, UI design, and practical AI automation — engineered in Uganda for teams that need dependable systems without agency overhead.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3.5 mb-12">
+            <button
+              type="button"
+              onClick={() => navigate("/contact")}
+              className="px-7 py-3.5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-[15px] font-medium inline-flex items-center gap-2"
+            >
+              <span>Discuss Your Project</span>
+              <ArrowRight size={16} />
+            </button>
+            <a
+              href={BRAND.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-3.5 rounded-full bg-[#EFF2F7] hover:bg-[#E6EAF0] text-[#121317] text-[15px] font-medium inline-flex items-center gap-2"
+            >
+              <span>Chat on WhatsApp</span>
+              <ArrowUpRight size={16} />
+            </a>
+          </div>
+
+          {/* Direct Pill Links to the 5 Core Services */}
+          <div className="pt-8 border-t border-[rgba(18,19,23,0.08)]">
+            <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#6B7280] mb-3.5">
+              JUMP TO A CAPABILITY
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              {CAPABILITY_PILLS.map((pill) => {
+                const Icon = pill.Icon;
+                return (
+                  <Link
+                    key={pill.href}
+                    to={pill.href}
+                    className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(205,94,51,0.35)] text-sm font-medium text-[#121317]"
+                  >
+                    <Icon size={15} className="text-[#CD5E33] shrink-0" strokeWidth={1.8} />
+                    <span>{pill.label}</span>
+                    <span className="font-['JetBrains_Mono'] text-[11px] text-[#6B7280] group-hover:text-[#CD5E33]">
+                      {pill.window}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </div>
       </section>
 
+      {/* 2. Quick Answer Summary & Verified Facts */}
+      <QuickAnswerSection />
 
-      <div className="relative z-10 pb-8">
-        <ServicesSection />
-      </div>
-      
-      <div className="relative z-10 pb-20">
-        <ProcessSection />
-      </div>
-      
-       <section className="py-[140px] px-6 lg:px-16 w-full max-w-[1600px] mx-auto relative z-10 border-t border-slate-300 mt-[100px] bg-transparent">
-          <div className=" items-center gap-4 mb-20">
-            <h2 className="text-[clamp(20px,3vw,30px)] font-bold leading-[0.85] tracking-[-0.04em]">
-              move beyond
-            </h2>
-            <p className="text-black/60 text-lg leading-relaxed font-light mt-6">
-                Move beyond prototypes  
-            </p>
-          </div>
-          <button onClick={() => navigate("?contact=true")} className="bg-gradient-primary text-white px-8 py-4 rounded-full font-bold text-[14px] flex items-center justify-center gap-3 hover:shadow-[0_0_25px_rgba(78,38,255,0.5)] hover:-translate-y-1 transition-all duration-300 group">
-                Discuss Architecture 
-                <span className="bg-white/20 backdrop-blur-md text-black w-6 h-6 rounded-full flex items-center justify-center group-hover:bg-white/40 transition-colors">
-                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                </span>
-          </button>
+      {/* 3. Five Core Capabilities Showcase */}
+      <ServicesSection />
 
-          
-        </section>
+      {/* 4. 7-Stage Delivery Pipeline & Commercial Guarantees */}
+      <DeliveryPipelineSection surface="whisper" />
+      <CommercialTrustSection surface="white" />
+
+      {/* 5. What Happens Next & Final CTA */}
+      <WhatHappensNextSection surface="whisper" />
+      <CTASection />
     </div>
-    
   );
 }

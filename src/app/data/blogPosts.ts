@@ -21,8 +21,8 @@ export const blogPosts: BlogPost[] = [
     date: '2025-06-15',
     readingTime: 8,
     featured: true,
-    gradient: 'linear-gradient(135deg, #4e26ff, #111111)',
-    thumbnailColor: '#4e26ff',
+    gradient: 'linear-gradient(135deg, #CD5E33, #121317)',
+    thumbnailColor: '#CD5E33',
   },
   {
     id: '2',
@@ -33,7 +33,7 @@ export const blogPosts: BlogPost[] = [
     date: '2025-05-28',
     readingTime: 6,
     featured: false,
-    gradient: 'linear-gradient(135deg, #111111, #4e26ff)',
+    gradient: 'linear-gradient(135deg, #121317, #CD5E33)',
     thumbnailColor: '#111111',
   },
   {
@@ -45,7 +45,7 @@ export const blogPosts: BlogPost[] = [
     date: '2025-05-10',
     readingTime: 5,
     featured: false,
-    gradient: 'linear-gradient(135deg, #111111, #4e26ff)',
+    gradient: 'linear-gradient(135deg, #121317, #CD5E33)',
     thumbnailColor: '#00BCD4',
   },
   {
@@ -57,8 +57,8 @@ export const blogPosts: BlogPost[] = [
     date: '2025-04-22',
     readingTime: 7,
     featured: false,
-    gradient: 'linear-gradient(135deg, #4e26ff, #111111)',
-    thumbnailColor: '#4e26ff',
+    gradient: 'linear-gradient(135deg, #CD5E33, #121317)',
+    thumbnailColor: '#CD5E33',
   },
   {
     id: '5',
@@ -69,7 +69,7 @@ export const blogPosts: BlogPost[] = [
     date: '2025-04-05',
     readingTime: 4,
     featured: false,
-    gradient: 'linear-gradient(135deg, #111111, #4e26ff)',
+    gradient: 'linear-gradient(135deg, #121317, #CD5E33)',
     thumbnailColor: '#43A047',
   },
   {
@@ -81,7 +81,7 @@ export const blogPosts: BlogPost[] = [
     date: '2025-03-18',
     readingTime: 6,
     featured: false,
-    gradient: 'linear-gradient(135deg, #111111, #4e26ff)',
+    gradient: 'linear-gradient(135deg, #121317, #CD5E33)',
     thumbnailColor: '#111111',
   },
   {
@@ -93,8 +93,8 @@ export const blogPosts: BlogPost[] = [
     date: '2026-10-09',
     readingTime: 5,
     featured: false,
-    gradient: 'linear-gradient(135deg, #4e26ff, #111111)',
-    thumbnailColor: '#4e26ff',
+    gradient: 'linear-gradient(135deg, #CD5E33, #121317)',
+    thumbnailColor: '#CD5E33',
   },
 ];
 

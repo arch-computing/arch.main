@@ -1,363 +1,308 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
-import { useNavigate } from "react-router";
-import { ArrowRight, MapPin, Sparkles } from "lucide-react";
-import { ClientLogos } from "../components/ClientLogos";
-import { BRAND_LOGO } from "../brand";
+import { Link } from "react-router";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Code2,
+  MapPin,
+  ShieldCheck,
+  Smartphone,
+  WifiOff,
+} from "lucide-react";
+import { BRAND } from "../brand";
+import { CommercialTrustSection } from "../components/shared/CommercialTrustSection";
+import { DeliveryPipelineSection } from "../components/shared/DeliveryPipelineSection";
+import { CTASection } from "../components/CTASection";
 
-const VALUES = [
+const STUDIO_FACTS = [
   {
-    title: "integrity",
-    description: "As a group we declare an integrity approach to our work and communication process. We can be expected to deliver what we promise on time.",
-    image: "/images/integrity_artifact_1782480057845.png"
+    value: "3 years",
+    label: "Engineering experience",
+    detail: "Production software, relational databases, web & UI/UX systems",
   },
   {
-    title: "transparency",
-    description: "We strive to make Digital healthier, more honest and transparent, to raise the service quality standards in the market, and to raise the business awareness level about Digital marketing potential.",
-    image: "/images/transparency_artifact_1782480070661.png"
+    value: "2–4 weeks",
+    label: "Standard delivery",
+    detail: "1–2 weeks for focused workflow automation & Arch AI (Beta)",
   },
   {
-    title: "team",
-    description: "We value teamwork. We're forward-thinking and we're problem solvers but we're the sum of our parts – we're nothing without each other.",
-    image: "/images/team_artifact_1782480085547.png"
+    value: "100%",
+    label: "Client ownership",
+    detail: "Source Code & Design Files handed over upon full payment",
   },
-  {
-    title: "agility",
-    description: "Change is the only constant in our world, and change means opportunity. But if we make a mistake (they happen), we'll own it, agility gives us a chance to correct or solve it fast and learn from it.",
-    image: "/images/agility_artifact_1782480096378.png"
-  }
 ];
 
-function ValueItem({ val, index, hoveredValue, setHoveredValue }: any) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"]
-  });
+const UGANDA_PILLARS = [
+  {
+    icon: WifiOff,
+    title: "Built for real connectivity",
+    desc: "We design with IndexedDB offline queues, lean assets, and deterministic sync so schools, clinics, and field teams keep working even when internet drops.",
+  },
+  {
+    icon: Smartphone,
+    title: "Local payments & channels",
+    desc: "We integrate naturally with Mobile Money (MTN MoMo & Airtel Money), Card milestones, and WhatsApp workflows that Ugandan customers and staff actually open.",
+  },
+  {
+    icon: Code2,
+    title: "Direct founder-led engineering",
+    desc: "You work directly with the engineering team designing your database and shipping your interface—never filtered through layers of account managers.",
+  },
+];
 
-  const rotateX = useTransform(scrollYProgress, [0, 0.4, 0.6, 1], [60, 0, 0, -60]);
-  const scale = useTransform(scrollYProgress, [0, 0.4, 0.6, 1], [0.8, 1, 1, 0.8]);
-  const opacity = useTransform(scrollYProgress, [0, 0.35, 0.65, 1], [0, 1, 1, 0]);
+const ENGINEERING_PRINCIPLES = [
+  {
+    num: "01",
+    title: "Clarity before code",
+    desc: "We map user roles, edge cases, and data structures in plain language and clickable prototypes before writing production code—so scope stays predictable.",
+  },
+  {
+    num: "02",
+    title: "Built for everyday operators",
+    desc: "Software succeeds when busy teachers, clerks, and managers enjoy using it on real phones and counter laptops—not just in ideal demo rooms.",
+  },
+  {
+    num: "03",
+    title: "Milestone transparency",
+    desc: "Every build moves through visible stages with live staging previews and weekly check-ins. You inspect working software before releasing the next milestone payment.",
+  },
+  {
+    num: "04",
+    title: "Zero vendor lock-in",
+    desc: "Your infrastructure shouldn’t be held hostage by proprietary retainers. Upon full payment, we hand over the full Source Code, Design Files, and walkthrough training.",
+  },
+];
 
-  useEffect(() => {
-    return scrollYProgress.onChange((latest) => {
-      if (latest > 0.4 && latest < 0.6) {
-        if (hoveredValue !== index) {
-          setHoveredValue(index);
-        }
-      }
-    });
-  }, [scrollYProgress, index, hoveredValue, setHoveredValue]);
-
-  return (
-    <motion.div
-      ref={ref}
-      style={{ 
-        rotateX, 
-        scale, 
-        opacity,
-        transformPerspective: 1200,
-        transformOrigin: "center center"
-      }}
-      className="flex flex-col gap-6 py-20 cursor-default"
-    >
-      <h3 className="text-[60px] md:text-[85px] font-medium tracking-tighter lowercase text-[#111] leading-none">
-        {val.title}
-      </h3>
-      <p className="text-[19px] text-[#757575] font-['Inter'] leading-[1.6] max-w-2xl">
-        {val.description}
-      </p>
-    </motion.div>
-  );
-}
+const PRODUCTION_PROOF_METRICS = [
+  { value: "1", label: "System in Production" },
+  { value: "207", label: "Enrolled Learners" },
+  { value: "19", label: "Active Staff & Cohorts" },
+  { value: "20+", label: "Active Teachers" },
+  { value: "1,600+", label: "Marks Records Logged" },
+];
 
 export function About() {
-  const navigate = useNavigate();
-  // Typewriter effect state
-  const fullText = "we support and inspire one another";
-  const [displayText, setDisplayText] = useState("");
-  const [isTyping, setIsTyping] = useState(false);
-  const [hoveredValue, setHoveredValue] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (!isTyping) return;
-    let i = 0;
-    const interval = setInterval(() => {
-      setDisplayText(fullText.substring(0, i));
-      i++;
-      if (i > fullText.length) clearInterval(interval);
-    }, 70); // typing speed
-    return () => clearInterval(interval);
-  }, [isTyping, fullText]);
-
   return (
-    <div className="bg-[#FFFFFF] min-h-screen text-[#111111] pt-28 pb-20 px-6 md:px-16 font-['Space_Grotesk'] selection:bg-[#F7A521] selection:text-black">
-      <div className="max-w-[1300px] mx-auto">
-
-        {/* 1. Hero Section */}
-        <div className="min-h-[calc(100vh-140px)] flex flex-col justify-center mb-32">
-          {/* Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-[clamp(2.8rem,8vw,7rem)] md:text-[80px] lg:text-[105px] leading-[0.85] font-medium tracking-tighter mb-8 md:mb-10 max-w-[1200px]"
-          >
-            our data-driven decisions <br className="hidden md:block"/>
-            <span className="bg-gradient-to-b from-[#9CA3AF] to-[#A1A1AA] bg-clip-text text-transparent">{"{"}</span>
-            grow
-            <span className="bg-gradient-to-b from-[#9CA3AF] to-[#A1A1AA] bg-clip-text text-transparent">{"}"}</span> businesses
-          </motion.h1>
-
-          <div className="flex flex-col lg:flex-row gap-6 lg:gap-12 w-full relative items-stretch">
-            {/* Left side: Stats + Bento Grid */}
-            <div className="w-full lg:w-[45%] grid grid-cols-1 md:grid-cols-2 gap-4 relative z-20">
-              
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="bg-[#F5F5F7] rounded-[32px] p-5 md:p-8 flex flex-col justify-center min-h-[180px] xl:min-h-[220px]"
-              >
-                <h3 className="text-5xl md:text-7xl font-bold mb-2 tracking-tighter text-[#111]">3+</h3>
-                <p className="text-[#757575] font-['Inter'] text-base md:text-lg font-medium">Years of experience</p>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                className="bg-[#F5F5F7] rounded-[32px] p-5 md:p-8 flex flex-col justify-center min-h-[180px] xl:min-h-[220px]"
-              >
-                <h3 className="text-5xl md:text-7xl font-bold mb-2 tracking-tighter text-[#111]">7+</h3>
-                <p className="text-[#757575] font-['Inter'] text-base md:text-lg font-medium">Partners</p>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-                className="bg-[#F5F5F7] rounded-[32px] p-5 md:p-8 flex flex-col justify-center min-h-[180px] xl:min-h-[220px]"
-              >
-                <h3 className="text-5xl md:text-7xl font-bold mb-2 tracking-tighter text-[#111]">20+</h3>
-                <p className="text-[#757575] font-['Inter'] text-base md:text-lg font-medium leading-snug max-w-[200px]">Projects we have successfully completed</p>
-              </motion.div>
-
-              {/* Bento grid inside the 2x2 grid */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.5 }}
-                className="bg-transparent min-h-[180px] xl:min-h-[220px] h-full grid grid-cols-3 grid-rows-2 gap-2"
-              >
-                {[
-                  { name: 'design', path: '/services/design', bg: 'url(/images/team_artifact_1782480085547.png)', span: 1 },
-                  { name: 'web', path: '/services/web', bg: 'url(/images/web_bg.png)', span: 1 },
-                  { name: 'database', path: '/services/database', bg: 'url(/images/web_bg.png)', span: 1 },
-                  { name: 'software development', path: '/services/software-development', bg: 'url(/images/pro_bg.png)', span: 2 },
-                  { name: 'aura ai', path: '/services/aura-ai', bg: 'url(/images/aura_ai_chat.png)', span: 1 }
-                ].map((service) => (
-                  <div 
-                    key={service.name} 
-                    onClick={() => navigate(service.path)}
-                    className={`rounded-2xl p-3 flex items-start justify-start text-black shadow-[0_5px_15px_rgba(0,0,0,0.05)] transition-transform duration-300 hover:scale-[1.03] hover:shadow-[0_15px_30px_rgba(0,0,0,0.1)] relative overflow-hidden group cursor-pointer ${service.span === 2 ? 'col-span-2' : 'col-span-1'} row-span-1`}
-                  >
-                    <div className="absolute inset-0 bg-cover bg-center z-0 transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: service.bg }} />
-                    <div className="absolute inset-0 bg-gradient-to-br from-black/40 to-transparent z-0 transition-opacity duration-300 group-hover:opacity-80" />
-                    <span className="relative z-10 font-['Space_Grotesk'] font-semibold text-[12px] tracking-tight lowercase leading-none">{service.name}</span>
-                  </div>
-                ))}
-              </motion.div>
-
-            </div>
-
-            {/* Right side: Text + Button + Artwork */}
-            <div className="w-full lg:w-[45%] flex flex-col justify-between items-start lg:pl-6 xl:pl-10 relative z-20 py-2">
-              
-              <div className="max-w-[420px] w-full">
-                <p className="text-[17px] md:text-[19px] text-[#757575] font-['Inter'] mb-6 leading-[1.6]">
-                  <span className="text-[#111] font-semibold">At Arch computing,</span> we believe that sustainable business growth requires a masterfully engineered foundation. we are a full-service technology partner that bridges the gap between complex backend infrastructure and seamless human experiences.
-                </p>
-                <p className="text-[17px] md:text-[19px] text-[#757575] font-['Inter'] leading-[1.6]">
-                  Our team specializes in the critic design, rebost database architecture, web engineering, enterprise-grade software development, and intelligent customer service AI.Whether you are launching a complex web application, optimizing high-traffic data operations, or automating user touchpoints, we build intergrated tech ecosystems that handle heavy enterprise workloads while remaining effortlessly intuitive.
-                </p>
-              </div>
-
-              <button 
-                onClick={() => navigate("/capabilities")}
-                className="pointer-events-auto flex w-full sm:w-auto items-center justify-center gap-3 bg-gradient-primary text-white px-8 py-3 rounded-full font-bold text-[16px] transition-all duration-300 hover:shadow-[0_0_30px_rgba(78,38,255,0.6)] active:scale-95 border-none group mt-8"
-                style={{ fontFamily: "'Inter', sans-serif" }}
-              >
-                Proven solutions <ArrowRight className="transition-transform group-hover:translate-x-1" size={20} strokeWidth={2.5} />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* 2. Where we are */}
-        <div className="mb-40">
-          <span className="text-gray-400 font-['Inter'] text-sm mb-6 block uppercase tracking-widest font-semibold">
-            02 — Where we are
-          </span>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7 }}
-            className="w-full aspect-[21/9] min-h-[400px] rounded-[40px] overflow-hidden relative flex items-end p-10 md:p-16 group shadow-2xl"
-          >
-            {/* Background image / map */}
-            <img 
-              src="/images/uc_education_1_1782481941967.png" 
-              alt="Kampala, Uganda"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-            />
-            {/* Dark glass overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0C]/90 via-[#0A0A0C]/30 to-transparent pointer-events-none" />
-            
-            {/* Content */}
-            <div className="relative z-10 text-black flex flex-col md:flex-row md:items-end justify-between w-full gap-8">
-              <div>
-                <div className="flex items-center gap-3 mb-4 text-[#F7A521]">
-                  <MapPin size={36} />
-                </div>
-                <h2 className="text-5xl md:text-7xl font-bold font-['Space_Grotesk'] tracking-tight mb-2">
-                  Uganda
-                </h2>
-                <p className="text-2xl md:text-3xl text-gray-300 font-['Inter'] font-light">
-                  Mukono
-                </p>
-              </div>
-              
-              <div className="bg-white/10 backdrop-blur-xl border border-white/20 px-6 py-4 rounded-2xl transition-transform duration-500 group-hover:-translate-y-2">
-                <p className="font-['Inter'] text-lg font-medium tracking-wide">
-                  Along Kampala-Jinja Road
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* 3. Values Section */}
-        <div className="mb-40 flex flex-col lg:flex-row gap-16 relative">
-          <div className="lg:w-[45%] relative">
-            <div className="sticky top-40 flex flex-col">
-              <h2 className="text-[80px] md:text-[110px] font-medium leading-[0.85] tracking-tighter text-[#111] mb-12">
-                values
-              </h2>
-              
-              {/* Image reveal area */}
-              <div className="w-[90%] xl:w-[80%] aspect-[4/5] rounded-3xl overflow-hidden relative shadow-2xl hidden lg:block bg-[#F5F5F7]">
-                <AnimatePresence mode="wait">
-                  {hoveredValue !== null && (
-                    <motion.div
-                      key={hoveredValue}
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 1.05 }}
-                      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-0"
-                    >
-                      <img src={VALUES[hoveredValue].image} alt={VALUES[hoveredValue].title} className="w-full h-full object-cover" />
-                      <div className="absolute inset-0 bg-black/5" />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-                {hoveredValue === null && (
-                   <div className="absolute inset-0 flex flex-col items-center justify-center text-[#A1A1AA] font-['Inter']">
-                     <Sparkles size={32} className="mb-4 opacity-50" />
-                     <span>Scroll to explore</span>
-                   </div>
-                )}
-              </div>
-            </div>
-          </div>
-          
-          <div className="lg:w-[55%] flex flex-col gap-[10vh] pt-[15vh] pb-[25vh]">
-            {VALUES.map((val, i) => (
-              <ValueItem 
-                key={val.title} 
-                val={val} 
-                index={i} 
-                hoveredValue={hoveredValue} 
-                setHoveredValue={setHoveredValue} 
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* 4. Team Section */}
-        <div className="mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            onViewportEnter={() => setIsTyping(true)}
-            transition={{ duration: 0.8 }}
-            className="w-full aspect-[21/9] min-h-[400px] max-h-[700px] rounded-[32px] md:rounded-[48px] overflow-hidden relative group shadow-2xl"
-          >
-            {/* Team image */}
-            <img 
-              src="/images/team_artifact_1782480085547.png" 
-              alt="arch team"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-            />
-            {/* Dark gradient overlay */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0C]/90 via-[#0A0A0C]/50 to-transparent pointer-events-none" />
-            
-            {/* Logo Top Left */}
-            <div className="absolute top-8 left-8 md:top-12 md:left-16 flex items-center gap-2 z-10 pointer-events-none">
-              <img src={BRAND_LOGO} alt="arch logo" className="object-contain h-[32px] md:h-[40px]" />
-              <span style={{ fontFamily: "'Google Sans Flex', 'Inter', sans-serif", fontSize: "24px", letterSpacing: "-0.02em", display: "flex", alignItems: "center" }}>
-                <span style={{ fontWeight: 800, background: "linear-gradient(90deg, #9CA3AF, #A1A1AA)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>arch.</span>
+    <div className="min-h-screen bg-white text-[#121317]">
+      {/* 1. Hero Section */}
+      <section className="pt-28 md:pt-36 pb-16 md:pb-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="max-w-4xl mb-12 md:mb-14">
+            <div className="inline-flex items-center gap-2.5 mb-5">
+              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+                ABOUT ARCH COMPUTING
               </span>
             </div>
 
-            {/* Content overlay */}
-            <div className="absolute inset-0 p-8 md:p-16 flex flex-col justify-end items-start pointer-events-none">
-              <div className="w-full max-w-[800px]">
-                <h2 className="text-4xl md:text-6xl lg:text-7xl font-medium text-black leading-[1.05] tracking-tight mb-8 h-[140px] md:h-[180px] flex flex-col justify-end">
-                  <span>
-                    {fullText.split("").map((char, index) => (
-                      <motion.span
-                        key={index}
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        viewport={{ once: true, margin: "-100px" }}
-                        transition={{ duration: 0.05, delay: index * 0.03 + 0.5 }}
-                      >
-                        {char}
-                      </motion.span>
-                    ))}
-                    <motion.span 
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: [0, 1, 0] }}
-                      transition={{ repeat: Infinity, duration: 0.8 }}
-                      className="inline-block w-[3px] h-[0.9em] ml-1 align-middle"
-                      style={{ background: "linear-gradient(180deg, #9CA3AF, #A1A1AA)" }}
-                    />
-                  </span>
-                </h2>
-                
-                {/* Thin white underline across the text container */}
-                <div className="w-full h-[1px] bg-white/40 mb-8" />
-                
-                <button 
-                  onClick={() => navigate("?contact=true")}
-                  className="pointer-events-auto flex items-center justify-center gap-3 bg-gradient-primary text-white px-8 py-3 rounded-full font-bold text-base transition-all duration-300 hover:shadow-[0_0_30px_rgba(78,38,255,0.6)] active:scale-95 border-none group"
-                  style={{ fontFamily: "'Inter', sans-serif" }}
-                >
-                  Join our team <ArrowRight className="transition-transform group-hover:translate-x-1" size={18} strokeWidth={2.5} />
-                </button>
+            <h1 className="text-4xl sm:text-5xl md:text-[56px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-6">
+              Ugandan engineering studio built on clear systems and full client ownership.
+            </h1>
+
+            <p className="text-base md:text-[18px] text-[#45474D] leading-[1.65] max-w-3xl">
+              Arch Computing is a founder-led engineering team operating out of Mukono and Kampala, Uganda. With 3 years of engineering experience, we build custom web platforms, operational databases, and practical automation systems for Ugandan, East African, and remote teams—with honest timelines and zero lock-in.
+            </p>
+          </div>
+
+          {/* Verified Studio Metrics Strip */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {STUDIO_FACTS.map((fact) => (
+              <div
+                key={fact.label}
+                className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-7"
+              >
+                <div className="text-3xl md:text-4xl font-[450] tracking-[-0.025em] text-[#121317] mb-2">
+                  {fact.value}
+                </div>
+                <div className="text-[15px] font-medium text-[#121317] mb-1">
+                  {fact.label}
+                </div>
+                <p className="text-sm text-[#45474D] leading-relaxed">
+                  {fact.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Uganda-First Engineering Approach */}
+      <section className="py-20 md:py-28 bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-5">
+              <div className="inline-flex items-center gap-2.5 mb-4">
+                <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+                <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+                  UGANDA-FIRST ENGINEERING
+                </span>
+              </div>
+
+              <h2 className="text-3xl sm:text-4xl font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-4">
+                Designed from Mukono &amp; Kampala for real operating conditions.
+              </h2>
+
+              <p className="text-base text-[#45474D] leading-[1.65] mb-8">
+                Many software agencies build for fast fibre connections and Western card-only billing, then hand clients tools that stall in everyday Ugandan operations. We engineer from the ground up for how teams here actually work—and those same resilient habits serve remote international teams just as well.
+              </p>
+
+              {/* Obsidian Location & Direct Access Card */}
+              <div className="rounded-3xl bg-[#121317] text-white p-7 border border-white/10">
+                <div className="flex items-center gap-2 text-[#CD5E33] font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] mb-3">
+                  <MapPin size={14} />
+                  <span>ROOTED IN UGANDA</span>
+                </div>
+                <div className="text-xl font-[450] tracking-tight text-white mb-1">
+                  Mukono &amp; Kampala, Uganda
+                </div>
+                <p className="text-sm text-[#A1A6B3] leading-relaxed mb-5">
+                  Serving Ugandan businesses, East African organizations, and remote teams worldwide.
+                </p>
+
+                <div className="pt-4 border-t border-white/10 flex flex-col gap-2 text-xs font-['JetBrains_Mono'] text-[#F8F9FC]">
+                  <a
+                    href={`mailto:${BRAND.contactEmail}`}
+                    className="hover:text-[#CD5E33] transition-colors w-fit"
+                  >
+                    {BRAND.contactEmail}
+                  </a>
+                  <a
+                    href={BRAND.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#CD5E33] transition-colors w-fit"
+                  >
+                    +256 762 336 559 (WhatsApp &amp; Phone)
+                  </a>
+                </div>
               </div>
             </div>
-          </motion.div>
+
+            <div className="lg:col-span-7 grid grid-cols-1 gap-5">
+              {UGANDA_PILLARS.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <div
+                    key={pillar.title}
+                    className="bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] p-7 flex flex-col sm:flex-row gap-5 items-start"
+                  >
+                    <div className="w-11 h-11 rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] flex items-center justify-center text-[#CD5E33] shrink-0">
+                      <Icon size={20} strokeWidth={1.8} />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-[450] tracking-[-0.015em] text-[#121317] mb-2">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-[15px] text-[#45474D] leading-relaxed">
+                        {pillar.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
+      </section>
 
-        {/* 5. Our Clients */}
-        <ClientLogos sectionPrefix="04 — Our Clients" />
+      {/* 3. 4 Crisp Engineering Principles */}
+      <section className="py-20 md:py-28 bg-white border-t border-[rgba(18,19,23,0.08)]">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="max-w-2xl mb-12 md:mb-14">
+            <div className="inline-flex items-center gap-2.5 mb-4">
+              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+                ENGINEERING PRINCIPLES
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-[42px] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317]">
+              How we keep every build honest, clean, and durable.
+            </h2>
+          </div>
 
-      </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+            {ENGINEERING_PRINCIPLES.map((principle) => (
+              <div
+                key={principle.num}
+                className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-7 md:p-9"
+              >
+                <div className="font-['JetBrains_Mono'] text-xs font-medium text-[#CD5E33] mb-4">
+                  {principle.num}
+                </div>
+                <h3 className="text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
+                  {principle.title}
+                </h3>
+                <p className="text-[15px] text-[#45474D] leading-relaxed">
+                  {principle.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Verified Production Proof Summary */}
+      <section className="py-16 md:py-24 bg-[#FAF6F3] border-t border-[rgba(205,94,51,0.18)]">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-7 md:p-11">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 mb-8">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] mb-4">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#121317]">
+                    VERIFIED PRODUCTION PROOF
+                  </span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl md:text-[36px] font-[450] tracking-[-0.025em] leading-[1.15] text-[#121317] mb-3">
+                  Smart Report Engine &amp; Academic Control Room
+                </h2>
+                <p className="text-[15px] md:text-base text-[#45474D] leading-relaxed">
+                  Our live Ugandan dual-curriculum school system runs daily in production with React, Supabase, IndexedDB offline sync, and a bilingual English/Arabic RTL-LTR PDF engine. School name omitted for client confidentiality.
+                </p>
+              </div>
+
+              <Link
+                to="/resources/case-studies"
+                className="w-fit px-6 py-3.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-sm font-medium inline-flex items-center gap-2 shrink-0"
+              >
+                <span>Inspect 5 live modules</span>
+                <ArrowUpRight size={15} />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 pt-6 border-t border-[rgba(18,19,23,0.08)]">
+              {PRODUCTION_PROOF_METRICS.map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.07)] p-4"
+                >
+                  <div className="text-2xl font-[500] text-[#121317] tracking-[-0.02em] mb-0.5">
+                    {item.value}
+                  </div>
+                  <div className="text-xs text-[#45474D]">{item.label}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#6B7280]">
+              <div className="inline-flex items-center gap-2">
+                <ShieldCheck size={15} className="text-[#CD5E33]" />
+                <span>All production figures verified directly from live deployment</span>
+              </div>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-1.5 font-medium text-[#121317] hover:text-[#CD5E33]"
+              >
+                <span>Start a consultation</span>
+                <ArrowRight size={13} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <CommercialTrustSection surface="white" />
+      <DeliveryPipelineSection surface="whisper" />
+      <CTASection />
     </div>
   );
 }

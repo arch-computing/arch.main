@@ -50,7 +50,7 @@ export const PrivacyPolicyContent = () => (
     <p>We use modern IT security tools and limit unauthorized access to our resources to protect your personal data. We are ISO-27001 certified, we use database encryption and we apply Secure Sockets Layer (SSL) encryption when transferring personal data. We monitor and promptly resolve security issues that may arise due to external factors. If necessary, we will inform you of potential problems and tell you how to avoid them. arch and some of our partners are located in countries with the status of countries that do not ensure an appropriate level of data protection in accordance with the GDPR. However, we do our best to protect your personal data.</p>
 
     <h2 className="text-xl font-bold text-black mt-8 mb-4">How can you manage your data?</h2>
-    <p>We understand that you may want to manage your personal data provided to us. In any case, you wish to manage your data, do not hesitate to contact us via <strong>info@arch.com</strong></p>
+    <p>We understand that you may want to manage your personal data provided to us. In any case, you wish to manage your data, do not hesitate to contact us via <strong>archcomputing3@gmail.com</strong></p>
 
     <h2 className="text-xl font-bold text-black mt-8 mb-4">How arch changes the privacy policy</h2>
     <p>We reserve the right to make changes to the Privacy Policy and include the date of the last update. A new version of the document takes effect after its publication, unless otherwise specified.</p>
@@ -58,7 +58,7 @@ export const PrivacyPolicyContent = () => (
     <h2 className="text-xl font-bold text-black mt-8 mb-4">Contact Details</h2>
     <p>arch is the Personal Data Processor as defined by the Federal Law on Personal Data No. 152-FZ of July 27, 2006 and the Personal Data Processor as defined by the GDPR of May 25, 2018.</p>
     <p>arch processes personal data in accordance with this Privacy Policy.</p>
-    <p>If you have any suggestions or questions regarding our privacy policy, please email us at <strong className="policy-email-accent">info@arch.com</strong></p>
+    <p>If you have any suggestions or questions regarding our privacy policy, please email us at <strong className="policy-email-accent">archcomputing3@gmail.com</strong></p>
     <p>Or just go to our <Link to="/contact" className="policy-link-accent">contacts page</Link>.</p>
   </div>
 );
@@ -131,12 +131,12 @@ export const CookiePolicyContent = () => (
     <p>You also have the option of deleting cookies that are stored on your computer. Just follow the browser instructions. Again, deleting cookies can have a negative impact on the performance of many websites.</p>
 
     <h2 className="text-xl font-bold text-black mt-8 mb-4">Policy Updates and Comments</h2>
-    <p>This is a brief description of how we use cookies today. If we change our use of cookies, we may also change this cookie policy. The "Last Revised Date" statement at the top of this page indicates when it was last modified. If you have any questions or suggestions regarding this policy, please let us know by contacting: <strong className="policy-email-accent">info@arch.com</strong></p>
+    <p>This is a brief description of how we use cookies today. If we change our use of cookies, we may also change this cookie policy. The "Last Revised Date" statement at the top of this page indicates when it was last modified. If you have any questions or suggestions regarding this policy, please let us know by contacting: <strong className="policy-email-accent">archcomputing3@gmail.com</strong></p>
 
     <h2 className="text-xl font-bold text-black mt-8 mb-4">Contact Details</h2>
     <p>arch is the Personal Data Processor as defined by the Federal Law on Personal Data No. 152-FZ of July 27, 2006 and the Personal Data Processor as defined by the GDPR of May 25, 2018</p>
     <p>arch processes personal data in accordance with this Privacy Policy</p>
-    <p>If you have any suggestions or questions regarding our privacy policy, please email us at <strong className="policy-email-accent">info@arch.com</strong></p>
+    <p>If you have any suggestions or questions regarding our privacy policy, please email us at <strong className="policy-email-accent">archcomputing3@gmail.com</strong></p>
     <p>Or simply go to our <Link to="/contact" className="policy-link-accent">contacts page</Link>.</p>
   </div>
 );
