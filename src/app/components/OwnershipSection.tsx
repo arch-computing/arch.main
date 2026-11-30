@@ -1,11 +1,10 @@
-import { ArrowRight, Check, HelpCircle, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, ShieldCheck } from "lucide-react";
 import { BRAND } from "../brand";
 
 interface OwnershipItem {
   id: string;
   title: string;
   description: string;
-  confirmed: boolean;
 }
 
 const OWNERSHIP_DELIVERABLES: OwnershipItem[] = [
@@ -13,61 +12,31 @@ const OWNERSHIP_DELIVERABLES: OwnershipItem[] = [
     id: "source-code",
     title: "Source Code",
     description:
-      "Complete, readable application source code handed directly over to your team at launch.",
-    confirmed: true,
+      "Complete, readable application source code delivered directly to your team. Handed over after full payment.",
   },
   {
     id: "design-files",
     title: "Design Files",
     description:
-      "Full interface layouts, typography settings, and brand graphic assets ready for future updates.",
-    confirmed: true,
-  },
-  {
-    id: "git-history",
-    title: "Full Git History",
-    description:
-      "Complete commit history and repository transfer so any future engineer can work without guesswork.",
-    confirmed: false,
-  },
-  {
-    id: "deployment-guide",
-    title: "Deployment Guide",
-    description:
-      "Plain-language instructions covering how to run, update, and back up your website or system.",
-    confirmed: false,
-  },
-  {
-    id: "client-hosting",
-    title: "Hosting in Client's Name",
-    description:
-      "Domains, hosting providers, and billing accounts registered directly under your own business name.",
-    confirmed: false,
-  },
-  {
-    id: "documented-workflows",
-    title: "Documented Workflows",
-    description:
-      "Written operational notes explaining every automation rule, payment hook, and fallback path.",
-    confirmed: false,
+      "Full interface layouts, typography settings, and brand graphic assets ready for future updates. Handed over after full payment.",
   },
 ];
 
 const HANDOVER_PROMISES = [
   {
+    title: "Handed over after full payment",
+    detail:
+      "Your source code and design files are transferred cleanly to you as soon as final project payment settles.",
+  },
+  {
     title: "No vendor lock-in",
     detail:
-      "Your website and codebase remain completely yours even if you build an in-house team later.",
+      "Your website and codebase belong completely to your business even if you bring development in-house later.",
   },
   {
     title: "Written scope first",
     detail:
-      "Exact deliverables, timelines, and custom quotation are agreed in writing before work starts.",
-  },
-  {
-    title: "Guided handover",
-    detail:
-      "We walk your team through all confirmed assets step by step prior to final sign-off.",
+      "Exact deliverables and custom quotation are agreed in writing before work begins so there are zero surprises.",
   },
 ];
 
@@ -76,13 +45,13 @@ export interface OwnershipSectionProps {
 }
 
 /**
- * OwnershipSection establishes transparent client asset ownership and handover guarantees.
- * Renders all 6 deliverable cards and the 3-promise callout in both strip and full variants.
+ * OwnershipSection establishes transparent client asset ownership and handover terms.
+ * Renders only confirmed deliverables (Source Code and Design Files) handed over after full payment.
  */
 export function OwnershipSection({ variant = "full" }: OwnershipSectionProps) {
   const isStrip = variant === "strip";
   const quoteHref = `${BRAND.whatsappUrl}?text=${encodeURIComponent(
-    "Hello Arch Computing, I would like to discuss project ownership and request a quote."
+    "Hello Arch Computing, I would like to discuss project deliverables and request a quote."
   )}`;
 
   return (
@@ -108,14 +77,14 @@ export function OwnershipSection({ variant = "full" }: OwnershipSectionProps) {
             </em>
           </h2>
           <p className="mt-3 text-base md:text-[length:var(--text-lead)] text-text-body leading-relaxed max-w-[62ch]">
-            When your system launches, your business retains clear ownership of
-            its digital assets so you are never locked into an agency account.
+            Your confirmed source code and design files are handed over after
+            full payment so your business is never locked into an agency account.
           </p>
         </div>
 
-        {/* 6 Deliverable Check-Cards Grid */}
+        {/* Confirmed Deliverables Grid (Source Code & Design Files only) */}
         <div
-          className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 ${
+          className={`grid grid-cols-1 md:grid-cols-2 gap-5 ${
             isStrip ? "mt-6" : "mt-8"
           }`}
         >
@@ -127,28 +96,14 @@ export function OwnershipSection({ variant = "full" }: OwnershipSectionProps) {
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <span
-                    className={`w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0 ${
-                      item.confirmed
-                        ? "bg-accent-tint-light text-accent-text-light border border-accent-border-light"
-                        : "bg-bg-paper-inset text-text-body border border-border-paper"
-                    }`}
+                    className="w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0 bg-accent-tint-light text-accent-text-light border border-accent-border-light"
                     aria-hidden="true"
                   >
-                    {item.confirmed ? (
-                      <Check className="w-4 h-4" strokeWidth={2} />
-                    ) : (
-                      <HelpCircle className="w-4 h-4" strokeWidth={2} />
-                    )}
+                    <Check className="w-4 h-4" strokeWidth={2} />
                   </span>
 
-                  <span
-                    className={`font-mono-tech text-xs font-bold px-2.5 py-1 rounded-full border ${
-                      item.confirmed
-                        ? "bg-accent-tint-light text-accent-text-light border-accent-border-light"
-                        : "bg-bg-paper-inset text-text-ink border-border-paper"
-                    }`}
-                  >
-                    {item.confirmed ? "Confirmed" : "[NEEDS-FOUNDER: confirm]"}
+                  <span className="font-mono-tech text-xs font-bold px-2.5 py-1 rounded-full border bg-accent-tint-light text-accent-text-light border-accent-border-light">
+                    Handed over after full payment
                   </span>
                 </div>
 
@@ -189,7 +144,7 @@ export function OwnershipSection({ variant = "full" }: OwnershipSectionProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-full bg-accent-keystone hover:bg-accent-keystone-hover text-text-ink font-bold text-sm transition-colors shrink-0"
             >
-              <span>Ask about ownership</span>
+              <span>Ask about deliverables</span>
               <ArrowRight className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
             </a>
           </div>
