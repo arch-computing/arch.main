@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { BRAND, BRAND_LOGO } from "../brand";
 import PolicyModal from "./PolicyModal";
+import { StickyMobileBar } from "./StickyMobileBar";
 import {
   OPEN_POLICY_MODAL_EVENT,
   PrivacyPolicyContent,
@@ -9,28 +11,24 @@ import {
   type PolicyType,
 } from "./policies";
 
-const CAPABILITY_LINKS = [
-  { label: "User Experience & Design", href: "/services/design" },
-  { label: "Database Architecture", href: "/services/database" },
+const SERVICE_LINKS = [
+  { label: "Automation & AI (Arch AI — Beta)", href: "/services/aura-ai" },
   { label: "Web Engineering", href: "/services/web" },
-  { label: "Software Development", href: "/services/software-development" },
-  { label: "Customer Service AI", href: "/services/aura-ai" },
-];
-
-const RESOURCE_LINKS = [
-  { label: "Case Studies", href: "/resources/case-studies" },
-  { label: "Documentation & APIs", href: "/contact" },
-  { label: "AI & Tech Blog", href: "/blog" },
-  { label: "System Infrastructure", href: "/services/database" },
+  { label: "Software and Data Systems", href: "/services/software-development" },
+  { label: "Product & UX Design", href: "/services/design" },
 ];
 
 const COMPANY_LINKS = [
-  { label: "About Arch", href: "/about" },
-  { label: "Careers", href: "/contact", badge: "Hiring" },
-  { label: "Contact Us", href: "/contact" },
-  { label: "Consultation", href: "/contact", highlight: true },
+  { label: "Capabilities Overview", href: "/capabilities" },
+  { label: "About Arch Computing", href: "/about" },
+  { label: "Case Studies", href: "/resources/case-studies" },
+  { label: "Get a quote", href: "/contact" },
 ];
 
+/**
+ * Canonical Footer built with Prototype D dark tokens, real Uganda contact coordinates,
+ * and clean merged service links. Renders StickyMobileBar as a sibling outside footer landmark.
+ */
 export function Footer() {
   const [activeModal, setActiveModal] = useState<PolicyType | null>(null);
 
@@ -38,14 +36,12 @@ export function Footer() {
     const handleOpenPolicyModal = (event: Event) => {
       const customEvent = event as CustomEvent<{ type: PolicyType }>;
       const type = customEvent.detail?.type;
-
       if (type) {
         setActiveModal(type);
       }
     };
 
     window.addEventListener(OPEN_POLICY_MODAL_EVENT, handleOpenPolicyModal);
-
     return () => {
       window.removeEventListener(OPEN_POLICY_MODAL_EVENT, handleOpenPolicyModal);
     };
@@ -53,10 +49,14 @@ export function Footer() {
 
   const getModalContent = () => {
     switch (activeModal) {
-      case 'privacy': return { title: 'Privacy Policy', content: <PrivacyPolicyContent /> };
-      case 'cookies': return { title: 'Cookie Policy', content: <CookiePolicyContent /> };
-      case 'terms': return { title: 'Terms and Conditions', content: <TermsContent /> };
-      default: return { title: '', content: null };
+      case "privacy":
+        return { title: "Privacy Policy", content: <PrivacyPolicyContent /> };
+      case "cookies":
+        return { title: "Cookie Policy", content: <CookiePolicyContent /> };
+      case "terms":
+        return { title: "Terms and Conditions", content: <TermsContent /> };
+      default:
+        return { title: "", content: null };
     }
   };
 
@@ -64,109 +64,132 @@ export function Footer() {
 
   return (
     <>
-      <footer className="bg-slate-950 text-slate-400 py-16 px-6 border-t border-slate-900 font-sans">
+      <footer className="bg-bg-dark-footer text-text-muted py-14 px-4 sm:px-6 lg:px-8 border-t border-border-dark font-sans-app">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 pb-12 border-b border-slate-900">
-            <div className="lg:col-span-2 space-y-4">
-              <div className="flex items-center space-x-2 text-white font-bold text-xl tracking-tight">
-                <span className="text-blue-500 font-black text-2xl">/</span>
-                <span>ARCH COMPUTING</span>
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-border-dark-subtle">
+            <div className="space-y-4">
+              <Link
+                to="/"
+                className="inline-flex items-center gap-3 min-h-12 text-text-white font-extrabold text-lg tracking-tight"
+              >
+                <span className="w-9 h-9 rounded-[var(--radius-sm)] border border-border-dark bg-bg-dark-surface p-1.5 inline-flex items-center justify-center shrink-0">
+                  <img
+                    src={BRAND_LOGO}
+                    alt=""
+                    width={24}
+                    height={24}
+                    className="w-full h-full object-contain"
+                  />
+                </span>
+                <span>{BRAND.name}</span>
+              </Link>
 
-              <p className="text-sm leading-relaxed max-w-sm text-slate-400">
-                UGANDAN SOFTWARE AGENCY. <br />Bridging core user centric design, software & database infrastructure,
-                advanced web engineering, and autonomous customer AI into a singular, cohensive ecosystem.
-                
+              <p className="text-sm leading-relaxed text-text-muted max-w-[38ch]">
+                Digital agency building web platforms, business software and data
+                systems, e-commerce checkout flows, and practical AI automation
+                for organisations in {BRAND.location} and remotely worldwide.
               </p>
 
-              <div className="inline-flex items-center space-x-2 bg-slate-900/50 border border-slate-800 rounded-full px-3 py-1 text-xs text-emerald-400">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>All Systems Operational</span>
-              </div>
+              <p className="font-mono-tech text-xs uppercase tracking-wider text-text-white">
+                Location: <span className="text-accent-text-dark">{BRAND.location}</span>
+              </p>
             </div>
 
-            <div className="space-y-4">
-              <h4 className="text-xs font-semibold text-slate-200 uppercase tracking-wider">Capabilities</h4>
-              <ul className="space-y-2.5 text-sm">
-                {CAPABILITY_LINKS.map((link) => (
-                  <li key={link.label}>
-                    <Link to={link.href} className="hover:text-blue-400 transition-colors">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="space-y-4">
-              <h4 className="text-xs font-semibold text-slate-200 uppercase tracking-wider">Resources</h4>
-              <ul className="space-y-2.5 text-sm">
-                {RESOURCE_LINKS.map((link) => (
-                  <li key={link.label}>
-                    <Link to={link.href} className="hover:text-blue-400 transition-colors">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="space-y-4">
-              <h4 className="text-xs font-semibold text-slate-200 uppercase tracking-wider">Company</h4>
-              <ul className="space-y-2.5 text-sm">
-                {COMPANY_LINKS.map((link) => (
-                  <li key={link.label}>
+            <div>
+              <h2 className="font-mono-tech text-xs font-bold text-text-white uppercase tracking-wider mb-3">
+                Services
+              </h2>
+              <ul className="space-y-1 text-sm">
+                {SERVICE_LINKS.map((link) => (
+                  <li key={link.href}>
                     <Link
                       to={link.href}
-                      className={link.highlight ? "text-blue-400 hover:text-blue-300 font-medium transition-colors" : "hover:text-blue-400 transition-colors"}
+                      className="min-h-12 inline-flex items-center text-text-muted hover:text-text-white transition-colors"
                     >
                       {link.label}
-                      {link.badge ? (
-                        <span className="text-xs text-blue-400 ml-1 font-medium bg-blue-950/50 px-1.5 py-0.5 rounded border border-blue-900/50">
-                          {link.badge}
-                        </span>
-                      ) : null}
-                      {link.highlight && !link.badge ? " →" : null}
                     </Link>
                   </li>
                 ))}
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="font-mono-tech text-xs font-bold text-text-white uppercase tracking-wider mb-3">
+                Explore
+              </h2>
+              <ul className="space-y-1 text-sm">
+                {COMPANY_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      to={link.href}
+                      className="min-h-12 inline-flex items-center text-text-muted hover:text-text-white transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="font-mono-tech text-xs font-bold text-text-white uppercase tracking-wider mb-3">
+                Direct Contact
+              </h2>
+              <ul className="space-y-1 text-sm">
+                <li>
+                  <a
+                    href={BRAND.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-12 inline-flex items-center text-accent-text-dark hover:text-text-white font-semibold transition-colors"
+                  >
+                    WhatsApp ({BRAND.phone})
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`tel:${BRAND.phone}`}
+                    className="min-h-12 inline-flex items-center text-text-muted hover:text-text-white transition-colors"
+                  >
+                    Call {BRAND.phone}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`mailto:${BRAND.contactEmail}`}
+                    className="min-h-12 inline-flex items-center text-text-muted hover:text-text-white transition-colors break-all"
+                  >
+                    {BRAND.contactEmail}
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
 
-          <div className="pt-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-            <div className="max-w-md w-full space-y-2">
-              <h4 className="text-sm font-medium text-slate-200">Stay ahead of the arch</h4>
-              <p className="text-xs text-slate-500">
-                Monthly insights on enterprise web infrastructure and customer AI analytics.
-              </p>
-
-              <form
-                className="flex mt-2 max-w-sm sm:max-w-md"
-                onSubmit={(event) => event.preventDefault()}
+          <div className="pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-text-muted">
+            <p>&copy; 2026 {BRAND.name}. All rights reserved.</p>
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4">
+              <button
+                type="button"
+                onClick={() => setActiveModal("privacy")}
+                className="min-h-12 px-2 text-text-muted hover:text-text-white transition-colors text-left"
               >
-                <input
-                  type="email"
-                  placeholder="Enter business email"
-                  required
-                  className="w-full bg-slate-900 border border-slate-800 text-slate-200 text-sm rounded-l-md px-4 py-2 focus:outline-none focus:border-blue-500 transition-colors placeholder:text-slate-600"
-                />
-                <button
-                  type="submit"
-                  className="bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm rounded-r-md px-4 py-2 transition-colors whitespace-nowrap"
-                >
-                  Subscribe
-                </button>
-              </form>
-            </div>
-
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 text-xs text-slate-500 lg:text-right">
-              <span className="whitespace-normal sm:whitespace-nowrap">&copy; 2026 Arch Computing Inc. All rights reserved.</span>
-              <div className="flex flex-wrap justify-center sm:justify-end gap-3 sm:gap-4">
-                <button type="button" onClick={() => setActiveModal('privacy')} className="hover:text-slate-400 transition-colors text-left">Privacy Policy</button>
-                <button type="button" onClick={() => setActiveModal('terms')} className="hover:text-slate-400 transition-colors text-left">Terms of Service</button>
-                <button type="button" onClick={() => setActiveModal('cookies')} className="hover:text-slate-400 transition-colors text-left">Cookie Policy</button>
-              </div>
+                Privacy Policy
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveModal("terms")}
+                className="min-h-12 px-2 text-text-muted hover:text-text-white transition-colors text-left"
+              >
+                Terms of Service
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveModal("cookies")}
+                className="min-h-12 px-2 text-text-muted hover:text-text-white transition-colors text-left"
+              >
+                Cookie Policy
+              </button>
             </div>
           </div>
         </div>
@@ -178,6 +201,8 @@ export function Footer() {
         title={currentModal.title}
         content={currentModal.content}
       />
+
+      <StickyMobileBar />
     </>
   );
 }
