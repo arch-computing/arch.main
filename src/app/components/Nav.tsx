@@ -10,7 +10,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { label: "Services", to: "/capabilities" },
-  { label: "Automation & AI", to: "/services/aura-ai" },
+  { label: "Automation & AI", to: "/services/automation" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
 ];

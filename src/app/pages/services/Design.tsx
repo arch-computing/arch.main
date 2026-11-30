@@ -1,376 +1,350 @@
-import { useReducedMotion, LazyMotion, domAnimation, m } from "motion/react";
-import { useNavigate } from "react-router";
-import { ArrowRight, ArrowUpRight, Code, PenTool, Layout, Box, MonitorSmartphone, PenLine } from "lucide-react";
+import {
+  Component,
+  Layout,
+  Palette,
+  ShieldCheck,
+  Smartphone,
+  Type,
+} from "lucide-react";
+import { BRAND, BRAND_LOGO } from "../../brand";
+import { OwnershipSection } from "../../components/OwnershipSection";
+import { ServiceTemplate } from "../../components/ServiceTemplate";
 
-// ═══════════════════════════════════════════════════════════════════════
-// arch: the antigravity signature design
-// cyber-luxury / dark mode / high-end tech agency
-// ═══════════════════════════════════════════════════════════════════════
-
-const SERVICES = [
-  {
-    title: "brand identity",
-    desc: "We build visual systems that command authority. From primary marks to comprehensive guidelines, ensuring absolute consistency.",
-    tags: ["logo design", "brand books", "visual language"],
-    icon: PenTool,
-    glow: "group-hover:shadow-[0_0_40px_rgba(0,255,102,0.15)]"
-  },
-  {
-    title: "product ui/ux",
-    desc: "Frictionless interfaces for complex systems. We architect user journeys that convert, wrapped in aesthetics that build trust.",
-    tags: ["web apps", "mobile interfaces", "wireframing"],
-    icon: Layout,
-    glow: "group-hover:shadow-[0_0_40px_rgba(223,255,0,0.15)]"
-  },
-  {
-    title: "web design",
-    desc: "Marketing sites that don't just look pretty—they perform. High-conversion landing pages and immersive corporate websites.",
-    tags: ["landing pages", "corporate sites", "interactions"],
-    icon: Code,
-    glow: "group-hover:shadow-[0_0_40px_rgba(0,255,102,0.15)]"
-  },
-  {
-    title: "packaging",
-    desc: "Physical manifestations of digital brands. We design packaging that jumps off the shelf and delivers a premium unboxing experience.",
-    tags: ["box design", "labeling", "3d rendering"],
-    icon: Box,
-    glow: "group-hover:shadow-[0_0_40px_rgba(223,255,0,0.15)]"
-  },
-  {
-    title: "art direction",
-    desc: "Defining the overarching visual narrative. We direct photography, illustration styles, and 3D assets to create a cohesive universe.",
-    tags: ["photography", "3d assets", "illustration"],
-    icon: MonitorSmartphone,
-    glow: "group-hover:shadow-[0_0_40px_rgba(0,255,102,0.15)]"
-  },
-  {
-    title: "motion design",
-    desc: "Adding the dimension of time. Micro-interactions, promotional videos, and UI animations that bring static designs to life.",
-    tags: ["ui motion", "promos", "lottie"],
-    icon: PenLine,
-    glow: "group-hover:shadow-[0_0_40px_rgba(223,255,0,0.15)]"
-  }
-];
-
-const CASES = [
-  {
-    title: "Helio FinTech App",
-    category: "Product UI/UX",
-    date: "09.24",
-    img: "/images/pro_bg.png",
-    challenge: "Financial tools were fragmented and difficult to trust, leading to hesitation during onboarding and low completion rates.",
-    solution: "We redesigned the experience around a clearer decision flow, simplified risk communication, and more confident transactional interactions."
-  },
-  {
-    title: "Aura Skincare Rebrand",
-    category: "Brand Identity",
-    date: "08.24",
-    img: "/images/aura_ai_chat.png",
-    challenge: "The brand lacked a distinct visual voice and struggled to feel premium in a crowded wellness market.",
-    solution: "We created a refined identity system, elevated packaging language, and a cohesive digital presence that reinforced trust and desirability."
-  },
-  {
-    title: "Merida Labs Dashboard",
-    category: "Product UI/UX",
-    date: "07.24",
-    img: "/images/web_bg.png",
-    challenge: "Researchers were drowning in dense data and inconsistent reporting workflows, slowing decisions and reducing visibility.",
-    solution: "We restructured the dashboard into a cleaner decision system with layered insights, stronger hierarchy, and clearer operational actions."
-  },
-  {
-    title: "Vanguard Architecture",
-    category: "Web Design",
-    date: "06.24",
-    img: "/images/team_artifact_1782480085547.png",
-    challenge: "The studio needed a stronger online presence that translated credibility into high-value client inquiries.",
-    solution: "We built a luxury-focused digital narrative with polished storytelling, stronger portfolio framing, and conversion-led landing patterns."
-  }
-];
-
-// Reusable micro-components
-const NeonPill = ({ children, color = "red" }: { children: React.ReactNode, color?: "red" | "dark" }) => (
-  <span className={`px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest border border-slate-300 bg-white/5 backdrop-blur-md ${color === "red" ? "text-[#4e26ff]" : "text-[#111111]"}`}>
-    {children}
-  </span>
-);
-
-export function Design() {
-  const prefersReducedMotion = useReducedMotion();
-  const navigate = useNavigate();
-
+function DesignHeroVisual() {
   return (
-    <LazyMotion features={domAnimation}>
-      <main className="w-full bg-white text-[#111111] min-h-screen font-sans selection:bg-[#4e26ff] selection:text-white overflow-hidden">
-        
-        {/* Background ambient glow */}
-        <div className="fixed top-0 left-0 w-[800px] h-[800px] bg-[#4e26ff]/10 rounded-full blur-[150px] -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0" />
-        <div className="fixed bottom-0 right-0 w-[600px] h-[600px] bg-[#111111]/5 rounded-full blur-[120px] translate-x-1/4 translate-y-1/4 pointer-events-none z-0" />
-        
-        {/* Noise texture overlay */}
-        <div className="fixed inset-0 opacity-[0.03] pointer-events-none z-0" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }} />
-
-        {/* ═══════════════════════════════════════════════════════════════════════ */}
-        {/* HERO SECTION */}
-        {/* ═══════════════════════════════════════════════════════════════════════ */}
-        <section className="pt-[200px] pb-[100px] px-6 lg:px-16 w-full max-w-[1600px] mx-auto relative z-10 border-b border-slate-300">
-          <m.div 
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-16"
+    <aside
+      aria-label="Brand and product design system preview"
+      className="bg-sim-bg border border-sim-border rounded-[var(--radius-lg)] overflow-hidden shadow-2xl"
+    >
+      <div className="bg-sim-bar px-4 py-3 border-b border-sim-border flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span
+            className="w-9 h-9 rounded-[var(--radius-sm)] bg-bg-dark border border-accent-keystone inline-flex items-center justify-center p-1.5 shrink-0"
+            aria-hidden="true"
           >
-            <div className="flex-1">
-              <div className="flex items-center gap-4 mb-8">
-                <span className="w-2 h-2 bg-[#4e26ff] rounded-full animate-pulse shadow-[0_0_10px_rgba(78,38,255,0.7)]" />
-                <span className="font-mono text-xs text-black/50 uppercase tracking-[0.2em]">Service Architecture // 01</span>
-              </div>
-              
-              <h1 className="text-[clamp(30px,6vw,100px)] font-bold leading-[0.85] tracking-[-0.04em] mb-8">
-                design beyond <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4e26ff] to-[#111111]">expectation.</span>
-              </h1>
-              
-              <p className="text-[clamp(18px,2vw,24px)] text-black/60 leading-[1.6] max-w-2xl font-light">
-                We engineer digital experiences that dominate markets. Not just pretty pixels—calculated, strategic, high-conversion visual architecture.
-              </p>
-            </div>
-
-            <div className="w-full lg:w-auto flex flex-col items-start lg:items-end gap-6">
-              <div className="w-full lg:w-72 p-6 rounded-2xl bg-white/5 border border-slate-300 backdrop-blur-lg flex flex-col gap-4">
-                <div className="flex justify-between items-center text-black/40 text-xs font-mono uppercase tracking-widest">
-                  <span>Client Win Rate</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#4e26ff]" />
-                </div>
-                <div className="text-4xl font-bold">98<span className="text-[#4e26ff]">%</span></div>
-              </div>
-              <button onClick={() => navigate("?contact=true")} className="w-full lg:w-auto bg-gradient-primary text-white px-10 py-5 rounded-full font-bold text-[15px] flex items-center justify-center gap-3 hover:shadow-[0_0_25px_rgba(78,38,255,0.5)] hover:-translate-y-1 transition-all duration-300 group">
-                Initiate Project 
-                <span className="bg-white/20 backdrop-blur-md text-black w-6 h-6 rounded-full flex items-center justify-center group-hover:bg-white/40 transition-colors">
-                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                </span>
-              </button>
-            </div>
-          </m.div>
-        </section>
-
-        {/* ═══════════════════════════════════════════════════════════════════════ */}
-        {/* CAPABILITIES (Bento Grid) */}
-        {/* ═══════════════════════════════════════════════════════════════════════ */}
-        <section className="py-[140px] px-6 lg:px-16 w-full max-w-[1600px] mx-auto relative z-10 border-b border-slate-300">
-          <div className="flex justify-between items-end mb-20">
-            <h2 className="text-[clamp(40px,5vw,80px)] font-bold leading-[0.9] tracking-[-0.03em]">
-              capabilities
-            </h2>
-            <NeonPill color="yellow">Core Services</NeonPill>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SERVICES.map((srv, i) => {
-              const Icon = srv.icon;
-              return (
-                <m.div 
-                  key={i} 
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  className={`group relative flex flex-col p-10 rounded-[32px] bg-white/[0.03] border border-slate-300 hover:bg-white/[0.06] hover:border-slate-300 transition-all duration-500 overflow-hidden ${srv.glow}`}
-                >
-                  <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500 text-[#4e26ff]">
-                    <Icon className="w-24 h-24 stroke-[1px]" />
-                  </div>
-                  
-                  <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center mb-8 border border-slate-300 group-hover:bg-[#4e26ff]/20 transition-colors duration-500">
-                    <Icon className="w-5 h-5 text-black group-hover:text-[#4e26ff]" />
-                  </div>
-
-                  <h3 className="text-[28px] lg:text-[36px] font-bold leading-[1.1] tracking-[-0.02em] mb-4 relative z-10">
-                    {srv.title}
-                  </h3>
-                  
-                  <p className="text-[16px] leading-[1.6] text-black/60 mb-12 max-w-[90%] relative z-10">
-                    {srv.desc}
-                  </p>
-
-                  <div className="mt-auto flex flex-wrap gap-2 relative z-10">
-                    {srv.tags.map((tag, tIndex) => (
-                      <span key={tIndex} className="px-3 py-1.5 rounded-full text-[11px] font-medium uppercase tracking-wider bg-black/50 border border-slate-200 text-black/70">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </m.div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ═══════════════════════════════════════════════════════════════════════ */}
-        {/* SHOWCASE (Cinematic Layout) */}
-        {/* ═══════════════════════════════════════════════════════════════════════ */}
-        <section className="py-[140px] px-6 lg:px-16 w-full max-w-[1600px] mx-auto relative z-10">
-          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-20 gap-8">
-            <h2 className="text-[clamp(60px,8vw,140px)] font-bold leading-[0.8] tracking-[-0.04em]">
-              selected <br />
-              <span className="text-black/20">works.</span>
-            </h2>
-            <div className="max-w-md">
-              <p className="text-black/60 text-lg leading-relaxed font-light mb-6">
-                A highly curated selection of our recent engagements. We don't just build websites; we architect digital empires.
-              </p>
-              <button onClick={() => navigate('/resources/case-studies')} className="px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest border border-[#4e26ff]/30 bg-[#4e26ff]/5 backdrop-blur-md text-[#4e26ff] hover:bg-[#4e26ff]/20 transition-all flex items-center gap-2 mt-4">
-                View Case Studies <ArrowRight className="w-3 h-3" />
-              </button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6">
-            {CASES.slice(0, 2).map((item, i) => (
-              <m.div
-                key={i}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="group flex flex-col overflow-hidden rounded-[18px] border border-slate-200/80 bg-white/80 p-2 shadow-[0_10px_28px_rgba(15,23,42,0.035)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300/80 hover:shadow-[0_18px_38px_rgba(79,70,229,0.08)] md:flex-row md:items-stretch md:p-1.5 md:min-h-[280px]"
-              >
-                <div className="overflow-hidden rounded-[14px] border border-slate-200 bg-slate-100 md:w-[42%] md:flex-shrink-0">
-                  <img
-                    src={item.img}
-                    alt={item.title}
-                    className="h-[160px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] md:h-full"
-                  />
-                </div>
-
-                <div className="flex flex-1 flex-col px-1 pb-1 pt-2.5 md:px-2.5 md:py-2">
-                  <span className="mb-2 inline-block font-['Inter'] text-[9px] font-semibold uppercase tracking-[0.16em] text-[#4ea5ff]">
-                    {item.category}
-                  </span>
-
-                  <h3 className="mb-2 font-bold text-[clamp(1.3rem,1.6vw,1.9rem)] leading-[1] tracking-[-0.05em] text-[#111111] transition-colors duration-300 group-hover:text-[#4e26ff]">
-                    {item.title}
-                  </h3>
-
-                  <div className="mb-4 grid gap-2.5 md:content-center">
-                    <div className="rounded-[12px] border border-slate-200 bg-slate-50/90 p-2.5">
-                      <p className="mb-1.5 font-['Inter'] text-[8px] font-semibold uppercase tracking-[0.14em] text-[#8a8f98]">
-                        Challenge
-                      </p>
-                      <p className="font-['Inter'] text-[0.85rem] leading-[1.55] text-[#555555]">
-                        {item.challenge}
-                      </p>
-                    </div>
-
-                    <div className="rounded-[12px] border border-indigo-100 bg-indigo-50/80 p-2.5">
-                      <p className="mb-1.5 font-['Inter'] text-[8px] font-semibold uppercase tracking-[0.14em] text-[#4e26ff]">
-                        How we solved it
-                      </p>
-                      <p className="font-['Inter'] text-[0.85rem] leading-[1.55] text-[#555555]">
-                        {item.solution}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-auto border-t border-slate-200 pt-3.5">
-                    <div className="grid grid-cols-2 gap-x-3 gap-y-2.5">
-                      <div className="min-h-[40px]">
-                        <div className="font-['Inter'] text-[0.9rem] font-semibold text-[#111111] md:text-[1rem]">
-                          98%
-                        </div>
-                        <div className="mt-1 font-['Inter'] text-[7px] font-medium uppercase tracking-[0.12em] text-[#8a8f98]">
-                          CLIENT WIN RATE
-                        </div>
-                      </div>
-                      <div className="min-h-[40px]">
-                        <div className="font-['Inter'] text-[0.9rem] font-semibold text-[#111111] md:text-[1rem]">
-                          {item.date}
-                        </div>
-                        <div className="mt-1 font-['Inter'] text-[7px] font-medium uppercase tracking-[0.12em] text-[#8a8f98]">
-                          RELEASED
-                        </div>
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      className="mt-4 flex w-full items-center justify-between rounded-full border border-slate-200 bg-[#f8f8f7] px-3 py-2.5 text-left font-['Inter'] text-[8px] font-semibold uppercase tracking-[0.14em] text-[#111111] transition-colors duration-200 hover:border-slate-300 hover:bg-white"
-                    >
-                      <span>Explore</span>
-                      <ArrowUpRight size={14} className="shrink-0" />
-                    </button>
-                  </div>
-                </div>
-              </m.div>
-            ))}
-          </div>
-
-          <div className="mt-10 flex justify-center">
-            <button
-              type="button"
-              onClick={() => navigate('/resources/case-studies')}
-              className="inline-flex items-center gap-2 rounded-full bg-[#111111] px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white transition-colors duration-200 hover:bg-[#4e26ff]"
-            >
-              Explore all case studies
-              <ArrowUpRight size={14} className="shrink-0" />
-            </button>
-          </div>
-        </section>
-
-        <section className="py-[140px] px-6 lg:px-16 w-full max-w-[1600px] mx-auto relative z-10 border-t border-slate-300 mt-[100px]">
-          <div className=" items-center gap-4 mb-20">
-            <h2 className="text-[clamp(20px,3vw,30px)] font-bold leading-[0.85] tracking-[-0.04em]">
-              Beyond the demo to where things matters.
-            </h2>
-            <p className="text-black/60 text-lg leading-relaxed font-light mt-6">
-                Move beyond prototypes  
+            <img
+              src={BRAND_LOGO}
+              alt=""
+              width={20}
+              height={20}
+              className="w-full h-full object-contain"
+            />
+          </span>
+          <div>
+            <p className="text-sm font-bold text-text-white leading-tight">
+              Brand &amp; Product Design
+            </p>
+            <p className="text-xs text-text-muted leading-tight mt-0.5">
+              Design systems, UI/UX &amp; mobile prototypes
             </p>
           </div>
-          <button onClick={() => navigate("?contact=true")} className="bg-gradient-primary text-white px-8 py-4 rounded-full font-bold text-[14px] flex items-center justify-center gap-3 hover:shadow-[0_0_25px_rgba(78,38,255,0.5)] hover:-translate-y-1 transition-all duration-300 group">
-                Discuss Architecture 
-                <span className="bg-white/20 backdrop-blur-md text-black w-6 h-6 rounded-full flex items-center justify-center group-hover:bg-white/40 transition-colors">
-                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                </span>
-          </button>
+        </div>
+        <span className="font-mono-tech text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
+          Design Tokens
+        </span>
+      </div>
 
-          
-        </section>
+      <div className="p-5 space-y-4">
+        <div className="rounded-[var(--radius-md)] bg-sim-bubble-in border border-sim-border p-4">
+          <p className="font-mono-tech text-xs text-accent-text-dark uppercase tracking-wider mb-1.5">
+            01 // Interface &amp; Interaction Craft
+          </p>
+          <p className="text-sm font-bold text-text-white">
+            Accessible mobile layouts with 48px touch targets
+          </p>
+          <p className="mt-1 text-xs text-text-muted leading-relaxed">
+            Clickable prototypes and component states tested against narrow
+            screens, ensuring effortless navigation without developer rework.
+          </p>
+        </div>
 
-        {/* ═══════════════════════════════════════════════════════════════════════ */}
-        {/* PHILOSOPHY / CTA (Giant Marquee feel) */}
-        {/* ═══════════════════════════════════════════════════════════════════════ */}
-        <section className="py-[140px] px-6 lg:px-16 w-full max-w-[1600px] mx-auto relative z-10 border-t border-slate-300 mt-16">
-          <div className="bg-white/5 border border-slate-300 rounded-[40px] p-10 lg:p-24 overflow-hidden relative group">
-            {/* Ambient hover glow inside CTA */}
-            <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-l from-[#00ff66]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+        <div className="rounded-[var(--radius-md)] bg-sim-bubble-out border border-sim-bubble-out-border p-4">
+          <p className="font-mono-tech text-xs text-accent-text-dark uppercase tracking-wider mb-1.5">
+            02 // Cohesive Visual Identity
+          </p>
+          <p className="text-sm font-bold text-text-white">
+            Standardized typography, color tokens &amp; vectors
+          </p>
+          <p className="mt-1 text-xs text-text-muted leading-relaxed">
+            Scalable design tokens and brand rules that keep web interfaces,
+            mobile apps, and company materials completely consistent.
+          </p>
+        </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10">
-              <div>
-                <h2 className="text-[clamp(40px,6vw,90px)] font-bold leading-[0.9] tracking-[-0.03em] mb-8">
-                  stop blending in. <br />
-                  <span className="text-[#00ff66]">start dominating.</span>
-                </h2>
-                <p className="text-xl text-black/60 leading-[1.6] max-w-lg mb-12 font-light">
-                  A remarkable result is the consequence of elite execution. We manage the process entirely, allowing you to focus on your business.
-                </p>
-                <button onClick={() => navigate("?contact=true")} className="bg-gradient-primary text-white px-10 py-5 rounded-full font-bold text-[15px] flex items-center gap-3 hover:shadow-[0_0_25px_rgba(78,38,255,0.5)] hover:-translate-y-1 transition-all duration-300">
-                  Start a Project <ArrowUpRight className="w-5 h-5" />
-                </button>
-              </div>
-              <div className="flex flex-col gap-8 lg:pt-4">
-                <div className="p-8 rounded-2xl bg-transparent/30 border border-slate-300 hover:border-[#4e26ff]/50 transition-colors duration-300">
-                  <h3 className="text-2xl font-bold mb-4">Timeless, Not Trendy.</h3>
-                  <p className="text-black/50 leading-relaxed">We deconstruct trends and utilize them strategically. Our designs remain visually dominant for years, not months.</p>
-                </div>
-                <div className="p-8 rounded-2xl bg-transparent/30 border border-slate-300 hover:border-[#111111]/10 transition-colors duration-300">
-                  <h3 className="text-2xl font-bold mb-4">Calculated Execution.</h3>
-                  <p className="text-black/50 leading-relaxed">Excellence requires a system. We prioritize, divide into strict stages, and execute flawlessly. No black boxes.</p>
-                </div>
-              </div>
-            </div>
+        <div className="grid grid-cols-3 gap-2.5 pt-1 text-center font-mono-tech text-xs">
+          <div className="rounded-[var(--radius-sm)] bg-bg-dark border border-border-dark p-3 text-text-white">
+            <Layout className="w-4 h-4 mx-auto mb-1 text-accent-text-dark" strokeWidth={2} aria-hidden="true" />
+            <span>UI/UX Flows</span>
           </div>
-        </section>
+          <div className="rounded-[var(--radius-sm)] bg-bg-dark border border-border-dark p-3 text-text-white">
+            <Palette className="w-4 h-4 mx-auto mb-1 text-accent-text-dark" strokeWidth={2} aria-hidden="true" />
+            <span>Identity</span>
+          </div>
+          <div className="rounded-[var(--radius-sm)] bg-bg-dark border border-border-dark p-3 text-text-white">
+            <Component className="w-4 h-4 mx-auto mb-1 text-accent-text-dark" strokeWidth={2} aria-hidden="true" />
+            <span>Tokens</span>
+          </div>
+        </div>
+      </div>
 
-      </main>
-    </LazyMotion>
+      <div className="bg-sim-bar px-4 py-2.5 border-t border-sim-border flex items-center justify-between font-mono-tech text-xs text-text-muted">
+        <span>{BRAND.location} • Production-ready design</span>
+        <span className="inline-flex items-center gap-1 text-accent-text-dark font-bold">
+          <ShieldCheck className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+          <span>Full Handover</span>
+        </span>
+      </div>
+    </aside>
+  );
+}
+
+/**
+ * Brand & Product Design service page built on canonical ServiceTemplate,
+ * covering UI/UX interface architecture, clickable prototypes, and design systems.
+ */
+export function Design() {
+  return (
+    <ServiceTemplate
+      seo={{
+        title: "Brand & Product Design — Arch Computing (Uganda)",
+        description:
+          "UI/UX interface design, mobile product prototyping, design systems, and brand identity tailored for digital products in Uganda and remote markets.",
+        serviceName: "Brand and Product Design",
+      }}
+      hero={{
+        eyebrow: `${BRAND.location} • Brand & Product Design`,
+        headlinePrefix: "User interfaces and mobile product design built for",
+        headlineEmphasis: "clarity from the first tap.",
+        lead: "We design clean user interfaces, mobile application flows, and cohesive brand identities built on accessible design tokens and interactive prototypes—with full Design Files and component specifications handed over after full payment.",
+        ctaLabel: "Request a design quote on WhatsApp",
+        whatsappMessage:
+          "Hello Arch Computing, I would like to request a quotation for a brand and product design project.",
+        highlights: [
+          "Mobile-first UI/UX & clickable wireframes",
+          "Design systems & accessible component specs",
+          "Design Files & Brand Assets after full payment",
+        ],
+        visual: <DesignHeroVisual />,
+      }}
+      whoItIsFor={{
+        eyebrow: "Who It Is For",
+        heading: "Design built for clarity, conversion, and fast development.",
+        intro:
+          "Whether starting from a rough idea or redesigning a confusing existing interface, we create visual systems that guide buyers effortlessly.",
+        audiences: [
+          {
+            segment: "Founders & New Products",
+            title: "Validating an idea before coding",
+            description:
+              "You have a digital product concept and need clickable mobile prototypes and visual specs to test with users and investors before spending on code.",
+          },
+          {
+            segment: "Growing Businesses",
+            title: "Modernising an outdated interface",
+            description:
+              "Your current app or website feels cluttered, confusing, or unpolished, causing prospective customers to abandon before completing an action.",
+          },
+          {
+            segment: "Engineering Teams",
+            title: "Standardising design systems & tokens",
+            description:
+              "You need a unified component library with clear spacing, typography, and color tokens so developers can build quickly without design guesswork.",
+          },
+        ],
+      }}
+      problems={{
+        eyebrow: "Problems We Solve",
+        heading: "Solving the confusion that drives visitors away.",
+        items: [
+          {
+            tag: "01 // High Drop-off Rates",
+            title: "Confusing navigation and cluttered layouts",
+            before:
+              "Users struggle to locate primary actions on mobile screens, getting lost in crowded menus and quitting before completing an inquiry.",
+            after:
+              "Thumb-friendly mobile layouts with 48px touch targets, clear typographic hierarchy, and prominent call-to-action paths.",
+          },
+          {
+            tag: "02 // Developer Rework",
+            title: "Vague mockups that break during coding",
+            before:
+              "Static image mockups lack responsive states, edge cases, or token definitions, forcing developers to guess and rewrite code repeatedly.",
+            after:
+              "Complete component specifications, responsive breakpoint guidelines, and design tokens mapped directly to production code.",
+          },
+          {
+            tag: "03 // Inconsistent Brand Identity",
+            title: "Fragmented logos, colors, and fonts",
+            before:
+              "Marketing materials, web pages, and invoices each use different fonts, mismatched colors, and distorted logos.",
+            after:
+              "A cohesive brand identity manual, export-ready vector logos, and standardized palette guidelines for all customer touchpoints.",
+          },
+        ],
+      }}
+      deliverables={{
+        eyebrow: "What You Get",
+        heading: "Everything required to bridge concept and production.",
+        intro:
+          "We provide practical, production-ready design deliverables that developers can implement immediately.",
+        items: [
+          {
+            title: "Interactive Clickable Prototypes",
+            description:
+              "Figma or browser prototypes showing the full user journey, transitions, and responsive mobile behavior.",
+          },
+          {
+            title: "UI/UX Component Systems",
+            description:
+              "Reusable UI components (buttons, input fields, navigation drawers, modals) designed with accessibility standards.",
+          },
+          {
+            title: "Brand Identity & Style Guidelines",
+            description:
+              "Vector logo assets, primary and neutral color tokens, typographic scales, and rules for clean brand usage.",
+          },
+          {
+            title: "Mobile-First Responsive Layouts",
+            description:
+              "Pixel-disciplined screen designs mapped across 320px, 390px, 768px, and 1440px viewport widths.",
+          },
+          {
+            title: "Complete Design Files",
+            description:
+              "Organized Figma source files, vector SVGs, and icon libraries handed over directly after full payment.",
+          },
+          {
+            title: "Frontend Token Specifications",
+            description:
+              "Documented CSS and Tailwind color tokens, spacing scales (8px grid), and font definitions ready for developer handover.",
+          },
+        ],
+      }}
+      ownershipSlot={<OwnershipSection variant="full" />}
+      process={{
+        eyebrow: "How We Work",
+        heading: "Four collaborative stages from concept to delivery.",
+        intro:
+          "You participate in weekly visual milestones so the design evolves with your feedback at every step.",
+        steps: [
+          {
+            step: "01.",
+            phase: "Step One",
+            title: "User Goals & Requirement Mapping",
+            description:
+              "We analyze your audience, core customer jobs, and competitors to define a tight design scope and provide a written quotation.",
+          },
+          {
+            step: "02.",
+            phase: "Step Two",
+            title: "Information Architecture & Wireframes",
+            description:
+              "We map user journeys, screen flows, and wireframes to establish logical hierarchy before applying color and styling.",
+          },
+          {
+            step: "03.",
+            phase: "Step Three",
+            title: "High-Fidelity UI & Interactive Prototype",
+            description:
+              "We craft polished visual screens, micro-interactions, and clickable prototypes tested against real mobile viewports.",
+          },
+          {
+            step: "04.",
+            phase: "Step Four",
+            title: "Component Tokens & File Handover",
+            description:
+              "We package all design tokens, export vector assets, and hand over the complete Design Files to your team after full payment.",
+          },
+        ],
+      }}
+      proof={{
+        eyebrow: "Engineering-First Design",
+        heading: "Designed for real implementation, not just pretty pictures.",
+        data: {
+          badge: "Production Design Standards • Uganda",
+          title: "3 Years of Practical Interface & System Design Experience",
+          summary:
+            "At Arch Computing, design is never separated from software realities. Every screen, component, and token is created by designers with 3 years of hands-on engineering experience, ensuring interfaces are feasible, accessible, and fast on real mobile networks.",
+          metrics: [
+            {
+              value: "3 Years",
+              label: "Practical engineering & design experience",
+            },
+            {
+              value: "4 Viewports",
+              label: "Tested at 320, 390, 768, and 1440px",
+            },
+            {
+              value: "100%",
+              label: "Handover of Design Files after full payment",
+            },
+            {
+              value: "0 Guesses",
+              label: "Written scope agreed before work begins",
+            },
+          ],
+          note: "All design work is scoped individually under custom quotations. Zero unverified metrics or invented client references.",
+        },
+      }}
+      pricingSignal={{
+        eyebrow: "Pricing Signal",
+        heading: "Transparent custom quotations based on screens and complexity.",
+        summary:
+          "Because a 3-screen mobile prototype and a full multi-platform design system require distinct levels of craft, we provide custom quotations tailored to your exact deliverables.",
+        factors: [
+          "Number of unique application screens and interactive user flows",
+          "Brand identity scope (new identity creation vs. interface styling only)",
+          "Clickable prototype depth and user-testing requirements",
+          "Design system component library complexity",
+        ],
+        ctaLabel: "Request a design quotation",
+        whatsappMessage:
+          "Hello Arch Computing, I would like to request a custom quote for a product or brand design project.",
+      }}
+      faq={{
+        eyebrow: "Common Questions",
+        heading: "Practical answers before you request a quote.",
+        items: [
+          {
+            question: "What design tools do you use for project deliverables?",
+            answer:
+              "We work primarily in Figma for UI/UX wireframes, clickable prototypes, and component libraries, paired with vector tools for brand assets and logos.",
+          },
+          {
+            question: "How do you ensure designs work well on small phones?",
+            answer:
+              "We follow mobile-first design principles, establishing 48px minimum touch targets, high-contrast typography, and testing across 320px and 390px viewports.",
+          },
+          {
+            question: "Can you collaborate directly with our engineering team?",
+            answer:
+              "Yes. Because our design practice is grounded in software engineering, we deliver design tokens, responsive rules, and asset specs that developers can implement directly.",
+          },
+          {
+            question: "Who owns the Figma files and brand assets upon completion?",
+            answer:
+              "Your business owns all final deliverables. All Figma source files, vector SVGs, and brand guidelines are transferred to you directly after full payment is settled.",
+          },
+          {
+            question: "Can you redesign an existing product without rebuilding from scratch?",
+            answer:
+              "Yes. We can perform a UX audit of your existing interface and create focused improvements to reduce user friction while preserving your current backend.",
+          },
+          {
+            question: "What information do you need to provide a design quote?",
+            answer:
+              "A brief summary of your product, who uses it, and a preliminary list of essential screens or workflows. Reach out on WhatsApp or via our Contact page to get started.",
+          },
+        ],
+      }}
+      closingCta={{
+        eyebrow: "Next Step",
+        heading: "Ready to design your digital product?",
+        body: "Tell us about your product concept or existing interface. We will review your goals and provide a structured design proposal.",
+        ctaLabel: "Chat on WhatsApp",
+        whatsappMessage:
+          "Hello Arch Computing, I read your Brand & Product Design page and would like to discuss a project.",
+      }}
+    />
   );
 }
