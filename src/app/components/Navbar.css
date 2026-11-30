@@ -466,12 +466,12 @@
   }
 
   .navbar-brand-name {
-    color: #171717;
-    font-family: 'Google Sans Flex', 'Inter', sans-serif;
-    font-size: 22px;
-    font-weight: 600;
+    color: #0f172a;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
     line-height: 1;
-    text-transform: capitalize;
+    letter-spacing: -0.02em;
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -581,11 +581,12 @@
   }
 
   .navbar-brand-name {
-    color: #242424;
-    font-family: 'Google Sans Flex', 'Inter', sans-serif;
-    font-size: 26px;
-    font-weight: 600;
+    color: #0f172a;
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
     line-height: 1;
+    letter-spacing: -0.02em;
   }
 
   .navbar-links {

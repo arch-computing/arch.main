@@ -104,7 +104,7 @@ const desktopNavItems: { key: keyof typeof desktopDropdownContent; label: string
 ];
 
 function MobileBrandMark() {
-  return <img src={BRAND_LOGO} alt="" className="h-6 w-auto object-contain" />;
+  return <img src={BRAND_LOGO} alt="" className="h-7 w-7 object-contain" />;
 }
 
 export function Navbar() {
@@ -308,24 +308,29 @@ export function Navbar() {
           {/* Logo */}
           <button
             onClick={() => handleNavClick("/")}
-            className="navbar-brand hidden lg:flex items-center flex-shrink-0 transition-opacity hover:opacity-80 mr-12 gap-2"
+            className="navbar-brand hidden lg:flex items-center flex-shrink-0 transition-opacity hover:opacity-80 mr-8 gap-3"
             aria-label={`${BRAND.name} home`}
           >
             <img
               src={BRAND_LOGO}
-              alt={`${BRAND.name} logo`}
+              alt=""
               className="object-contain"
-              style={{ height: "40px", width: "auto" }}
+              style={{ height: "36px", width: "36px" }}
             />
+            <span className="navbar-brand-name font-['Inter'] font-bold text-xl tracking-tight text-slate-900 whitespace-nowrap">
+              Arch Computing
+            </span>
           </button>
 
           <button
             onClick={() => handleNavClick("/")}
-            className="navbar-brand-mobile flex lg:hidden items-center flex-shrink-0 transition-opacity hover:opacity-80"
-            aria-label="arch home"
+            className="navbar-brand-mobile flex lg:hidden items-center flex-shrink-0 transition-opacity hover:opacity-80 gap-2.5"
+            aria-label={`${BRAND.name} home`}
           >
             <MobileBrandMark/>
-            <span className="navbar-brand-name-mobile">ARCH.</span>
+            <span className="navbar-brand-name font-['Inter'] font-bold text-lg tracking-tight text-slate-900 whitespace-nowrap">
+              Arch Computing
+            </span>
           </button>
 
           {/* Navigation Links */}
