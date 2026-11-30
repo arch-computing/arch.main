@@ -14,8 +14,8 @@
 | **M0 Hotfix** | **DONE** | H1–H8 completed, prohibited content purged, 404 active, brand coordinates consolidated. |
 | **R1 Three.js Purge** | **DONE** | Three.js removed from `Capabilities.tsx` and `Support.tsx`; `CTASection.tsx`, `ParticleEngine.ts`, and `SupportParticleEngine.ts` deleted. `three` and `@types/three` uninstalled. **510.92 kB** bundle reduction achieved. |
 | **Day 2 Design Tokens** | **IN PROGRESS** | Extracted Prototype D tokens (Plus Jakarta Sans, Instrument Serif, #0b0f17 canvas, #fbf9f4 / #f3ede2 warm paper surfaces, #cd5e33 keystone accent) into CSS/Tailwind configuration. |
-| **Gate B: Site Spec** | **PENDING** | Drafting `13-site-spec.md` based on Merged Prototype D. |
-| **Day 3 Build Sprint** | **PENDING** | Canonical component builds for Home, Services, and Contact. |
+| **Gate B: Site Spec** | **DONE** | Complete whole-site spec and canonical deduplication matrix documented in `docs/plan/13-site-spec.md`. |
+| **Day 3 Build Sprint** | **READY** | Ready for Task 004 (Canonical Nav, Footer, and Sticky Mobile Bar). |
 
 ---
 
