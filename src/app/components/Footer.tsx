@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { BRAND_MARK_ON_DARK } from "../brand";
 import PolicyModal from "./PolicyModal";
 import {
   OPEN_POLICY_MODAL_EVENT,
@@ -68,8 +69,8 @@ export function Footer() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 pb-12 border-b border-slate-900">
             <div className="lg:col-span-2 space-y-4">
-              <div className="flex items-center space-x-2 text-white font-bold text-xl tracking-tight">
-                <span className="text-blue-500 font-black text-2xl">/</span>
+              <div className="flex items-center space-x-3 text-white font-bold text-xl tracking-tight">
+                <img src={BRAND_MARK_ON_DARK} alt="Arch Computing" className="w-8 h-8 object-contain" />
                 <span>ARCH COMPUTING</span>
               </div>
 
