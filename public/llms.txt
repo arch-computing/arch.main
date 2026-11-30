@@ -1,0 +1,35 @@
+# Arch Computing — Software Engineering, Web Systems, Databases & Practical AI
+
+> Arch Computing is a Ugandan software engineering studio (Kampala & Mukono) building reliable digital systems, operational databases, web & e-commerce platforms, product design, and practical AI workflows (Arch AI Beta).
+
+Email: archcomputing3@gmail.com | Phone / WhatsApp: +256 762 336 559 (https://wa.me/256762336559)
+Experience: 3 years of engineering experience
+
+## Verified Commercial Facts
+- Delivery Timelines: 2–4 weeks for standard web and software builds; 1–2 weeks for focused automation sprints.
+- Payment Methods: Mobile Money (MTN MoMo & Airtel Money) and Card.
+- Milestone Delivery: Client sign-off at agreed stages — you review working software before releasing the next payment.
+- Ownership Guarantee: Source Code and Design Files are handed over to the client upon full payment.
+
+## Verified Production Proof (School Identity Redacted)
+- Smart Report Engine & Academic Control Room (Production School Operations Platform)
+- Metrics: 1 system in production, 207 enrolled learners, 19 active staff, used by over 20 teachers, 19 active cohorts, live marks pipeline with 1,600+ assessment records logged.
+- Technical Stack: React, Supabase, IndexedDB offline-first synchronization, bilingual English/Arabic RTL-LTR client-side PDF engine.
+
+## Core Services
+- Software & Data Systems (/services/software-development): Custom operational platforms, internal dashboards, POS & inventory tools, and Mobile Money integrations.
+- Web & E-Commerce (/services/web): High-speed custom websites, portals, and online stores built for conversion and reliability.
+- Database Architecture (/services/database): Clean schema design, spreadsheet-to-database migrations, offline sync, and role-based security.
+- Automation & Arch AI [Beta] (/services/aura-ai): Automated reporting, WhatsApp lead response flows, receipt & document matching.
+- Brand & Product Design (/services/design): UI/UX systems, design tokens, prototypes, and coherent visual identities.
+
+## Navigation
+- Home: /
+- Capabilities Overview: /capabilities
+- Case Studies & Engineering Proof: /resources/case-studies
+- Sectors & Use Cases: /use-cases
+- About Arch Computing: /about
+- Frequently Asked Questions: /resources/faqs
+- Guides & Insights: /resources/guides, /resources/insights
+- Client Support: /support
+- Contact & Consultation: /contact

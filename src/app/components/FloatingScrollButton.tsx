@@ -6,42 +6,30 @@ export function FloatingScrollButton() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrolled = window.scrollY;
-      // Show when scrolled down 400px to match standard behavior
-      if (scrolled > 400) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
-
+    const handleScroll = () => setIsVisible(window.scrollY > 450);
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
-    
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <AnimatePresence>
       {isVisible && (
         <motion.button
-          initial={{ opacity: 0, scale: 0.8, y: 10 }}
+          type="button"
+          initial={{ opacity: 0, scale: 0.85, y: 8 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.8, y: 10 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
+          exit={{ opacity: 0, scale: 0.85, y: 8 }}
+          transition={{ duration: 0.2 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-[90] w-12 h-12 bg-black text-white rounded-xl flex items-center justify-center hover:bg-gradient-to-tr hover:from-[#9CA3AF] hover:to-[#A1A1AA] transition-all duration-300 active:scale-95 group focus:outline-none shadow-lg"
+          className="fixed bottom-20 right-4 lg:bottom-20 lg:right-7 z-[87] w-10 h-10 bg-white text-[#121317] border border-[rgba(18,19,23,0.12)] rounded-full flex items-center justify-center hover:bg-[#F8F9FC] shadow-md transition-colors"
           aria-label="Scroll to top"
         >
-          <ChevronUp size={24} className="transition-transform group-hover:-translate-y-1" />
+          <ChevronUp size={18} />
         </motion.button>
       )}
     </AnimatePresence>

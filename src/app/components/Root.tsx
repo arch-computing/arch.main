@@ -1,10 +1,12 @@
 import { Outlet, useSearchParams } from "react-router";
+import { AnimatePresence } from "motion/react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { ScrollToTop } from "./ScrollToTop";
 import { FloatingScrollButton } from "./FloatingScrollButton";
+import { MobileActionBar } from "./shared/MobileActionBar";
+import { FloatingWhatsAppButton } from "./shared/FloatingWhatsAppButton";
 import { ContactSection } from "./ContactSection";
-import { AnimatePresence } from "motion/react";
 
 export function Root() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -19,8 +21,8 @@ export function Root() {
 
   return (
     <div
-      className="min-h-screen flex flex-col"
-      style={{ backgroundColor: "#FFFFFF", color: "#111111", fontFamily: "'Inter', 'Inter', sans-serif" }}
+      className="min-h-screen flex flex-col bg-white text-[#121317]"
+      style={{ fontFamily: "var(--font-sans)" }}
     >
       <ScrollToTop />
       <Navbar />
@@ -29,6 +31,8 @@ export function Root() {
       </main>
       <Footer />
       <FloatingScrollButton />
+      <FloatingWhatsAppButton />
+      <MobileActionBar />
 
       <AnimatePresence>
         {isContactOpen && <ContactSection onClose={closeContact} />}
