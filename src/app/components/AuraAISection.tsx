@@ -1,187 +1,89 @@
-import { motion } from "motion/react";
-import { MessageSquare, Zap, BookOpen, BrainCircuit, Link2 } from "lucide-react";
-import { useNavigate } from "react-router";
+import { MessageSquare, Zap, FileCheck, Database, ArrowRight } from "lucide-react";
+import { Link } from "react-router";
 
-const FEATURES = [
+const OUTCOMES = [
   {
     Icon: MessageSquare,
-    title: "Conversational Interfaces",
-    desc: "Chat-native AI that speaks your customers' language, 24/7.",
+    title: "WhatsApp Lead Replies",
+    desc: "Respond consistently to incoming customer enquiries, collect key details, and route qualified leads cleanly to your team.",
   },
   {
     Icon: Zap,
-    title: "Automated Workflows",
-    desc: "Zero manual overhead. Maximum operational scale.",
+    title: "Automated Reporting",
+    desc: "Turn recurring weekly spreadsheets, attendance summaries, and sales checks into scheduled, ready-to-read summaries.",
   },
   {
-    Icon:  BrainCircuit,
-    title: "Custom Knowledge Base",
-    desc: "AI trained on your specific business context and data.",
+    Icon: FileCheck,
+    title: "Receipt & Record Matching",
+    desc: "Cross-check invoices, Mobile Money references, and operational records to cut manual data-entry errors.",
   },
   {
-    Icon: Link2,
-    title: "CRM Integration",
-    desc: "Connects seamlessly to your existing business stack.",
+    Icon: Database,
+    title: "Live Database Assistants",
+    desc: "Connect AI workflows safely to your own tables with strict role rules instead of generic public chatbots.",
   },
 ];
 
 export function AuraAISection() {
-  const navigate = useNavigate();
-  const handleWaitlist = () => {
-    navigate("?contact=true");
-  };
-
   return (
     <section
       id="aura"
-      className="relative flex items-center justify-center overflow-hidden min-h-screen py-20 w-full"
-      style={{
-        background: "#F5F5F7",
-        perspective: "1500px",
-      }}
+      className="py-20 md:py-28 bg-white border-t border-[rgba(18,19,23,0.08)]"
     >
-      <div className="absolute inset-0 pointer-events-none z-0">
-        <div className="absolute -top-40 left-[-8%] w-[28rem] h-[28rem] rounded-full bg-[#6366F1]/10 blur-[120px]" />
-        <div className="absolute top-1/3 right-[-8%] w-[30rem] h-[30rem] rounded-full bg-[#FFB020]/10 blur-[130px]" />
-        <div className="absolute bottom-[-10%] left-1/2 -translate-x-1/2 w-[40rem] h-[24rem] rounded-full bg-[#C084FC]/10 blur-[120px]" />
-      </div>
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="rounded-[32px] bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-8 md:p-14 lg:p-16">
+          <div className="max-w-3xl mx-auto text-center mb-12">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[rgba(18,19,23,0.09)] mb-6">
+              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#121317]">
+                ARCH AI
+              </span>
+              <span className="px-2 py-0.5 rounded-full bg-[rgba(205,94,51,0.12)] font-['JetBrains_Mono'] text-[10px] font-semibold uppercase tracking-wider text-[#B54D25]">
+                BETA
+              </span>
+            </div>
 
-      {/* Decorative background grid/dots */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-20"
-        style={{
-          backgroundImage: "radial-gradient(#a5b4fc 1px, transparent 1px)",
-          backgroundSize: "24px 24px",
-          zIndex: 0,
-        }}
-      />
+            <h2 className="text-4xl sm:text-5xl md:text-[56px] font-[450] tracking-[-0.03em] leading-[1.06] text-[#121317] mb-5">
+              Practical automation around your workflows.
+            </h2>
 
-      <div
-        className="relative z-10 flex flex-col items-center text-center px-6 md:px-10 w-full"
-        style={{ maxWidth: "900px", margin: "0 auto" }}
-      >
-        {/* Flagship badge */}
-        <motion.div
-          className="inline-flex items-center rounded-full mb-8 shadow-sm"
-          style={{ background: "#6366F1", padding: "8px 16px" }}
-          initial={{ scale: 0.8, opacity: 0, rotateX: 20 }}
-          whileInView={{ scale: 1, opacity: 1, rotateX: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <span
-            style={{
-              fontFamily: "'Inter', sans-serif",
-              fontSize: "11px", fontWeight: 700,
-              textTransform: "uppercase", letterSpacing: "0.14em",
-              color: "white",
-            }}
-          >
-            Flagship Product · Beta
-          </span>
-        </motion.div>
+            <p className="text-base md:text-lg text-[#45474D] leading-[1.6] max-w-2xl mx-auto">
+              Currently in active Beta — Arch AI connects language models and workflow triggers to your WhatsApp enquiries, reports, and operational databases. Focused automation sprints deliver in 1–2 weeks.
+            </p>
+          </div>
 
-        {/* Headline */}
-        <motion.h2
-          style={{
-            fontFamily: "'Inter', sans-serif",
-            fontWeight: 900,
-            fontSize: "clamp(64px, 12vw, 150px)",
-            letterSpacing: "-0.03em",
-            lineHeight: 0.90,
-            color: "#05050A",
-            marginBottom: "24px",
-            textTransform: "uppercase",
-          }}
-          initial={{ opacity: 0, y: 40, rotateX: 15 }}
-          whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-        >
-          Arch AI
-        </motion.h2>
-
-        {/* Subheadline */}
-        <motion.p
-          style={{
-            fontFamily: "'Inter', sans-serif",
-            fontSize: "clamp(18px, 2.5vw, 24px)",
-            color: "#2b333d",
-            lineHeight: 1.55,
-            marginBottom: "48px",
-          }}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          A smart business assistant ecosystem for modern African enterprises.
-        </motion.p>
-
-        {/* Feature grid 2x2 */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full mb-10">
-          {FEATURES.map((feat, i) => (
-            <motion.div
-              key={feat.title}
-              className="flex flex-col items-start text-left relative overflow-hidden group shadow-sm hover:shadow-xl transition-shadow duration-500"
-              style={{
-                background: "rgba(255,255,255,0.9)",
-                border: "1px solid rgba(15, 23, 42, 0.12)",
-                borderRadius: "24px",
-                padding: "32px",
-                transformStyle: "preserve-3d",
-              }}
-              initial={{ opacity: 0, y: 30, rotateY: 15 }}
-              whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.1 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{
-                y: -6,
-                rotateY: 0,
-              }}
-            >
-              <div className="absolute top-[-30px] right-[-30px] w-32 h-32 bg-[#6366F1]/10 blur-3xl rounded-full pointer-events-none" />
-              <feat.Icon size={24} color="#333333" className="mb-3" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5 mb-10">
+            {OUTCOMES.map(({ Icon, title, desc }) => (
               <div
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: "16px", fontWeight: 700,
-                  color: "#05050A", marginBottom: "8px",
-                }}
+                key={title}
+                className="bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] p-6 md:p-7 text-left"
               >
-                {feat.title}
+                <div className="w-10 h-10 rounded-xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] flex items-center justify-center text-[#CD5E33] mb-4">
+                  <Icon size={18} strokeWidth={1.8} />
+                </div>
+                <h3 className="text-lg font-medium tracking-[-0.015em] text-[#121317] mb-2">
+                  {title}
+                </h3>
+                <p className="text-[14.5px] text-[#45474D] leading-relaxed">{desc}</p>
               </div>
-              <p
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: "13px",
-                  color: "#475569",
-                  lineHeight: 1.60,
-                }}
-              >
-                {feat.desc}
-              </p>
-            </motion.div>
-          ))}
-        </div>
+            ))}
+          </div>
 
-        {/* CTA */}
-        <motion.button
-          onClick={handleWaitlist}
-          className="rounded-full font-bold text-black transition-all hover:scale-[1.02]"
-          style={{
-            fontFamily: "'DM Sans', 'Inter', sans-serif",
-            fontSize: "16px", fontWeight: 700,
-            padding: "0 32px", height: "56px",
-            background: "linear-gradient(100deg, #FFB020 0%, #B027C0 50%, #6050E0 100%)",
-            border: "none",
-            boxShadow: "0 10px 25px rgba(96,80,224,0.3)"
-          }}
-          whileHover={{ y: -2, boxShadow: "0 15px 35px rgba(96,80,224,0.4)" }}
-          whileTap={{ scale: 0.98 }}
-        >
-          Join the Waitlist
-        </motion.button>
+          <div className="flex flex-wrap justify-center gap-3.5">
+            <Link
+              to="/services/aura-ai"
+              className="px-7 py-3.5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-sm font-medium inline-flex items-center gap-2"
+            >
+              <span>Explore Arch AI (Beta)</span>
+              <ArrowRight size={15} />
+            </Link>
+            <Link
+              to="/contact"
+              className="px-6 py-3.5 rounded-full bg-white hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-[#121317] text-sm font-medium"
+            >
+              Request an automation sprint
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,49 +1,17 @@
-/* ========================================
-   VIDEO SHOWCASE - CINEMATIC THEATER DESIGN
-   ======================================== */
-
 .video-showcase-section {
   position: relative;
   width: 100%;
-  min-height: 100vh;
-  background: radial-gradient(1200px 600px at 10% 20%, rgba(78,38,255,0.06), transparent 8%), radial-gradient(900px 500px at 90% 80%, rgba(235,255,0,0.06), transparent 10%), #ffffff;
+  background: #ffffff;
   display: flex;
   justify-content: center;
   align-items: center;
   overflow: hidden;
-  padding: 120px 0 200px;
-}
-
-/* Decorative blobs matching Digitall artboard accents */
-.bg-blob-left,
-.bg-blob-right {
-  position: absolute;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0.9;
-  filter: blur(28px) saturate(120%);
-}
-.bg-blob-left {
-  left: -10%;
-  top: 6%;
-  width: 560px;
-  height: 560px;
-  background: radial-gradient(circle at 30% 30%, rgba(78,38,255,0.14), rgba(78,38,255,0.06) 40%, transparent 60%);
-  transform: translateZ(0) rotate(-12deg);
-}
-.bg-blob-right {
-  right: -6%;
-  bottom: -4%;
-  width: 720px;
-  height: 720px;
-  background: radial-gradient(circle at 70% 70%, rgba(235,255,0,0.12), rgba(78,38,255,0.04) 36%, transparent 60%);
-  transform: translateZ(0) rotate(8deg);
+  padding: 40px 0 24px;
 }
 
 .video-showcase-inner {
   position: relative;
   width: 100%;
-  max-width: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -51,47 +19,37 @@
   margin: 0 auto;
 }
 
-/* ========================================
-   1. OUTER BLACK CONTAINER (Theater Exterior)
-   ======================================== */
-
 .video-player-outer {
-  /* Centered large player with responsive max width */
-  width: min(1600px, calc(100% - 48px));
-  max-width: 1600px;
-  aspect-ratio: 16 / 9;
-  min-height: 420px;
-  background: linear-gradient(180deg, #0b0b0f 0%, #050507 60%);
-  border-radius: 28px;
-  box-shadow: 0 24px 80px -12px rgba(0, 0, 0, 0.4);
+  width: min(1280px, calc(100% - 48px));
+  aspect-ratio: 16 / 8.5;
+  min-height: 380px;
+  background: #121317;
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 28px 64px rgba(18, 19, 23, 0.16);
   position: relative;
   z-index: 10;
   overflow: hidden;
   margin: 0 auto;
-  cursor: none;
   display: flex;
   justify-content: center;
   align-items: center;
-  will-change: transform, opacity;
-  box-sizing: border-box;
-  padding: 12px;
+  padding: 10px;
+  cursor: pointer;
 }
 
-.video-player-outer.is-playing {
-  cursor: default;
+@media (hover: hover) and (pointer: fine) {
+  .video-player-outer {
+    cursor: none;
+  }
 }
-
-/* ========================================
-   2. CINEMATIC STAGE (Inner Theater Frame)
-   ======================================== */
 
 .cinematic-stage {
   width: 100%;
-  max-width: 1600px;
-  aspect-ratio: 16 / 8.5;
+  height: 100%;
   position: relative;
-  background: linear-gradient(145deg, #0d0d0d 0%, #050505 55%, #0a0a0a 100%);
-  border-radius: 12px;
+  background: radial-gradient(circle at 50% 35%, rgba(205, 94, 51, 0.12), transparent 55%), #121317;
+  border-radius: 24px;
   overflow: hidden;
   display: flex;
   justify-content: center;
@@ -99,305 +57,140 @@
   isolation: isolate;
 }
 
-/* ========================================
-   3. PARTICLE STARFIELD
-   ======================================== */
-
 .particle-starfield {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.45;
+  opacity: 0.4;
   pointer-events: none;
   z-index: 1;
 }
 
-/* ========================================
-   4. SERVICES LOOP ANIMATION
-   ======================================== */
-
 .services-loop-container {
-  position: absolute;
-  inset: 0;
+  position: relative;
   z-index: 15;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   pointer-events: none;
-  padding: 0 5%;
+  padding: 0 6%;
+  text-align: center;
 }
 
 .services-text {
   margin: 0;
-  font-size: clamp(3.8rem, 8.5vw, 7.75rem);
-  font-weight: 900;
-  line-height: 1.05;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 5.2vw, 4.75rem);
+  font-weight: 450;
+  line-height: 1.08;
   letter-spacing: -0.03em;
-  text-align: center;
-  background: linear-gradient(135deg, #ffffff 0%, #d4d4d4 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-transform: uppercase;
-  max-width: 92%;
-  filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.12));
+  color: #f8f9fc;
+  max-width: 16ch;
 }
-
-/* Responsive typography and spacing */
-@media (max-width: 1024px) {
-  .video-showcase-section {
-    padding: 80px 0 120px;
-  }
-
-  .video-player-outer {
-    width: calc(100% - 32px);
-    min-height: 320px;
-    padding: 10px 8px 18px;
-    border-radius: 20px;
-  }
-
-  .cinematic-stage {
-    max-width: 100%;
-    border-radius: 10px;
-  }
-
-  .services-text {
-    font-size: clamp(2.2rem, 6.5vw, 4.25rem);
-    letter-spacing: -0.02em;
-  }
-
-  .stage-title {
-    font-size: 0.95rem;
-  }
-
-  .stage-subtitle {
-    font-size: 0.7rem;
-  }
-
-  .play-circle {
-    width: 72px;
-    height: 72px;
-  }
-}
-
-@media (max-width: 640px) {
-  .video-showcase-section {
-    padding: 48px 0 80px;
-    min-height: 60vh;
-  }
-
-  .video-player-outer {
-    width: calc(100% - 24px);
-    min-height: 220px;
-    padding: 8px;
-    border-radius: 14px;
-  }
-
-  .cinematic-stage {
-    aspect-ratio: 16 / 9;
-  }
-
-  .services-text {
-    font-size: clamp(1.6rem, 8.5vw, 2.6rem);
-    line-height: 1.02;
-  }
-
-  .stage-title {
-    font-size: 0.85rem;
-    letter-spacing: 0.08em;
-  }
-
-  .stage-subtitle {
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-  }
-
-  .play-circle {
-    width: 56px;
-    height: 56px;
-  }
-
-  .play-circle svg {
-    width: 20px; height: 20px;
-  }
-}
-
-@media (min-width: 1400px) {
-  .video-player-outer {
-    max-width: 1400px;
-  }
-}
-
-/* ========================================
-   5. STAGE BRANDING
-   ======================================== */
 
 .stage-branding {
   position: absolute;
-  bottom: 36px;
-  left: 0;
-  right: 0;
-  text-align: center;
+  bottom: 28px;
+  left: 32px;
+  right: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   z-index: 14;
   pointer-events: none;
 }
 
 .stage-title {
-  font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(248, 249, 252, 0.7);
   margin: 0;
 }
 
 .stage-subtitle {
-  font-size: 0.8125rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.38);
-  margin: 8px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: #CD5E33;
+  margin: 0;
   font-weight: 500;
 }
 
-/* ========================================
-   6. YOUTUBE EMBED
-   ======================================== */
-
-.youtube-embed-wrapper {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-  z-index: 20;
-}
-
-.youtube-iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  border-radius: 12px;
-}
-
-/* ========================================
-   7. CUSTOM MAGNETIC "PLAY INTRO" CURSOR
-   ======================================== */
-
 .play-intro-button {
   position: fixed;
-  z-index: 50;
-  display: flex;
+  z-index: 60;
+  display: none;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(90deg, #ebff00, #f7a521);
-  color: #06060a;
+  background: #ffffff;
+  color: #121317;
   padding: 10px 18px;
-  border-radius: 999px;
+  border-radius: 9999px;
   font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
   pointer-events: none;
   white-space: nowrap;
   transform: translate(-50%, -50%);
-  will-change: left, top;
 }
 
-/* Small circular play button used inside the player */
+@media (hover: hover) and (pointer: fine) {
+  .play-intro-button {
+    display: flex;
+  }
+}
+
 .play-circle {
-  width: 96px;
-  height: 96px;
-  display: inline-flex;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
-  background: rgba(0,0,0,0.5);
-  color: #ffffff;
-  border: 1px solid rgba(255,255,255,0.06);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.45);
-  transition: transform 0.28s ease, background 0.2s ease;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
+
 .play-circle:hover {
+  background: #CD5E33;
+  border-color: #CD5E33;
   transform: scale(1.06);
-  background: linear-gradient(90deg, rgba(78,38,255,0.12), rgba(235,255,0,0.06));
 }
 
-.play-intro-button span {
-  display: block;
-}
-
-/* ========================================
-   RESPONSIVE ADJUSTMENTS
-   ======================================== */
-
-/* ========================================
-   KEYFRAME ANIMATIONS
-   ======================================== */
-
-@keyframes heroFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (max-width: 1024px) {
+@media (max-width: 768px) {
   .video-showcase-section {
-    min-height: 80vh;
-    padding: 60px 0;
+    padding: 24px 0 16px;
   }
 
   .video-player-outer {
-    /* Make player large and near full-bleed like Digitall */
-    width: 100vw;
-    max-width: 1800px;
-    margin-left: 50%;
-    transform: translateX(-50%);
-    aspect-ratio: 16 / 7.5;
-    min-height: 560px;
-    font-size: clamp(2rem, 6vw, 3.75rem);
-  }
-}
-
-@media (max-width: 640px) {
-  .video-showcase-section {
-    min-height: 60vh;
-    padding: 40px 0;
-  }
-
-  .video-player-outer {
-    width: calc(100vw - 24px);
-    height: 40vh;
-    border-radius: 16px;
-    cursor: default;
+    width: calc(100% - 28px);
+    min-height: 240px;
+    border-radius: 22px;
+    padding: 6px;
   }
 
   .cinematic-stage {
-    width: 90%;
-    border-radius: 8px;
+    border-radius: 16px;
+    aspect-ratio: 16 / 10;
   }
 
-  .services-text {
-    font-size: clamp(1.5rem, 5vw, 2.25rem);
-    max-width: 95%;
+  .stage-branding {
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
   }
 
-  .stage-title {
-    font-size: 0.875rem;
-  }
-
-  .stage-subtitle {
-    display: none;
-  }
-
-  .play-intro-button {
-    display: none;
+  .play-circle {
+    width: 44px;
+    height: 44px;
   }
 }

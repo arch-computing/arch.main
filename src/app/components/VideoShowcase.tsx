@@ -1,63 +1,52 @@
 import React, { useRef, useState, useEffect } from "react";
 import { motion, useMotionValue, useSpring, AnimatePresence, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { Play } from "lucide-react";
+import { Play, ArrowDown } from "lucide-react";
 import { OrbitalDock } from "./video-showcase/OrbitalDock";
 // @ts-ignore - allow side-effect CSS import in TS
 import "./VideoShowcase.css";
 
 const SERVICES = [
-  "Web Engineering",
-  "AI Integration",
-  "Design",
-  "Automation",
-  "E-Commerce",
-  "App Development",
-  "software Development",
-  "Database",
+  "Software Systems",
+  "Database Architecture",
+  "Web & E-Commerce",
+  "Arch AI Automation",
+  "Product & UI Design",
 ];
 
-const SERVICE_INTERVAL_MS = 2500;
-const YOUTUBE_EMBED_URL = "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1";
+const SERVICE_INTERVAL_MS = 2400;
 
 const ParticleStarfield = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d", { alpha: true, willReadFrequently: false });
+    if (!canvas || reduceMotion) return;
+    const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
-    const particles: Array<{
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      radius: number;
-      opacity: number;
-    }> = [];
-
+    const particles: Array<{ x: number; y: number; vx: number; vy: number; radius: number; opacity: number }> = [];
     let animationId = 0;
+    let isVisible = true;
     let width = 0;
     let height = 0;
 
     const initParticles = () => {
       particles.length = 0;
-      for (let i = 0; i < 40; i++) {
+      for (let i = 0; i < 36; i++) {
         particles.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: (Math.random() - 0.5) * 0.4,
-          radius: Math.random() * 1.5 + 0.5,
-          opacity: Math.random() * 0.5 + 0.25,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          radius: Math.random() * 1.4 + 0.5,
+          opacity: Math.random() * 0.4 + 0.15,
         });
       }
     };
 
     const resizeCanvas = () => {
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = canvas.offsetWidth;
       height = canvas.offsetHeight;
       canvas.width = width * dpr;
@@ -67,39 +56,43 @@ const ParticleStarfield = () => {
     };
 
     const animate = () => {
-      // Use clearRect with a slight semi-transparent overlay for motion blur trail
-      ctx.fillStyle = "rgba(5, 5, 5, 0.04)";
-      ctx.fillRect(0, 0, width, height);
-
-      particles.forEach((particle) => {
-        particle.x += particle.vx;
-        particle.y += particle.vy;
-
-        if (particle.x < 0) particle.x = width;
-        if (particle.x > width) particle.x = 0;
-        if (particle.y < 0) particle.y = height;
-        if (particle.y > height) particle.y = 0;
-
-        ctx.fillStyle = `rgba(255, 255, 255, ${particle.opacity})`;
-        ctx.beginPath();
-        ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
+      if (isVisible) {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+          ctx.fillStyle = `rgba(248, 249, 252, ${p.opacity})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
       animationId = requestAnimationFrame(animate);
     };
 
+    const visObserver = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+      },
+      { threshold: 0.05 }
+    );
+    visObserver.observe(canvas);
+
     resizeCanvas();
     animate();
-
     const resizeObserver = new ResizeObserver(resizeCanvas);
     resizeObserver.observe(canvas);
 
     return () => {
       cancelAnimationFrame(animationId);
       resizeObserver.disconnect();
+      visObserver.disconnect();
     };
-  }, []);
+  }, [reduceMotion]);
 
   return <canvas ref={canvasRef} className="particle-starfield" aria-hidden="true" />;
 };
@@ -109,92 +102,67 @@ export const VideoShowcase = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isHovering, setIsHovering] = useState(false);
   const [isInView, setIsInView] = useState(false);
-  const [isPlayingVideo, setIsPlayingVideo] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentServiceIndex, setCurrentServiceIndex] = useState(0);
 
   const motionMouseX = useMotionValue(0);
   const motionMouseY = useMotionValue(0);
-  const springConfig = { stiffness: 120, damping: 20, mass: 0.5 };
+  const springConfig = { stiffness: 180, damping: 24, mass: 0.4 };
   const cursorX = useSpring(motionMouseX, springConfig);
   const cursorY = useSpring(motionMouseY, springConfig);
 
   useEffect(() => {
     const node = containerRef.current;
     if (!node) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsInView(entry.isIntersecting),
-      { threshold: 0.35 }
-    );
-
+    const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), {
+      threshold: 0.25,
+    });
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!isInView || isPlayingVideo) return;
-
+    if (!isInView || isModalOpen) return;
     const interval = window.setInterval(() => {
       setCurrentServiceIndex((prev) => (prev + 1) % SERVICES.length);
     }, SERVICE_INTERVAL_MS);
-
     return () => window.clearInterval(interval);
-  }, [isInView, isPlayingVideo]);
+  }, [isInView, isModalOpen]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     motionMouseX.set(e.clientX);
     motionMouseY.set(e.clientY);
   };
 
-  const handleContainerClick = () => {
-    if (!isPlayingVideo) {
-      setIsPlayingVideo(true);
-    }
-  };
-
-  const closeVideo = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setIsPlayingVideo(false);
-  };
-
-  const showPlayCursor = isHovering && !isPlayingVideo;
-
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start end", "end end"]
+    offset: ["start end", "end end"],
   });
 
   const shouldReduceMotion = useReducedMotion();
-  const rawScale = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [1, 1] : [0.5, 1]);
-  const scale = useSpring(rawScale, { stiffness: 50, damping: 20, restDelta: 0.001 });
+  const rawScale = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [1, 1] : [0.93, 1]);
+  const scale = useSpring(rawScale, { stiffness: 80, damping: 24 });
+
+  const showPlayCursor = isHovering && !isModalOpen;
 
   return (
     <section className="video-showcase-section" ref={sectionRef}>
-      {/* Decorative artboard blobs (Digitall-style accents) */}
-      <div className="bg-blob-left" aria-hidden="true" />
-      <div className="bg-blob-right" aria-hidden="true" />
       <div className="video-showcase-inner">
-        <div className="t396 t396__artboard" data-record-type="396" aria-hidden="true">
-          {/* artboard container to mirror Digitall structure */}
-          <motion.div
+        <motion.div
           ref={containerRef}
           className="video-player-outer"
-          style={{ scale, willChange: "transform" }}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          style={{ scale }}
           onMouseMove={handleMouseMove}
           onMouseEnter={() => setIsHovering(true)}
           onMouseLeave={() => setIsHovering(false)}
-          onClick={handleContainerClick}
+          onClick={() => setIsModalOpen(true)}
           role="button"
           tabIndex={0}
-          aria-label={isPlayingVideo ? "Playing intro video" : "Play intro video"}
+          aria-label="Inspect live production architecture"
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              handleContainerClick();
+              setIsModalOpen(true);
             }
           }}
         >
@@ -202,13 +170,16 @@ export const VideoShowcase = () => {
             <ParticleStarfield />
 
             <div className="services-loop-container">
+              <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.18em] text-[#CD5E33] mb-4">
+                WHAT WE ENGINEER
+              </span>
               <AnimatePresence mode="wait">
                 <motion.p
                   key={currentServiceIndex}
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -24 }}
-                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                  exit={{ opacity: 0, y: -16 }}
+                  transition={{ duration: 0.4, ease: [0.165, 0.84, 0.44, 1] }}
                   className="services-text"
                 >
                   {SERVICES[currentServiceIndex]}
@@ -217,25 +188,24 @@ export const VideoShowcase = () => {
             </div>
 
             <div className="stage-branding">
-              <h2 className="stage-title">arch</h2>
-              <p className="stage-subtitle">Cinematic Excellence in Motion</p>
+              <span className="stage-title">ARCH COMPUTING · UGANDA</span>
+              <span className="stage-subtitle">CLICK TO INSPECT LIVE SYSTEM</span>
             </div>
-          </div>
 
-          {!isPlayingVideo && (
-            <div className="absolute bottom-8 right-8 z-40">
+            <div className="absolute bottom-6 right-6 z-40">
               <button
+                type="button"
                 className="play-circle"
                 onClick={(e) => {
                   e.stopPropagation();
-                  handleContainerClick();
+                  setIsModalOpen(true);
                 }}
-                aria-label="Play Intro Video"
+                aria-label="Inspect live production system"
               >
-                <Play size={28} fill="currentColor" />
+                <Play size={18} fill="currentColor" />
               </button>
             </div>
-          )}
+          </div>
 
           <AnimatePresence>
             {showPlayCursor && (
@@ -245,98 +215,79 @@ export const VideoShowcase = () => {
                 initial={{ opacity: 0, scale: 0.85 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.85 }}
-                transition={{ duration: 0.2 }}
+                transition={{ duration: 0.16 }}
               >
-                <Play size={14} fill="currentColor" aria-hidden="true" />
-                <span>Play Intro</span>
+                <Play size={12} fill="currentColor" aria-hidden="true" />
+                <span>Inspect Live System</span>
               </motion.div>
             )}
           </AnimatePresence>
         </motion.div>
-        
-          <div className="mt-16 w-full">
-            <OrbitalDock />
-          </div>
-        </div>{/* end .t396__artboard */}
+
+        <div className="w-full">
+          <OrbitalDock />
+        </div>
       </div>
 
-      {/* Video / Showcase Modal Overlay */}
+      {/* Live System Modal */}
       <AnimatePresence>
-        {isPlayingVideo && (
+        {isModalOpen && (
           <motion.div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 md:p-12"
+            className="fixed inset-0 z-[110] flex items-center justify-center bg-[#121317]/80 backdrop-blur-sm p-4 md:p-10"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={closeVideo}
+            onClick={() => setIsModalOpen(false)}
           >
             <motion.div
-              className="relative w-full max-w-5xl bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-white/10"
-              initial={{ scale: 0.95, opacity: 0 }}
+              className="relative w-full max-w-4xl bg-[#121317] rounded-3xl overflow-hidden shadow-2xl border border-white/10"
+              initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.25, ease: [0.165, 0.84, 0.44, 1] }}
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Header */}
-              <div className="flex items-center justify-between px-6 py-4 bg-slate-950 border-b border-white/10">
-                <div className="flex items-center gap-3">
-                  <div className="flex gap-1.5">
-                    <span className="w-3 h-3 rounded-full bg-rose-500/80 inline-block" />
-                    <span className="w-3 h-3 rounded-full bg-amber-500/80 inline-block" />
-                    <span className="w-3 h-3 rounded-full bg-emerald-500/80 inline-block" />
-                  </div>
-                  <span className="text-xs font-mono text-slate-400">
-                    arch // Architecture & Production Systems
-                  </span>
-                </div>
+              <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
+                <span className="font-['JetBrains_Mono'] text-xs text-[#A1A6B3]">
+                  ARCH // VERIFIED PRODUCTION DEPLOYMENT
+                </span>
                 <button
-                  className="w-8 h-8 flex items-center justify-center bg-white/10 hover:bg-white/20 rounded-full text-white backdrop-blur-md transition-colors text-sm"
-                  onClick={closeVideo}
-                  aria-label="Close Modal"
+                  type="button"
+                  onClick={() => setIsModalOpen(false)}
+                  aria-label="Close modal"
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm flex items-center justify-center"
                 >
                   ✕
                 </button>
               </div>
 
-              {/* Showcase Body */}
-              <div className="p-6 md:p-10 text-white">
-                <div className="relative rounded-2xl overflow-hidden border border-white/10 mb-8 aspect-video bg-slate-950">
+              <div className="p-6 md:p-8 text-white">
+                <div className="rounded-2xl overflow-hidden border border-white/10 mb-6 aspect-video bg-black">
                   <img
                     src="/images/showcase/control-room.jpg"
-                    alt="Production System Telemetry"
-                    className="w-full h-full object-cover object-top opacity-90"
+                    alt="Smart Report Engine Control Room"
+                    className="w-full h-full object-cover object-top"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent flex flex-col justify-end p-6 md:p-8">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xs font-mono mb-3 w-fit">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                      Live Academic Telemetry Engine
-                    </div>
-                    <h3 className="text-2xl md:text-3xl font-bold tracking-tight mb-2">
-                      Architected for mission-critical reliability.
+                </div>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <h3 className="text-xl font-medium text-white">
+                      Smart Report Engine &amp; Academic Control Room
                     </h3>
-                    <p className="text-sm md:text-base text-slate-300 max-w-2xl">
-                      Live in active daily use managing 207 enrolled learners, 19 staff, and over 1,600+ assessment records with offline sync and automated bilingual PDF generation.
+                    <p className="text-sm text-[#A1A6B3] mt-1">
+                      207 enrolled learners · 19 active staff · 20+ teachers · 1,600+ live marks records
                     </p>
                   </div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-white/10">
-                  <div className="flex items-center gap-3 text-xs text-slate-400">
-                    <span className="font-mono bg-white/5 px-2.5 py-1 rounded border border-white/10">React 18</span>
-                    <span className="font-mono bg-white/5 px-2.5 py-1 rounded border border-white/10">Supabase</span>
-                    <span className="font-mono bg-white/5 px-2.5 py-1 rounded border border-white/10">IndexedDB</span>
-                    <span className="font-mono bg-white/5 px-2.5 py-1 rounded border border-white/10">PDF Engine</span>
-                  </div>
-
                   <button
+                    type="button"
                     onClick={() => {
-                      closeVideo();
+                      setIsModalOpen(false);
                       document.getElementById("proof")?.scrollIntoView({ behavior: "smooth" });
                     }}
-                    className="w-full sm:w-auto px-6 py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition-all shadow-lg shadow-indigo-600/30"
+                    className="px-6 py-3 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-sm font-medium inline-flex items-center justify-center gap-2 shrink-0"
                   >
-                    Explore Verified Production Proof ↓
+                    <span>Explore all 5 screens</span>
+                    <ArrowDown size={15} />
                   </button>
                 </div>
               </div>

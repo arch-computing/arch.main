@@ -1,169 +1,175 @@
-import { useState } from "react";
-import { motion } from "motion/react";
 import { Link } from "react-router";
-import { PenTool, Globe, ShoppingBasket, Code2, Sparkles, Database } from "lucide-react";
-import { DottedBg } from "./shared/DottedBg";
-import { ScrollReveal } from "./shared/ScrollReveal";
+import { ArrowRight, Code2, Globe, Database, Sparkles, Palette, Check } from "lucide-react";
 
-const CARDS = [
+const CAPABILITIES = [
   {
-    id: "design",
-    title: "design",
-    tags: "branding · ui/ux · identity · packaging",
-    desc: "Mapping clean, high converting digital interfaces that balance beautiful aesthetics with intuitive user flows",
-    bgImage: "/images/team_artifact_1782480085547.png",
-    iconColor: "#00E676", // Green
-    Icon: PenTool,
-    href: "/services/design",
-  },
-  {
-    id: "web",
-    title: "web",
-    tags: "web studio · ecommerce · online store",
-    desc: "From web apps to ecommerce platforms, All optimized for speed, cross-platform compatibility, and strict security standards. ",
-    bgImage: "/images/web_bg.png",
-    iconColor: "#AA00FF", // Purple
-    Icon: Globe,
-    href: "/services/web",
-  },
-  {
-    id: "database",
-    title: "database",
-    tags: "schema design · migrations · architect",
-    desc: "Design, migrate and operate reliable database systems for web and mobile products.",
-    bgImage: "/images/integrity_artifact_1782480057845.png",
-    iconColor: "#00BCD4",
-    Icon: Database,
-    href: "/services/database",
-  },
-  {
-    id: "software-development",
-    title: "software development",
-    tags: "integration · platform engineering · digital operations",
-    desc: "We architect and deliver resilient software systems that connect your teams, tools, and workflows into one scalable operating model.",
-    bgImage: "/images/pro_bg.png",
-    iconColor: "#2962FF", // Blue
-    Icon: Code2,
+    num: "01",
+    title: "Software & Data Systems",
+    badge: "2–4 weeks",
+    tags: ["Internal dashboards", "POS & inventory", "Mobile Money integrations"],
+    desc: "Replace fragile spreadsheets and disconnected tools with custom operational software engineered around how your staff actually work — complete with role permissions, offline resilience, and MoMo/Card workflows.",
+    image: "/images/showcase/control-room.jpg",
     href: "/services/software-development",
-    isWide: true,
+    Icon: Code2,
   },
   {
-    id: "arch-ai",
-    title: "arch ai",
-    tags: "ai workflows · automation",
-    desc: "Deploying autonomous AI gent that are deeply integrated into your web software, pulling securely from your live databases to resolve real-time inquiries instantly.",
-    bgImage: "/images/aura_ai_chat.png",
-    iconColor: "#F7A521", // Amber
-    Icon: Sparkles,
+    num: "02",
+    title: "Web & E-Commerce",
+    badge: "2–4 weeks",
+    tags: ["Company & product sites", "Online storefronts", "MoMo & Card checkout"],
+    desc: "Fast, mobile-first websites, client portals, and online stores built cleanly from the ground up — designed to earn trust quickly on Ugandan and international connections alike.",
+    image: "/images/web_bg.png",
+    href: "/services/web",
+    Icon: Globe,
+  },
+  {
+    num: "03",
+    title: "Database Architecture",
+    badge: "2–4 weeks",
+    tags: ["Schema design", "Spreadsheet migration", "Offline-first sync"],
+    desc: "Turn scattered Excel sheets and manual registers into clean, relational PostgreSQL / Supabase databases with automated backups, audit trails, and conflict-free reporting.",
+    image: "/images/showcase/marks-entry.jpg",
+    href: "/services/database",
+    Icon: Database,
+  },
+  {
+    num: "04",
+    title: "Automation & Arch AI",
+    badge: "Beta · 1–2 weeks",
+    tags: ["WhatsApp lead replies", "Automated reporting", "Receipt matching"],
+    desc: "Practical AI workflows connected directly to your databases and WhatsApp channels — qualifying enquiries, generating scheduled summaries, and reconciling receipts without manual busywork.",
+    image: "/images/aura_ai_chat.png",
     href: "/services/aura-ai",
+    Icon: Sparkles,
+  },
+  {
+    num: "05",
+    title: "Brand & Product Design",
+    badge: "1–3 weeks",
+    tags: ["UI/UX interfaces", "Design systems", "Brand identity"],
+    desc: "High-clarity interfaces and cohesive visual identities crafted for usability first — shipped with complete Figma / source design files handed over upon final payment.",
+    image: "/images/team_artifact_1782480085547.png",
+    href: "/services/design",
+    Icon: Palette,
   },
 ];
-
-function ServiceCard({ card, delay }: { card: typeof CARDS[0], delay: number }) {
-  const [hovered, setHovered] = useState(false);
-  
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay: delay }}
-      className="h-full"
-    >
-      <Link to={card.href}
-        className="group relative block h-full w-full overflow-hidden rounded-[28px] border border-slate-200/80 bg-white/75 p-5 shadow-[0_14px_30px_rgba(15,23,42,0.06)] backdrop-blur-xl transition-all duration-400 hover:-translate-y-1.5 hover:border-indigo-300/80 hover:shadow-[0_26px_60px_rgba(79,70,229,0.14)] md:p-7"
-        style={{
-          minHeight: "420px",
-          textDecoration: "none",
-        }}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-      >
-        <motion.div
-          className="absolute inset-0 z-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${card.bgImage})`, willChange: "transform" }}
-          animate={{ scale: hovered ? 1.06 : 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        />
-
-        <div
-          className="absolute inset-0 z-0 transition-opacity duration-500"
-          style={{
-            background: `linear-gradient(135deg, rgba(255,255,255,0.1), rgba(15,23,42,0.12) 32%, rgba(15,23,42,0.74) 100%)`,
-            opacity: hovered ? 0.94 : 0.9,
-          }}
-        />
-
-        <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.22),transparent_28%)] opacity-100" />
-        <div
-          className="absolute -right-10 -top-10 z-0 h-28 w-28 rounded-full blur-3xl transition-opacity duration-500"
-          style={{ backgroundColor: `${card.iconColor}66`, opacity: hovered ? 1 : 0.8 }}
-        />
-
-        <div className="relative z-10 flex h-full flex-col justify-between">
-          <div className="mb-12 flex items-center justify-between">
-            <div
-              className="flex h-12 w-12 items-center justify-center rounded-full text-slate-950 shadow-[0_12px_30px_rgba(255,255,255,0.15)]"
-              style={{ backgroundColor: card.iconColor }}
-            >
-              <card.Icon size={22} strokeWidth={2.5} />
-            </div>
-
-            <span className="rounded-full border border-white/30 bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80 backdrop-blur-sm">
-              Explore service
-            </span>
-          </div>
-
-          <div className="flex flex-col">
-            <h3 className="mb-4 font-['Space_Grotesk'] text-[40px] font-medium leading-[0.96] tracking-[-0.05em] lowercase text-white drop-shadow-[0_12px_18px_rgba(15,23,42,0.35)] transition-transform duration-300 group-hover:translate-x-1 md:text-[52px]">
-              {card.title}
-            </h3>
-
-            <p className="mb-6 max-w-[95%] text-[14px] font-medium leading-[1.6] text-white/90 drop-shadow-[0_6px_12px_rgba(15,23,42,0.32)] md:text-[15px]">
-              {card.desc}
-            </p>
-
-            <div className="mb-5 h-px w-full bg-gradient-to-r from-white/60 via-white/25 to-transparent" />
-
-            <div className="flex flex-wrap gap-2">
-              {card.tags.split(" · ").map(tag => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-white/25 bg-white/10 px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-white/80 backdrop-blur-md md:text-[11px]"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </Link>
-    </motion.div>
-  );
-}
 
 export function ServicesSection() {
   return (
     <section
       id="services"
-      className="relative w-full py-12 md:py-16 overflow-hidden bg-transparent"
+      className="py-20 md:py-28 bg-white border-t border-[rgba(18,19,23,0.08)]"
     >
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Sticky Editorial Intro (Antigravity Pattern) */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28">
+            <div className="inline-flex items-center gap-2.5 mb-4">
+              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+                EVERYTHING WE BUILD
+              </span>
+            </div>
 
-      <div className="max-w-[1400px] mx-auto px-4 md:px-8 relative z-10">
-        <ScrollReveal className="mb-8 md:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-          <div>
-            <div className="mb-4 flex items-center gap-3">
-              <span className="text-[#05050A] font-['Inter'] text-[14px] font-medium uppercase tracking-[0.1em] opacity-50">02 — Capabilities</span>
+            <h2 className="text-3xl sm:text-4xl md:text-[44px] font-[450] tracking-[-0.025em] leading-[1.1] text-[#121317] mb-5">
+              Custom software for every part of your operation.
+            </h2>
+
+            <p className="text-base md:text-[17px] text-[#45474D] leading-[1.62] mb-8">
+              One accountable engineering team for your workflows, databases, customer-facing web platforms, UI design, and automation — built cleanly without agency bloat.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to="/capabilities"
+                className="px-6 py-3 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-sm font-medium inline-flex items-center gap-2"
+              >
+                <span>Explore all capabilities</span>
+                <ArrowRight size={15} />
+              </Link>
+              <Link
+                to="/resources/case-studies"
+                className="px-5 py-3 rounded-full bg-[#EFF2F7] hover:bg-[#E6EAF0] text-[#121317] text-sm font-medium"
+              >
+                See live proof
+              </Link>
             </div>
           </div>
-        </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-          {CARDS.map((card, i) => (
-            <div key={card.id} className={card.isWide ? "md:col-span-2" : "md:col-span-1"}>
-              <ServiceCard card={card} delay={i * 0.1} />
-            </div>
-          ))}
+          {/* Right Capability Showcase Stack */}
+          <div className="lg:col-span-7 space-y-6">
+            {CAPABILITIES.map((cap) => {
+              const Icon = cap.Icon;
+              return (
+                <Link
+                  key={cap.num}
+                  to={cap.href}
+                  className="group block rounded-3xl bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.16)] overflow-hidden transition-colors duration-200"
+                >
+                  <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
+                    {/* Text Content */}
+                    <div className="md:col-span-7 p-6 md:p-8 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-4">
+                          <div className="flex items-center gap-2.5">
+                            <span className="font-['JetBrains_Mono'] text-xs font-medium text-[#CD5E33]">
+                              {cap.num}
+                            </span>
+                            <Icon size={17} className="text-[#121317]" strokeWidth={1.8} />
+                          </div>
+                          <span className="px-2.5 py-0.5 rounded-full bg-white border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[11px] font-medium text-[#45474D]">
+                            {cap.badge}
+                          </span>
+                        </div>
+
+                        <h3 className="text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-2.5 group-hover:text-[#CD5E33] transition-colors">
+                          {cap.title}
+                        </h3>
+
+                        <p className="text-[14.5px] text-[#45474D] leading-[1.6] mb-5">
+                          {cap.desc}
+                        </p>
+                      </div>
+
+                      <div className="space-y-3">
+                        <div className="flex flex-wrap gap-1.5">
+                          {cap.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.07)] text-xs text-[#45474D]"
+                            >
+                              <Check size={11} className="text-[#CD5E33]" />
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#121317] pt-1">
+                          <span>View scope &amp; deliverables</span>
+                          <ArrowRight
+                            size={13}
+                            className="transition-transform group-hover:translate-x-1 text-[#CD5E33]"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Visual Frame */}
+                    <div className="md:col-span-5 p-3 md:p-4 flex items-center">
+                      <div className="w-full h-48 md:h-full min-h-[190px] rounded-2xl overflow-hidden border border-[rgba(18,19,23,0.07)] bg-[#121317]">
+                        <img
+                          src={cap.image}
+                          alt={cap.title}
+                          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                          loading="lazy"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
