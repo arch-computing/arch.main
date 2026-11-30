@@ -170,7 +170,7 @@ export function FAQs() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-dark-surface border border-border-dark font-mono-tech text-xs font-bold uppercase tracking-wider text-text-white mb-6">
+            <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-dark-surface border border-border-dark text-xs font-semibold text-text-white mb-6">
               <HelpCircle className="w-3.5 h-3.5 text-accent-text-dark" strokeWidth={2} aria-hidden="true" />
               <span>{BRAND.location} • Common Questions &amp; Policies</span>
             </p>
@@ -180,9 +180,9 @@ export function FAQs() {
               className="text-[length:var(--text-display)] leading-[1.08] font-extrabold tracking-tight text-text-white"
             >
               Clear answers about working with{" "}
-              <em className="font-editorial italic font-normal text-accent-text-dark">
+              <span className="font-extrabold text-accent-text-dark">
                 Arch Computing.
-              </em>
+              </span>
             </h1>
 
             <p className="mt-6 text-[length:var(--text-lead)] text-text-muted leading-relaxed">
@@ -228,7 +228,7 @@ export function FAQs() {
             </h2>
 
             {/* Category Filter Pills */}
-            <div className="flex flex-wrap items-center gap-1.5 font-mono-tech text-xs">
+            <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
               {[
                 { id: "all", label: "All" },
                 { id: "pricing", label: "Pricing" },
@@ -243,7 +243,7 @@ export function FAQs() {
                     key={cat.id}
                     type="button"
                     onClick={() => setActiveCategory(cat.id)}
-                    className={`min-h-9 px-3 py-1.5 rounded-full font-bold uppercase transition-colors ${
+                    className={`min-h-9 px-3 py-1.5 rounded-full transition-colors ${
                       isActive
                         ? "bg-bg-dark text-text-white"
                         : "bg-bg-paper-warm text-text-ink/80 hover:bg-border-paper border border-border-paper"
@@ -293,7 +293,7 @@ export function FAQs() {
                       className="w-full min-h-14 p-5 text-left flex items-start justify-between gap-4 hover:bg-border-paper/40 transition-colors focus-visible:outline-2 focus-visible:outline-accent-keystone"
                     >
                       <div className="space-y-1">
-                        <span className="font-mono-tech text-xs font-bold uppercase tracking-wider text-accent-text-light block">
+                        <span className="text-xs font-semibold text-accent-text-light block">
                           {item.categoryLabel}
                         </span>
                         <span className="text-base font-bold text-text-ink block leading-snug">
@@ -355,7 +355,7 @@ export function FAQs() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="max-w-2xl mx-auto">
-            <p className="font-mono-tech text-xs uppercase tracking-wider text-accent-text-dark mb-2">
+            <p className="text-xs font-semibold text-accent-text-dark mb-2">
               Next Step
             </p>
             <h2

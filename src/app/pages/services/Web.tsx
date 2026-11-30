@@ -32,15 +32,15 @@ function WebHeroVisual() {
             </p>
           </div>
         </div>
-        <span className="font-mono-tech text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
+        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
           Custom Build
         </span>
       </div>
 
       <div className="p-5 space-y-4">
         <div className="rounded-[var(--radius-md)] bg-sim-bubble-in border border-sim-border p-4">
-          <p className="font-mono-tech text-xs text-accent-text-dark uppercase tracking-wider mb-1.5">
-            01 // Visitor Experience
+          <p className="text-xs font-semibold text-accent-text-dark mb-1.5">
+            Visitor Experience
           </p>
           <p className="text-sm font-bold text-text-white">
             Fast mobile pages built for cellular connections
@@ -52,8 +52,8 @@ function WebHeroVisual() {
         </div>
 
         <div className="rounded-[var(--radius-md)] bg-sim-bubble-out border border-sim-bubble-out-border p-4">
-          <p className="font-mono-tech text-xs text-accent-text-dark uppercase tracking-wider mb-1.5">
-            02 // Payment &amp; Order Flow
+          <p className="text-xs font-semibold text-accent-text-dark mb-1.5">
+            Payment &amp; Order Flow
           </p>
           <p className="text-sm font-bold text-text-white">
             MTN MoMo, Airtel Money &amp; WhatsApp order routing
@@ -64,7 +64,7 @@ function WebHeroVisual() {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-2.5 pt-1 text-center font-mono-tech text-xs">
+        <div className="grid grid-cols-3 gap-2.5 pt-1 text-center text-xs font-medium">
           <div className="rounded-[var(--radius-sm)] bg-bg-dark border border-border-dark p-3 text-text-white">
             <Globe className="w-4 h-4 mx-auto mb-1 text-accent-text-dark" strokeWidth={2} aria-hidden="true" />
             <span>Custom Web</span>
@@ -80,7 +80,7 @@ function WebHeroVisual() {
         </div>
       </div>
 
-      <div className="bg-sim-bar px-4 py-2.5 border-t border-sim-border flex items-center justify-between font-mono-tech text-xs text-text-muted">
+      <div className="bg-sim-bar px-4 py-2.5 border-t border-sim-border flex items-center justify-between text-xs font-medium text-text-muted">
         <span>{BRAND.location} • Built for real operations</span>
         <span className="inline-flex items-center gap-1 text-accent-text-dark font-bold">
           <ShieldCheck className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
@@ -150,7 +150,7 @@ export function Web() {
         heading: "Removing common barriers between visitors and orders.",
         items: [
           {
-            tag: "01 // Mobile Speed",
+            tag: "Mobile Speed",
             title: "Heavy pages losing phone visitors",
             before:
               "Large uncompressed images and bulky page scripts stall on mobile data bundles, making visitors leave before reading.",
@@ -158,7 +158,7 @@ export function Web() {
               "Lean HTML, self-hosted fonts, and streamlined code keep pages light and responsive from the first tap.",
           },
           {
-            tag: "02 // Unclear Buyer Paths",
+            tag: "Unclear Buyer Paths",
             title: "Pages without a simple next step",
             before:
               "Visitors read about services without seeing pricing guidance or an obvious button to talk on WhatsApp.",
@@ -166,7 +166,7 @@ export function Web() {
               "Every section pairs clear plain-language copy with prefilled WhatsApp links and a short quote request path.",
           },
           {
-            tag: "03 // Disconnected Checkout",
+            tag: "Disconnected Checkout",
             title: "Manual order guesswork in chat threads",
             before:
               "Orders come in as scattered voice notes or incomplete texts without item names or delivery locations.",

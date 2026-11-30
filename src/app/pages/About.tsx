@@ -69,7 +69,7 @@ export function About() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-dark-surface border border-border-dark font-mono-tech text-xs font-bold uppercase tracking-wider text-text-white mb-6">
+            <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-dark-surface border border-border-dark text-xs font-semibold text-text-white mb-6">
               <span
                 className="w-2 h-2 rounded-full bg-accent-keystone shrink-0"
                 aria-hidden="true"
@@ -82,9 +82,9 @@ export function About() {
               className="text-[length:var(--text-display)] leading-[1.08] font-extrabold tracking-tight text-text-white"
             >
               Independent digital engineering,{" "}
-              <em className="font-editorial italic font-normal text-accent-text-dark">
+              <span className="font-extrabold text-accent-text-dark">
                 built for dependability.
-              </em>
+              </span>
             </h1>
 
             <p className="mt-6 text-[length:var(--text-lead)] text-text-muted leading-relaxed">
@@ -129,7 +129,7 @@ export function About() {
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="p-5 rounded-[var(--radius-md)] bg-bg-dark border border-border-dark">
-              <p className="font-mono-tech text-xs uppercase tracking-wider text-accent-text-dark mb-1">
+              <p className="text-xs font-semibold text-accent-text-dark mb-1">
                 Experience
               </p>
               <p className="text-3xl md:text-4xl font-extrabold text-text-white tracking-tight">
@@ -141,7 +141,7 @@ export function About() {
             </div>
 
             <div className="p-5 rounded-[var(--radius-md)] bg-bg-dark border border-border-dark">
-              <p className="font-mono-tech text-xs uppercase tracking-wider text-accent-text-dark mb-1">
+              <p className="text-xs font-semibold text-accent-text-dark mb-1">
                 Handover
               </p>
               <p className="text-3xl md:text-4xl font-extrabold text-text-white tracking-tight">
@@ -153,7 +153,7 @@ export function About() {
             </div>
 
             <div className="p-5 rounded-[var(--radius-md)] bg-bg-dark border border-border-dark">
-              <p className="font-mono-tech text-xs uppercase tracking-wider text-accent-text-dark mb-1">
+              <p className="text-xs font-semibold text-accent-text-dark mb-1">
                 Focus
               </p>
               <p className="text-3xl md:text-4xl font-extrabold text-text-white tracking-tight">
@@ -165,7 +165,7 @@ export function About() {
             </div>
 
             <div className="p-5 rounded-[var(--radius-md)] bg-bg-dark border border-border-dark">
-              <p className="font-mono-tech text-xs uppercase tracking-wider text-accent-text-dark mb-1">
+              <p className="text-xs font-semibold text-accent-text-dark mb-1">
                 Pricing
               </p>
               <p className="text-3xl md:text-4xl font-extrabold text-text-white tracking-tight">
@@ -186,7 +186,7 @@ export function About() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
-            <p className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bg-paper-warm border border-border-paper font-mono-tech text-xs font-bold uppercase tracking-wider text-accent-text-light mb-3">
+            <p className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bg-paper-warm border border-border-paper text-xs font-semibold text-accent-text-light mb-3">
               <MapPin className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
               <span>Uganda-First Engineering</span>
             </p>
@@ -220,8 +220,8 @@ export function About() {
                   Android phones without consuming expensive data bundles.
                 </p>
               </div>
-              <p className="mt-6 font-mono-tech text-xs text-accent-text-light font-bold">
-                01 // CELLULAR DISCIPLINE
+              <p className="mt-6 text-xs text-accent-text-light font-semibold">
+                Cellular Discipline
               </p>
             </div>
 
@@ -240,8 +240,8 @@ export function About() {
                   webhook reconciliations as primary payment channels.
                 </p>
               </div>
-              <p className="mt-6 font-mono-tech text-xs text-accent-text-light font-bold">
-                02 // LOCAL PAYMENTS
+              <p className="mt-6 text-xs text-accent-text-light font-semibold">
+                Local Payments
               </p>
             </div>
 
@@ -260,8 +260,8 @@ export function About() {
                   data is never lost when a signal drops.
                 </p>
               </div>
-              <p className="mt-6 font-mono-tech text-xs text-accent-text-light font-bold">
-                03 // FAULT TOLERANCE
+              <p className="mt-6 text-xs text-accent-text-light font-semibold">
+                Fault Tolerance
               </p>
             </div>
           </div>
@@ -276,7 +276,7 @@ export function About() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
-            <p className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bg-dark-surface border border-border-dark font-mono-tech text-xs font-bold uppercase tracking-wider text-accent-text-dark mb-3">
+            <p className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bg-dark-surface border border-border-dark text-xs font-semibold text-accent-text-dark mb-3">
               <Users className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
               <span>Engineering Team &amp; Practices</span>
             </p>
@@ -302,7 +302,7 @@ export function About() {
                 Our capabilities are grouped into four focused engineering
                 divisions sharing unified design tokens and production standards:
               </p>
-              <ul className="space-y-2.5 text-xs font-mono-tech text-text-white">
+              <ul className="space-y-2.5 text-xs text-text-white font-medium">
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent-keystone" />
                   <span>Web &amp; E-Commerce Storefronts</span>
@@ -334,22 +334,22 @@ export function About() {
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-accent-text-dark shrink-0 mt-0.5" strokeWidth={2} />
                   <span>
-                    <strong className="text-text-white">Written Scope:</strong> Clear
+                    <strong className="text-text-white font-semibold">Written Scope:</strong> Clear
                     deliverables, fixed milestones, and transparent quotations.
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-accent-text-dark shrink-0 mt-0.5" strokeWidth={2} />
                   <span>
-                    <strong className="text-text-white">Clean Handover:</strong> Full
+                    <strong className="text-text-white font-semibold">Clean Handover:</strong> Full
                     Source Code and Design Files transferred after final settlement.
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-accent-text-dark shrink-0 mt-0.5" strokeWidth={2} />
                   <span>
-                    <strong className="text-text-white">Human Oversight:</strong> Every
-                    AI and automated flow includes operator fallback controls.
+                    <strong className="text-text-white font-semibold">Operational Oversight:</strong> Every
+                    AI and automated flow includes operator exception routing.
                   </span>
                 </div>
               </div>
@@ -368,7 +368,7 @@ export function About() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="max-w-2xl mx-auto">
-            <p className="font-mono-tech text-xs uppercase tracking-wider text-accent-text-dark mb-2">
+            <p className="text-xs font-semibold text-accent-text-dark mb-2">
               Next Step
             </p>
             <h2

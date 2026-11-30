@@ -90,13 +90,13 @@ export function Footer() {
                 for organisations in {BRAND.location} and remotely worldwide.
               </p>
 
-              <p className="font-mono-tech text-xs uppercase tracking-wider text-text-white">
+              <p className="text-xs font-semibold text-text-white">
                 Location: <span className="text-accent-text-dark">{BRAND.location}</span>
               </p>
             </div>
 
             <div>
-              <h2 className="font-mono-tech text-xs font-bold text-text-white uppercase tracking-wider mb-3">
+              <h2 className="text-xs font-bold text-text-white mb-3">
                 Services
               </h2>
               <ul className="space-y-1 text-sm">
@@ -114,7 +114,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h2 className="font-mono-tech text-xs font-bold text-text-white uppercase tracking-wider mb-3">
+              <h2 className="text-xs font-bold text-text-white mb-3">
                 Explore
               </h2>
               <ul className="space-y-1 text-sm">
@@ -132,7 +132,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h2 className="font-mono-tech text-xs font-bold text-text-white uppercase tracking-wider mb-3">
+              <h2 className="text-xs font-bold text-text-white mb-3">
                 Direct Contact
               </h2>
               <ul className="space-y-1 text-sm">

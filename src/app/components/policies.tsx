@@ -18,7 +18,7 @@ const POLICY_WRAPPER_CLASS =
   "bg-bg-paper text-text-body border border-border-paper rounded-[var(--radius-md)] p-5 sm:p-8 space-y-6 text-sm md:text-base leading-relaxed font-sans-app";
 
 const POLICY_EYEBROW_CLASS =
-  "font-mono-tech text-xs font-bold uppercase tracking-widest text-accent-text-light";
+  "text-xs font-semibold text-accent-text-light";
 
 const POLICY_HEADING_CLASS =
   "text-lg md:text-xl font-extrabold text-text-ink pt-2";

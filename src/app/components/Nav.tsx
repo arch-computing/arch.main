@@ -69,7 +69,7 @@ export function Nav() {
             <span className="font-extrabold text-base tracking-tight text-text-white">
               {BRAND.name}
             </span>
-            <span className="font-mono-tech text-xs uppercase tracking-wider text-accent-text-dark">
+            <span className="text-xs font-semibold text-accent-text-dark">
               {BRAND.location}
             </span>
           </span>

@@ -64,7 +64,7 @@ export function OwnershipSection({ variant = "full" }: OwnershipSectionProps) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <p className="font-mono-tech text-xs font-bold uppercase tracking-widest text-accent-text-light mb-2">
+          <p className="text-xs font-semibold text-accent-text-light mb-2">
             Client Ownership
           </p>
           <h2
@@ -72,9 +72,9 @@ export function OwnershipSection({ variant = "full" }: OwnershipSectionProps) {
             className="text-[length:var(--text-h2)] leading-[1.15] font-extrabold tracking-tight text-text-ink"
           >
             Everything we build for you{" "}
-            <em className="font-editorial italic font-normal text-accent-text-light">
+            <span className="font-extrabold text-accent-text-light">
               belongs to you.
-            </em>
+            </span>
           </h2>
           <p className="mt-3 text-base md:text-[length:var(--text-lead)] text-text-body leading-relaxed max-w-[62ch]">
             Your confirmed source code and design files are handed over after
@@ -102,7 +102,7 @@ export function OwnershipSection({ variant = "full" }: OwnershipSectionProps) {
                     <Check className="w-4 h-4" strokeWidth={2} />
                   </span>
 
-                  <span className="font-mono-tech text-xs font-bold px-2.5 py-1 rounded-full border bg-accent-tint-light text-accent-text-light border-accent-border-light">
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full border bg-accent-tint-light text-accent-text-light border-accent-border-light">
                     Handed over after full payment
                   </span>
                 </div>
@@ -118,7 +118,7 @@ export function OwnershipSection({ variant = "full" }: OwnershipSectionProps) {
           ))}
         </div>
 
-        {/* Dark Callout Card with 3 Short Promises */}
+        {/* Dark Callout Banner with 3 Short Guarantees */}
         <div className="mt-6 bg-bg-dark text-text-white border border-border-dark rounded-[var(--radius-lg)] p-6 md:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-border-dark-subtle">
             <div className="flex items-center gap-3">
@@ -129,7 +129,7 @@ export function OwnershipSection({ variant = "full" }: OwnershipSectionProps) {
                 <ShieldCheck className="w-5 h-5" strokeWidth={2} />
               </span>
               <div>
-                <p className="font-mono-tech text-xs uppercase tracking-wider text-accent-text-dark font-bold">
+                <p className="text-xs font-semibold text-accent-text-dark">
                   Handover Commitment
                 </p>
                 <h3 className="text-lg md:text-xl font-bold text-text-white">
@@ -150,11 +150,8 @@ export function OwnershipSection({ variant = "full" }: OwnershipSectionProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-            {HANDOVER_PROMISES.map((promise, idx) => (
+            {HANDOVER_PROMISES.map((promise) => (
               <div key={promise.title} className="flex flex-col gap-1.5">
-                <p className="font-mono-tech text-xs font-bold text-accent-text-dark">
-                  0{idx + 1} //
-                </p>
                 <h4 className="text-base font-bold text-text-white">
                   {promise.title}
                 </h4>

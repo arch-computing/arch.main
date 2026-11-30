@@ -74,7 +74,7 @@ export function Work() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-dark-surface border border-border-dark font-mono-tech text-xs font-bold uppercase tracking-wider text-text-white mb-6">
+            <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-dark-surface border border-border-dark text-xs font-semibold text-text-white mb-6">
               <span
                 className="w-2 h-2 rounded-full bg-accent-keystone shrink-0"
                 aria-hidden="true"
@@ -87,9 +87,9 @@ export function Work() {
               className="text-[length:var(--text-display)] leading-[1.08] font-extrabold tracking-tight text-text-white"
             >
               Real software engineered for{" "}
-              <em className="font-editorial italic font-normal text-accent-text-dark">
+              <span className="font-extrabold text-accent-text-dark">
                 actual operations.
-              </em>
+              </span>
             </h1>
 
             <p className="mt-6 text-[length:var(--text-lead)] text-text-muted leading-relaxed">
@@ -129,9 +129,9 @@ export function Work() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <p className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bg-paper-warm border border-border-paper font-mono-tech text-xs font-bold uppercase tracking-wider text-accent-text-light mb-3">
+              <p className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bg-paper-warm border border-border-paper text-xs font-semibold text-accent-text-light mb-3">
                 <span className="w-2 h-2 rounded-full bg-accent-keystone shrink-0" aria-hidden="true" />
-                <span>01 // Production Deployment • Uganda</span>
+                <span>Production Deployment • Uganda</span>
               </p>
               <h2
                 id="production-heading"
@@ -140,7 +140,7 @@ export function Work() {
                 Smart Report Engine: School Academic Grading &amp; PDF System
               </h2>
             </div>
-            <span className="font-mono-tech text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full bg-bg-dark text-text-white shrink-0 self-start md:self-auto">
+            <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-bg-dark text-text-white shrink-0 self-start md:self-auto">
               Live in Production
             </span>
           </div>
@@ -172,11 +172,11 @@ export function Work() {
 
               {/* Technical Architecture Pillars */}
               <div>
-                <h3 className="font-mono-tech text-xs font-bold uppercase tracking-wider text-accent-text-light mb-4">
+                <h3 className="text-xs font-semibold text-accent-text-light mb-4">
                   Technical Architecture Breakdown
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-[var(--radius-md)] bg-bg-paper-warm border border-border-paper">
+                  <div className="p-4 rounded-[var(--radius-md)] bg-bg-paper-warm">
                     <div className="flex items-center gap-2.5 mb-2 text-text-ink font-bold text-sm">
                       <Layers className="w-4 h-4 text-accent-keystone shrink-0" strokeWidth={2} aria-hidden="true" />
                       <span>React &amp; TypeScript Frontend</span>
@@ -188,7 +188,7 @@ export function Work() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-[var(--radius-md)] bg-bg-paper-warm border border-border-paper">
+                  <div className="p-4 rounded-[var(--radius-md)] bg-bg-paper-warm">
                     <div className="flex items-center gap-2.5 mb-2 text-text-ink font-bold text-sm">
                       <Database className="w-4 h-4 text-accent-keystone shrink-0" strokeWidth={2} aria-hidden="true" />
                       <span>Supabase &amp; PostgreSQL</span>
@@ -200,7 +200,7 @@ export function Work() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-[var(--radius-md)] bg-bg-paper-warm border border-border-paper">
+                  <div className="p-4 rounded-[var(--radius-md)] bg-bg-paper-warm">
                     <div className="flex items-center gap-2.5 mb-2 text-text-ink font-bold text-sm">
                       <WifiOff className="w-4 h-4 text-accent-keystone shrink-0" strokeWidth={2} aria-hidden="true" />
                       <span>Offline Sync &amp; Caching</span>
@@ -212,7 +212,7 @@ export function Work() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-[var(--radius-md)] bg-bg-paper-warm border border-border-paper">
+                  <div className="p-4 rounded-[var(--radius-md)] bg-bg-paper-warm">
                     <div className="flex items-center gap-2.5 mb-2 text-text-ink font-bold text-sm">
                       <FileText className="w-4 h-4 text-accent-keystone shrink-0" strokeWidth={2} aria-hidden="true" />
                       <span>Automated PDF Engine</span>
@@ -231,7 +231,7 @@ export function Work() {
             <div className="lg:col-span-5">
               <div className="rounded-[var(--radius-lg)] bg-bg-dark text-text-white p-7 border border-border-dark shadow-2xl space-y-6">
                 <div>
-                  <div className="flex items-center justify-between text-xs font-mono-tech text-accent-text-dark uppercase tracking-wider mb-2">
+                  <div className="flex items-center justify-between text-xs text-accent-text-dark font-semibold mb-2">
                     <span>Verified Production Metrics</span>
                     <span>Active Deployment</span>
                   </div>
@@ -245,8 +245,8 @@ export function Work() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="p-4 rounded-[var(--radius-sm)] bg-bg-dark-surface border border-border-dark">
-                    <div className="flex items-center gap-1.5 text-accent-text-dark font-mono-tech text-xs mb-1">
+                  <div className="p-4 rounded-[var(--radius-sm)] bg-bg-dark-surface">
+                    <div className="flex items-center gap-1.5 text-accent-text-dark text-xs font-semibold mb-1">
                       <GraduationCap className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
                       <span>Learners</span>
                     </div>
@@ -258,8 +258,8 @@ export function Work() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-[var(--radius-sm)] bg-bg-dark-surface border border-border-dark">
-                    <div className="flex items-center gap-1.5 text-accent-text-dark font-mono-tech text-xs mb-1">
+                  <div className="p-4 rounded-[var(--radius-sm)] bg-bg-dark-surface">
+                    <div className="flex items-center gap-1.5 text-accent-text-dark text-xs font-semibold mb-1">
                       <Users className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
                       <span>Staff</span>
                     </div>
@@ -271,8 +271,8 @@ export function Work() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-[var(--radius-sm)] bg-bg-dark-surface border border-border-dark">
-                    <div className="flex items-center gap-1.5 text-accent-text-dark font-mono-tech text-xs mb-1">
+                  <div className="p-4 rounded-[var(--radius-sm)] bg-bg-dark-surface">
+                    <div className="flex items-center gap-1.5 text-accent-text-dark text-xs font-semibold mb-1">
                       <Users className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
                       <span>Teachers</span>
                     </div>
@@ -284,8 +284,8 @@ export function Work() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-[var(--radius-sm)] bg-bg-dark-surface border border-border-dark">
-                    <div className="flex items-center gap-1.5 text-accent-text-dark font-mono-tech text-xs mb-1">
+                  <div className="p-4 rounded-[var(--radius-sm)] bg-bg-dark-surface">
+                    <div className="flex items-center gap-1.5 text-accent-text-dark text-xs font-semibold mb-1">
                       <Database className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
                       <span>Pipeline</span>
                     </div>
@@ -319,9 +319,9 @@ export function Work() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
-            <p className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bg-dark-surface border border-border-dark font-mono-tech text-xs font-bold uppercase tracking-wider text-accent-text-dark mb-3">
+            <p className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bg-dark-surface border border-border-dark text-xs font-semibold text-accent-text-dark mb-3">
               <FlaskConical className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
-              <span>02 // Arch Labs • Systems in Development</span>
+              <span>Arch Labs • Systems in Development</span>
             </p>
             <h2
               id="labs-heading"
@@ -344,14 +344,14 @@ export function Work() {
                   <span className="w-9 h-9 rounded-[var(--radius-sm)] bg-bg-dark border border-accent-keystone inline-flex items-center justify-center p-1.5 text-accent-text-dark">
                     <Bot className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
                   </span>
-                  <span className="font-mono-tech text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
                     Active Beta
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-text-white leading-snug">
                   Arch AI: WhatsApp Business Workflow Engine
                 </h3>
-                <p className="text-xs font-mono-tech text-text-muted mt-1">
+                <p className="text-xs text-text-muted mt-1 font-medium">
                   Meta Cloud API • Vector Retrieval • Human Fallback
                 </p>
                 <p className="mt-3 text-sm text-text-muted leading-relaxed">
@@ -360,7 +360,7 @@ export function Work() {
                   sales leads 24/7 with seamless human handoff.
                 </p>
               </div>
-              <div className="mt-6 pt-4 border-t border-border-dark flex items-center justify-between text-xs font-mono-tech text-text-muted">
+              <div className="mt-6 pt-4 border-t border-border-dark flex items-center justify-between text-xs text-text-muted font-medium">
                 <span>In-House Testing</span>
                 <span className="text-accent-text-dark font-bold">Uganda</span>
               </div>
@@ -373,14 +373,14 @@ export function Work() {
                   <span className="w-9 h-9 rounded-[var(--radius-sm)] bg-bg-dark border border-accent-keystone inline-flex items-center justify-center p-1.5 text-accent-text-dark">
                     <Receipt className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
                   </span>
-                  <span className="font-mono-tech text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
                     API Sandbox
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-text-white leading-snug">
                   Mobile Money Webhook Reconciler
                 </h3>
-                <p className="text-xs font-mono-tech text-text-muted mt-1">
+                <p className="text-xs text-text-muted mt-1 font-medium">
                   MTN MoMo API • Airtel Money • Idempotent Queue
                 </p>
                 <p className="mt-3 text-sm text-text-muted leading-relaxed">
@@ -389,7 +389,7 @@ export function Work() {
                   without manual end-of-day bank reconciliations.
                 </p>
               </div>
-              <div className="mt-6 pt-4 border-t border-border-dark flex items-center justify-between text-xs font-mono-tech text-text-muted">
+              <div className="mt-6 pt-4 border-t border-border-dark flex items-center justify-between text-xs text-text-muted font-medium">
                 <span>Sandbox Verification</span>
                 <span className="text-accent-text-dark font-bold">API Link</span>
               </div>
@@ -402,14 +402,14 @@ export function Work() {
                   <span className="w-9 h-9 rounded-[var(--radius-sm)] bg-bg-dark border border-accent-keystone inline-flex items-center justify-center p-1.5 text-accent-text-dark">
                     <Smartphone className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
                   </span>
-                  <span className="font-mono-tech text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
                     Prototype Staged
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-text-white leading-snug">
                   Lightweight Multi-Branch POS &amp; Inventory
                 </h3>
-                <p className="text-xs font-mono-tech text-text-muted mt-1">
+                <p className="text-xs text-text-muted mt-1 font-medium">
                   IndexedDB • Delta Sync • Touch Optimized
                 </p>
                 <p className="mt-3 text-sm text-text-muted leading-relaxed">
@@ -418,7 +418,7 @@ export function Work() {
                   movements with zero lag during power brownouts.
                 </p>
               </div>
-              <div className="mt-6 pt-4 border-t border-border-dark flex items-center justify-between text-xs font-mono-tech text-text-muted">
+              <div className="mt-6 pt-4 border-t border-border-dark flex items-center justify-between text-xs text-text-muted font-medium">
                 <span>Architecture Staged</span>
                 <span className="text-accent-text-dark font-bold">Retail Flow</span>
               </div>
@@ -437,7 +437,7 @@ export function Work() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="max-w-2xl mx-auto">
-            <p className="font-mono-tech text-xs uppercase tracking-wider text-accent-text-dark mb-2">
+            <p className="text-xs font-semibold text-accent-text-dark mb-2">
               Next Step
             </p>
             <h2

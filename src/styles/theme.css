@@ -1,23 +1,33 @@
 :root {
   color-scheme: light;
-  --font-size: 16px;
-  --background: #f9f9f9;
-  --foreground: #111827;
+  --font-size: 18px;
+  --background: #F7F6F3;
+  --foreground: #14110F;
 
-  /* Prototype D (Merged C+B) Design Tokens */
-  --bg-dark: #0b0f17;
-  --bg-dark-footer: #080a10;
-  --bg-dark-surface: #13151d;
-  --bg-dark-elevated: #1b1e28;
-  --bg-paper: #fbf9f4;
-  --bg-paper-warm: #f3ede2;
+  /* Part C Polish & Art Direction Tokens */
+  /* Warm Charcoal Surfaces */
+  --bg-dark: #14110F;
+  --bg-dark-footer: #0e0c0b;
+  --bg-dark-surface: #1c1917;
+  --bg-dark-elevated: #24201d;
+  --border-dark: #2e2926;
+  --border-dark-subtle: #231f1c;
+
+  /* Concrete Paper Surfaces */
+  --bg-paper: #F7F6F3;
+  --bg-paper-warm: #efece6;
   --bg-paper-card: #ffffff;
-  --bg-paper-inset: #e9e4d9;
-  --text-white: #f5f5f3;
-  --text-muted: #b4b8c5;
-  --text-ink: #0a0a0c;
-  --text-body: #2b2c33;
-  --text-subtle-light: #4a4c57;
+  --bg-paper-inset: #e5e2dc;
+  --border-paper: #dbd7cf;
+
+  /* High Contrast Accessible Typography */
+  --text-white: #F7F6F3;
+  --text-muted: #a8a29e;
+  --text-ink: #14110F;
+  --text-body: #2b2826;
+  --text-subtle-light: #57534e;
+
+  /* Locked Keystone Accent (#CD5E33) */
   --accent-keystone: #cd5e33;
   --accent-keystone-hover: #e06d40;
   --accent-text-dark: #f0855b;
@@ -25,35 +35,32 @@
   --accent-tint-dark: rgba(205, 94, 51, 0.14);
   --accent-tint-light: #fce8de;
   --accent-border-light: #e4b9a4;
-  --border-dark: #262a38;
-  --border-dark-subtle: #1c202b;
-  --border-paper: #d8d4ca;
 
-  /* Simulator Surface Tokens (neutral obsidian + keystone accent) */
-  --sim-bg: #10141c;
-  --sim-bar: #171c26;
-  --sim-border: #272e3d;
-  --sim-bubble-in: #1e2431;
-  --sim-bubble-out: #26201d;
+  /* Simulator Surface Tokens (Warm Charcoal + Keystone Accent) */
+  --sim-bg: #14110F;
+  --sim-bar: #1e1b18;
+  --sim-border: #2e2926;
+  --sim-bubble-in: #24201d;
+  --sim-bubble-out: #2e221c;
   --sim-bubble-out-border: #cd5e33;
-  --sim-receipt-bg: #0c0f16;
+  --sim-receipt-bg: #100e0d;
 
-  /* Self-Hosted Font Stacks */
+  /* Single Self-Hosted Font Stack: Plus Jakarta Sans */
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-editorial: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-editorial: var(--font-sans);
+  --font-mono: var(--font-sans);
 
-  /* Fluid Modular Typography Scale (1rem = 16px across all viewports) */
-  --text-display: clamp(2.125rem, 1.35rem + 3.2vw, 3.75rem);
-  --text-h2: clamp(1.625rem, 1.15rem + 1.9vw, 2.5rem);
-  --text-h3: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
-  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  /* Fluid Modular Typography Scale (1rem = 18px across all viewports) */
+  --text-display: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+  --text-h2: clamp(1.75rem, 1.25rem + 1.9vw, 2.625rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
   --text-2xl: clamp(2.25rem, 1.6339rem + 2.629vw, 4rem);
   --text-xl: clamp(1.5rem, 0.9718rem + 2.253vw, 3rem);
   --text-lg: clamp(1.25rem, 0.986rem + 1.126vw, 2rem);
-  --text-base: 1rem;
-  --text-sm: 0.875rem;
-  --text-xs: 0.75rem;
+  --text-base: 1.125rem;
+  --text-sm: 0.9375rem;
+  --text-xs: 0.8125rem;
 
   /* Motion Tokens */
   --dur-fast: 150ms;

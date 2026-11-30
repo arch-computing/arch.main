@@ -227,7 +227,7 @@ export function ServiceTemplate({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7">
-            <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-dark-surface border border-border-dark font-mono-tech text-xs font-bold uppercase tracking-wider text-text-white mb-5">
+            <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-dark-surface border border-border-dark text-xs font-semibold text-text-white mb-5">
               <span
                 className="w-2 h-2 rounded-full bg-accent-keystone shrink-0"
                 aria-hidden="true"
@@ -240,9 +240,9 @@ export function ServiceTemplate({
               className="text-[length:var(--text-display)] leading-[1.08] font-extrabold tracking-tight text-text-white"
             >
               {hero.headlinePrefix}{" "}
-              <em className="font-editorial italic font-normal text-accent-text-dark">
+              <span className="font-extrabold text-accent-text-dark">
                 {hero.headlineEmphasis}
-              </em>
+              </span>
             </h1>
 
             <p className="mt-5 text-[length:var(--text-lead)] text-text-muted leading-relaxed max-w-[56ch]">
@@ -303,7 +303,7 @@ export function ServiceTemplate({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-8">
-            <p className="font-mono-tech text-xs font-bold uppercase tracking-widest text-accent-text-light mb-2">
+            <p className="text-xs font-semibold text-accent-text-light mb-2">
               {whoItIsFor.eyebrow}
             </p>
             <h2
@@ -318,16 +318,13 @@ export function ServiceTemplate({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {whoItIsFor.audiences.map((aud, idx) => (
+            {whoItIsFor.audiences.map((aud) => (
               <article
                 key={aud.title}
                 className="bg-bg-paper-card border border-border-paper rounded-[var(--radius-md)] p-6 flex flex-col gap-3"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-editorial italic text-3xl text-accent-text-light leading-none">
-                    0{idx + 1}.
-                  </span>
-                  <span className="font-mono-tech text-xs font-bold uppercase tracking-wider text-text-subtle-light">
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent-tint-light text-accent-text-light border border-accent-border-light">
                     {aud.segment}
                   </span>
                 </div>
@@ -351,7 +348,7 @@ export function ServiceTemplate({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
-            <p className="font-mono-tech text-xs font-bold uppercase tracking-widest text-accent-text-dark mb-2">
+            <p className="text-xs font-semibold text-accent-text-dark mb-2">
               {problems.eyebrow}
             </p>
             <h2
@@ -369,7 +366,7 @@ export function ServiceTemplate({
                 className="bg-bg-dark-surface border border-border-dark rounded-[var(--radius-md)] p-6 flex flex-col justify-between gap-4"
               >
                 <div>
-                  <p className="font-mono-tech text-xs font-bold text-accent-text-dark mb-2">
+                  <p className="text-xs font-semibold text-accent-text-dark mb-2">
                     {item.tag}
                   </p>
                   <h3 className="text-[length:var(--text-h3)] font-bold text-text-white">
@@ -378,12 +375,12 @@ export function ServiceTemplate({
                 </div>
 
                 <div className="space-y-2.5 text-sm">
-                  <div className="p-3 rounded-[var(--radius-sm)] bg-bg-dark border border-border-dark text-text-muted leading-relaxed">
-                    <strong className="text-text-white">Common friction:</strong>{" "}
+                  <div className="p-3.5 rounded-[var(--radius-sm)] bg-bg-dark text-text-muted leading-relaxed">
+                    <strong className="text-text-white font-semibold">Common friction:</strong>{" "}
                     {item.before}
                   </div>
-                  <div className="p-3 rounded-[var(--radius-sm)] bg-accent-tint-dark border border-accent-keystone text-text-white leading-relaxed">
-                    <strong className="text-accent-text-dark">Our build:</strong>{" "}
+                  <div className="p-3.5 rounded-[var(--radius-sm)] bg-accent-tint-dark text-text-white leading-relaxed">
+                    <strong className="text-accent-text-dark font-semibold">Our build:</strong>{" "}
                     {item.after}
                   </div>
                 </div>
@@ -401,7 +398,7 @@ export function ServiceTemplate({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-8">
-            <p className="font-mono-tech text-xs font-bold uppercase tracking-widest text-accent-text-light mb-2">
+            <p className="text-xs font-semibold text-accent-text-light mb-2">
               {deliverables.eyebrow}
             </p>
             <h2
@@ -416,13 +413,13 @@ export function ServiceTemplate({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {deliverables.items.map((item, idx) => (
+            {deliverables.items.map((item) => (
               <article
                 key={item.title}
                 className="bg-bg-paper-card border border-border-paper rounded-[var(--radius-md)] p-6 flex flex-col gap-2"
               >
-                <span className="font-mono-tech text-xs font-bold text-accent-text-light">
-                  0{idx + 1} // INCLUDED
+                <span className="text-xs font-semibold text-accent-text-light">
+                  Included deliverable
                 </span>
                 <h3 className="text-[length:var(--text-h3)] font-bold text-text-ink">
                   {item.title}
@@ -447,7 +444,7 @@ export function ServiceTemplate({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
-            <p className="font-mono-tech text-xs font-bold uppercase tracking-widest text-accent-text-dark mb-2">
+            <p className="text-xs font-semibold text-accent-text-dark mb-2">
               {process.eyebrow}
             </p>
             <h2
@@ -468,10 +465,10 @@ export function ServiceTemplate({
                 className="bg-bg-dark-surface border border-border-dark rounded-[var(--radius-md)] p-6 flex flex-col gap-3"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-editorial italic text-3xl text-accent-text-dark leading-none">
-                    {s.step}
+                  <span className="text-lg font-extrabold text-accent-text-dark">
+                    Step {s.step}
                   </span>
-                  <span className="font-mono-tech text-xs font-bold uppercase tracking-wider text-text-muted">
+                  <span className="text-xs font-semibold text-text-muted">
                     {s.phase}
                   </span>
                 </div>
@@ -495,7 +492,7 @@ export function ServiceTemplate({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-8">
-            <p className="font-mono-tech text-xs font-bold uppercase tracking-widest text-accent-text-light mb-2">
+            <p className="text-xs font-semibold text-accent-text-light mb-2">
               {proof.eyebrow}
             </p>
             <h2
@@ -508,11 +505,11 @@ export function ServiceTemplate({
 
           <div className="bg-bg-paper-card border border-border-paper rounded-[var(--radius-lg)] p-6 md:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-border-paper">
-              <span className="font-mono-tech text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-accent-tint-light text-accent-text-light border border-accent-border-light">
+              <span className="text-xs font-semibold px-3 py-1 rounded-full bg-accent-tint-light text-accent-text-light border border-accent-border-light">
                 {proof.data.badge}
               </span>
-              <span className="font-mono-tech text-xs font-semibold text-text-subtle-light">
-                VERIFIED PRODUCTION PROOF
+              <span className="text-xs font-semibold text-text-subtle-light">
+                Verified Production Proof
               </span>
             </div>
 
@@ -524,7 +521,7 @@ export function ServiceTemplate({
                 <p className="mt-3 text-sm md:text-base text-text-body leading-relaxed">
                   {proof.data.summary}
                 </p>
-                <p className="mt-4 text-xs font-mono-tech text-text-subtle-light">
+                <p className="mt-4 text-xs text-text-subtle-light">
                   {proof.data.note}
                 </p>
               </div>
@@ -533,7 +530,7 @@ export function ServiceTemplate({
                 {proof.data.metrics.map((m) => (
                   <div
                     key={m.label}
-                    className="bg-bg-paper border border-border-paper rounded-[var(--radius-md)] p-5"
+                    className="bg-bg-paper-warm rounded-[var(--radius-md)] p-5"
                   >
                     <p className="text-2xl md:text-3xl font-extrabold tracking-tight text-accent-text-light tabular-nums">
                       {m.value}
@@ -558,7 +555,7 @@ export function ServiceTemplate({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-bg-dark-surface border border-border-dark rounded-[var(--radius-lg)] p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
-              <p className="font-mono-tech text-xs font-bold uppercase tracking-widest text-accent-text-dark mb-2">
+              <p className="text-xs font-semibold text-accent-text-dark mb-2">
                 {pricingSignal.eyebrow}
               </p>
               <h2
@@ -594,8 +591,8 @@ export function ServiceTemplate({
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-bg-dark border border-border-dark rounded-[var(--radius-md)] p-6">
-              <h3 className="font-mono-tech text-xs font-bold uppercase tracking-wider text-accent-text-dark mb-4">
+            <div className="lg:col-span-5 lg:border-l lg:border-border-dark lg:pl-8 pt-6 lg:pt-0">
+              <h3 className="text-xs font-semibold text-accent-text-dark mb-4">
                 What determines your quotation
               </h3>
               <ul className="space-y-3 text-sm text-text-white">
@@ -623,7 +620,7 @@ export function ServiceTemplate({
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <p className="font-mono-tech text-xs font-bold uppercase tracking-widest text-accent-text-light mb-2">
+            <p className="text-xs font-semibold text-accent-text-light mb-2">
               {faq.eyebrow}
             </p>
             <h2
@@ -686,7 +683,7 @@ export function ServiceTemplate({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-bg-dark-surface border border-border-dark rounded-[var(--radius-lg)] p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
             <div className="max-w-2xl">
-              <p className="font-mono-tech text-xs font-bold uppercase tracking-widest text-accent-text-dark mb-2">
+              <p className="text-xs font-semibold text-accent-text-dark mb-2">
                 {closingCta.eyebrow}
               </p>
               <h2

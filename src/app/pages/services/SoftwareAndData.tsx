@@ -39,15 +39,15 @@ function SoftwareHeroVisual() {
             </p>
           </div>
         </div>
-        <span className="font-mono-tech text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
+        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
           Production Grade
         </span>
       </div>
 
       <div className="p-5 space-y-4">
         <div className="rounded-[var(--radius-md)] bg-sim-bubble-in border border-sim-border p-4">
-          <p className="font-mono-tech text-xs text-accent-text-dark uppercase tracking-wider mb-1.5">
-            01 // Unified Operations Ledger
+          <p className="text-xs font-semibold text-accent-text-dark mb-1.5">
+            Unified Operations Ledger
           </p>
           <p className="text-sm font-bold text-text-white">
             Single source of truth replacing fragmented files
@@ -59,8 +59,8 @@ function SoftwareHeroVisual() {
         </div>
 
         <div className="rounded-[var(--radius-md)] bg-sim-bubble-out border border-sim-bubble-out-border p-4">
-          <p className="font-mono-tech text-xs text-accent-text-dark uppercase tracking-wider mb-1.5">
-            02 // Mobile Money Reconciliations
+          <p className="text-xs font-semibold text-accent-text-dark mb-1.5">
+            Mobile Money Reconciliations
           </p>
           <p className="text-sm font-bold text-text-white">
             Automated MTN MoMo &amp; Airtel Money matching
@@ -71,7 +71,7 @@ function SoftwareHeroVisual() {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-2.5 pt-1 text-center font-mono-tech text-xs">
+        <div className="grid grid-cols-3 gap-2.5 pt-1 text-center text-xs font-medium">
           <div className="rounded-[var(--radius-sm)] bg-bg-dark border border-border-dark p-3 text-text-white">
             <Layers className="w-4 h-4 mx-auto mb-1 text-accent-text-dark" strokeWidth={2} aria-hidden="true" />
             <span>Dashboards</span>
@@ -87,7 +87,7 @@ function SoftwareHeroVisual() {
         </div>
       </div>
 
-      <div className="bg-sim-bar px-4 py-2.5 border-t border-sim-border flex items-center justify-between font-mono-tech text-xs text-text-muted">
+      <div className="bg-sim-bar px-4 py-2.5 border-t border-sim-border flex items-center justify-between text-xs text-text-muted font-medium">
         <span>{BRAND.location} • Reliable operational software</span>
         <span className="inline-flex items-center gap-1 text-accent-text-dark font-bold">
           <ShieldCheck className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
@@ -157,7 +157,7 @@ export function SoftwareAndData() {
         heading: "Eliminating daily data headaches and operational friction.",
         items: [
           {
-            tag: "01 // Lost Stock & Missing Records",
+            tag: "Lost Stock & Missing Records",
             title: "Spreadsheet version chaos and duplicate entries",
             before:
               "Multiple team members edit different copies of an inventory sheet over WhatsApp, leading to conflicting numbers, oversold goods, and missing records.",
@@ -165,7 +165,7 @@ export function SoftwareAndData() {
               "A single secure database with role-based permissions ensures every department accesses and updates the exact same real-time operational records.",
           },
           {
-            tag: "02 // Payment Reconciliation Bottlenecks",
+            tag: "Payment Reconciliation Bottlenecks",
             title: "Manual matching of Mobile Money messages",
             before:
               "Finance staff spend hours at the end of every business day cross-referencing SMS payment alerts against paper receipts and bank notes.",
@@ -173,7 +173,7 @@ export function SoftwareAndData() {
               "Automated webhook links match incoming MTN MoMo and Airtel Money payments directly to order numbers and customer accounts.",
           },
           {
-            tag: "03 // Legacy Data Clutter",
+            tag: "Legacy Data Clutter",
             title: "Years of unorganized customer and transaction data",
             before:
               "Valuable operational history is locked inside corrupted spreadsheets, paper notebooks, or outdated software that cannot export cleanly.",

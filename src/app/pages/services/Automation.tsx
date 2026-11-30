@@ -36,7 +36,7 @@ function AutomationHeroVisual() {
               <p className="text-sm font-bold text-text-white leading-tight">
                 Arch AI
               </p>
-              <span className="font-mono-tech text-xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
+              <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
                 Beta
               </span>
             </div>
@@ -45,16 +45,16 @@ function AutomationHeroVisual() {
             </p>
           </div>
         </div>
-        <span className="font-mono-tech text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
-          24/7 Active
+        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
+          Workflow Engine
         </span>
       </div>
 
       <div className="p-5 space-y-4">
         {/* Customer Incoming Bubble */}
         <div className="rounded-[var(--radius-md)] bg-sim-bubble-in border border-sim-border p-4">
-          <div className="flex items-center justify-between text-xs font-mono-tech text-text-muted mb-1.5">
-            <span className="text-accent-text-dark font-bold">
+          <div className="flex items-center justify-between text-xs text-text-muted mb-1.5 font-medium">
+            <span className="text-accent-text-dark font-semibold">
               Customer Inquiry • WhatsApp
             </span>
             <span>9:15 PM</span>
@@ -70,8 +70,8 @@ function AutomationHeroVisual() {
 
         {/* Arch AI Instant Reply */}
         <div className="rounded-[var(--radius-md)] bg-sim-bubble-out border border-sim-bubble-out-border p-4">
-          <div className="flex items-center justify-between text-xs font-mono-tech text-accent-text-dark mb-1.5">
-            <span className="font-bold flex items-center gap-1.5">
+          <div className="flex items-center justify-between text-xs text-accent-text-dark mb-1.5 font-medium">
+            <span className="font-semibold flex items-center gap-1.5">
               <Bot className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
               <span>Arch AI (Beta) • Automated Response</span>
             </span>
@@ -90,7 +90,7 @@ function AutomationHeroVisual() {
         <div className="rounded-[var(--radius-md)] bg-bg-dark border border-border-dark p-3.5 flex items-start gap-3">
           <Receipt className="w-4 h-4 text-accent-text-dark shrink-0 mt-0.5" strokeWidth={2} aria-hidden="true" />
           <div className="text-xs">
-            <p className="font-mono-tech font-bold text-text-white">
+            <p className="font-bold text-text-white">
               Automated Payment &amp; Ledger Sync
             </p>
             <p className="text-text-muted mt-0.5 leading-relaxed">
@@ -100,10 +100,10 @@ function AutomationHeroVisual() {
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2.5 pt-1 text-center font-mono-tech text-xs">
+        <div className="grid grid-cols-3 gap-2.5 pt-1 text-center text-xs font-medium">
           <div className="rounded-[var(--radius-sm)] bg-bg-dark border border-border-dark p-3 text-text-white">
             <MessageSquare className="w-4 h-4 mx-auto mb-1 text-accent-text-dark" strokeWidth={2} aria-hidden="true" />
-            <span>24/7 Leads</span>
+            <span>Instant Leads</span>
           </div>
           <div className="rounded-[var(--radius-sm)] bg-bg-dark border border-border-dark p-3 text-text-white">
             <Receipt className="w-4 h-4 mx-auto mb-1 text-accent-text-dark" strokeWidth={2} aria-hidden="true" />
@@ -116,7 +116,7 @@ function AutomationHeroVisual() {
         </div>
       </div>
 
-      <div className="bg-sim-bar px-4 py-2.5 border-t border-sim-border flex items-center justify-between font-mono-tech text-xs text-text-muted">
+      <div className="bg-sim-bar px-4 py-2.5 border-t border-sim-border flex items-center justify-between text-xs text-text-muted font-medium">
         <span>{BRAND.location} • Human-supervised automation</span>
         <span className="inline-flex items-center gap-1 text-accent-text-dark font-bold">
           <ShieldCheck className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
@@ -186,7 +186,7 @@ export function Automation() {
         heading: "Turning chaotic chat threads into structured business outcomes.",
         items: [
           {
-            tag: "01 // Lost After-Hours Leads",
+            tag: "Lost After-Hours Leads",
             title: "Slow replies during evenings and weekends",
             before:
               "Customers message your WhatsApp line at 8:00 PM asking for prices; by the time you reply the next morning, they have bought from a competitor.",
@@ -194,7 +194,7 @@ export function Automation() {
               "Arch AI (Beta) responds instantly with accurate product details, pricing, and ordering options 24 hours a day.",
           },
           {
-            tag: "02 // Payment Receipt Guesswork",
+            tag: "Payment Receipt Guesswork",
             title: "Fake or unverified Mobile Money screenshots",
             before:
               "Customers send fake or delayed payment screenshots, and staff ship goods before confirming real money in the account.",
@@ -202,7 +202,7 @@ export function Automation() {
               "Automated webhook links verify transaction IDs directly with MTN MoMo or Airtel Money before confirming orders.",
           },
           {
-            tag: "03 // Manual End-of-Day Bookkeeping",
+            tag: "Manual End-of-Day Bookkeeping",
             title: "Scattered sales records across multiple phones",
             before:
               "Store managers spend an hour every evening tallying WhatsApp orders and paper receipts to compile a daily sales report.",

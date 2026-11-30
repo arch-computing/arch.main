@@ -191,7 +191,7 @@ export function Contact() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-dark-surface border border-border-dark font-mono-tech text-xs font-bold uppercase tracking-wider text-text-white mb-4">
+            <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-dark-surface border border-border-dark text-xs font-semibold text-text-white mb-4">
               <span
                 className="w-2 h-2 rounded-full bg-accent-keystone shrink-0"
                 aria-hidden="true"
@@ -204,9 +204,9 @@ export function Contact() {
               className="text-[length:var(--text-display)] leading-[1.08] font-extrabold tracking-tight text-text-white"
             >
               Start with a{" "}
-              <em className="font-editorial italic font-normal text-accent-text-dark">
+              <span className="font-extrabold text-accent-text-dark">
                 clear quotation.
-              </em>
+              </span>
             </h1>
 
             <p className="mt-4 text-[length:var(--text-lead)] text-text-muted leading-relaxed max-w-[56ch]">
@@ -227,8 +227,8 @@ export function Contact() {
           {/* Left: Single-Column, Top-Labeled 4-Field No-Backend Form */}
           <div className="lg:col-span-7 bg-bg-paper-card border border-border-paper rounded-[var(--radius-lg)] p-6 sm:p-8">
             <div className="mb-6">
-              <p className="font-mono-tech text-xs font-bold uppercase tracking-widest text-accent-text-light mb-1">
-                Option 01 // Email Quote Form
+              <p className="text-xs font-semibold text-accent-text-light mb-1">
+                Direct Email Form
               </p>
               <h2 className="text-[length:var(--text-h2)] leading-[1.15] font-extrabold text-text-ink">
                 Send your project summary
@@ -492,8 +492,8 @@ export function Contact() {
             className="lg:col-span-5 bg-bg-dark text-text-white border border-border-dark rounded-[var(--radius-lg)] p-6 sm:p-8 space-y-6"
           >
             <div>
-              <p className="font-mono-tech text-xs font-bold uppercase tracking-widest text-accent-text-dark mb-1">
-                Option 02 // Instant Chat
+              <p className="text-xs font-semibold text-accent-text-dark mb-1">
+                Instant WhatsApp Chat
               </p>
               <h2 className="text-xl md:text-2xl font-extrabold text-text-white">
                 Prefer WhatsApp? Talk directly.
@@ -535,7 +535,7 @@ export function Contact() {
             </div>
 
             <div className="p-4 rounded-[var(--radius-md)] bg-bg-dark-surface border border-border-dark text-xs text-text-muted leading-relaxed">
-              <p className="font-mono-tech font-bold uppercase tracking-wider text-text-white mb-1">
+              <p className="font-semibold text-text-white mb-1 text-xs">
                 Location &amp; Reach
               </p>
               <p>

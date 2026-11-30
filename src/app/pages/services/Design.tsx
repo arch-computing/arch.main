@@ -39,15 +39,15 @@ function DesignHeroVisual() {
             </p>
           </div>
         </div>
-        <span className="font-mono-tech text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
+        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
           Design Tokens
         </span>
       </div>
 
       <div className="p-5 space-y-4">
         <div className="rounded-[var(--radius-md)] bg-sim-bubble-in border border-sim-border p-4">
-          <p className="font-mono-tech text-xs text-accent-text-dark uppercase tracking-wider mb-1.5">
-            01 // Interface &amp; Interaction Craft
+          <p className="text-xs font-semibold text-accent-text-dark mb-1.5">
+            Interface &amp; Interaction Craft
           </p>
           <p className="text-sm font-bold text-text-white">
             Accessible mobile layouts with 48px touch targets
@@ -59,8 +59,8 @@ function DesignHeroVisual() {
         </div>
 
         <div className="rounded-[var(--radius-md)] bg-sim-bubble-out border border-sim-bubble-out-border p-4">
-          <p className="font-mono-tech text-xs text-accent-text-dark uppercase tracking-wider mb-1.5">
-            02 // Cohesive Visual Identity
+          <p className="text-xs font-semibold text-accent-text-dark mb-1.5">
+            Cohesive Visual Identity
           </p>
           <p className="text-sm font-bold text-text-white">
             Standardized typography, color tokens &amp; vectors
@@ -71,7 +71,7 @@ function DesignHeroVisual() {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-2.5 pt-1 text-center font-mono-tech text-xs">
+        <div className="grid grid-cols-3 gap-2.5 pt-1 text-center text-xs font-medium">
           <div className="rounded-[var(--radius-sm)] bg-bg-dark border border-border-dark p-3 text-text-white">
             <Layout className="w-4 h-4 mx-auto mb-1 text-accent-text-dark" strokeWidth={2} aria-hidden="true" />
             <span>UI/UX Flows</span>
@@ -87,7 +87,7 @@ function DesignHeroVisual() {
         </div>
       </div>
 
-      <div className="bg-sim-bar px-4 py-2.5 border-t border-sim-border flex items-center justify-between font-mono-tech text-xs text-text-muted">
+      <div className="bg-sim-bar px-4 py-2.5 border-t border-sim-border flex items-center justify-between text-xs text-text-muted font-medium">
         <span>{BRAND.location} • Production-ready design</span>
         <span className="inline-flex items-center gap-1 text-accent-text-dark font-bold">
           <ShieldCheck className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
@@ -157,7 +157,7 @@ export function Design() {
         heading: "Solving the confusion that drives visitors away.",
         items: [
           {
-            tag: "01 // High Drop-off Rates",
+            tag: "High Drop-off Rates",
             title: "Confusing navigation and cluttered layouts",
             before:
               "Users struggle to locate primary actions on mobile screens, getting lost in crowded menus and quitting before completing an inquiry.",
@@ -165,7 +165,7 @@ export function Design() {
               "Thumb-friendly mobile layouts with 48px touch targets, clear typographic hierarchy, and prominent call-to-action paths.",
           },
           {
-            tag: "02 // Developer Rework",
+            tag: "Developer Rework",
             title: "Vague mockups that break during coding",
             before:
               "Static image mockups lack responsive states, edge cases, or token definitions, forcing developers to guess and rewrite code repeatedly.",
@@ -173,7 +173,7 @@ export function Design() {
               "Complete component specifications, responsive breakpoint guidelines, and design tokens mapped directly to production code.",
           },
           {
-            tag: "03 // Inconsistent Brand Identity",
+            tag: "Inconsistent Brand Identity",
             title: "Fragmented logos, colors, and fonts",
             before:
               "Marketing materials, web pages, and invoices each use different fonts, mismatched colors, and distorted logos.",
@@ -262,7 +262,7 @@ export function Design() {
         heading: "Designed for real implementation, not just pretty pictures.",
         data: {
           badge: "Production Design Standards • Uganda",
-          title: "3 Years of Practical Interface & System Design Experience",
+          title: "Interface and System Design Built for Implementation",
           summary:
             "At Arch Computing, design is never separated from software realities. Every screen, component, and token is created by designers with 3 years of hands-on engineering experience, ensuring interfaces are feasible, accessible, and fast on real mobile networks.",
           metrics: [
@@ -271,16 +271,16 @@ export function Design() {
               label: "Practical engineering & design experience",
             },
             {
-              value: "4 Viewports",
-              label: "Tested at 320, 390, 768, and 1440px",
+              value: "2–4 Weeks",
+              label: "Standard delivery cycle for SME systems",
             },
             {
               value: "100%",
               label: "Handover of Design Files after full payment",
             },
             {
-              value: "0 Guesses",
-              label: "Written scope agreed before work begins",
+              value: "Custom Quotes",
+              label: "Quoted in UGX or USD with written scope",
             },
           ],
           note: "All design work is scoped individually under custom quotations. Zero unverified metrics or invented client references.",

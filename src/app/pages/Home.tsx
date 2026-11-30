@@ -17,7 +17,7 @@ type SimTab = "inquiry" | "payment";
 
 const WHO_WE_HELP_PATHS = [
   {
-    num: "01.",
+    num: "1",
     title: "Starting Out",
     description:
       "You are launching a new venture or storefront and need a fast website, clear messaging, and a simple way for first customers to contact or pay you.",
@@ -26,7 +26,7 @@ const WHO_WE_HELP_PATHS = [
       "Hello Arch Computing, I am starting a new business and would like a quote for a website.",
   },
   {
-    num: "02.",
+    num: "2",
     title: "Running a Business",
     description:
       "Your team is actively trading in Uganda and wants customer inquiries, Mobile Money checkout prompts, and daily order summaries handled smoothly.",
@@ -35,7 +35,7 @@ const WHO_WE_HELP_PATHS = [
       "Hello Arch Computing, I run a business in Uganda and would like a quote for automation and web systems.",
   },
   {
-    num: "03.",
+    num: "3",
     title: "Larger Organisation or Outside Uganda",
     description:
       "You need a reliable engineering partner for custom software and data systems, internal portals, or remote product development with clear documentation.",
@@ -47,7 +47,7 @@ const WHO_WE_HELP_PATHS = [
 
 const AUTOMATION_STORIES = [
   {
-    tag: "01 // Customer Inquiries",
+    tag: "Customer Inquiries",
     channel: "WhatsApp & Web",
     title: "After-Hours Lead & Price Quoter",
     before:
@@ -56,7 +56,7 @@ const AUTOMATION_STORIES = [
       "Customers receive accurate stock, pricing, and delivery details from your catalogue right away.",
   },
   {
-    tag: "02 // Payments & Records",
+    tag: "Payments & Records",
     channel: "Mobile Money Flow",
     title: "Structured Payment & Order Logging",
     before:
@@ -65,7 +65,7 @@ const AUTOMATION_STORIES = [
       "Orders, customer details, and payment references stay organized in one clean dashboard.",
   },
   {
-    tag: "03 // Operations Summary",
+    tag: "Operations Summary",
     channel: "Daily Overview",
     title: "Clear Daily Operations Brief",
     before:
@@ -188,7 +188,7 @@ export function Home() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7">
-            <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-dark-surface border border-border-dark font-mono-tech text-xs font-bold text-text-white mb-5">
+            <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-dark-surface border border-border-dark text-xs font-semibold text-text-white mb-5">
               <span
                 className="w-2 h-2 rounded-full bg-accent-keystone shrink-0"
                 aria-hidden="true"
@@ -203,9 +203,9 @@ export function Home() {
               className="text-[length:var(--text-display)] leading-[1.08] font-extrabold tracking-tight text-text-white"
             >
               Turn your website and WhatsApp line into a{" "}
-              <em className="font-editorial italic font-normal text-accent-text-dark">
+              <span className="font-extrabold text-accent-text-dark">
                 system that never drops a customer.
-              </em>
+              </span>
             </h1>
 
             <p className="mt-5 text-[length:var(--text-lead)] text-text-muted leading-relaxed max-w-[56ch]">
@@ -280,7 +280,7 @@ export function Home() {
                   </div>
                 </div>
 
-                <span className="font-mono-tech text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent-tint-dark border border-accent-keystone text-accent-text-dark">
                   Example conversation
                 </span>
               </div>
@@ -296,7 +296,7 @@ export function Home() {
                   role="tab"
                   aria-selected={simTab === "inquiry"}
                   onClick={() => setSimTab("inquiry")}
-                  className={`min-h-12 px-3 text-xs font-bold uppercase tracking-wider font-mono-tech transition-colors ${
+                  className={`min-h-12 px-3 text-xs font-semibold transition-colors ${
                     simTab === "inquiry"
                       ? "bg-sim-bg text-accent-text-dark border-b-2 border-accent-keystone"
                       : "text-text-muted hover:text-text-white"
@@ -309,7 +309,7 @@ export function Home() {
                   role="tab"
                   aria-selected={simTab === "payment"}
                   onClick={() => setSimTab("payment")}
-                  className={`min-h-12 px-3 text-xs font-bold uppercase tracking-wider font-mono-tech transition-colors ${
+                  className={`min-h-12 px-3 text-xs font-semibold transition-colors ${
                     simTab === "payment"
                       ? "bg-sim-bg text-accent-text-dark border-b-2 border-accent-keystone"
                       : "text-text-muted hover:text-text-white"
@@ -323,7 +323,7 @@ export function Home() {
                 {simTab === "inquiry" ? (
                   <>
                     <div className="max-w-[90%] rounded-[var(--radius-md)] rounded-tl-none bg-sim-bubble-in border border-sim-border p-3.5 text-sm text-text-white">
-                      <p className="font-mono-tech text-xs text-text-muted flex justify-between gap-2 mb-1">
+                      <p className="text-xs text-text-muted flex justify-between gap-2 mb-1 font-medium">
                         <span>Customer (Sample)</span>
                         <span>21:42 EAT</span>
                       </p>
@@ -334,7 +334,7 @@ export function Home() {
                     </div>
 
                     <div className="ml-auto max-w-[92%] rounded-[var(--radius-md)] rounded-tr-none bg-sim-bubble-out border border-sim-bubble-out-border p-3.5 text-sm text-text-white">
-                      <p className="font-mono-tech text-xs text-accent-text-dark flex justify-between gap-2 mb-1">
+                      <p className="text-xs text-accent-text-dark flex justify-between gap-2 mb-1 font-semibold">
                         <span>Arch AI (Beta) • Sample Reply</span>
                         <span>21:42</span>
                       </p>
@@ -352,7 +352,7 @@ export function Home() {
                 ) : (
                   <>
                     <div className="max-w-[85%] rounded-[var(--radius-md)] rounded-tl-none bg-sim-bubble-in border border-sim-border p-3.5 text-sm text-text-white">
-                      <p className="font-mono-tech text-xs text-text-muted flex justify-between gap-2 mb-1">
+                      <p className="text-xs text-text-muted flex justify-between gap-2 mb-1 font-medium">
                         <span>Customer (Sample)</span>
                         <span>21:43 EAT</span>
                       </p>
@@ -362,14 +362,14 @@ export function Home() {
                     </div>
 
                     <div className="ml-auto max-w-[92%] rounded-[var(--radius-md)] rounded-tr-none bg-sim-bubble-out border border-sim-bubble-out-border p-3.5 text-sm text-text-white">
-                      <p className="font-mono-tech text-xs text-accent-text-dark flex justify-between gap-2 mb-1">
+                      <p className="text-xs text-accent-text-dark flex justify-between gap-2 mb-1 font-semibold">
                         <span>Arch AI (Beta) • Sample Receipt</span>
                         <span>21:44</span>
                       </p>
                       <p className="leading-relaxed">
                         Order logged for morning dispatch confirmation.
                       </p>
-                      <div className="mt-2.5 p-3 rounded-[var(--radius-sm)] bg-sim-receipt-bg border-l-4 border-accent-keystone font-mono-tech text-xs text-text-white">
+                      <div className="mt-2.5 p-3 rounded-[var(--radius-sm)] bg-sim-receipt-bg border-l-4 border-accent-keystone text-xs text-text-white font-medium">
                         Example status: Mobile Money reference verified • Item
                         reserved for customer confirmation
                       </div>
@@ -378,7 +378,7 @@ export function Home() {
                 )}
               </div>
 
-              <div className="bg-sim-bar px-4 py-2.5 border-t border-sim-border flex items-center justify-between font-mono-tech text-xs text-text-muted">
+              <div className="bg-sim-bar px-4 py-2.5 border-t border-sim-border flex items-center justify-between text-xs text-text-muted font-medium">
                 <span>Example conversation • No real customer data</span>
                 <span className="text-accent-text-dark font-bold">Beta</span>
               </div>
@@ -395,7 +395,7 @@ export function Home() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-8">
-            <p className="font-mono-tech text-xs font-bold uppercase tracking-widest text-accent-text-light mb-2">
+            <p className="text-xs font-semibold text-accent-text-light mb-2">
               Who We Help
             </p>
             <h2
@@ -418,7 +418,7 @@ export function Home() {
                 className="bg-bg-paper-card border border-border-paper rounded-[var(--radius-md)] p-6 flex flex-col justify-between gap-5"
               >
                 <div>
-                  <p className="font-editorial italic text-3xl text-accent-text-light leading-none">
+                  <p className="text-2xl font-extrabold text-accent-text-light leading-none">
                     {path.num}
                   </p>
                   <h3 className="mt-3 text-[length:var(--text-h3)] font-extrabold text-text-ink">
@@ -453,8 +453,8 @@ export function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
-              <p className="font-mono-tech text-xs font-bold uppercase tracking-widest text-accent-text-dark mb-2">
-                Flagship Service // Automation &amp; AI
+              <p className="text-xs font-semibold text-accent-text-dark mb-2">
+                Flagship Service: Automation &amp; AI
               </p>
               <h2
                 id="automation-heading"
@@ -482,7 +482,7 @@ export function Home() {
                 className="bg-bg-dark-surface border border-border-dark rounded-[var(--radius-md)] p-6 flex flex-col justify-between gap-4"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 font-mono-tech text-xs font-bold text-accent-text-dark mb-2">
+                  <div className="flex items-center justify-between gap-2 text-xs font-semibold text-accent-text-dark mb-2">
                     <span>{story.tag}</span>
                     <span>{story.channel}</span>
                   </div>
@@ -492,12 +492,12 @@ export function Home() {
                 </div>
 
                 <div className="space-y-2.5 text-sm">
-                  <div className="p-3 rounded-[var(--radius-sm)] bg-bg-dark border border-border-dark text-text-muted leading-relaxed">
-                    <strong className="text-text-white">Before:</strong>{" "}
+                  <div className="p-3.5 rounded-[var(--radius-sm)] bg-bg-dark text-text-muted leading-relaxed">
+                    <strong className="text-text-white font-semibold">Before:</strong>{" "}
                     {story.before}
                   </div>
-                  <div className="p-3 rounded-[var(--radius-sm)] bg-accent-tint-dark border border-accent-keystone text-text-white leading-relaxed">
-                    <strong className="text-accent-text-dark">After:</strong>{" "}
+                  <div className="p-3.5 rounded-[var(--radius-sm)] bg-accent-tint-dark text-text-white leading-relaxed">
+                    <strong className="text-accent-text-dark font-semibold">After:</strong>{" "}
                     {story.after}
                   </div>
                 </div>
@@ -509,11 +509,11 @@ export function Home() {
           <div className="bg-bg-paper text-text-ink border border-border-paper rounded-[var(--radius-lg)] p-6 md:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border-paper mb-6">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="font-mono-tech text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-accent-tint-light text-accent-text-light border border-accent-border-light">
+                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-accent-tint-light text-accent-text-light border border-accent-border-light">
                   Beta Product
                 </span>
-                <span className="font-mono-tech text-xs font-bold text-text-subtle-light">
-                  ARCH AI // IN-HOUSE TOOL
+                <span className="text-xs font-semibold text-text-subtle-light">
+                  Arch AI (In-House Tool)
                 </span>
               </div>
               <span className="text-sm text-text-body">
@@ -581,7 +581,7 @@ export function Home() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-8">
-            <p className="font-mono-tech text-xs font-bold uppercase tracking-widest text-accent-text-light mb-2">
+            <p className="text-xs font-semibold text-accent-text-light mb-2">
               What We Build
             </p>
             <h2
@@ -609,7 +609,7 @@ export function Home() {
                         <Icon className="w-5 h-5" strokeWidth={2} />
                       </span>
                       {practice.badge && (
-                        <span className="font-mono-tech text-xs font-bold px-2.5 py-1 rounded-full bg-accent-tint-light text-accent-text-light border border-accent-border-light">
+                        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent-tint-light text-accent-text-light border border-accent-border-light">
                           {practice.badge}
                         </span>
                       )}
@@ -647,7 +647,7 @@ export function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-bg-dark-surface border border-border-dark rounded-[var(--radius-lg)] p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
             <div className="max-w-2xl">
-              <p className="font-mono-tech text-xs font-bold uppercase tracking-widest text-accent-text-dark mb-2">
+              <p className="text-xs font-semibold text-accent-text-dark mb-2">
                 Start With Clear Scope
               </p>
               <h2
