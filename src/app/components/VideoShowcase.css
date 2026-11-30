@@ -94,10 +94,11 @@
   position: absolute;
   bottom: 28px;
   left: 32px;
-  right: 32px;
+  right: 92px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   z-index: 14;
   pointer-events: none;
 }
@@ -186,7 +187,7 @@
   .stage-branding {
     bottom: 16px;
     left: 16px;
-    right: 16px;
+    right: 74px;
   }
 
   .play-circle {

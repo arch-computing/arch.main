@@ -222,13 +222,21 @@
 }
 
 @media (min-width: 1024px) {
-  .navbar-brand-mobile {
+  .navbar-brand-mobile,
+  .navbar-mobile-contact {
     display: none !important;
   }
 }
 
 @media (max-width: 1023px) {
-  .navbar-brand {
+  .navbar-brand,
+  .navbar-desktop-contact {
     display: none !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar-brand-name {
+    font-size: 14.5px;
   }
 }

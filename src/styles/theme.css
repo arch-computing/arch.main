@@ -40,11 +40,11 @@
   --ease-editorial: cubic-bezier(0.165, 0.84, 0.44, 1);
   --radius: 1rem;
 
-  /* Fluid Typography Scale */
-  --text-2xl: clamp(2.5rem, 1.8rem + 2.8vw, 5rem);
-  --text-xl: clamp(1.75rem, 1.25rem + 1.8vw, 2.75rem);
-  --text-lg: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
-  --text-base: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+  /* Custom Fluid Display Scale (prefixed so Tailwind text-lg/xl/2xl keep standard scales) */
+  --arch-text-2xl: clamp(2.5rem, 1.8rem + 2.8vw, 5rem);
+  --arch-text-xl: clamp(1.75rem, 1.25rem + 1.8vw, 2.75rem);
+  --arch-text-lg: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  --arch-text-base: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
 
   /* Shadcn/UI Compat Mappings */
   --card: #FFFFFF;

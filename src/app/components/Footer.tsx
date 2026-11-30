@@ -156,7 +156,7 @@ export function Footer() {
           </div>
 
           {/* Bottom Bar */}
-          <div className="pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-[#6B7280]">
+          <div className="pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-[#6B7280] lg:pr-36">
             <span>&copy; 2026 Arch Computing. Built in Uganda. All rights reserved.</span>
             <div className="flex flex-wrap gap-5">
               <button type="button" onClick={() => setActiveModal("privacy")} className="hover:text-white transition-colors">
