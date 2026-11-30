@@ -20,6 +20,10 @@
   font-family: var(--font-sans);
 }
 
+@utility font-mono-tech {
+  font-family: var(--font-mono);
+}
+
 @utility bg-paper-canvas {
   background-color: var(--bg-paper);
 }
@@ -42,6 +46,11 @@
 
 @utility border-accent-keystone {
   border-color: var(--accent-keystone);
+}
+
+@utility focus-ring-keystone {
+  outline: 2px solid var(--accent-keystone);
+  outline-offset: 3px;
 }
 
 @utility bg-gradient-primary {
