@@ -1,4 +1,5 @@
 import { CreditCard, ShieldCheck, Layers, LifeBuoy, CheckCircle2 } from "lucide-react";
+import { DomainThemeKey, getDomainTheme } from "../../data/domainThemes";
 
 const PILLARS = [
   {
@@ -70,7 +71,15 @@ const EXAMPLE_MILESTONES = [
   },
 ];
 
-export function CommercialTrustSection({ surface = "white" }: { surface?: "white" | "whisper" }) {
+export function CommercialTrustSection({
+  surface = "white",
+  themeKey = "brand",
+}: {
+  surface?: "white" | "whisper";
+  themeKey?: DomainThemeKey;
+}) {
+  const theme = getDomainTheme(themeKey);
+
   return (
     <section
       className={`py-20 md:py-28 border-t border-[rgba(18,19,23,0.08)] ${
@@ -80,7 +89,7 @@ export function CommercialTrustSection({ surface = "white" }: { surface?: "white
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="max-w-2xl mb-12 md:mb-14">
           <div className="inline-flex items-center gap-2.5 mb-4">
-            <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+            <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
             <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
               COMMERCIAL CLARITY
             </span>
@@ -105,10 +114,13 @@ export function CommercialTrustSection({ surface = "white" }: { surface?: "white
               >
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-6">
-                    <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33]">
+                    <span
+                      className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em]"
+                      style={{ color: theme.accentDarkHex }}
+                    >
                       {pillar.eyebrow}
                     </span>
-                    <Icon size={22} strokeWidth={1.6} className="text-[#121317] opacity-80" aria-hidden="true" />
+                    <Icon size={22} strokeWidth={1.6} style={{ color: theme.accentHex }} aria-hidden="true" />
                   </div>
 
                   <h3 className="text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
@@ -122,7 +134,7 @@ export function CommercialTrustSection({ surface = "white" }: { surface?: "white
                 <ul className="space-y-2.5 pt-5 border-t border-[rgba(18,19,23,0.07)]">
                   {pillar.points.map((pt) => (
                     <li key={pt} className="flex items-start gap-2.5 text-sm text-[#121317]">
-                      <CheckCircle2 size={16} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                      <CheckCircle2 size={16} style={{ color: theme.accentHex }} className="shrink-0 mt-0.5" />
                       <span>{pt}</span>
                     </li>
                   ))}
@@ -140,7 +152,10 @@ export function CommercialTrustSection({ surface = "white" }: { surface?: "white
         >
           <div className="px-6 md:px-8 py-5 border-b border-[rgba(18,19,23,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <div className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#CD5E33]">
+              <div
+                className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em]"
+                style={{ color: theme.accentDarkHex }}
+              >
                 EXAMPLE MILESTONE PLAN
               </div>
               <h3 className="text-lg font-medium text-[#121317] mt-0.5">
@@ -159,7 +174,10 @@ export function CommercialTrustSection({ surface = "white" }: { surface?: "white
                 className="px-6 md:px-8 py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-start md:items-center"
               >
                 <div className="md:col-span-4 flex items-center gap-3">
-                  <span className="font-['JetBrains_Mono'] text-xs font-medium text-[#CD5E33] w-6 shrink-0">
+                  <span
+                    className="font-['JetBrains_Mono'] text-xs font-medium w-6 shrink-0"
+                    style={{ color: theme.accentHex }}
+                  >
                     {m.stage}
                   </span>
                   <span className="text-sm font-medium text-[#121317]">{m.milestone}</span>
@@ -169,7 +187,13 @@ export function CommercialTrustSection({ surface = "white" }: { surface?: "white
             ))}
           </div>
 
-          <div className="px-6 md:px-8 py-3.5 bg-[#FAF6F3] border-t border-[rgba(205,94,51,0.16)] text-xs text-[#45474D]">
+          <div
+            className="px-6 md:px-8 py-3.5 border-t text-xs text-[#45474D]"
+            style={{
+              backgroundColor: theme.softBgHex,
+              borderColor: theme.softBorderRgba,
+            }}
+          >
             Exact milestone splits and schedule are tailored in writing to your project scope (2–4 weeks standard; 1–2 weeks automation).
           </div>
         </div>

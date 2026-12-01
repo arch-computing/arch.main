@@ -7,14 +7,19 @@ import {
   ChevronRight,
   Layers,
   ShieldCheck,
-  Clock,
 } from "lucide-react";
 import { BRAND } from "../../brand";
-import { DeliveryPipelineSection } from "./DeliveryPipelineSection";
+import { DomainThemeKey, getDomainTheme } from "../../data/domainThemes";
+import { FloatingPillNav, FloatingNavItem } from "./FloatingPillNav";
+import { InlineCTABanner, InlineCTABannerProps } from "./InlineCTABanner";
+import { DeliveryPipelineSection, DeliveryPresetKey } from "./DeliveryPipelineSection";
 import { CommercialTrustSection } from "./CommercialTrustSection";
 import { FAQAccordionSection, FAQItem } from "./FAQAccordionSection";
+import { RelatedInsightsSection } from "./RelatedInsightsSection";
+import { OperationalHighlightsSection } from "./OperationalHighlightsSection";
+import { SandboxSpotlightSection, SandboxSpotlightConfig } from "./SandboxSpotlightSection";
 import { WhatHappensNextSection } from "./WhatHappensNextSection";
-import { CTASection } from "../CTASection";
+import { CTASection, CTASectionProps } from "../CTASection";
 
 export interface ServiceDeliverable {
   title: string;
@@ -35,7 +40,7 @@ export interface SubServiceCard {
   title: string;
   desc: string;
   href: string;
-  delivery: string;
+  delivery?: string;
   badge?: string;
 }
 
@@ -53,6 +58,16 @@ export interface EngagementModel {
 }
 
 export interface ServicePageConfig {
+  themeKey?: DomainThemeKey;
+  showSectionNav?: boolean;
+  deliveryPreset?: DeliveryPresetKey;
+  showDeliveryPipeline?: boolean;
+  showCommercialTrust?: boolean;
+  showWhatHappensNext?: boolean;
+  midPageCta?: Omit<InlineCTABannerProps, "themeKey" | "surface">;
+  closingModule?: "faqs" | "insights" | "highlights" | "sandbox";
+  sandboxSpotlight?: SandboxSpotlightConfig;
+  ctaConfig?: Omit<CTASectionProps, "themeKey">;
   breadcrumbs?: ServiceBreadcrumb[];
   eyebrow: string;
   badge?: string;
@@ -139,12 +154,27 @@ const DEFAULT_ENGAGEMENT_MODELS: EngagementModel[] = [
 
 export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
   const navigate = useNavigate();
+  const themeKey: DomainThemeKey = config.themeKey ?? "brand";
+  const theme = getDomainTheme(themeKey);
   const engagementModels = config.engagementModels ?? DEFAULT_ENGAGEMENT_MODELS;
+  const showDelivery = config.showDeliveryPipeline ?? true;
+  const showCommercial = config.showCommercialTrust ?? true;
+  const showNext = config.showWhatHappensNext ?? true;
+  const closingMode = config.closingModule ?? "faqs";
+
+  const sectionNavItems: FloatingNavItem[] = [
+    { id: "overview", label: "Overview" },
+    ...(config.interactiveProof ? [{ id: "interactive-proof", label: "Interactive Proof" }] : []),
+    { id: "deliverables", label: "Deliverables" },
+    ...(config.proofHighlight ? [{ id: "proof", label: "Production Proof" }] : []),
+    { id: "pricing", label: "Pricing & Scope" },
+    ...(showDelivery ? [{ id: "delivery-process", label: "Process" }] : []),
+  ];
 
   return (
     <div className="bg-white text-[#121317] pt-24 md:pt-28">
-      {/* 1. Hero Section (Antigravity Calm Typography + Pure White) */}
-      <section className="py-10 md:py-16 px-6 md:px-12 max-w-7xl mx-auto">
+      {/* 1. Hero Section */}
+      <section id="overview" className="py-10 md:py-16 px-6 md:px-12 max-w-7xl mx-auto">
         {config.breadcrumbs && config.breadcrumbs.length > 0 && (
           <nav
             aria-label="Breadcrumb"
@@ -169,11 +199,18 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
           <div className={config.heroVisual ? "lg:col-span-7" : "lg:col-span-9"}>
             <div className="flex flex-wrap items-center gap-2.5 mb-6">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#45474D]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#CD5E33]" />
+                <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: theme.accentHex }} />
                 {config.eyebrow}
               </span>
               {config.badge && (
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[rgba(205,94,51,0.1)] border border-[rgba(205,94,51,0.22)] font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B54D25]">
+                <span
+                  className="inline-flex items-center px-3 py-1 rounded-full border font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.12em]"
+                  style={{
+                    backgroundColor: theme.softBgHex,
+                    borderColor: theme.softBorderRgba,
+                    color: theme.accentDarkHex,
+                  }}
+                >
                   {config.badge}
                 </span>
               )}
@@ -216,9 +253,18 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
           )}
         </div>
 
-        {/* Hurain-style Quick Answer Bar */}
-        <div className="mt-14 rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] p-6 md:p-8">
-          <div className="font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.16em] text-[#CD5E33] mb-2">
+        {/* Quick Answer Bar */}
+        <div
+          className="mt-14 rounded-2xl border p-6 md:p-8"
+          style={{
+            backgroundColor: theme.softBgHex,
+            borderColor: theme.softBorderRgba,
+          }}
+        >
+          <div
+            className="font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.16em] mb-2"
+            style={{ color: theme.accentDarkHex }}
+          >
             QUICK ANSWER
           </div>
           <p className="text-[15.5px] md:text-[17px] text-[#121317] leading-[1.65] max-w-4xl">
@@ -226,6 +272,11 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
           </p>
         </div>
       </section>
+
+      {/* Optional Aristek-Inspired Floating Section Anchor Nav */}
+      {config.showSectionNav && (
+        <FloatingPillNav items={sectionNavItems} mode="anchors" themeKey={themeKey} />
+      )}
 
       {/* Optional Interactive Architecture / Product Proof Stage */}
       {config.interactiveProof && (
@@ -236,7 +287,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
           <div className="max-w-7xl mx-auto px-6 md:px-12">
             <div className="max-w-3xl mb-10">
               <div className="inline-flex items-center gap-2.5 mb-3">
-                <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+                <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
                 <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                   {config.interactiveProof.eyebrow}
                 </span>
@@ -262,11 +313,10 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Left Sticky Who It Is For */}
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <div className="inline-flex items-center gap-2.5 mb-4">
-                <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+                <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
                 <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                   WHO THIS IS FOR
                 </span>
@@ -277,7 +327,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
               <ul className="space-y-3">
                 {config.whoItIsFor.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-[15.5px] text-[#45474D]">
-                    <CheckCircle2 size={18} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                    <CheckCircle2 size={18} style={{ color: theme.accentHex }} className="shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -285,7 +335,6 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
             </div>
           </div>
 
-          {/* Right Before / After Operational Contrast */}
           <div className="lg:col-span-7 space-y-4">
             {config.problemsSolved.map((p, idx) => (
               <div
@@ -301,7 +350,10 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
                   <p className="text-[15px] text-[#45474D] leading-relaxed">{p.before}</p>
                 </div>
                 <div>
-                  <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#CD5E33] mb-1.5">
+                  <div
+                    className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] mb-1.5"
+                    style={{ color: theme.accentDarkHex }}
+                  >
                     TO HANDLED
                   </div>
                   <p className="text-[15px] font-medium text-[#121317] leading-relaxed">{p.after}</p>
@@ -311,6 +363,15 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
           </div>
         </div>
       </section>
+
+      {/* Optional Mid-Page Compact Inline CTA Banner */}
+      {config.midPageCta && (
+        <InlineCTABanner
+          {...config.midPageCta}
+          themeKey={themeKey}
+          surface={config.interactiveProof ? "whisper" : "white"}
+        />
+      )}
 
       {/* 3. What You Get (Deliverables Grid) */}
       <section
@@ -322,7 +383,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-2xl mb-12">
             <div className="inline-flex items-center gap-2.5 mb-4">
-              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 WHAT YOU GET
               </span>
@@ -341,7 +402,10 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
                 }`}
               >
                 <div>
-                  <span className="font-['JetBrains_Mono'] text-xs font-medium text-[#CD5E33] block mb-4">
+                  <span
+                    className="font-['JetBrains_Mono'] text-xs font-medium block mb-4"
+                    style={{ color: theme.accentHex }}
+                  >
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <h3 className="text-lg font-medium tracking-[-0.015em] text-[#121317] mb-2.5">
@@ -353,13 +417,16 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
             ))}
           </div>
 
-          {/* Optional Unbundled Sub-Services Explorer */}
+          {/* Optional Unbundled Sub-Services Explorer (Clean — zero timeline pill clutter) */}
           {config.subServices && config.subServices.length > 0 && (
             <div id="specialties" className="mt-16 pt-12 border-t border-[rgba(18,19,23,0.08)]">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
-                  <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.16em] text-[#CD5E33] mb-2">
-                    <Layers size={13} />
+                  <div
+                    className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.16em] mb-2"
+                    style={{ color: theme.accentDarkHex }}
+                  >
+                    <Layers size={14} style={{ color: theme.accentHex }} />
                     <span>UNBUNDLED SPECIALTIES</span>
                   </div>
                   <h3 className="text-2xl md:text-3xl font-[450] tracking-[-0.02em] text-[#121317]">
@@ -373,28 +440,21 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
                   <Link
                     key={sub.href + sub.title}
                     to={sub.href}
-                    className="group rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(205,94,51,0.4)] p-6 flex flex-col justify-between transition-colors"
+                    className="group rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.22)] p-6 flex flex-col justify-between transition-colors"
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="font-['JetBrains_Mono'] text-[11px] text-[#6B7280] inline-flex items-center gap-1.5">
-                          <Clock size={12} className="text-[#CD5E33]" />
-                          {sub.delivery}
-                        </span>
-                        {sub.badge && (
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] font-['JetBrains_Mono'] text-[10px] font-medium text-[#B54D25]">
-                            {sub.badge}
-                          </span>
-                        )}
-                      </div>
-                      <h4 className="text-lg font-medium text-[#121317] group-hover:text-[#CD5E33] transition-colors mb-2">
+                      <h4 className="text-lg font-medium text-[#121317] group-hover:underline mb-2">
                         {sub.title}
                       </h4>
                       <p className="text-sm text-[#45474D] leading-relaxed mb-4">{sub.desc}</p>
                     </div>
                     <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#121317]">
                       <span>View standalone scope</span>
-                      <ArrowRight size={13} className="text-[#CD5E33] transition-transform group-hover:translate-x-1" />
+                      <ArrowRight
+                        size={13}
+                        style={{ color: theme.accentHex }}
+                        className="transition-transform group-hover:translate-x-1"
+                      />
                     </span>
                   </Link>
                 ))}
@@ -406,7 +466,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
           {config.techStack && config.techStack.length > 0 && (
             <div className="mt-14 pt-12 border-t border-[rgba(18,19,23,0.08)]">
               <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.16em] text-[#45474D] mb-6">
-                <ShieldCheck size={14} className="text-[#CD5E33]" />
+                <ShieldCheck size={15} style={{ color: theme.accentHex }} />
                 <span>ENGINEERING STACK &amp; STANDARDS</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -487,7 +547,10 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
       <section id="pricing" className="py-16 md:py-24 bg-white border-t border-[rgba(18,19,23,0.08)]">
         <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-12">
           <div className="max-w-5xl mx-auto rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-8 md:p-12">
-            <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#CD5E33] mb-3">
+            <div
+              className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] mb-3"
+              style={{ color: theme.accentDarkHex }}
+            >
               PRICING &amp; SCOPE SIGNAL
             </div>
             <h2 className="text-2xl md:text-3xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
@@ -499,7 +562,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
               {config.pricingNote.factors.map((f) => (
                 <div key={f} className="flex items-start gap-2.5 text-sm text-[#121317]">
-                  <CheckCircle2 size={16} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                  <CheckCircle2 size={16} style={{ color: theme.accentHex }} className="shrink-0 mt-0.5" />
                   <span>{f}</span>
                 </div>
               ))}
@@ -518,7 +581,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
           <div>
             <div className="max-w-2xl mb-8">
               <div className="inline-flex items-center gap-2.5 mb-3">
-                <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+                <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
                 <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                   ENGAGEMENT MODELS
                 </span>
@@ -535,7 +598,10 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
                   className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-6 flex flex-col justify-between"
                 >
                   <div>
-                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-white border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10px] font-medium text-[#CD5E33] mb-4">
+                    <span
+                      className="inline-block px-2.5 py-0.5 rounded-full bg-white border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10px] font-medium mb-4"
+                      style={{ color: theme.accentDarkHex }}
+                    >
                       {model.badge}
                     </span>
                     <h4 className="text-base font-medium text-[#121317] mb-1.5">{model.title}</h4>
@@ -546,7 +612,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
                     <ul className="space-y-2">
                       {model.points.map((pt) => (
                         <li key={pt} className="flex items-start gap-2 text-xs text-[#121317] leading-relaxed">
-                          <CheckCircle2 size={13} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                          <CheckCircle2 size={13} style={{ color: theme.accentHex }} className="shrink-0 mt-0.5" />
                           <span>{pt}</span>
                         </li>
                       ))}
@@ -559,16 +625,44 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
         </div>
       </section>
 
-      {/* 6. Shared Delivery Pipeline & Commercial Guarantees */}
-      <DeliveryPipelineSection surface="whisper" />
-      <CommercialTrustSection surface="white" />
+      {/* 6. Contextualized Delivery Pipeline & Commercial Guarantees */}
+      {showDelivery && (
+        <DeliveryPipelineSection
+          surface="whisper"
+          preset={config.deliveryPreset ?? "software"}
+          themeKey={themeKey}
+        />
+      )}
+      {showCommercial && (
+        <CommercialTrustSection surface={showDelivery ? "white" : "whisper"} themeKey={themeKey} />
+      )}
 
-      {/* 7. Service FAQs & What Happens Next */}
-      <FAQAccordionSection items={config.faqs} surface="whisper" />
-      <WhatHappensNextSection surface="white" />
+      {/* 7. Varied Closing Knowledge / Outcomes / Sandbox / FAQs Module */}
+      {closingMode === "faqs" && (
+        <FAQAccordionSection items={config.faqs} surface="whisper" />
+      )}
+      {closingMode === "insights" && (
+        <RelatedInsightsSection themeKey={themeKey} surface="whisper" />
+      )}
+      {closingMode === "highlights" && (
+        <OperationalHighlightsSection themeKey={themeKey} surface="whisper" />
+      )}
+      {closingMode === "sandbox" && config.sandboxSpotlight ? (
+        <SandboxSpotlightSection
+          config={config.sandboxSpotlight}
+          themeKey={themeKey}
+          surface="whisper"
+        />
+      ) : closingMode === "sandbox" ? (
+        <FAQAccordionSection items={config.faqs} surface="whisper" />
+      ) : null}
 
-      {/* 8. Final Portal CTA */}
-      <CTASection />
+      {showNext && (
+        <WhatHappensNextSection surface="white" themeKey={themeKey} />
+      )}
+
+      {/* 8. Tailored Final Portal CTA */}
+      <CTASection themeKey={themeKey} {...config.ctaConfig} />
     </div>
   );
 }
