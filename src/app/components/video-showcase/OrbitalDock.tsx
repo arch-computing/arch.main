@@ -91,10 +91,10 @@ const DockIcon = ({
             }
       }
       whileTap={reduceMotion ? undefined : { scale: 0.96 }}
-      className={`group relative flex items-center justify-center rounded-full mx-2 sm:mx-2.5 border min-w-[60px] min-h-[60px] w-[60px] h-[60px] sm:min-w-[74px] sm:min-h-[74px] sm:w-[74px] sm:h-[74px] transition-colors duration-300 cursor-pointer ${
+      className={`group relative flex items-center justify-center rounded-full mx-2 sm:mx-2.5 border min-w-[60px] min-h-[60px] w-[60px] h-[60px] sm:min-w-[74px] sm:min-h-[74px] sm:w-[74px] sm:h-[74px] backdrop-blur-sm transition-colors duration-300 cursor-pointer ${
         isActive
-          ? "bg-[#121317] text-white border-[#121317] shadow-[0_14px_32px_rgba(18,19,23,0.2)]"
-          : "bg-white border-[rgba(18,19,23,0.08)] text-[#45474D] shadow-[0_6px_22px_rgba(18,19,23,0.05)]"
+          ? "bg-[#121317] text-white border-[#121317] shadow-[0_14px_34px_rgba(18,19,23,0.22),inset_0_1px_0_rgba(255,255,255,0.2)]"
+          : "bg-white/95 border-[rgba(18,19,23,0.09)] text-[#45474D] shadow-[0_8px_26px_rgba(18,19,23,0.06),inset_0_1px_0_rgba(255,255,255,0.95)]"
       }`}
       title={label}
     >

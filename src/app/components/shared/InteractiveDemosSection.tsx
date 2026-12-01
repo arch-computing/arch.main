@@ -76,7 +76,11 @@ export function InteractiveDemosSection() {
         </div>
 
         {/* Role & Prototype Selector Bar */}
-        <div className="flex flex-wrap gap-2.5 mb-6" role="tablist" aria-label="Interactive software previews">
+        <div
+          className="flex items-center gap-2 sm:gap-2.5 mb-6 overflow-x-auto hide-scrollbar pb-1"
+          role="tablist"
+          aria-label="Interactive software previews"
+        >
           {TABS.map(({ id, label, tag, Icon }) => {
             const active = activeTab === id;
             return (
@@ -86,9 +90,9 @@ export function InteractiveDemosSection() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(id)}
-                className={`px-4 py-2.5 rounded-full text-sm font-medium inline-flex items-center gap-2 transition-colors border ${
+                className={`px-4 py-2.5 rounded-full text-sm font-medium inline-flex items-center gap-2 transition-all active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer border ${
                   active
-                    ? "bg-[#121317] text-white border-[#121317]"
+                    ? "bg-[#121317] text-white border-[#121317] shadow-xs"
                     : "bg-[#F8F9FC] hover:bg-[#EFF2F7] text-[#121317] border-[rgba(18,19,23,0.08)]"
                 }`}
               >
