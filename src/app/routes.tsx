@@ -16,13 +16,89 @@ export const router = createBrowserRouter([
       { path: "capabilities", lazy: async () => ({ Component: (await import("./pages/Capabilities")).Capabilities }) },
       { path: "contact", lazy: async () => ({ Component: (await import("./pages/Contact")).Contact }) },
       { path: "use-cases", lazy: async () => ({ Component: (await import("./pages/UseCases")).UseCases }) },
-      { path: "services/aura-ai", lazy: async () => ({ Component: (await import("./pages/services/AuraAI")).AuraAI }) },
-      { path: "services/design", lazy: async () => ({ Component: (await import("./pages/services/Design")).Design }) },
-      { path: "services/web", lazy: async () => ({ Component: (await import("./pages/services/Web")).Web }) },
+      { path: "support", lazy: async () => ({ Component: (await import("./pages/Support")).Support }) },
+
+      // Flagship Service Routes
       { path: "services/software-development", lazy: async () => ({ Component: (await import("./pages/services/SoftwareDevelopment")).SoftwareDevelopment }) },
       { path: "services/pro", element: <Navigate to="/services/software-development" replace /> },
+      { path: "services/aura-ai", lazy: async () => ({ Component: (await import("./pages/services/AuraAI")).AuraAI }) },
       { path: "services/database", lazy: async () => ({ Component: (await import("./pages/services/Database")).Database }) },
-      { path: "support", lazy: async () => ({ Component: (await import("./pages/Support")).Support }) },
+      { path: "services/web", lazy: async () => ({ Component: (await import("./pages/services/Web")).Web }) },
+      { path: "services/design", lazy: async () => ({ Component: (await import("./pages/services/Design")).Design }) },
+
+      // Software Development Unbundled Sub-Services
+      {
+        path: "services/software-development/custom-saas",
+        lazy: async () => ({ Component: (await import("./pages/services/subservices/SoftwareSubPages")).CustomSaaSPage }),
+      },
+      {
+        path: "services/software-development/internal-tools-erp",
+        lazy: async () => ({ Component: (await import("./pages/services/subservices/SoftwareSubPages")).InternalToolsERPPage }),
+      },
+      {
+        path: "services/software-development/pos-inventory",
+        lazy: async () => ({ Component: (await import("./pages/services/subservices/SoftwareSubPages")).PosInventoryPage }),
+      },
+      {
+        path: "services/software-development/api-payment-integrations",
+        lazy: async () => ({ Component: (await import("./pages/services/subservices/SoftwareSubPages")).ApiPaymentIntegrationsPage }),
+      },
+
+      // Aura AI Unbundled Sub-Services
+      {
+        path: "services/aura-ai/agentic-workflows",
+        lazy: async () => ({ Component: (await import("./pages/services/subservices/AuraAISubPages")).AgenticWorkflowsPage }),
+      },
+      {
+        path: "services/aura-ai/rag-knowledge-systems",
+        lazy: async () => ({ Component: (await import("./pages/services/subservices/AuraAISubPages")).RagKnowledgeSystemsPage }),
+      },
+      {
+        path: "services/aura-ai/whatsapp-automation",
+        lazy: async () => ({ Component: (await import("./pages/services/subservices/AuraAISubPages")).WhatsappAutomationPage }),
+      },
+      {
+        path: "services/aura-ai/ai-governance-security",
+        lazy: async () => ({ Component: (await import("./pages/services/subservices/AuraAISubPages")).AiGovernanceSecurityPage }),
+      },
+
+      // Database & Cloud Unbundled Sub-Services
+      {
+        path: "services/database/postgresql-supabase-architecture",
+        lazy: async () => ({ Component: (await import("./pages/services/subservices/DatabaseSubPages")).PostgresSupabasePage }),
+      },
+      {
+        path: "services/database/legacy-data-migration",
+        lazy: async () => ({ Component: (await import("./pages/services/subservices/DatabaseSubPages")).LegacyDataMigrationPage }),
+      },
+      {
+        path: "services/database/cloud-devops-security",
+        lazy: async () => ({ Component: (await import("./pages/services/subservices/DatabaseSubPages")).CloudDevopsSecurityPage }),
+      },
+
+      // Web & E-Commerce Unbundled Sub-Services
+      {
+        path: "services/web/ecommerce-storefronts",
+        lazy: async () => ({ Component: (await import("./pages/services/subservices/WebSubPages")).EcommerceStorefrontsPage }),
+      },
+      {
+        path: "services/web/client-portals",
+        lazy: async () => ({ Component: (await import("./pages/services/subservices/WebSubPages")).ClientPortalsPage }),
+      },
+      {
+        path: "services/web/high-conversion-sites",
+        lazy: async () => ({ Component: (await import("./pages/services/subservices/WebSubPages")).HighConversionSitesPage }),
+      },
+
+      // Brand & Product Design Unbundled Sub-Services
+      {
+        path: "services/design/product-ui-ux",
+        lazy: async () => ({ Component: (await import("./pages/services/subservices/DesignSubPages")).ProductUiUxPage }),
+      },
+      {
+        path: "services/design/design-systems",
+        lazy: async () => ({ Component: (await import("./pages/services/subservices/DesignSubPages")).DesignSystemsPage }),
+      },
     ],
   },
 ]);

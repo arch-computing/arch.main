@@ -62,30 +62,30 @@
 *Each route uses the upgraded `ServicePageTemplate`, includes its own tailored stateful interactive UI/architecture widget, original buyer-answering copy, milestones, 100% IP ownership, engagement models, and targeted FAQs — zero service bundling.*
 
 ### Software Development Sub-Services
-- [ ] **P2.1 — Custom SaaS & Multi-Tenant Platforms** (`/services/software-development/custom-saas`) — Interactive multi-tenant workspace switcher & subscription tier permission preview.
-- [ ] **P2.2 — Internal Dashboards, ERPs & Operational Portals** (`/services/software-development/internal-tools-erp`) — Interactive approval queue & department KPI filterable dashboard preview.
-- [ ] **P2.3 — POS, Inventory & Branch Operations Systems** (`/services/software-development/pos-inventory`) — Interactive multi-branch stock counter & low-stock alert ledger preview.
-- [ ] **P2.4 — API Engineering & Payment Integrations** (`/services/software-development/api-payment-integrations`) — Interactive REST/Webhook simulator for MTN MoMo, Airtel Money & Card callback verification with live JSON response inspector.
+- [x] **P2.1 — Custom SaaS & Multi-Tenant Platforms** (`/services/software-development/custom-saas`) — Interactive multi-tenant workspace switcher & subscription tier permission preview.
+- [x] **P2.2 — Internal Dashboards, ERPs & Operational Portals** (`/services/software-development/internal-tools-erp`) — Interactive approval queue & department KPI filterable dashboard preview.
+- [x] **P2.3 — POS, Inventory & Branch Operations Systems** (`/services/software-development/pos-inventory`) — Interactive multi-branch stock counter & low-stock alert ledger preview.
+- [x] **P2.4 — API Engineering & Payment Integrations** (`/services/software-development/api-payment-integrations`) — Interactive REST/Webhook simulator for MTN MoMo, Airtel Money & Card callback verification with live JSON response inspector.
 
 ### Aura AI & Automation Sub-Services
-- [ ] **P2.5 — Custom AI Agents & Multi-Step Orchestration** (`/services/aura-ai/agentic-workflows`) — Interactive step-by-step agent execution graph (Plan -> Tool Call -> Validate -> Fallback) with live state replay.
-- [ ] **P2.6 — Private RAG & Live Database Query Assistants** (`/services/aura-ai/rag-knowledge-systems`) — Interactive natural-language-to-SQL / document citation grounding preview with read-only schema guardrail indicator.
-- [ ] **P2.7 — WhatsApp Business Automation & Lead Triage** (`/services/aura-ai/whatsapp-automation`) — Interactive WhatsApp conversation simulator showing intent classification, structured intake extraction, and instant human staff handoff.
-- [ ] **P2.8 — AI Governance, Guardrails & Control Towers** (`/services/aura-ai/ai-governance-security`) — Interactive policy rule toggle & audit log monitor (PII redaction, confidence threshold, human approval queue, cost/token ceiling).
+- [x] **P2.5 — Custom AI Agents & Multi-Step Orchestration** (`/services/aura-ai/agentic-workflows`) — Interactive step-by-step agent execution graph (Plan -> Tool Call -> Validate -> Fallback) with live state replay.
+- [x] **P2.6 — Private RAG & Live Database Query Assistants** (`/services/aura-ai/rag-knowledge-systems`) — Interactive natural-language-to-SQL / document citation grounding preview with read-only schema guardrail indicator.
+- [x] **P2.7 — WhatsApp Business Automation & Lead Triage** (`/services/aura-ai/whatsapp-automation`) — Interactive WhatsApp conversation simulator showing intent classification, structured intake extraction, and instant human staff handoff.
+- [x] **P2.8 — AI Governance, Guardrails & Control Towers** (`/services/aura-ai/ai-governance-security`) — Interactive policy rule toggle & audit log monitor (PII redaction, confidence threshold, human approval queue, cost/token ceiling).
 
 ### Database & Cloud Sub-Services
-- [ ] **P2.9 — PostgreSQL & Supabase Relational Architecture** (`/services/database/postgresql-supabase-architecture`) — Interactive ER node graph & query plan latency indicator.
-- [ ] **P2.10 — Spreadsheet & Legacy Data Migration Engineering** (`/services/database/legacy-data-migration`) — Interactive "Messy CSV -> Validated Relational Schema" live data-cleaning diff preview.
-- [ ] **P2.11 — Cloud Modernization, Backups & Security** (`/services/database/cloud-devops-security`) — Interactive automated backup timeline, SSL/health check monitor, and zero-downtime deployment pipeline.
+- [x] **P2.9 — PostgreSQL & Supabase Relational Architecture** (`/services/database/postgresql-supabase-architecture`) — Interactive ER node graph & query plan latency indicator.
+- [x] **P2.10 — Spreadsheet & Legacy Data Migration Engineering** (`/services/database/legacy-data-migration`) — Interactive "Messy CSV -> Validated Relational Schema" live data-cleaning diff preview.
+- [x] **P2.11 — Cloud Modernization, Backups & Security** (`/services/database/cloud-devops-security`) — Interactive automated backup timeline, SSL/health check monitor, and zero-downtime deployment pipeline.
 
 ### Web & E-Commerce Sub-Services
-- [ ] **P2.12 — E-Commerce Platforms with MoMo & Card Checkout** (`/services/web/ecommerce-storefronts`) — Interactive mobile storefront cart & localized checkout flow preview.
-- [ ] **P2.13 — Authenticated Client, Parent & Partner Portals** (`/services/web/client-portals`) — Interactive role-gated document/statement portal preview with instant status filters.
-- [ ] **P2.14 — High-Performance Websites & Technical SEO** (`/services/web/high-conversion-sites`) — Interactive bundle weight, Lighthouse/CWV meter & structured JSON-LD schema inspector.
+- [x] **P2.12 — E-Commerce Platforms with MoMo & Card Checkout** (`/services/web/ecommerce-storefronts`) — Interactive mobile storefront cart & localized checkout flow preview.
+- [x] **P2.13 — Authenticated Client, Parent & Partner Portals** (`/services/web/client-portals`) — Interactive role-gated document/statement portal preview with instant status filters.
+- [x] **P2.14 — High-Performance Websites & Technical SEO** (`/services/web/high-conversion-sites`) — Interactive bundle weight, Lighthouse/CWV meter & structured JSON-LD schema inspector.
 
 ### Brand & Product Design Sub-Services
-- [ ] **P2.15 — Product UI/UX & Interactive Prototyping Sprints** (`/services/design/product-ui-ux`) — Interactive wireframe-to-polished-UI slider comparison for an operational screen.
-- [ ] **P2.16 — Tokenized Design Systems & Component Libraries** (`/services/design/design-systems`) — Interactive live component playground (Button / Pill / Input / Badge states + copyable token spec).
+- [x] **P2.15 — Product UI/UX & Interactive Prototyping Sprints** (`/services/design/product-ui-ux`) — Interactive wireframe-to-polished-UI slider comparison for an operational screen.
+- [x] **P2.16 — Tokenized Design Systems & Component Libraries** (`/services/design/design-systems`) — Interactive live component playground (Button / Pill / Input / Badge states + copyable token spec).
 
 ---
 

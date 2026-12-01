@@ -67,15 +67,15 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
             iconName: "code",
           },
           {
-            label: "Custom SaaS & Portals",
-            desc: "Multi-tenant platforms & client workspaces",
-            href: "/services/software-development#deliverables",
+            label: "Custom SaaS & Multi-Tenant Platforms",
+            desc: "Organization-isolated workspaces & billing logic",
+            href: "/services/software-development/custom-saas",
             iconName: "layers",
           },
           {
             label: "POS, Inventory & API Integrations",
             desc: "MTN MoMo, Airtel Money & stock ledgers",
-            href: "/services/software-development#proof",
+            href: "/services/software-development/pos-inventory",
             iconName: "terminal",
           },
           {
@@ -143,13 +143,13 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
           {
             label: "Agentic Multi-Step Workflows",
             desc: "Tool-calling automation with fallback rules",
-            href: "/services/aura-ai#workflow",
+            href: "/services/aura-ai/agentic-workflows",
             iconName: "workflow",
           },
           {
             label: "Private RAG & DB Assistants",
             desc: "Read-scoped natural language queries over live data",
-            href: "/services/aura-ai#deliverables",
+            href: "/services/aura-ai/rag-knowledge-systems",
             iconName: "database",
           },
         ],
@@ -160,13 +160,13 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
           {
             label: "WhatsApp Lead & Intake Routing",
             desc: "Structured enquiry capture & staff escalation",
-            href: "/services/aura-ai#problems",
+            href: "/services/aura-ai/whatsapp-automation",
             iconName: "message",
           },
           {
             label: "AI Governance & Guardrails",
             desc: "Audit logs, PII checks & human approval gates",
-            href: "/services/aura-ai#pricing",
+            href: "/services/aura-ai/ai-governance-security",
             iconName: "shield",
           },
           {
@@ -358,11 +358,11 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: "Specialties",
     links: [
-      { label: "Operational Dashboards", href: "/services/software-development#deliverables" },
-      { label: "MoMo & API Integrations", href: "/services/software-development#proof" },
-      { label: "Spreadsheet Migrations", href: "/services/database#deliverables" },
-      { label: "Agentic AI & WhatsApp", href: "/services/aura-ai#deliverables" },
-      { label: "Design Systems & UI/UX", href: "/services/design#deliverables" },
+      { label: "Operational Dashboards", href: "/services/software-development/internal-tools-erp" },
+      { label: "MoMo & API Integrations", href: "/services/software-development/api-payment-integrations" },
+      { label: "Spreadsheet Migrations", href: "/services/database/legacy-data-migration" },
+      { label: "Agentic AI & WhatsApp", href: "/services/aura-ai/whatsapp-automation" },
+      { label: "Design Systems & UI/UX", href: "/services/design/design-systems" },
     ],
   },
   {

@@ -89,14 +89,14 @@ const DESIGN_CONFIG: ServicePageConfig = {
     {
       title: "Product UI/UX & Interactive Prototyping",
       desc: "Wireframes, mobile-first flows, and clickable prototypes reviewed before code begins.",
-      href: "#deliverables",
+      href: "/services/design/product-ui-ux",
       delivery: "1–3 weeks",
       badge: "UX SPRINTS",
     },
     {
       title: "Tokenized Design Systems & Libraries",
       desc: "Multi-surface tokens, accessible UI primitives, and Figma-to-CSS variable specs.",
-      href: "#interactive-proof",
+      href: "/services/design/design-systems",
       delivery: "1–2 weeks",
       badge: "DESIGN TOKENS",
     },
