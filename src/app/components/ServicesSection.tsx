@@ -35,7 +35,7 @@ const CAPABILITIES = [
   },
   {
     num: "04",
-    title: "Automation & Arch AI",
+    title: "Automation & Aura AI",
     badge: "Beta · 1–2 weeks",
     tags: ["WhatsApp lead replies", "Automated reporting", "Receipt matching"],
     desc: "Practical AI workflows connected directly to your databases and WhatsApp channels — qualifying enquiries, generating scheduled summaries, and reconciling receipts without manual busywork.",

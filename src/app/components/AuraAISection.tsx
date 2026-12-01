@@ -35,7 +35,7 @@ export function AuraAISection() {
           <div className="max-w-3xl mx-auto text-center mb-12">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[rgba(18,19,23,0.09)] mb-6">
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#121317]">
-                ARCH AI
+                AURA AI
               </span>
               <span className="px-2 py-0.5 rounded-full bg-[rgba(205,94,51,0.12)] font-['JetBrains_Mono'] text-[10px] font-semibold uppercase tracking-wider text-[#B54D25]">
                 BETA
@@ -47,7 +47,7 @@ export function AuraAISection() {
             </h2>
 
             <p className="text-base md:text-lg text-[#45474D] leading-[1.6] max-w-2xl mx-auto">
-              Currently in active Beta — Arch AI connects language models and workflow triggers to your WhatsApp enquiries, reports, and operational databases. Focused automation sprints deliver in 1–2 weeks.
+              Currently in active Beta — Aura AI connects language models and workflow triggers to your WhatsApp enquiries, reports, and operational databases. Focused automation sprints deliver in 1–2 weeks.
             </p>
           </div>
 
@@ -73,7 +73,7 @@ export function AuraAISection() {
               to="/services/aura-ai"
               className="px-7 py-3.5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-sm font-medium inline-flex items-center gap-2"
             >
-              <span>Explore Arch AI (Beta)</span>
+              <span>Explore Aura AI (Beta)</span>
               <ArrowRight size={15} />
             </Link>
             <Link

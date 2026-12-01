@@ -20,7 +20,7 @@ export function QuickAnswerSection() {
             Arch Computing is a Ugandan software engineering studio based in Kampala and Mukono, backed by{" "}
             <strong className="font-medium">3 years of engineering experience</strong>. We design and build custom
             operational software, school and enterprise databases, high-speed websites and e-commerce stores, product
-            design systems, and practical automation workflows (<strong className="font-medium">Arch AI Beta</strong>).
+            design systems, and practical automation workflows (<strong className="font-medium">Aura AI Beta</strong>).
             Standard builds ship in <strong className="font-medium">2–4 weeks</strong> (and{" "}
             <strong className="font-medium">1–2 weeks</strong> for automations), accept{" "}
             <strong className="font-medium">Mobile Money and Card</strong> by milestone, and hand over 100% of your{" "}

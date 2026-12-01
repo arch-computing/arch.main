@@ -115,7 +115,7 @@ const WEB_CONFIG: ServicePageConfig = {
     },
     {
       q: "Can you connect website enquiries straight to our WhatsApp?",
-      a: "Yes. We can pair structured web enquiry forms with direct WhatsApp links and automated acknowledgement workflows (including Arch AI Beta where needed).",
+      a: "Yes. We can pair structured web enquiry forms with direct WhatsApp links and automated acknowledgement workflows (including Aura AI Beta where needed).",
     },
     {
       q: "What payment methods do you accept for building the website?",

@@ -8,7 +8,7 @@ const SERVICES = [
   "Software & Data Systems",
   "Web & E-Commerce",
   "Database Architecture",
-  "Automation & Arch AI (Beta)",
+  "Automation & Aura AI (Beta)",
   "Brand & Product Design",
   "Not sure yet — need advice",
 ];

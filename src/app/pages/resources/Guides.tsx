@@ -79,23 +79,23 @@ const GUIDES: GuideItem[] = [
   {
     id: "whatsapp-automation-arch-ai-beta",
     num: "03",
-    category: "Arch AI (Beta)",
+    category: "Aura AI (Beta)",
     readTime: "5 min checklist",
-    title: "Planning a WhatsApp Automation with Arch AI (Beta)",
+    title: "Planning a WhatsApp Automation with Aura AI (Beta)",
     summary:
-      "How to scope a focused 1–2 week Arch AI (Beta) sprint for enquiry routing, intake capture, and human handoff without over-engineering.",
+      "How to scope a focused 1–2 week Aura AI (Beta) sprint for enquiry routing, intake capture, and human handoff without over-engineering.",
     icon: Bot,
     whyItMatters:
-      "Arch AI (Beta) works best when tied to specific repetitive questions and structured operational data—like fee schedules, order status, or appointment booking—rather than open-ended chat.",
+      "Aura AI (Beta) works best when tied to specific repetitive questions and structured operational data—like fee schedules, order status, or appointment booking—rather than open-ended chat.",
     checklist: [
       "Export your last 30–50 real customer or parent WhatsApp messages to spot the top 5 recurring requests.",
-      "Define what Arch AI (Beta) should answer automatically vs. what must immediately escalate to a human staff member.",
+      "Define what Aura AI (Beta) should answer automatically vs. what must immediately escalate to a human staff member.",
       "Prepare your single source of truth (price list, availability table, or cohort calendar) so replies stay accurate.",
       "Decide where captured leads or bookings should land (your dashboard, Google Sheet, or relational database).",
       "Set a daily summary digest so managers review automated conversations in under 5 minutes.",
     ],
     takeaways: [
-      "Focused Arch AI (Beta) automations typically ship in 1–2 weeks when your rules and escalation triggers are clear.",
+      "Focused Aura AI (Beta) automations typically ship in 1–2 weeks when your rules and escalation triggers are clear.",
       "Human-in-the-loop escalation protects trust when customers have edge-case or sensitive questions.",
     ],
   },
@@ -194,7 +194,7 @@ export function Guides() {
               </h1>
 
               <p className="text-base sm:text-lg text-[#45474D] leading-[1.6] max-w-2xl">
-                Field-tested checklists for Ugandan businesses, schools, and remote teams—covering data cleanup, milestone payments, Source Code ownership, and Arch AI (Beta) workflows.
+                Field-tested checklists for Ugandan businesses, schools, and remote teams—covering data cleanup, milestone payments, Source Code ownership, and Aura AI (Beta) workflows.
               </p>
             </div>
 

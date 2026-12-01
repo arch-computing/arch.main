@@ -1,6 +1,14 @@
 import { ReactNode } from "react";
-import { useNavigate } from "react-router";
-import { ArrowRight, CheckCircle2, ArrowUpRight } from "lucide-react";
+import { Link, useNavigate } from "react-router";
+import {
+  ArrowRight,
+  CheckCircle2,
+  ArrowUpRight,
+  ChevronRight,
+  Layers,
+  ShieldCheck,
+  Clock,
+} from "lucide-react";
 import { BRAND } from "../../brand";
 import { DeliveryPipelineSection } from "./DeliveryPipelineSection";
 import { CommercialTrustSection } from "./CommercialTrustSection";
@@ -18,7 +26,34 @@ export interface ServiceProblem {
   after: string;
 }
 
+export interface ServiceBreadcrumb {
+  label: string;
+  href?: string;
+}
+
+export interface SubServiceCard {
+  title: string;
+  desc: string;
+  href: string;
+  delivery: string;
+  badge?: string;
+}
+
+export interface TechStackGroup {
+  category: string;
+  items: string[];
+}
+
+export interface EngagementModel {
+  title: string;
+  badge: string;
+  bestFor: string;
+  cadence: string;
+  points: string[];
+}
+
 export interface ServicePageConfig {
+  breadcrumbs?: ServiceBreadcrumb[];
   eyebrow: string;
   badge?: string;
   title: string;
@@ -27,9 +62,17 @@ export interface ServicePageConfig {
   heroVisual?: ReactNode;
   quickAnswer: string;
   deliveryWindow: string;
+  interactiveProof?: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    widget: ReactNode;
+  };
+  subServices?: SubServiceCard[];
   whoItIsFor: string[];
   problemsSolved: ServiceProblem[];
   deliverables: ServiceDeliverable[];
+  techStack?: TechStackGroup[];
   proofHighlight?: {
     eyebrow: string;
     title: string;
@@ -43,16 +86,85 @@ export interface ServicePageConfig {
     detail: string;
     factors: string[];
   };
+  engagementModels?: EngagementModel[];
   faqs: FAQItem[];
 }
 
+const DEFAULT_ENGAGEMENT_MODELS: EngagementModel[] = [
+  {
+    title: "Fixed-Milestone Scope",
+    badge: "MOST POPULAR",
+    bestFor: "Defined operational systems, portals & e-commerce launches",
+    cadence: "2–4 weeks typical delivery",
+    points: [
+      "Written requirements & clickable prototype upfront",
+      "Pay by milestone via MTN MoMo, Airtel Money, or Card",
+      "Full Source Code & Design Files on final payment",
+    ],
+  },
+  {
+    title: "Focused Automation Sprint",
+    badge: "RAPID PILOT",
+    bestFor: "Aura AI (Beta) workflows, WhatsApp routing & DB cleanup",
+    cadence: "1–2 week turnaround",
+    points: [
+      "Narrow, high-impact workflow with verified guardrails",
+      "Human-in-the-loop escalation & audit logging built in",
+      "Expand cleanly once daily reliability is proven",
+    ],
+  },
+  {
+    title: "Discovery & Prototype Sprint",
+    badge: "DE-RISK FIRST",
+    bestFor: "Complex multi-department builds needing internal alignment",
+    cadence: "1–3 week design & schema sprint",
+    points: [
+      "Editable Figma / Design Files & relational schema blueprint",
+      "Role-by-role walkthrough before writing application code",
+      "Keep all design artifacts with zero obligation to lock in",
+    ],
+  },
+  {
+    title: "Post-Launch SLA Continuity",
+    badge: "ONGOING",
+    bestFor: "Production systems needing backups, updates & feature sprints",
+    cadence: "Direct WhatsApp & email desk",
+    points: [
+      "Role-based staff onboarding & admin training",
+      "Database health monitoring & dependency maintenance",
+      "Scoped add-on sprints without agency retainers",
+    ],
+  },
+];
+
 export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
   const navigate = useNavigate();
+  const engagementModels = config.engagementModels ?? DEFAULT_ENGAGEMENT_MODELS;
 
   return (
     <div className="bg-white text-[#121317] pt-24 md:pt-28">
       {/* 1. Hero Section (Antigravity Calm Typography + Pure White) */}
-      <section className="py-12 md:py-20 px-6 md:px-12 max-w-7xl mx-auto">
+      <section className="py-10 md:py-16 px-6 md:px-12 max-w-7xl mx-auto">
+        {config.breadcrumbs && config.breadcrumbs.length > 0 && (
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-1.5 text-xs text-[#6B7280] mb-6"
+          >
+            {config.breadcrumbs.map((crumb, idx) => (
+              <span key={crumb.label + idx} className="inline-flex items-center gap-1.5">
+                {idx > 0 && <ChevronRight size={12} className="opacity-50" />}
+                {crumb.href ? (
+                  <Link to={crumb.href} className="hover:text-[#121317] transition-colors">
+                    {crumb.label}
+                  </Link>
+                ) : (
+                  <span className="text-[#121317] font-medium">{crumb.label}</span>
+                )}
+              </span>
+            ))}
+          </nav>
+        )}
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className={config.heroVisual ? "lg:col-span-7" : "lg:col-span-9"}>
             <div className="flex flex-wrap items-center gap-2.5 mb-6">
@@ -70,7 +182,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-[60px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-6">
+            <h1 className="text-4xl sm:text-5xl md:text-[58px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-6">
               {config.title}
             </h1>
 
@@ -115,8 +227,40 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
         </div>
       </section>
 
+      {/* Optional Interactive Architecture / Product Proof Stage */}
+      {config.interactiveProof && (
+        <section
+          id="interactive-proof"
+          className="py-16 md:py-24 bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]"
+        >
+          <div className="max-w-7xl mx-auto px-6 md:px-12">
+            <div className="max-w-3xl mb-10">
+              <div className="inline-flex items-center gap-2.5 mb-3">
+                <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+                <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+                  {config.interactiveProof.eyebrow}
+                </span>
+              </div>
+              <h2 className="text-3xl md:text-[40px] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-3">
+                {config.interactiveProof.title}
+              </h2>
+              <p className="text-[15.5px] text-[#45474D] leading-[1.6]">
+                {config.interactiveProof.subtitle}
+              </p>
+            </div>
+
+            {config.interactiveProof.widget}
+          </div>
+        </section>
+      )}
+
       {/* 2. Who It Is For + Problems We Eliminate */}
-      <section className="py-16 md:py-24 bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
+      <section
+        id="problems"
+        className={`py-16 md:py-24 border-t border-[rgba(18,19,23,0.08)] ${
+          config.interactiveProof ? "bg-white" : "bg-[#F8F9FC]"
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Left Sticky Who It Is For */}
           <div className="lg:col-span-5">
@@ -146,7 +290,9 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
             {config.problemsSolved.map((p, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] p-6 grid grid-cols-1 sm:grid-cols-2 gap-5"
+                className={`rounded-2xl border border-[rgba(18,19,23,0.08)] p-6 grid grid-cols-1 sm:grid-cols-2 gap-5 ${
+                  config.interactiveProof ? "bg-[#F8F9FC]" : "bg-white"
+                }`}
               >
                 <div className="pb-4 sm:pb-0 sm:pr-5 border-b sm:border-b-0 sm:border-r border-[rgba(18,19,23,0.07)]">
                   <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#6B7280] mb-1.5">
@@ -167,7 +313,12 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
       </section>
 
       {/* 3. What You Get (Deliverables Grid) */}
-      <section className="py-20 md:py-28 bg-white border-t border-[rgba(18,19,23,0.08)]">
+      <section
+        id="deliverables"
+        className={`py-20 md:py-28 border-t border-[rgba(18,19,23,0.08)] ${
+          config.interactiveProof ? "bg-[#F8F9FC]" : "bg-white"
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-2xl mb-12">
             <div className="inline-flex items-center gap-2.5 mb-4">
@@ -185,7 +336,9 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
             {config.deliverables.map((d, idx) => (
               <div
                 key={d.title}
-                className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-7 flex flex-col justify-between"
+                className={`rounded-2xl border border-[rgba(18,19,23,0.08)] p-7 flex flex-col justify-between ${
+                  config.interactiveProof ? "bg-white" : "bg-[#F8F9FC]"
+                }`}
               >
                 <div>
                   <span className="font-['JetBrains_Mono'] text-xs font-medium text-[#CD5E33] block mb-4">
@@ -199,12 +352,93 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
               </div>
             ))}
           </div>
+
+          {/* Optional Unbundled Sub-Services Explorer */}
+          {config.subServices && config.subServices.length > 0 && (
+            <div id="specialties" className="mt-16 pt-12 border-t border-[rgba(18,19,23,0.08)]">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                  <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.16em] text-[#CD5E33] mb-2">
+                    <Layers size={13} />
+                    <span>UNBUNDLED SPECIALTIES</span>
+                  </div>
+                  <h3 className="text-2xl md:text-3xl font-[450] tracking-[-0.02em] text-[#121317]">
+                    Inspect dedicated scopes within this discipline
+                  </h3>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {config.subServices.map((sub) => (
+                  <Link
+                    key={sub.href + sub.title}
+                    to={sub.href}
+                    className="group rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(205,94,51,0.4)] p-6 flex flex-col justify-between transition-colors"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <span className="font-['JetBrains_Mono'] text-[11px] text-[#6B7280] inline-flex items-center gap-1.5">
+                          <Clock size={12} className="text-[#CD5E33]" />
+                          {sub.delivery}
+                        </span>
+                        {sub.badge && (
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] font-['JetBrains_Mono'] text-[10px] font-medium text-[#B54D25]">
+                            {sub.badge}
+                          </span>
+                        )}
+                      </div>
+                      <h4 className="text-lg font-medium text-[#121317] group-hover:text-[#CD5E33] transition-colors mb-2">
+                        {sub.title}
+                      </h4>
+                      <p className="text-sm text-[#45474D] leading-relaxed mb-4">{sub.desc}</p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#121317]">
+                      <span>View standalone scope</span>
+                      <ArrowRight size={13} className="text-[#CD5E33] transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Optional Tech Stack & Engineering Standards Strip */}
+          {config.techStack && config.techStack.length > 0 && (
+            <div className="mt-14 pt-12 border-t border-[rgba(18,19,23,0.08)]">
+              <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.16em] text-[#45474D] mb-6">
+                <ShieldCheck size={14} className="text-[#CD5E33]" />
+                <span>ENGINEERING STACK &amp; STANDARDS</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {config.techStack.map((group) => (
+                  <div
+                    key={group.category}
+                    className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-5"
+                  >
+                    <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#6B7280] mb-3">
+                      {group.category}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {group.items.map((item) => (
+                        <span
+                          key={item}
+                          className="px-2.5 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.07)] text-xs font-medium text-[#121317]"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
       {/* 4. Optional Verified Production Proof */}
       {config.proofHighlight && (
-        <section className="py-20 md:py-24 bg-[#121317] text-[#F8F9FC]">
+        <section id="proof" className="py-20 md:py-24 bg-[#121317] text-[#F8F9FC]">
           <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className={config.proofHighlight.image ? "lg:col-span-6" : "lg:col-span-10"}>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-xs font-['JetBrains_Mono'] uppercase tracking-[0.14em] text-[#F8F9FC] mb-5">
@@ -249,12 +483,12 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
         </section>
       )}
 
-      {/* 5. Pricing & Scope Signal */}
-      <section className="py-16 md:py-24 bg-white border-t border-[rgba(18,19,23,0.08)]">
-        <div className="max-w-5xl mx-auto px-6 md:px-12">
-          <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-8 md:p-12">
+      {/* 5. Pricing & Engagement Models */}
+      <section id="pricing" className="py-16 md:py-24 bg-white border-t border-[rgba(18,19,23,0.08)]">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-12">
+          <div className="max-w-5xl mx-auto rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-8 md:p-12">
             <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#CD5E33] mb-3">
-              PRICING & SCOPE SIGNAL
+              PRICING &amp; SCOPE SIGNAL
             </div>
             <h2 className="text-2xl md:text-3xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
               {config.pricingNote.headline}
@@ -275,9 +509,52 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
               onClick={() => navigate("/contact")}
               className="px-7 py-3.5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-sm font-medium inline-flex items-center gap-2"
             >
-              <span>Request a tailored scope & estimate</span>
+              <span>Request a tailored scope &amp; estimate</span>
               <ArrowRight size={15} />
             </button>
+          </div>
+
+          {/* Engagement Models Comparison Grid */}
+          <div>
+            <div className="max-w-2xl mb-8">
+              <div className="inline-flex items-center gap-2.5 mb-3">
+                <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+                <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+                  ENGAGEMENT MODELS
+                </span>
+              </div>
+              <h3 className="text-2xl md:text-3xl font-[450] tracking-[-0.02em] text-[#121317]">
+                Choose how we work together
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {engagementModels.map((model) => (
+                <div
+                  key={model.title}
+                  className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-6 flex flex-col justify-between"
+                >
+                  <div>
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-white border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10px] font-medium text-[#CD5E33] mb-4">
+                      {model.badge}
+                    </span>
+                    <h4 className="text-base font-medium text-[#121317] mb-1.5">{model.title}</h4>
+                    <p className="text-xs text-[#6B7280] mb-3">{model.cadence}</p>
+                    <p className="text-[13.5px] text-[#45474D] leading-relaxed mb-4 pb-4 border-b border-[rgba(18,19,23,0.07)]">
+                      {model.bestFor}
+                    </p>
+                    <ul className="space-y-2">
+                      {model.points.map((pt) => (
+                        <li key={pt} className="flex items-start gap-2 text-xs text-[#121317] leading-relaxed">
+                          <CheckCircle2 size={13} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

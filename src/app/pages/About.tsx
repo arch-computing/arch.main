@@ -22,7 +22,7 @@ const STUDIO_FACTS = [
   {
     value: "2–4 weeks",
     label: "Standard delivery",
-    detail: "1–2 weeks for focused workflow automation & Arch AI (Beta)",
+    detail: "1–2 weeks for focused workflow automation & Aura AI (Beta)",
   },
   {
     value: "100%",

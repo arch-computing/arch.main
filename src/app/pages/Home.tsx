@@ -3,6 +3,7 @@ import { AntigravityHero } from "../components/AntigravityHero";
 import { QuickAnswerSection } from "../components/QuickAnswerSection";
 import { TrustSection } from "../components/TrustSection";
 import { ServicesSection } from "../components/ServicesSection";
+import { InteractiveDemosSection } from "../components/shared/InteractiveDemosSection";
 import { DeliveryPipelineSection } from "../components/shared/DeliveryPipelineSection";
 import { TargetAudienceSection } from "../components/TargetAudienceSection";
 import { CommercialTrustSection } from "../components/shared/CommercialTrustSection";
@@ -19,11 +20,11 @@ const VideoShowcase = lazy(() =>
 const HOME_FAQS: FAQItem[] = [
   {
     q: "What does Arch Computing build?",
-    a: "We design and engineer custom software and data systems (dashboards, POS/inventory, school platforms, Mobile Money integrations), high-speed websites and e-commerce stores, relational databases, product UI/UX design systems, and practical automation workflows (Arch AI Beta).",
+    a: "We design and engineer custom software and data systems (dashboards, POS/inventory, school platforms, Mobile Money integrations), high-speed websites and e-commerce stores, relational databases, product UI/UX design systems, and practical automation workflows (Aura AI Beta).",
   },
   {
     q: "How fast can you deliver a project?",
-    a: "Standard web platforms, operational tools, and custom software builds are scoped for 2–4 weeks. Focused workflow automations and Arch AI (Beta) integrations typically ship in 1–2 weeks once requirements are agreed.",
+    a: "Standard web platforms, operational tools, and custom software builds are scoped for 2–4 weeks. Focused workflow automations and Aura AI (Beta) integrations typically ship in 1–2 weeks once requirements are agreed.",
   },
   {
     q: "How do payments and milestones work?",
@@ -84,6 +85,7 @@ export function Home() {
       <QuickAnswerSection />
       <TrustSection />
       <ServicesSection />
+      <InteractiveDemosSection />
       <DeliveryPipelineSection surface="whisper" />
       <TargetAudienceSection />
       <CommercialTrustSection surface="whisper" />

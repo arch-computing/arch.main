@@ -10,7 +10,7 @@ type FAQCategory =
   | "Process & Timelines"
   | "Pricing & Payments"
   | "Ownership & Support"
-  | "Arch AI & Tech";
+  | "Aura AI & Tech";
 
 interface BuyerFAQ {
   id: string;
@@ -24,7 +24,7 @@ const CATEGORIES: FAQCategory[] = [
   "Process & Timelines",
   "Pricing & Payments",
   "Ownership & Support",
-  "Arch AI & Tech",
+  "Aura AI & Tech",
 ];
 
 const BUYER_FAQS: BuyerFAQ[] = [
@@ -32,7 +32,7 @@ const BUYER_FAQS: BuyerFAQ[] = [
     id: "timelines",
     category: "Process & Timelines",
     q: "How long does a typical software or web project take?",
-    a: "Standard custom software platforms, web portals, and e-commerce builds are scoped for 2–4 weeks. Focused workflow automations and Arch AI (Beta) integrations typically ship in 1–2 weeks once requirements are agreed.",
+    a: "Standard custom software platforms, web portals, and e-commerce builds are scoped for 2–4 weeks. Focused workflow automations and Aura AI (Beta) integrations typically ship in 1–2 weeks once requirements are agreed.",
   },
   {
     id: "getting-started",
@@ -90,19 +90,19 @@ const BUYER_FAQS: BuyerFAQ[] = [
   },
   {
     id: "arch-ai-beta",
-    category: "Arch AI & Tech",
-    q: "What is Arch AI (Beta) and what does it actually automate?",
-    a: "Arch AI is currently in Beta. Rather than vague chatbots, we build focused 1–2 week automations anchored to your real data—such as WhatsApp enquiry routing, structured intake capture, receipt matching, and automated operational summaries with human handoff.",
+    category: "Aura AI & Tech",
+    q: "What is Aura AI (Beta) and what does it actually automate?",
+    a: "Aura AI is currently in Beta. Rather than vague chatbots, we build focused 1–2 week automations anchored to your real data—such as WhatsApp enquiry routing, structured intake capture, receipt matching, and automated operational summaries with human handoff.",
   },
   {
     id: "tech-stack",
-    category: "Arch AI & Tech",
+    category: "Aura AI & Tech",
     q: "What technology stack do you build with?",
     a: "We engineer with React, TypeScript, modern CSS, relational SQL databases (including PostgreSQL and Supabase), server-side PDF report pipelines, and direct Mobile Money (MTN MoMo / Airtel Money) and WhatsApp APIs.",
   },
   {
     id: "low-bandwidth",
-    category: "Arch AI & Tech",
+    category: "Aura AI & Tech",
     q: "Will our software still feel fast on slower connections?",
     a: "Yes. We optimize payloads, avoid heavy visual bloat, and design resilient data-entry flows so staff on mobile data or uneven school Wi-Fi can complete marks entry, billing, or roster updates reliably.",
   },
@@ -144,7 +144,7 @@ export function FAQs() {
           </h1>
 
           <p className="text-base sm:text-lg text-[#45474D] leading-[1.6] max-w-2xl mb-9">
-            Direct answers on project timelines, Mobile Money and Card milestones, Source Code ownership, Arch AI (Beta), and post-launch support.
+            Direct answers on project timelines, Mobile Money and Card milestones, Source Code ownership, Aura AI (Beta), and post-launch support.
           </p>
 
           {/* Search Input */}
@@ -157,7 +157,7 @@ export function FAQs() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search timelines, Mobile Money, ownership, Arch AI..."
+              placeholder="Search timelines, Mobile Money, ownership, Aura AI..."
               aria-label="Search frequently asked questions"
               className="w-full rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.1)] focus:border-[#CD5E33] focus:bg-white focus:outline-none py-3.5 pl-12 pr-12 text-[15px] text-[#121317] placeholder:text-[#6B7280] transition-colors"
             />

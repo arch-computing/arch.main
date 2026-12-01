@@ -24,7 +24,7 @@ const DOCK_ICONS: Array<{ Icon: LucideIcon; label: string }> = [
   { Icon: RotateCcw, label: "Offline Sync" },
   { Icon: Grip, label: "Structured Data" },
   { Icon: ArrowRightToLine, label: "API Pipelines" },
-  { Icon: Sparkles, label: "Arch AI Beta" },
+  { Icon: Sparkles, label: "Aura AI Beta" },
   { Icon: GitCommit, label: "Milestones" },
   { Icon: Code2, label: "React & TypeScript" },
   { Icon: TerminalSquare, label: "Automation" },
@@ -105,7 +105,7 @@ export const OrbitalDock = () => {
             Icon={Icon}
             label={label}
             index={idx}
-            isActive={label === "Arch AI Beta"}
+            isActive={label === "Aura AI Beta"}
             reduceMotion={reduceMotion}
           />
         ))}

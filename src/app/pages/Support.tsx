@@ -66,9 +66,9 @@ const CONTINUITY_PILLARS = [
     icon: RefreshCw,
     num: "03",
     title: "Focused feature & automation sprints",
-    desc: "As your operations grow, add new modules, Mobile Money integrations, or Arch AI (Beta) automations in focused 1–2 week or 2–4 week increments.",
+    desc: "As your operations grow, add new modules, Mobile Money integrations, or Aura AI (Beta) automations in focused 1–2 week or 2–4 week increments.",
     points: [
-      "1–2 weeks for focused automation & Arch AI (Beta)",
+      "1–2 weeks for focused automation & Aura AI (Beta)",
       "2–4 weeks for new portals, modules, or integrations",
     ],
   },
@@ -79,7 +79,7 @@ const QUICK_LINKS = [
     icon: HelpCircle,
     eyebrow: "ANSWERS",
     title: "Frequently Asked Questions",
-    desc: "Timelines, MTN MoMo & Airtel Money milestones, Source Code ownership, and Arch AI (Beta) scope.",
+    desc: "Timelines, MTN MoMo & Airtel Money milestones, Source Code ownership, and Aura AI (Beta) scope.",
     to: "/resources/faqs",
     cta: "Browse FAQs",
   },
@@ -116,7 +116,7 @@ const SUPPORT_FAQS: FAQItem[] = [
   },
   {
     q: "How are post-launch upgrades or new automations billed?",
-    a: "New capabilities are scoped into clear written milestones—typically 1–2 weeks for focused automations or Arch AI (Beta) workflows, and 2–4 weeks for larger feature modules—payable via Mobile Money (MTN MoMo & Airtel Money) or Card.",
+    a: "New capabilities are scoped into clear written milestones—typically 1–2 weeks for focused automations or Aura AI (Beta) workflows, and 2–4 weeks for larger feature modules—payable via Mobile Money (MTN MoMo & Airtel Money) or Card.",
   },
   {
     q: "Can Arch Computing support systems built for low-bandwidth or Ugandan school environments?",

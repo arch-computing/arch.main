@@ -90,7 +90,7 @@ const USE_CASES: UseCaseCard[] = [
       "Structured online admissions forms paired with automated WhatsApp parent updates and fee balance reconciliation.",
     deliveryWindow: "1–2 weeks",
     deliveryNote: "Automation sprint",
-    verifiedBadge: "Education workflow · Arch AI (Beta) compatible",
+    verifiedBadge: "Education workflow · Aura AI (Beta) compatible",
     painPoints: [
       "Bursars manually matching Mobile Money screenshots against student ledgers",
       "Parents repeatedly calling the front office for term dates and fee instructions",
@@ -98,10 +98,10 @@ const USE_CASES: UseCaseCard[] = [
     modules: [
       "Digital admissions & document intake",
       "MoMo & Card receipt matching",
-      "WhatsApp enquiry triage (Arch AI Beta)",
+      "WhatsApp enquiry triage (Aura AI Beta)",
       "Scheduled leadership summaries",
     ],
-    contactService: "Automation & Arch AI (Beta)",
+    contactService: "Automation & Aura AI (Beta)",
   },
   {
     id: "sme-pos-inventory",
@@ -186,11 +186,11 @@ const USE_CASES: UseCaseCard[] = [
       "After-hours patient enquiries going unanswered until morning",
     ],
     modules: [
-      "WhatsApp booking intake (Arch AI Beta)",
+      "WhatsApp booking intake (Aura AI Beta)",
       "Scheduled appointment reminders",
       "Staff escalation routing",
     ],
-    contactService: "Automation & Arch AI (Beta)",
+    contactService: "Automation & Aura AI (Beta)",
   },
   {
     id: "ngo-field-data",
@@ -233,7 +233,7 @@ const USE_CASES: UseCaseCard[] = [
       "Scheduled weekly/monthly digests",
       "Branded PDF summary generator",
     ],
-    contactService: "Automation & Arch AI (Beta)",
+    contactService: "Automation & Aura AI (Beta)",
   },
   {
     id: "pro-client-portal",
@@ -276,7 +276,7 @@ const USE_CASES: UseCaseCard[] = [
       "Receipt & milestone matching (Beta)",
       "Automated weekly pipeline digest",
     ],
-    contactService: "Automation & Arch AI (Beta)",
+    contactService: "Automation & Aura AI (Beta)",
   },
 ];
 

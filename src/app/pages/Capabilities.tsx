@@ -12,7 +12,7 @@ const CAPABILITY_PILLS = [
   { label: "Software & Data Systems", href: "/services/software-development", window: "2–4 wks", Icon: Code2 },
   { label: "Web & E-Commerce", href: "/services/web", window: "2–4 wks", Icon: Globe },
   { label: "Database Architecture", href: "/services/database", window: "2–4 wks", Icon: Database },
-  { label: "Automation & Arch AI", href: "/services/aura-ai", window: "Beta · 1–2 wks", Icon: Sparkles },
+  { label: "Automation & Aura AI", href: "/services/aura-ai", window: "Beta · 1–2 wks", Icon: Sparkles },
   { label: "Brand & Product Design", href: "/services/design", window: "1–3 wks", Icon: Palette },
 ];
 

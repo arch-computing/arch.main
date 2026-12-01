@@ -1,6 +1,6 @@
 # Arch Computing — Software Engineering, Web Systems, Databases & Practical AI
 
-> Arch Computing is a Ugandan software engineering studio (Kampala & Mukono) building reliable digital systems, operational databases, web & e-commerce platforms, product design, and practical AI workflows (Arch AI Beta).
+> Arch Computing is a Ugandan software engineering studio (Kampala & Mukono) building reliable digital systems, operational databases, web & e-commerce platforms, product design, and practical AI workflows (Aura AI Beta).
 
 Email: archcomputing3@gmail.com | Phone / WhatsApp: +256 762 336 559 (https://wa.me/256762336559)
 Experience: 3 years of engineering experience
@@ -20,7 +20,7 @@ Experience: 3 years of engineering experience
 - Software & Data Systems (/services/software-development): Custom operational platforms, internal dashboards, POS & inventory tools, and Mobile Money integrations.
 - Web & E-Commerce (/services/web): High-speed custom websites, portals, and online stores built for conversion and reliability.
 - Database Architecture (/services/database): Clean schema design, spreadsheet-to-database migrations, offline sync, and role-based security.
-- Automation & Arch AI [Beta] (/services/aura-ai): Automated reporting, WhatsApp lead response flows, receipt & document matching.
+- Automation & Aura AI [Beta] (/services/aura-ai): Automated reporting, WhatsApp lead response flows, receipt & document matching.
 - Brand & Product Design (/services/design): UI/UX systems, design tokens, prototypes, and coherent visual identities.
 
 ## Navigation

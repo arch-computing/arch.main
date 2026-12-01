@@ -6,7 +6,7 @@ import "./AntigravityHero.css";
 
 const serviceLinks = [
   { label: "Software Development", href: "/services/software-development" },
-  { label: "Arch AI (Beta)", href: "/services/aura-ai" },
+  { label: "Aura AI (Beta)", href: "/services/aura-ai" },
   { label: "Database Architecture", href: "/services/database" },
   { label: "Product Design", href: "/services/design" },
   { label: "Web & E-Commerce", href: "/services/web" },
@@ -127,22 +127,22 @@ export const AntigravityHero = () => {
       <div className="hero-content">
         {/* Antigravity Announcement Pill */}
         {showAnnouncement && (
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.09)] px-3 py-1.5 text-xs text-[#45474D]">
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#121317] text-white font-['JetBrains_Mono'] text-[10px] font-medium tracking-wider uppercase">
+          <div className="mb-6 max-w-full inline-flex items-center gap-2 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.09)] px-3 py-1.5 text-xs text-[#45474D]">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#121317] text-white font-['JetBrains_Mono'] text-[10px] font-medium tracking-wider uppercase whitespace-nowrap shrink-0">
               LIVE PROOF
             </span>
             <a
               href="#proof"
-              className="hover:text-[#121317] inline-flex items-center gap-1.5 font-medium"
+              className="hover:text-[#121317] inline-flex items-center gap-1.5 font-medium text-left leading-snug"
             >
-              <span>Smart Report Engine managing 207 learners &amp; 1,600+ records</span>
-              <ArrowRight size={12} className="text-[#CD5E33]" />
+              <span>Smart Report Engine · 207 learners &amp; 1,600+ records</span>
+              <ArrowRight size={12} className="text-[#CD5E33] shrink-0" />
             </a>
             <button
               type="button"
               onClick={() => setShowAnnouncement(false)}
               aria-label="Dismiss announcement"
-              className="ml-1 text-[#6B7280] hover:text-[#121317]"
+              className="ml-0.5 text-[#6B7280] hover:text-[#121317] shrink-0"
             >
               <X size={13} />
             </button>

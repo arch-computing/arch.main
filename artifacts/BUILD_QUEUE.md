@@ -24,13 +24,13 @@
 
 ## P0 — Global Navigation, Template Foundation & Homepage Polish
 
-- [ ] **P0.1 — Upgrade `ServicePageTemplate.tsx` & Brand Naming Consistency**
+- [x] **P0.1 — Upgrade `ServicePageTemplate.tsx` & Brand Naming Consistency**
   - Standardize AI product branding consistently (`Aura AI` — clearly noting Beta pilot guardrails where appropriate) across `brand.ts`, `Navbar.tsx`, `Footer.tsx`, and service configs.
   - Extend `ServicePageTemplate.tsx` with: breadcrumb bar (for parent/child service hierarchy), **Unbundled Sub-Services Explorer** grid (linking parent -> child pages), **Interactive Architecture/Product Proof** stage, **Tech Stack & Engineering Standards** strip, and **Engagement Models** matrix (Fixed-Milestone Build, Dedicated Sprint Pod, Discovery & Prototype Sprint, SLA Continuity).
-- [ ] **P0.2 — Mega-Menu Navigation (`Navbar.tsx` / `Navbar.css`) & Full Sitemap Footer (`Footer.tsx`)**
+- [x] **P0.2 — Mega-Menu Navigation (`Navbar.tsx` / `Navbar.css`) & Full Sitemap Footer (`Footer.tsx`)**
   - Rebuild desktop mega-menus (`Capabilities`, `Aura AI`, `Solutions`, `Live Demos`, `Company & Resources`) with categorized columns, crisp `lucide-react` icons, delivery badges, and full mobile accordion parity.
   - Expand `Footer.tsx` into a structured 5-column enterprise sitemap (Core Capabilities, Unbundled Specialties, Vertical Solutions, Interactive Demos & Proof, Company & Legal) with zero dead links.
-- [ ] **P0.3 — Homepage Polish & Interactive Prototypes Showcase (`Home.tsx`, `AntigravityHero.tsx`)**
+- [x] **P0.3 — Homepage Polish & Interactive Prototypes Showcase (`Home.tsx`, `AntigravityHero.tsx`)**
   - Fix hero announcement pill spacing and prevent `LIVE PROOF` two-line wrapping on `390px` mobile; refine top spacing and scroll rhythm.
   - Add a new **Interactive Prototypes Showcase** section (`InteractiveDemosSection.tsx`) on `Home.tsx` letting visitors switch tabs and interact with live preview modules (Academic Control Room, Commerce POS & MoMo, Aura AI Control Tower) or launch full-screen `/demos/*` sandboxes.
   - Upgrade homepage capability preview cards (`ServicesSection.tsx` / `CapabilityVisuals.tsx`) with subtle interactive states and animated telemetry indicators.

@@ -145,7 +145,7 @@ const LABS_INITIATIVES = [
     status: "BETA · ACTIVE DEVELOPMENT",
     timeline: "1–2 week integration sprint",
     icon: Bot,
-    title: "Arch AI (Beta)",
+    title: "Aura AI (Beta)",
     summary:
       "Practical workflow automation connected directly to the tools Ugandan teams already use every day—built without fragile AI hype.",
     capabilities: [
@@ -162,7 +162,7 @@ const LABS_INITIATIVES = [
         desc: "Cross-checks Mobile Money confirmations and payment references against invoices or orders to cut manual reconciliation time.",
       },
     ],
-    ctaLabel: "Explore Arch AI (Beta)",
+    ctaLabel: "Explore Aura AI (Beta)",
     ctaHref: "/services/aura-ai",
   },
   {

@@ -102,7 +102,7 @@ export function ArchAIVisual({ compact = false }: { compact?: boolean }) {
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-emerald-400" />
           <span className="font-['JetBrains_Mono'] text-[10.5px] font-medium text-white tracking-wider">
-            ARCH AI ENGINE
+            AURA AI ENGINE
           </span>
         </div>
         <span className="px-2 py-0.5 rounded-full bg-[rgba(205,94,51,0.2)] border border-[rgba(205,94,51,0.45)] font-['JetBrains_Mono'] text-[9.5px] font-semibold uppercase tracking-wider text-[#F4A282]">

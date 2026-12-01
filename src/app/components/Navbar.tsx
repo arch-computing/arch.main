@@ -18,93 +18,77 @@ import {
   BookOpen,
   HelpCircle,
   LifeBuoy,
+  ShieldCheck,
+  Workflow,
+  MessageSquare,
+  Terminal,
+  ShoppingCart,
+  Stethoscope,
+  GraduationCap,
+  Briefcase,
+  Globe2,
+  Play,
 } from "lucide-react";
 import { BRAND, BRAND_LOGO } from "../brand";
+import { MEGA_MENUS, TaxonomyLink } from "../data/siteTaxonomy";
 // @ts-ignore - allow side-effect CSS import in TS
 import "./Navbar.css";
 
-interface NavDropdownItem {
-  icon?: React.ReactNode;
-  label: string;
-  href: string;
+function renderTaxonomyIcon(iconName?: TaxonomyLink["iconName"]) {
+  switch (iconName) {
+    case "code":
+      return <Sparkles size={16} />;
+    case "globe":
+      return <Globe size={16} />;
+    case "database":
+      return <Server size={16} />;
+    case "bot":
+      return <Bot size={16} />;
+    case "palette":
+      return <Palette size={16} />;
+    case "layers":
+      return <Layers size={16} />;
+    case "shield":
+      return <ShieldCheck size={16} />;
+    case "workflow":
+      return <Workflow size={16} />;
+    case "message":
+      return <MessageSquare size={16} />;
+    case "terminal":
+      return <Terminal size={16} />;
+    case "cart":
+      return <ShoppingCart size={16} />;
+    case "building":
+      return <Building2 size={16} />;
+    case "stethoscope":
+      return <Stethoscope size={16} />;
+    case "graduation":
+      return <GraduationCap size={16} />;
+    case "briefcase":
+      return <Briefcase size={16} />;
+    case "globe2":
+      return <Globe2 size={16} />;
+    case "file":
+      return <FileCheck2 size={16} />;
+    case "book":
+      return <BookOpen size={16} />;
+    case "help":
+      return <HelpCircle size={16} />;
+    case "lifebuoy":
+      return <LifeBuoy size={16} />;
+    case "play":
+      return <Play size={16} />;
+    default:
+      return <Sparkles size={16} />;
+  }
 }
 
-interface NavSection {
-  statement: string;
-  description: string;
-  link: string;
-  linkHref: string;
-  items: NavDropdownItem[];
-}
-
-const desktopDropdownContent: Record<string, NavSection> = {
-  archAi: {
-    statement: "Arch AI (Beta)",
-    description: "Practical AI workflows anchored to your live business data and WhatsApp channels.",
-    link: "Explore Arch AI",
-    linkHref: "/services/aura-ai",
-    items: [
-      { icon: <Bot size={16} />, label: "Arch AI Overview (Beta)", href: "/services/aura-ai" },
-      { icon: <BookOpen size={16} />, label: "Engineering Insights", href: "/resources/insights" },
-    ],
-  },
-  capabilities: {
-    statement: "Engineering capabilities",
-    description: "Custom software, web platforms, databases, UI/UX, and practical automation shipped in weeks.",
-    link: "All capabilities",
-    linkHref: "/capabilities",
-    items: [
-      { icon: <Sparkles size={16} />, label: "Software Development", href: "/services/software-development" },
-      { icon: <Globe size={16} />, label: "Web & E-Commerce", href: "/services/web" },
-      { icon: <Server size={16} />, label: "Database Architecture", href: "/services/database" },
-      { icon: <Bot size={16} />, label: "Arch AI & Automation (Beta)", href: "/services/aura-ai" },
-      { icon: <Palette size={16} />, label: "Brand & Product Design", href: "/services/design" },
-      { icon: <Layers size={16} />, label: "Capabilities Overview", href: "/capabilities" },
-    ],
-  },
-  work: {
-    statement: "Verified work & sectors",
-    description: "Inspect live production engineering — including our school operations platform — and sector solutions.",
-    link: "View case studies",
-    linkHref: "/resources/case-studies",
-    items: [
-      { icon: <FileCheck2 size={16} />, label: "Case Studies & Proof", href: "/resources/case-studies" },
-      { icon: <Building2 size={16} />, label: "Use Cases by Sector", href: "/use-cases" },
-      { icon: <Building2 size={16} />, label: "Schools & Education", href: "/use-cases?filter=education" },
-      { icon: <Building2 size={16} />, label: "Clinics & Healthcare", href: "/use-cases?filter=healthcare" },
-    ],
-  },
-  resources: {
-    statement: "Guides, answers & support",
-    description: "Everything you need to evaluate scope, timelines, code ownership, and post-launch support.",
-    link: "Browse FAQs",
-    linkHref: "/resources/faqs",
-    items: [
-      { icon: <HelpCircle size={16} />, label: "Frequently Asked Questions", href: "/resources/faqs" },
-      { icon: <BookOpen size={16} />, label: "Implementation Guides", href: "/resources/guides" },
-      { icon: <BookOpen size={16} />, label: "Insights", href: "/resources/insights" },
-      { icon: <LifeBuoy size={16} />, label: "Client Support", href: "/support" },
-    ],
-  },
-  company: {
-    statement: "Built in Uganda",
-    description: "3 years of focused software engineering delivering honest systems with full client ownership.",
-    link: "About Arch Computing",
-    linkHref: "/about",
-    items: [
-      { label: "About Arch Computing", href: "/about" },
-      { label: "Book a Consultation", href: "/contact" },
-      { label: "Client Support", href: "/support" },
-    ],
-  },
-};
-
-const desktopNavItems: { key: keyof typeof desktopDropdownContent; label: string }[] = [
-  { key: "capabilities", label: "Capabilities" },
-  { key: "work", label: "Work" },
-  { key: "archAi", label: "Arch AI" },
-  { key: "resources", label: "Resources" },
-  { key: "company", label: "Company" },
+const DESKTOP_MENU_KEYS: Array<keyof typeof MEGA_MENUS> = [
+  "capabilities",
+  "auraAi",
+  "solutions",
+  "demos",
+  "company",
 ];
 
 export function Navbar() {
@@ -140,7 +124,7 @@ export function Navbar() {
   useEffect(() => {
     setActiveDropdown(null);
     setIsMobileMenuOpen(false);
-  }, [location.pathname, location.search]);
+  }, [location.pathname, location.search, location.hash]);
 
   useEffect(() => {
     const root = document.getElementById("root");
@@ -158,7 +142,7 @@ export function Navbar() {
   };
 
   const handleMouseLeave = () => {
-    timeoutRef.current = setTimeout(() => setActiveDropdown(null), 140);
+    timeoutRef.current = setTimeout(() => setActiveDropdown(null), 150);
   };
 
   const handleNavClick = (href: string) => {
@@ -168,68 +152,26 @@ export function Navbar() {
       const targetId = href.replace("/#", "");
       if (!isHome) {
         navigate("/");
-        setTimeout(() => document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" }), 120);
+        setTimeout(() => document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" }), 140);
       } else {
         document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
       }
-    } else {
-      navigate(href);
+      return;
+    }
+
+    const [pathPart, hashPart] = href.split("#");
+    navigate(href);
+    if (hashPart) {
+      setTimeout(() => {
+        document.getElementById(hashPart)?.scrollIntoView({ behavior: "smooth" });
+      }, 150);
+    } else if (pathPart !== location.pathname) {
       window.scrollTo(0, 0);
     }
   };
 
   const toggleMobileDropdown = (key: string) => {
     setMobileDropdown((cur) => (cur === key ? null : key));
-  };
-
-  const renderDropdown = (key: keyof typeof desktopDropdownContent) => {
-    const content = desktopDropdownContent[key];
-    const isOpen = activeDropdown === key;
-
-    return (
-      <AnimatePresence key={key}>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.16, ease: [0.165, 0.84, 0.44, 1] }}
-            className="dropdown-panel"
-            onMouseEnter={() => handleMouseEnter(key)}
-            onMouseLeave={handleMouseLeave}
-          >
-            <div className="dropdown-inner">
-              <div className="dropdown-left">
-                <div className="dropdown-heading">{content.statement}</div>
-                <p className="dropdown-description">{content.description}</p>
-                <button
-                  type="button"
-                  className="dropdown-overview-btn"
-                  onClick={() => handleNavClick(content.linkHref)}
-                >
-                  <span>{content.link}</span>
-                  <ArrowUpRight size={14} />
-                </button>
-              </div>
-
-              <div className="dropdown-right">
-                {content.items.map((item) => (
-                  <button
-                    key={item.href + item.label}
-                    type="button"
-                    className="dropdown-link"
-                    onClick={() => handleNavClick(item.href)}
-                  >
-                    {item.icon && <span className="link-icon">{item.icon}</span>}
-                    <span className="dropdown-link-text">{item.label}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    );
   };
 
   return (
@@ -277,31 +219,34 @@ export function Navbar() {
 
           {/* Center Desktop Navigation Links */}
           <div className="hidden lg:flex items-center gap-1 h-full">
-            {desktopNavItems.map(({ key, label }) => (
-              <div
-                key={key}
-                className="h-full flex items-center"
-                onMouseEnter={() => handleMouseEnter(key)}
-                onMouseLeave={handleMouseLeave}
-              >
-                <button
-                  type="button"
-                  onClick={() => handleNavClick(desktopDropdownContent[key].linkHref)}
-                  className={`nav-link-btn flex items-center gap-1 ${
-                    activeDropdown === key ? "nav-link-active" : ""
-                  }`}
-                  aria-expanded={activeDropdown === key}
+            {DESKTOP_MENU_KEYS.map((key) => {
+              const menu = MEGA_MENUS[key];
+              return (
+                <div
+                  key={key}
+                  className="h-full flex items-center"
+                  onMouseEnter={() => handleMouseEnter(key)}
+                  onMouseLeave={handleMouseLeave}
                 >
-                  <span>{label}</span>
-                  <ChevronDown
-                    size={14}
-                    className={`transition-transform duration-200 ${
-                      activeDropdown === key ? "rotate-180 text-[#CD5E33]" : "opacity-60"
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick(menu.ctaHref)}
+                    className={`nav-link-btn flex items-center gap-1 ${
+                      activeDropdown === key ? "nav-link-active" : ""
                     }`}
-                  />
-                </button>
-              </div>
-            ))}
+                    aria-expanded={activeDropdown === key}
+                  >
+                    <span>{menu.label}</span>
+                    <ChevronDown
+                      size={14}
+                      className={`transition-transform duration-200 ${
+                        activeDropdown === key ? "rotate-180 text-[#CD5E33]" : "opacity-60"
+                      }`}
+                    />
+                  </button>
+                </div>
+              );
+            })}
           </div>
 
           {/* Right CTA */}
@@ -323,8 +268,72 @@ export function Navbar() {
           </div>
         </nav>
 
-        {/* Desktop Mega Dropdown */}
-        {Object.keys(desktopDropdownContent).map((key) => renderDropdown(key))}
+        {/* Desktop Categorized Mega-Menus */}
+        {DESKTOP_MENU_KEYS.map((key) => {
+          const menu = MEGA_MENUS[key];
+          const isOpen = activeDropdown === key;
+          return (
+            <AnimatePresence key={key}>
+              {isOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: [0.165, 0.84, 0.44, 1] }}
+                  className="dropdown-panel"
+                  onMouseEnter={() => handleMouseEnter(key)}
+                  onMouseLeave={handleMouseLeave}
+                >
+                  <div className="dropdown-inner">
+                    <div className="dropdown-left">
+                      <div className="dropdown-heading">{menu.statement}</div>
+                      <p className="dropdown-description">{menu.description}</p>
+                      <button
+                        type="button"
+                        className="dropdown-overview-btn"
+                        onClick={() => handleNavClick(menu.ctaHref)}
+                      >
+                        <span>{menu.ctaLabel}</span>
+                        <ArrowUpRight size={14} />
+                      </button>
+                    </div>
+
+                    <div className="dropdown-columns">
+                      {menu.columns.map((col) => (
+                        <div key={col.heading} className="dropdown-column">
+                          <div className="dropdown-col-heading">{col.heading}</div>
+                          <div className="dropdown-col-list">
+                            {col.items.map((item) => (
+                              <button
+                                key={item.href + item.label}
+                                type="button"
+                                className="dropdown-link"
+                                onClick={() => handleNavClick(item.href)}
+                              >
+                                <span className="link-icon">{renderTaxonomyIcon(item.iconName)}</span>
+                                <span className="min-w-0 flex-1">
+                                  <span className="flex items-center gap-2">
+                                    <span className="dropdown-link-text truncate">{item.label}</span>
+                                    {item.badge && (
+                                      <span className="dropdown-badge">{item.badge}</span>
+                                    )}
+                                  </span>
+                                  {item.desc && (
+                                    <span className="dropdown-link-desc">{item.desc}</span>
+                                  )}
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          );
+        })}
       </header>
 
       {/* Backdrop Overlay */}
@@ -342,7 +351,7 @@ export function Navbar() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
                 className="mobile-menu-overlay"
               >
                 <Dialog.Title className="sr-only">Navigation Menu</Dialog.Title>
@@ -350,8 +359,8 @@ export function Navbar() {
                   Primary navigation menu for Arch Computing
                 </Dialog.Description>
                 <Dialog.Content className="flex flex-col gap-1 outline-none">
-                  {desktopNavItems.map(({ key, label }) => {
-                    const sec = desktopDropdownContent[key];
+                  {DESKTOP_MENU_KEYS.map((key) => {
+                    const menu = MEGA_MENUS[key];
                     const isOpen = mobileDropdown === key;
                     return (
                       <div key={key} className="border-b border-[rgba(18,19,23,0.08)] py-2">
@@ -360,23 +369,35 @@ export function Navbar() {
                           onClick={() => toggleMobileDropdown(key)}
                           className="w-full flex items-center justify-between py-3 text-left text-lg font-medium text-[#121317]"
                         >
-                          <span>{label}</span>
+                          <span>{menu.label}</span>
                           <ChevronDown
                             size={18}
                             className={`transition-transform ${isOpen ? "rotate-180 text-[#CD5E33]" : ""}`}
                           />
                         </button>
                         {isOpen && (
-                          <div className="pb-3 pl-2 space-y-1">
-                            {sec.items.map((item) => (
-                              <button
-                                key={item.href + item.label}
-                                type="button"
-                                onClick={() => handleNavClick(item.href)}
-                                className="w-full text-left py-2 px-3 rounded-lg text-[15px] text-[#45474D] hover:bg-[#F8F9FC] hover:text-[#121317]"
-                              >
-                                {item.label}
-                              </button>
+                          <div className="pb-3 pl-2 space-y-3">
+                            {menu.columns.map((col) => (
+                              <div key={col.heading} className="space-y-1">
+                                <div className="px-3 pt-1 font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.14em] text-[#6B7280]">
+                                  {col.heading}
+                                </div>
+                                {col.items.map((item) => (
+                                  <button
+                                    key={item.href + item.label}
+                                    type="button"
+                                    onClick={() => handleNavClick(item.href)}
+                                    className="w-full text-left py-2 px-3 rounded-lg text-[14.5px] text-[#121317] hover:bg-[#F8F9FC] flex items-center justify-between gap-2"
+                                  >
+                                    <span>{item.label}</span>
+                                    {item.badge && (
+                                      <span className="px-2 py-0.5 rounded-full bg-[#FAF6F3] text-[10px] font-['JetBrains_Mono'] text-[#CD5E33]">
+                                        {item.badge}
+                                      </span>
+                                    )}
+                                  </button>
+                                ))}
+                              </div>
                             ))}
                           </div>
                         )}

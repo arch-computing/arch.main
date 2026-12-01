@@ -6,14 +6,14 @@ const ARCH_AI_CONFIG: ServicePageConfig = {
   badge: "Beta",
   title: "Practical AI automation connected to your real business workflows.",
   subtitle:
-    "Arch AI (Beta) helps Ugandan SMEs, schools, and growing teams automate WhatsApp lead replies, scheduled reporting, receipt and record matching, and live database queries — with clear human guardrails.",
+    "Aura AI (Beta) helps Ugandan SMEs, schools, and growing teams automate WhatsApp lead replies, scheduled reporting, receipt and record matching, and live database queries — with clear human guardrails.",
   primaryCtaLabel: "Scope an automation pilot",
   deliveryWindow: "1–2 weeks",
   heroVisual: (
     <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-3 md:p-4">
       <ArchAIVisual />
       <div className="pt-3.5 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#45474D]">
-        <span className="font-medium text-[#121317]">Arch AI · Operational Assistant (Beta)</span>
+        <span className="font-medium text-[#121317]">Aura AI · Operational Assistant (Beta)</span>
         <span className="font-['JetBrains_Mono'] text-[11px] text-[#CD5E33]">
           BETA · 1–2 WEEK SPRINTS
         </span>
@@ -21,7 +21,7 @@ const ARCH_AI_CONFIG: ServicePageConfig = {
     </div>
   ),
   quickAnswer:
-    "Arch AI (Beta) is Arch Computing's practical automation layer — built in focused 1–2 week sprints to solve everyday operational bottlenecks. We connect structured AI workflows directly to your WhatsApp channels and databases for lead replies, automated reporting, receipt and record matching, and read-scoped live database queries. Milestone payments via Mobile Money or Card; Source Code handed over upon full payment.",
+    "Aura AI (Beta) is Arch Computing's practical automation layer — built in focused 1–2 week sprints to solve everyday operational bottlenecks. We connect structured AI workflows directly to your WhatsApp channels and databases for lead replies, automated reporting, receipt and record matching, and read-scoped live database queries. Milestone payments via Mobile Money or Card; Source Code handed over upon full payment.",
   whoItIsFor: [
     "Businesses losing enquiries because WhatsApp messages arrive after hours or faster than staff can reply.",
     "Operations managers and school administrators spending hours compiling weekly summaries from raw logs.",
@@ -76,7 +76,7 @@ const ARCH_AI_CONFIG: ServicePageConfig = {
   pricingNote: {
     headline: "Focused 1–2 week Beta automation sprints.",
     detail:
-      "Because Arch AI is offered in Beta, we keep scopes tight, measurable, and strictly bounded to one or two high-value workflows at a time. Paid by milestone via Mobile Money (MTN MoMo & Airtel Money) and Card, with full Source Code handed over after full payment.",
+      "Because Aura AI is offered in Beta, we keep scopes tight, measurable, and strictly bounded to one or two high-value workflows at a time. Paid by milestone via Mobile Money (MTN MoMo & Airtel Money) and Card, with full Source Code handed over after full payment.",
     factors: [
       "Target workflow: WhatsApp replies, reporting, receipt matching, or DB queries",
       "Cleanliness and structure of your connected database or records",
@@ -86,15 +86,15 @@ const ARCH_AI_CONFIG: ServicePageConfig = {
   },
   faqs: [
     {
-      q: "Why is Arch AI labeled Beta?",
-      a: "We label Arch AI as Beta to be transparent about boundaries: AI workflows are best deployed on well-defined tasks with human oversight, clear logs, and fallback escalation rather than unchecked autonomy.",
+      q: "Why is Aura AI labeled Beta?",
+      a: "We label Aura AI as Beta to be transparent about boundaries: AI workflows are best deployed on well-defined tasks with human oversight, clear logs, and fallback escalation rather than unchecked autonomy.",
     },
     {
-      q: "How fast can an Arch AI automation be deployed?",
+      q: "How fast can an Aura AI automation be deployed?",
       a: "Focused automation sprints typically ship in 1–2 weeks when connected to a structured spreadsheet, API, or PostgreSQL / Supabase database.",
     },
     {
-      q: "Can Arch AI answer customer enquiries on WhatsApp?",
+      q: "Can Aura AI answer customer enquiries on WhatsApp?",
       a: "Yes. We build WhatsApp reply flows grounded in your verified business information, collecting customer requirements and escalating complex questions to your staff.",
     },
     {

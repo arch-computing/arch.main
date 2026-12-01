@@ -119,8 +119,8 @@ const DATABASE_CONFIG: ServicePageConfig = {
       a: "Never. Your database can live in an organization account you control, and upon full payment we hand over all SQL schemas, migration scripts, and Source Code.",
     },
     {
-      q: "Can this database power our website or Arch AI reporting later?",
-      a: "Yes. A clean relational database is the exact foundation required for web portals, Mobile Money reconciliation, and Arch AI (Beta) live query assistants.",
+      q: "Can this database power our website or Aura AI reporting later?",
+      a: "Yes. A clean relational database is the exact foundation required for web portals, Mobile Money reconciliation, and Aura AI (Beta) live query assistants.",
     },
     {
       q: "How long does a typical database build and migration take?",
