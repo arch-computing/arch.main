@@ -1,10 +1,16 @@
 import { ServicePageTemplate, ServicePageConfig } from "../../components/shared/ServicePageTemplate";
+import { DatabaseSchemaExplorer } from "../../components/interactive/DatabaseSchemaExplorer";
 
 const DATABASE_CONFIG: ServicePageConfig = {
-  eyebrow: "DATABASE ARCHITECTURE",
+  breadcrumbs: [
+    { label: "Home", href: "/" },
+    { label: "Capabilities", href: "/capabilities" },
+    { label: "Database Architecture" },
+  ],
+  eyebrow: "DATABASE & CLOUD ARCHITECTURE",
   title: "Turn scattered spreadsheets into one reliable, queryable database.",
   subtitle:
-    "Relational PostgreSQL and Supabase data architectures with clean migrations, role-based access, automated backups, and audit trails for schools, clinics, and growing Ugandan businesses.",
+    "Relational PostgreSQL and Supabase data architectures with clean migrations, Row-Level Security, automated backups, and audit trails for schools, clinics, and growing Ugandan businesses.",
   primaryCtaLabel: "Plan your data migration",
   deliveryWindow: "2–4 weeks",
   heroVisual: (
@@ -25,13 +31,20 @@ const DATABASE_CONFIG: ServicePageConfig = {
     </div>
   ),
   quickAnswer:
-    "Arch Computing designs relational databases and executes clean spreadsheet migrations in 2–4 weeks. With 3 years of engineering experience, we turn disconnected Excel workbooks and paper registers into structured PostgreSQL / Supabase databases with role permissions, audit trails, and backups — billed by milestone via Mobile Money or Card with full schema and Source Code handed over on completion.",
+    "Arch Computing designs relational databases and executes clean spreadsheet migrations in 2–4 weeks. With 3 years of engineering experience, we turn disconnected Excel workbooks and paper registers into structured PostgreSQL / Supabase databases with role permissions, audit trails, and automated backups — billed by milestone via Mobile Money or Card with full schema and Source Code handed over on completion.",
+  interactiveProof: {
+    eyebrow: "INTERACTIVE SCHEMA & RLS EXPLORER",
+    title: "Inspect normalized tables and live Row-Level Security policies.",
+    subtitle:
+      "Click between core tables and switch database user roles (Teacher, Bursar, Admin) to see how PostgreSQL enforces data integrity and privacy at the engine level.",
+    widget: <DatabaseSchemaExplorer />,
+  },
   whoItIsFor: [
     "Schools consolidating learner profiles, class cohorts, attendance, and term assessment records.",
     "Retailers and distributors unifying stock levels, supplier invoices, and sales across branches.",
     "Clinics, NGOs, and service organizations replacing fragile shared spreadsheets with secure records.",
     "Finance teams who need clean audit trails and reliable exports without manual formula fixes.",
-    "Product teams needing a solid relational foundation before scaling web apps or AI automations.",
+    "Product teams needing a solid relational foundation before scaling web apps or Aura AI automations.",
   ],
   problemsSolved: [
     {
@@ -76,6 +89,35 @@ const DATABASE_CONFIG: ServicePageConfig = {
       title: "Full Schema & Code Handover",
       desc: "Complete SQL migrations, documentation, and Source Code handed over upon full payment.",
     },
+  ],
+  subServices: [
+    {
+      title: "PostgreSQL & Supabase Relational Architecture",
+      desc: "Normalized schemas, foreign-key constraints, indexes, and role-safe Row-Level Security.",
+      href: "#deliverables",
+      delivery: "2–3 weeks",
+      badge: "SPECIALTY 01",
+    },
+    {
+      title: "Spreadsheet & Legacy Data Migration",
+      desc: "Cleanup, deduplication, ID mapping, and verified transfer out of messy Excel/paper logs.",
+      href: "#deliverables",
+      delivery: "1–3 weeks",
+      badge: "SPECIALTY 02",
+    },
+    {
+      title: "Cloud Modernization, Backups & Security",
+      desc: "Automated snapshots, SSL/TLS enforcement, health monitoring, and clean deployment CI.",
+      href: "#deliverables",
+      delivery: "1–2 weeks",
+      badge: "SPECIALTY 03",
+    },
+  ],
+  techStack: [
+    { category: "Database Engine", items: ["PostgreSQL 15+", "Supabase RLS", "Indexed Views", "SQL Migrations"] },
+    { category: "Migration Tooling", items: ["CSV/Excel Auditors", "Deduplication Scripts", "Checksum Verify"] },
+    { category: "Security & Ops", items: ["Point-in-Time Backups", "Role Policies", "SSL Encryption", "Audit Logs"] },
+    { category: "AI & Web Ready", items: ["Read-Only Views", "pgvector Support", "REST / Edge APIs"] },
   ],
   proofHighlight: {
     eyebrow: "LIVE DATA PIPELINE PROOF",

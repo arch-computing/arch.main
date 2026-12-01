@@ -1,117 +1,166 @@
 import { ServicePageTemplate, ServicePageConfig } from "../../components/shared/ServicePageTemplate";
 import { ArchAIVisual } from "../../components/shared/CapabilityVisuals";
+import { AuraAIControlTowerWidget } from "../../components/interactive/AuraAIControlTowerWidget";
 
-const ARCH_AI_CONFIG: ServicePageConfig = {
-  eyebrow: "AUTOMATION & ARCH AI",
+const AURA_AI_CONFIG: ServicePageConfig = {
+  breadcrumbs: [
+    { label: "Home", href: "/" },
+    { label: "Capabilities", href: "/capabilities" },
+    { label: "Aura AI (Beta)" },
+  ],
+  eyebrow: "AGENTIC AUTOMATION & AURA AI",
   badge: "Beta",
-  title: "Practical AI automation connected to your real business workflows.",
+  title: "Controlled AI orchestration anchored to your live data and human guardrails.",
   subtitle:
-    "Aura AI (Beta) helps Ugandan SMEs, schools, and growing teams automate WhatsApp lead replies, scheduled reporting, receipt and record matching, and live database queries — with clear human guardrails.",
+    "Aura AI (Beta) moves beyond brittle chatbots — combining multi-step agentic workflows, private RAG knowledge & read-only SQL grounding, WhatsApp Business triage, and an auditable AI Control Tower built in focused 1–2 week sprints.",
   primaryCtaLabel: "Scope an automation pilot",
   deliveryWindow: "1–2 weeks",
   heroVisual: (
     <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-3 md:p-4">
       <ArchAIVisual />
       <div className="pt-3.5 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#45474D]">
-        <span className="font-medium text-[#121317]">Aura AI · Operational Assistant (Beta)</span>
+        <span className="font-medium text-[#121317]">Aura AI · Orchestration &amp; Control Tower (Beta)</span>
         <span className="font-['JetBrains_Mono'] text-[11px] text-[#CD5E33]">
-          BETA · 1–2 WEEK SPRINTS
+          BETA · HUMAN-GATED SPRINTS
         </span>
       </div>
     </div>
   ),
   quickAnswer:
-    "Aura AI (Beta) is Arch Computing's practical automation layer — built in focused 1–2 week sprints to solve everyday operational bottlenecks. We connect structured AI workflows directly to your WhatsApp channels and databases for lead replies, automated reporting, receipt and record matching, and read-scoped live database queries. Milestone payments via Mobile Money or Card; Source Code handed over upon full payment.",
+    "Aura AI (Beta) is Arch Computing's practical enterprise-grade automation practice — delivered in tightly scoped 1–2 week sprints. Instead of unchecked chatbots, we engineer deterministic multi-step workflows, private RAG and read-only SQL query assistants, WhatsApp Business lead triage, and Mobile Money receipt matchers wrapped in permission boundaries, PII scrubbing, and human-in-the-loop approval gates. Milestone payments via Mobile Money or Card; 100% Source Code handed over on completion.",
+  interactiveProof: {
+    eyebrow: "LIVE ORCHESTRATION & GOVERNANCE SANDBOX",
+    title: "Inspect step-by-step agent execution, grounded payloads, and human gates.",
+    subtitle:
+      "Select an operational scenario below, replay the execution & policy check trace, inspect the structured tool output, and test operator approval or staff escalation.",
+    widget: <AuraAIControlTowerWidget />,
+  },
   whoItIsFor: [
-    "Businesses losing enquiries because WhatsApp messages arrive after hours or faster than staff can reply.",
-    "Operations managers and school administrators spending hours compiling weekly summaries from raw logs.",
-    "Finance and admin teams manually matching Mobile Money receipts or payment screenshots to records.",
-    "Decision-makers who want plain-language answers from their live database without writing SQL.",
-    "Teams ready for a scoped, human-supervised AI pilot rather than hype or bloated enterprise software.",
+    "Businesses losing leads because WhatsApp enquiries arrive faster than front-desk staff can qualify them.",
+    "Finance & bursar teams spending hours matching Mobile Money (MTN MoMo / Airtel) payment refs to invoices.",
+    "Managers wanting plain-language answers from live PostgreSQL or Supabase data without risking accidental edits.",
+    "Operations leads tired of generic AI demos that hallucinate prices, leak context, or skip audit logging.",
+    "Organizations seeking a tightly bounded 1–2 week pilot with clear ROI and full source ownership.",
   ],
   problemsSolved: [
     {
-      before: "Prospective customers waiting hours on WhatsApp for basic pricing, availability, or intake questions.",
-      after: "Structured WhatsApp lead replies that answer verified FAQs, collect details, and route warm leads to staff.",
+      before: "Open-ended public chatbots that invent pricing, promise unapproved terms, or confuse customers.",
+      after: "Private RAG and schema-grounded workflows constrained strictly to verified business tables and approved policies.",
     },
     {
-      before: "Staff manually copying figures from logs and spreadsheets every Friday or end of month.",
-      after: "Automated reporting pipelines that generate clean summaries from live records on schedule.",
+      before: "Single-turn prompt wrappers that break on real multi-step processes like intake -> verify -> route.",
+      after: "Agentic orchestration graphs with deterministic validation, retry backoff, and structured JSON tool calls.",
     },
     {
-      before: "Manually reading payment confirmations and cross-checking names, amounts, and references one by one.",
-      after: "Receipt and record matching workflows that pre-match entries and flag exceptions for human approval.",
+      before: "Granting opaque third-party AI tools write access or unrestricted visibility across sensitive customer records.",
+      after: "Control Tower governance: read-only SQL views, PII redaction, token/cost caps, and immutable audit trails.",
     },
     {
-      before: "Waiting on a technical person every time management wants a quick breakdown from the database.",
-      after: "Read-only live database query assistants constrained to approved tables and verified calculations.",
+      before: "Autonomous actions executing silently with zero staff visibility when edge cases arise.",
+      after: "Explicit human-in-the-loop checkpoints that hold uncertain receipts or high-stakes replies for one-click staff approval.",
     },
   ],
   deliverables: [
     {
-      title: "WhatsApp Lead Reply Workflows",
-      desc: "Grounded, policy-checked automated replies that qualify enquiries and hand off smoothly to your team.",
+      title: "Agentic Multi-Step Workflows",
+      desc: "Structured plan -> tool-call -> validate pipelines handling intake, classification, matching, and notifications cleanly.",
     },
     {
-      title: "Automated Scheduled Reporting",
-      desc: "Daily, weekly, or termly operational digests compiled directly from your structured database.",
+      title: "Private RAG & Live DB Grounding",
+      desc: "Document retrieval and read-only SQL query views pulling live prices, inventory, and cohort counts accurately.",
     },
     {
-      title: "Receipt & Record Matching",
-      desc: "Assistive extraction and matching of payment references against invoices or fee balances with review flags.",
+      title: "WhatsApp Business Triage & Handoff",
+      desc: "Structured enquiry qualification, multilingual tolerance, and clean escalation into staff WhatsApp or CRM views.",
     },
     {
-      title: "Live Database Query Assistant",
-      desc: "Natural-language question answering over read-only database views with strict permission boundaries.",
+      title: "Receipt & Record Reconciliation",
+      desc: "Extraction of payer names, UGX amounts, and MTN MoMo / Airtel refs matched against your ledger with exception flags.",
     },
     {
-      title: "Guardrails & Human Escalation",
-      desc: "Clear fallback rules, logging, and approval checkpoints so uncertain cases always route to staff.",
+      title: "AI Control Tower & Governance",
+      desc: "Confidence thresholds, PII scrubbing, latency/cost ceilings, prompt versioning, and per-action audit logs.",
     },
     {
       title: "Deployment & Source Code Handover",
-      desc: "Team walkthrough, prompt/workflow documentation, and full Source Code handed over on completion.",
+      desc: "Walkthrough training, fallback runbooks, and 100% custom workflow Source Code transferred upon full payment.",
     },
   ],
+  subServices: [
+    {
+      title: "Custom AI Agents & Multi-Step Orchestration",
+      desc: "Deterministic tool-calling pipelines replacing fragile manual copy-paste routines across systems.",
+      href: "#deliverables",
+      delivery: "1–2 weeks",
+      badge: "BETA CORE",
+    },
+    {
+      title: "Private RAG & Live DB Query Assistants",
+      desc: "Natural-language querying over approved internal docs and read-only PostgreSQL / Supabase views.",
+      href: "#deliverables",
+      delivery: "1–2 weeks",
+      badge: "ZERO HALLUCINATION",
+    },
+    {
+      title: "WhatsApp Business Automation & Lead Triage",
+      desc: "Grounded customer qualification, FAQ handling, and instant human staff handoff.",
+      href: "#deliverables",
+      delivery: "1–2 weeks",
+      badge: "HIGH ROI",
+    },
+    {
+      title: "AI Governance, Guardrails & Control Towers",
+      desc: "Audit trails, RBAC boundaries, confidence gates, and monthly API cost caps for safe operation.",
+      href: "#interactive-proof",
+      delivery: "1–2 weeks",
+      badge: "GOVERNANCE",
+    },
+  ],
+  techStack: [
+    { category: "Orchestration", items: ["Typed Agent Graphs", "JSON Schema Tools", "Deterministic Fallbacks", "Human Gates"] },
+    { category: "Grounding & Data", items: ["PostgreSQL Views", "pgvector RAG", "Read-Only DB Roles", "Citation Linking"] },
+    { category: "Channels", items: ["WhatsApp Business API", "Webhook Queues", "Scheduled Digests", "Admin Control UI"] },
+    { category: "Governance", items: ["PII Redaction", "Token Caps", "Audit Logs", "Source Handover"] },
+  ],
   pricingNote: {
-    headline: "Focused 1–2 week Beta automation sprints.",
+    headline: "Focused 1–2 week Beta automation sprints with clear boundaries.",
     detail:
-      "Because Aura AI is offered in Beta, we keep scopes tight, measurable, and strictly bounded to one or two high-value workflows at a time. Paid by milestone via Mobile Money (MTN MoMo & Airtel Money) and Card, with full Source Code handed over after full payment.",
+      "Because Aura AI is offered in Beta, we scope every automation strictly around one or two measurable operational workflows with human oversight. Paid by milestone via Mobile Money (MTN MoMo & Airtel Money) and Card, with full Source Code handed over on final payment.",
     factors: [
-      "Target workflow: WhatsApp replies, reporting, receipt matching, or DB queries",
-      "Cleanliness and structure of your connected database or records",
-      "Direct AI model API usage billed transparently at cost",
-      "Human review rules and Source Code handover included",
+      "Target workflow: WhatsApp triage, RAG/SQL Q&A, receipt matching, or scheduled reporting",
+      "Readiness and cleanliness of your underlying spreadsheet or database tables",
+      "Transparent direct LLM API token billing with operator cost ceilings",
+      "Governance logging, human escalation rules & Source Code included",
     ],
   },
   faqs: [
     {
-      q: "Why is Aura AI labeled Beta?",
-      a: "We label Aura AI as Beta to be transparent about boundaries: AI workflows are best deployed on well-defined tasks with human oversight, clear logs, and fallback escalation rather than unchecked autonomy.",
+      q: "Why is Aura AI labeled Beta, and how do you keep it reliable?",
+      a: "We label Aura AI as Beta to be engineering-honest: production AI performs best when constrained to specific operational jobs rather than unchecked autonomy. Every Aura AI workflow ships with strict schema validation, read-only database permissions, audit logs, and one-click human takeover.",
     },
     {
-      q: "How fast can an Aura AI automation be deployed?",
-      a: "Focused automation sprints typically ship in 1–2 weeks when connected to a structured spreadsheet, API, or PostgreSQL / Supabase database.",
+      q: "What makes Aura AI different from plugging ChatGPT into a widget?",
+      a: "Generic chat widgets guess answers and lack live business context. Aura AI uses deterministic multi-step orchestration, private RAG retrieval, and read-only SQL views so responses come from your actual inventory, pricing, cohorts, or fee ledgers—and structured tasks trigger verified actions.",
     },
     {
-      q: "Can Aura AI answer customer enquiries on WhatsApp?",
-      a: "Yes. We build WhatsApp reply flows grounded in your verified business information, collecting customer requirements and escalating complex questions to your staff.",
+      q: "Is it safe to connect Aura AI to our live database?",
+      a: "Yes, because we enforce strict least-privilege isolation: query assistants connect via dedicated read-only PostgreSQL/Supabase views and parameterized queries, making INSERT/UPDATE/DELETE mutations on core tables impossible.",
     },
     {
-      q: "Is it safe to connect an assistant to our live database?",
-      a: "Yes, when scoped properly. We restrict query assistants to read-only database views and role-safe fields so the assistant cannot modify or delete your underlying records.",
+      q: "Can Aura AI reconcile MTN MoMo and Airtel Money confirmations automatically?",
+      a: "Aura AI extracts payer details, reference numbers, dates, and UGX amounts, proposes matches against open invoices or school fee balances, and flags exact confirmations versus discrepancies in an operator queue for fast human sign-off.",
     },
     {
-      q: "How does receipt and record matching work?",
-      a: "The workflow extracts key details such as payer name, reference ID, date, and amount, suggests matches against your fee or order records, and flags mismatches for a staff member to confirm.",
+      q: "How fast can an Aura AI pilot go live?",
+      a: "Focused workflows typically move from discovery to tested staging pilot within 1–2 weeks when connected to a structured spreadsheet, REST API, or relational database.",
     },
     {
-      q: "Who owns the automation code after the sprint?",
-      a: "Your organization owns 100% of the custom integration and Source Code once full payment is completed.",
+      q: "Who owns the Aura AI workflow code after deployment?",
+      a: "Your organization owns 100% of the custom orchestration code, prompts, and integration logic once full milestone payment is completed.",
     },
   ],
 };
 
 export function AuraAI() {
-  return <ServicePageTemplate config={ARCH_AI_CONFIG} />;
+  return <ServicePageTemplate config={AURA_AI_CONFIG} />;
 }

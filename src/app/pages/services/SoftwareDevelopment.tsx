@@ -1,10 +1,16 @@
 import { ServicePageTemplate, ServicePageConfig } from "../../components/shared/ServicePageTemplate";
+import { SoftwareArchitectureSim } from "../../components/interactive/SoftwareArchitectureSim";
 
 const SOFTWARE_CONFIG: ServicePageConfig = {
+  breadcrumbs: [
+    { label: "Home", href: "/" },
+    { label: "Capabilities", href: "/capabilities" },
+    { label: "Software & Data Systems" },
+  ],
   eyebrow: "SOFTWARE & DATA SYSTEMS",
   title: "Custom operational software built around how your team actually works.",
   subtitle:
-    "Replace fragile spreadsheets, WhatsApp workarounds, and manual registers with reliable internal dashboards, POS and inventory tools, school management modules, and Mobile Money workflows.",
+    "Replace fragile spreadsheets, WhatsApp workarounds, and manual registers with reliable internal dashboards, POS and inventory tools, multi-tenant platforms, and Mobile Money workflows.",
   primaryCtaLabel: "Scope your software",
   deliveryWindow: "2–4 weeks",
   heroVisual: (
@@ -28,6 +34,13 @@ const SOFTWARE_CONFIG: ServicePageConfig = {
   ),
   quickAnswer:
     "Backed by 3 years of engineering experience, Arch Computing builds custom operational software in 2–4 weeks — giving Ugandan SMEs, schools, and growing organizations role-based dashboards, inventory and fee tracking, and Mobile Money (MTN MoMo & Airtel Money) integrations. You pay by milestone via Mobile Money or Card and receive 100% of your Source Code and Design Files upon full payment.",
+  interactiveProof: {
+    eyebrow: "INTERACTIVE ARCHITECTURE SIMULATOR",
+    title: "Test role permissions, offline queuing, and live API sync.",
+    subtitle:
+      "Switch between Teacher, Finance, and Admin permissions below, simulate an intermittent internet drop, and inspect the exact idempotent JSON payload queued to PostgreSQL.",
+    widget: <SoftwareArchitectureSim />,
+  },
   whoItIsFor: [
     "Ugandan schools and training institutions replacing paper registers and manual mark sheets.",
     "Retail, wholesale, and distribution businesses needing custom POS, stock, and branch reporting.",
@@ -46,7 +59,7 @@ const SOFTWARE_CONFIG: ServicePageConfig = {
     },
     {
       before: "Slow, heavy enterprise tools that stall on modest office laptops or intermittent mobile connections.",
-      after: "Lightweight interfaces engineered for fast daily execution across mobile phones, tablets, and desktops.",
+      after: "Lightweight interfaces with IndexedDB offline resilience engineered for fast daily execution on phones and laptops.",
     },
     {
       before: "Getting locked into opaque monthly software licenses where you never own your system or data workflows.",
@@ -79,10 +92,46 @@ const SOFTWARE_CONFIG: ServicePageConfig = {
       desc: "Hands-on walkthroughs for your team plus complete Source Code and Design Files transferred on completion.",
     },
   ],
+  subServices: [
+    {
+      title: "Custom SaaS & Multi-Tenant Platforms",
+      desc: "Organization-isolated workspaces, tenant roles, subscription logic, and clean client onboarding.",
+      href: "#deliverables",
+      delivery: "2–4 weeks",
+      badge: "SPECIALTY 01",
+    },
+    {
+      title: "Internal Dashboards, ERPs & Portals",
+      desc: "Operational control rooms replacing messy Excel tracking across departments and branches.",
+      href: "#deliverables",
+      delivery: "2–4 weeks",
+      badge: "SPECIALTY 02",
+    },
+    {
+      title: "POS, Inventory & Branch Operations",
+      desc: "Fast cashier terminals, stock alerts, supplier ledgers, and multi-branch reconciliation.",
+      href: "#deliverables",
+      delivery: "2–4 weeks",
+      badge: "SPECIALTY 03",
+    },
+    {
+      title: "API Engineering & Payment Integrations",
+      desc: "HMAC-signed webhooks, MTN MoMo, Airtel Money, Card gateways, and reliable background sync.",
+      href: "#deliverables",
+      delivery: "1–3 weeks",
+      badge: "SPECIALTY 04",
+    },
+  ],
+  techStack: [
+    { category: "Frontend & Offline", items: ["React 18", "TypeScript", "Tailwind CSS", "IndexedDB Sync"] },
+    { category: "Backend & Data", items: ["PostgreSQL", "Supabase RLS", "Node / Edge APIs", "PDF Engines"] },
+    { category: "Payment Rails", items: ["MTN MoMo API", "Airtel Money", "Card Gateways", "Webhook Verification"] },
+    { category: "Quality & IP", items: ["Typed Schemas", "Audit Logs", "Role Tests", "Full Source Repo"] },
+  ],
   proofHighlight: {
     eyebrow: "PRODUCTION SYSTEM PROOF",
     title: "Smart Report Engine & Academic Control Room",
-    desc: "Built and deployed into live production for a Ugandan school — unifying learner enrollment, teacher marks entry, cohort administration, and automated report card generation into one calm control room.",
+    desc: "Built and deployed into live production for a Ugandan school — unifying learner enrollment, teacher marks entry, cohort administration, and automated bilingual report card generation into one calm control room.",
     metrics: [
       { value: "207", label: "Enrolled learners managed" },
       { value: "19", label: "Active staff & 19 active cohorts" },

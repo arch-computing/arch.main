@@ -1,7 +1,13 @@
 import { ServicePageTemplate, ServicePageConfig } from "../../components/shared/ServicePageTemplate";
 import { WebCommerceVisual } from "../../components/shared/CapabilityVisuals";
+import { WebCommercePreview } from "../../components/interactive/WebCommercePreview";
 
 const WEB_CONFIG: ServicePageConfig = {
+  breadcrumbs: [
+    { label: "Home", href: "/" },
+    { label: "Capabilities", href: "/capabilities" },
+    { label: "Web & E-Commerce" },
+  ],
   eyebrow: "WEB & E-COMMERCE",
   title: "Fast websites, client portals, and online stores built to convert.",
   subtitle:
@@ -21,6 +27,13 @@ const WEB_CONFIG: ServicePageConfig = {
   ),
   quickAnswer:
     "Arch Computing engineers custom websites, e-commerce storefronts, and browser-based portals in 2–4 weeks. Built with 3 years of engineering experience, every site is optimized for mobile users, supports MTN MoMo, Airtel Money, and Card payments where needed, accepts milestone payments via Mobile Money or Card, and hands over 100% of your Source Code and Design Files on final payment.",
+  interactiveProof: {
+    eyebrow: "INTERACTIVE CHECKOUT & CURRENCY PREVIEW",
+    title: "Test dual-currency UGX/USD checkout across MoMo and Card rails.",
+    subtitle:
+      "Adjust order quantity, switch currency between UGX and USD, choose MTN MoMo, Airtel Money, or Card, and simulate HMAC-signed payment confirmation.",
+    widget: <WebCommercePreview />,
+  },
   whoItIsFor: [
     "Ugandan businesses that need a credible, fast-loading digital presence instead of generic templates.",
     "Retailers and brands launching online stores with Mobile Money (MTN MoMo & Airtel Money) and Card checkout.",
@@ -71,6 +84,35 @@ const WEB_CONFIG: ServicePageConfig = {
       title: "Domain, SSL & Full Handover",
       desc: "Production deployment on your domain with HTTPS plus full Source Code and Design Files on completion.",
     },
+  ],
+  subServices: [
+    {
+      title: "E-Commerce Stores with MoMo & Card",
+      desc: "Catalog storefronts, cart rules, UGX/USD pricing, and MTN MoMo / Airtel Money checkout.",
+      href: "#deliverables",
+      delivery: "2–4 weeks",
+      badge: "COMMERCE",
+    },
+    {
+      title: "Authenticated Client & Parent Portals",
+      desc: "Role-gated portals for statements, PDFs, deliverables, and order history.",
+      href: "#deliverables",
+      delivery: "2–4 weeks",
+      badge: "PORTALS",
+    },
+    {
+      title: "High-Performance Websites & Technical SEO",
+      desc: "Lean React bundles, structured JSON-LD metadata, and clear buyer-converting copy.",
+      href: "#deliverables",
+      delivery: "2–3 weeks",
+      badge: "WEB & SEO",
+    },
+  ],
+  techStack: [
+    { category: "Web Engineering", items: ["React", "TypeScript", "Vite Code Splitting", "Responsive Grid"] },
+    { category: "Checkout Rails", items: ["MTN MoMo API", "Airtel Money", "Card Payments", "Receipt PDFs"] },
+    { category: "SEO & Speed", items: ["JSON-LD Schema", "Semantic HTML", "Lazy Media", "Sub-second FCP"] },
+    { category: "Handover", items: ["Custom Domain", "HTTPS / SSL", "Full Git Source", "Design Files"] },
   ],
   proofHighlight: {
     eyebrow: "WEB PORTAL & REPORT ENGINE PROOF",

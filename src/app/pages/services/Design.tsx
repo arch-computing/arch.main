@@ -1,7 +1,13 @@
 import { ServicePageTemplate, ServicePageConfig } from "../../components/shared/ServicePageTemplate";
 import { DesignSystemVisual } from "../../components/shared/CapabilityVisuals";
+import { DesignTokenInspector } from "../../components/interactive/DesignTokenInspector";
 
 const DESIGN_CONFIG: ServicePageConfig = {
+  breadcrumbs: [
+    { label: "Home", href: "/" },
+    { label: "Capabilities", href: "/capabilities" },
+    { label: "Brand & Product Design" },
+  ],
   eyebrow: "BRAND & PRODUCT DESIGN",
   title: "Clarity-first interfaces and brand systems built for daily trust.",
   subtitle:
@@ -21,6 +27,13 @@ const DESIGN_CONFIG: ServicePageConfig = {
   ),
   quickAnswer:
     "Arch Computing designs clean product interfaces, reusable component systems, and visual brand identities in 1–3 weeks. Backed by 3 years of engineering experience, our designs are built specifically to be coded cleanly without translation gaps. You pay by milestone via Mobile Money (MTN MoMo & Airtel Money) or Card, and receive 100% of your editable Design Files on completion.",
+  interactiveProof: {
+    eyebrow: "INTERACTIVE DESIGN SYSTEM INSPECTOR",
+    title: "Switch surface polarity, corner geometry, and inspect live CSS tokens.",
+    subtitle:
+      "Preview how Arch Computing's token architecture shifts across Pure White, Whisper Gray, and Obsidian surfaces — ready for immediate frontend implementation.",
+    widget: <DesignTokenInspector />,
+  },
   whoItIsFor: [
     "Founders and managers who want clickable UI prototypes approved before investing in full development.",
     "Ugandan businesses refreshing an outdated visual identity so their website and materials build instant trust.",
@@ -71,6 +84,28 @@ const DESIGN_CONFIG: ServicePageConfig = {
       title: "Complete Design Files Handover",
       desc: "All editable source files, exported assets, and guidelines transferred after full payment.",
     },
+  ],
+  subServices: [
+    {
+      title: "Product UI/UX & Interactive Prototyping",
+      desc: "Wireframes, mobile-first flows, and clickable prototypes reviewed before code begins.",
+      href: "#deliverables",
+      delivery: "1–3 weeks",
+      badge: "UX SPRINTS",
+    },
+    {
+      title: "Tokenized Design Systems & Libraries",
+      desc: "Multi-surface tokens, accessible UI primitives, and Figma-to-CSS variable specs.",
+      href: "#interactive-proof",
+      delivery: "1–2 weeks",
+      badge: "DESIGN TOKENS",
+    },
+  ],
+  techStack: [
+    { category: "UI Prototyping", items: ["Figma Components", "Auto-Layout", "Clickable Flows", "390px Mobile Spec"] },
+    { category: "Design Tokens", items: ["CSS Custom Props", "Surface Scales", "Type Hierarchy", "WCAG Contrast"] },
+    { category: "Brand Assets", items: ["Vector SVG Marks", "Favicon Suite", "Light/Dark Lockups", "Style Guide"] },
+    { category: "Ownership", items: ["Editable Source Files", "Asset Exports", "Zero Lock-in"] },
   ],
   pricingNote: {
     headline: "Focused 1–3 week design sprints with full file ownership.",

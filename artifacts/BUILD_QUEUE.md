@@ -39,19 +39,19 @@
 
 ## P1 — Core Flagship Landing Pages (Unbundled Conversion Depth + Interactive Proof)
 
-- [ ] **P1.1 — Flagship: Software Development (`/services/software-development`)**
+- [x] **P1.1 — Flagship: Software Development (`/services/software-development`)**
   - Upgrade with interactive **Multi-Role Operational Architecture Simulator** (switch between Role Permissions, Offline Sync Queue, and Milestone API Payload preview), sub-service cards linking to all 4 child software pages, engagement models, and verified `Smart Report Engine` production proof.
-- [ ] **P1.2 — Flagship: Aura AI & Automation (`/services/aura-ai`)**
+- [x] **P1.2 — Flagship: Aura AI & Automation (`/services/aura-ai`)**
   - Blend Hurain's buyer-answering clarity with Aristek Systems' enterprise AI depth: **Agentic Multi-Step Workflows**, **Private RAG & Live DB Grounding**, **AI Governance & Control Tower** (RBAC, audit logs, cost/latency caps, human-in-the-loop escalation).
   - Build bespoke interactive **Aura AI Orchestration & Governance Console** (toggle workflows: WhatsApp Lead Triage, Receipt/MoMo Matching, Read-Only SQL Query Assistant; inspect live animated node flow, JSON tool-call payload, policy check badge, and human approval gate).
   - Cross-link to all 4 child Aura AI sub-service pages.
-- [ ] **P1.3 — Flagship: Database & Cloud Architecture (`/services/database`)**
+- [x] **P1.3 — Flagship: Database & Cloud Architecture (`/services/database`)**
   - Build interactive **Relational Schema & RLS Policy Explorer** (clickable tables: `learners`, `cohorts`, `marks_entries`, `payments` showing live SQL constraints, Row-Level Security role simulation, and backup/migration pipeline animation).
   - Cross-link to all 3 child database/cloud pages.
-- [ ] **P1.4 — Flagship: Web & E-Commerce (`/services/web`)**
+- [x] **P1.4 — Flagship: Web & E-Commerce (`/services/web`)**
   - Build interactive **Storefront & Mobile Money Checkout Preview** (interactive currency UGX/USD toggle, item quantity state, MTN MoMo / Airtel Money / Card payment selector with live webhook status simulation and Core Web Vitals performance telemetry).
   - Cross-link to all 3 child web pages.
-- [ ] **P1.5 — Flagship: Brand & Product Design (`/services/design`)**
+- [x] **P1.5 — Flagship: Brand & Product Design (`/services/design`)**
   - Build interactive **Live Design Token & Responsive Viewport Inspector** (switch surface theme Light/Whisper/Obsidian, toggle spacing/radius tokens, preview live button/card component adaptation and Figma-to-Code CSS token export).
   - Cross-link to both child design pages.
 
