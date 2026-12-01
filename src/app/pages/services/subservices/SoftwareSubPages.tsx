@@ -28,6 +28,28 @@ const SHARED_PRODUCTION_PROOF = {
 /* -------------------------------------------------------------------------- */
 
 const CUSTOM_SAAS_CONFIG: ServicePageConfig = {
+  themeKey: "brand",
+  deliveryPreset: "software",
+  showCommercialTrust: false,
+  showWhatHappensNext: false,
+  closingModule: "insights",
+  midPageCta: {
+    headline: "Turning an internal workflow into a multi-tenant SaaS product?",
+    subtext: "Bring us your tenant roles, subscription tiers, and MoMo billing flow — we architect RLS isolation and ship a v1 platform in 2–4 weeks.",
+    buttonLabel: "Scope your SaaS platform",
+    href: "/contact?service=Software%20%26%20Data%20Systems",
+    secondaryLabel: "Try Academic Control Room Demo",
+    secondaryHref: "/demos/academic-control-room",
+  },
+  ctaConfig: {
+    eyebrow: "MULTI-TENANT SAAS ARCHITECTURE",
+    title: "Ready to launch a customer-isolated SaaS platform?",
+    subtitle: "Let’s map your PostgreSQL Row-Level Security policies, workspace invites, and Mobile Money or Card billing milestones.",
+    primaryLabel: "Scope your SaaS build",
+    primaryHref: "/contact?service=Software%20%26%20Data%20Systems",
+    secondaryLabel: "Explore Software Capabilities",
+    secondaryHref: "/services/software-development",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },
@@ -171,6 +193,28 @@ export function CustomSaaSPage() {
 /* -------------------------------------------------------------------------- */
 
 const INTERNAL_TOOLS_CONFIG: ServicePageConfig = {
+  themeKey: "brand",
+  deliveryPreset: "software",
+  showCommercialTrust: false,
+  showWhatHappensNext: false,
+  closingModule: "highlights",
+  midPageCta: {
+    headline: "Tired of chasing approvals and totals across spreadsheets and WhatsApp?",
+    subtext: "Share your current Excel sheets or sign-off rules — we build a role-based operational portal with zero per-seat fees.",
+    buttonLabel: "Scope your internal portal",
+    href: "/contact?service=Software%20%26%20Data%20Systems",
+    secondaryLabel: "Inspect Academic Control Room",
+    secondaryHref: "/demos/academic-control-room",
+  },
+  ctaConfig: {
+    eyebrow: "INTERNAL DASHBOARDS & ERPS",
+    title: "Ready to replace scattered spreadsheets with one calm control room?",
+    subtitle: "Get a written milestone scope tailored to your staff roles, PDF reporting, and reconciliation workflows.",
+    primaryLabel: "Design your internal ERP",
+    primaryHref: "/contact?service=Software%20%26%20Data%20Systems",
+    secondaryLabel: "View Case Studies",
+    secondaryHref: "/resources/case-studies",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },
@@ -314,6 +358,39 @@ export function InternalToolsERPPage() {
 /* -------------------------------------------------------------------------- */
 
 const POS_INVENTORY_CONFIG: ServicePageConfig = {
+  themeKey: "retail",
+  deliveryPreset: "retail",
+  showCommercialTrust: false,
+  showWhatHappensNext: false,
+  closingModule: "sandbox",
+  sandboxSpotlight: {
+    badge: "POS & MOMO SANDBOX",
+    title: "Test cashier checkout & MoMo settlement live",
+    subtitle: "Open our clickable retail counter and branch stock audit sandbox.",
+    href: "/demos/commerce-pos-momo",
+    highlights: [
+      "Clickable UGX cart",
+      "MTN MoMo / Airtel Money push",
+      "Live stock deduction",
+    ],
+  },
+  midPageCta: {
+    headline: "Managing stock and shift cash-ups across multiple shop branches?",
+    subtext: "Unify Kampala counters and upcountry depots with live reorder alerts, split-tender receipts, and immutable stock logs.",
+    buttonLabel: "Scope your POS & stock system",
+    href: "/contact?service=Software%20%26%20Data%20Systems",
+    secondaryLabel: "Open POS & MoMo Sandbox",
+    secondaryHref: "/demos/commerce-pos-momo",
+  },
+  ctaConfig: {
+    eyebrow: "POS, INVENTORY & BRANCH OPS",
+    title: "Ready to own your retail POS without monthly per-terminal fees?",
+    subtitle: "Scope your branch counters, SKU import, and MTN MoMo / Airtel Money reconciliation in a clear 2–4 week build.",
+    primaryLabel: "Plan your POS build",
+    primaryHref: "/contact?service=Software%20%26%20Data%20Systems",
+    secondaryLabel: "Try Live POS Sandbox",
+    secondaryHref: "/demos/commerce-pos-momo",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },
@@ -456,6 +533,28 @@ export function PosInventoryPage() {
 /* -------------------------------------------------------------------------- */
 
 const API_PAYMENTS_CONFIG: ServicePageConfig = {
+  themeKey: "brand",
+  deliveryPreset: "software",
+  showCommercialTrust: false,
+  showWhatHappensNext: false,
+  closingModule: "faqs",
+  midPageCta: {
+    headline: "Need reliable MTN MoMo, Airtel Money, or Card webhooks in 1–3 weeks?",
+    subtext: "Stop verifying payment SMS screenshots by hand — we wire HMAC-signed callbacks and idempotent ledger reconciliation.",
+    buttonLabel: "Scope your API integration",
+    href: "/contact?service=Software%20%26%20Data%20Systems",
+    secondaryLabel: "Try MoMo Settlement Sandbox",
+    secondaryHref: "/demos/commerce-pos-momo",
+  },
+  ctaConfig: {
+    eyebrow: "API & PAYMENT INTEGRATIONS",
+    title: "Ready for zero-duplicate Mobile Money and API reconciliation?",
+    subtitle: "Connect your app or ERP to MTN MoMo, Airtel Money, Card gateways, and REST APIs with full source handover.",
+    primaryLabel: "Discuss your integration",
+    primaryHref: "/contact?service=Software%20%26%20Data%20Systems",
+    secondaryLabel: "Explore Software Systems",
+    secondaryHref: "/services/software-development",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },

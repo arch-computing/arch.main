@@ -386,9 +386,11 @@ export function Support() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-4 mb-6">
-                      <div className="w-11 h-11 rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] flex items-center justify-center text-[#CD5E33]">
-                        <Icon size={20} />
-                      </div>
+                      <Icon
+                        size={24}
+                        strokeWidth={1.75}
+                        className={ch.accent ? "text-[#CD5E33]" : "text-emerald-600"}
+                      />
                       <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#6B7280]">
                         {ch.eyebrow}
                       </span>
@@ -442,9 +444,7 @@ export function Support() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-6">
-                      <div className="w-10 h-10 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] flex items-center justify-center text-[#121317]">
-                        <Icon size={18} />
-                      </div>
+                      <Icon size={24} strokeWidth={1.75} className="text-[#CD5E33]" />
                       <span className="font-['JetBrains_Mono'] text-xs font-medium text-[#CD5E33]">
                         {pillar.num}
                       </span>
@@ -890,7 +890,16 @@ export function Support() {
         surface="whisper"
       />
 
-      <CTASection />
+      <CTASection
+        themeKey="web"
+        eyebrow="SYSTEM CONTINUITY"
+        title="Need hands-on technical support or a new feature sprint?"
+        subtitle="Reach our Kampala & Mukono engineers directly for maintenance, staff onboarding refreshers, or scoped 1–4 week upgrades—paid transparently by milestone."
+        primaryLabel="Request a Support Sprint"
+        primaryHref="/contact"
+        secondaryLabel="Explore Live Sandboxes"
+        secondaryHref="/demos"
+      />
     </div>
   );
 }

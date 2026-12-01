@@ -3,9 +3,41 @@ import { ArchAIVisual } from "../../components/shared/CapabilityVisuals";
 import { AuraAIControlTowerWidget } from "../../components/interactive/AuraAIControlTowerWidget";
 
 const AURA_AI_CONFIG: ServicePageConfig = {
+  themeKey: "ai",
+  showSectionNav: true,
+  deliveryPreset: "aura-ai",
+  closingModule: "sandbox",
+  sandboxSpotlight: {
+    badge: "AURA AI CONTROL TOWER · BETA SANDBOX",
+    title: "Test orchestrations, PII scrubbing & human gates live.",
+    subtitle: "Launch our full-screen Aura AI Control Tower sandbox to switch triggers, toggle read-only SQL guards, and resolve pending items in the human review queue.",
+    href: "/demos/aura-ai-control-tower",
+    highlights: [
+      "3 live orchestration scenarios with animated 4-node trace",
+      "Read-only SQL & PII redaction policy switches",
+      "Interactive Human-in-the-Loop Approve & Escalate queue",
+    ],
+  },
+  midPageCta: {
+    headline: "Have a repetitive WhatsApp or receipt workflow ready to automate?",
+    subtext: "Start with one narrowly bounded 1–2 week Beta pilot anchored to your live tables and human approval rules.",
+    buttonLabel: "Scope an Aura AI pilot",
+    href: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    secondaryLabel: "Inspect AI Governance specs",
+    secondaryHref: "/services/aura-ai/ai-governance-security",
+  },
+  ctaConfig: {
+    eyebrow: "AURA AI · BETA AUTOMATION",
+    title: "Ready to ship practical, human-governed AI workflows?",
+    subtitle: "Let’s scope your WhatsApp triage, receipt reconciliation, or read-only database assistant with full source ownership.",
+    primaryLabel: "Request an automation sprint",
+    primaryHref: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    secondaryLabel: "Launch Control Tower Sandbox",
+    secondaryHref: "/demos/aura-ai-control-tower",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
-    { label: "Capabilities", href: "/capabilities" },
+    { label: "Platform", href: "/demos" },
     { label: "Aura AI (Beta)" },
   ],
   eyebrow: "AGENTIC AUTOMATION & AURA AI",

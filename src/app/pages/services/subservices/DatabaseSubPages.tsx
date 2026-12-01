@@ -13,6 +13,28 @@ import {
  * ==========================================================================*/
 
 const POSTGRES_SUPABASE_CONFIG: ServicePageConfig = {
+  themeKey: "data",
+  deliveryPreset: "database",
+  showCommercialTrust: false,
+  showWhatHappensNext: false,
+  closingModule: "highlights",
+  midPageCta: {
+    headline: "Slow reports or duplicated records holding back your operations?",
+    subtext: "We normalize core entities, tune composite BTREE indexes, and enforce PostgreSQL Row-Level Security in 2–3 weeks.",
+    buttonLabel: "Scope your database schema",
+    href: "/contact?service=Database%20Architecture",
+    secondaryLabel: "Explore Legacy Data Migration",
+    secondaryHref: "/services/database/legacy-data-migration",
+  },
+  ctaConfig: {
+    eyebrow: "POSTGRESQL & SUPABASE ARCHITECTURE",
+    title: "Ready for an indexed relational database with strict Row-Level Security?",
+    subtitle: "Get versioned SQL migrations, clean ERD documentation, and 100% Schema + SQL + Source Code ownership.",
+    primaryLabel: "Design your PostgreSQL schema",
+    primaryHref: "/contact?service=Database%20Architecture",
+    secondaryLabel: "Inspect Database Capabilities",
+    secondaryHref: "/services/database",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },
@@ -160,6 +182,28 @@ export function PostgresSupabasePage() {
  * ==========================================================================*/
 
 const LEGACY_DATA_MIGRATION_CONFIG: ServicePageConfig = {
+  themeKey: "data",
+  deliveryPreset: "database",
+  showCommercialTrust: false,
+  showWhatHappensNext: false,
+  closingModule: "insights",
+  midPageCta: {
+    headline: "Worried duplicate phones or mixed Excel dates will break your migration?",
+    subtext: "Send sample workbook headers — we run dry-run deduplication and checksum verification on staging before any cutover.",
+    buttonLabel: "Audit your spreadsheets",
+    href: "/contact?service=Database%20Architecture",
+    secondaryLabel: "See Cloud Hardening & PITR",
+    secondaryHref: "/services/database/cloud-devops-security",
+  },
+  ctaConfig: {
+    eyebrow: "ZERO-DATA-LOSS MIGRATION",
+    title: "Ready to consolidate scattered Excel workbooks into PostgreSQL?",
+    subtitle: "Clean +256 phone numbers, normalize dates, quarantine orphan rows, and verify every ledger balance by checksum.",
+    primaryLabel: "Plan your spreadsheet migration",
+    primaryHref: "/contact?service=Database%20Architecture",
+    secondaryLabel: "View Case Studies",
+    secondaryHref: "/resources/case-studies",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },
@@ -307,6 +351,28 @@ export function LegacyDataMigrationPage() {
  * ==========================================================================*/
 
 const CLOUD_DEVOPS_SECURITY_CONFIG: ServicePageConfig = {
+  themeKey: "data",
+  deliveryPreset: "database",
+  showCommercialTrust: false,
+  showWhatHappensNext: false,
+  closingModule: "faqs",
+  midPageCta: {
+    headline: "Running live records without Point-in-Time Recovery or verified SSL?",
+    subtext: "Harden production databases with continuous WAL archiving, staged cutover checks, and pgBouncer pooling in 1–2 weeks.",
+    buttonLabel: "Harden your database",
+    href: "/contact?service=Database%20Architecture",
+    secondaryLabel: "Explore Postgres Architecture",
+    secondaryHref: "/services/database/postgresql-supabase-architecture",
+  },
+  ctaConfig: {
+    eyebrow: "CLOUD BACKUPS & HARDENING",
+    title: "Ready for automated PITR snapshots and zero-downtime cutovers?",
+    subtitle: "Protect live institutional and business data inside accounts you own, complete with tested recovery runbooks.",
+    primaryLabel: "Schedule a hardening sprint",
+    primaryHref: "/contact?service=Database%20Architecture",
+    secondaryLabel: "Explore Database Capabilities",
+    secondaryHref: "/services/database",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },

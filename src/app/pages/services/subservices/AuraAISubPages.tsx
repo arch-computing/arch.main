@@ -11,6 +11,39 @@ import {
  * ========================================================================== */
 
 const AGENTIC_WORKFLOWS_CONFIG: ServicePageConfig = {
+  themeKey: "ai",
+  deliveryPreset: "aura-ai",
+  showCommercialTrust: false,
+  showWhatHappensNext: false,
+  closingModule: "sandbox",
+  sandboxSpotlight: {
+    badge: "AURA AI CONTROL TOWER · SANDBOX",
+    title: "Test multi-step agent traces & human handoffs live.",
+    subtitle: "Launch our interactive Aura AI Control Tower to replay classify -> tool-call -> validate runs and approve or escalate queued actions.",
+    href: "/demos/aura-ai-control-tower",
+    highlights: [
+      "3 live orchestration triggers with step-by-step trace",
+      "Schema-validated JSON tool payloads",
+      "Interactive Human-in-the-Loop approval queue",
+    ],
+  },
+  midPageCta: {
+    headline: "Ready to replace manual copy-paste routines with a typed agent pipeline?",
+    subtext: "Pick 1–2 repeatable workflows — fee reminders, lead intake, or reconciliation — and ship a human-gated Beta pilot in 1–2 weeks.",
+    buttonLabel: "Scope an agentic workflow",
+    href: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    secondaryLabel: "Open Control Tower Sandbox",
+    secondaryHref: "/demos/aura-ai-control-tower",
+  },
+  ctaConfig: {
+    eyebrow: "AURA AI · AGENTIC ORCHESTRATION",
+    title: "Ready to ship deterministic AI workflows with human checkpoints?",
+    subtitle: "Scope your classify -> tool-call -> schema-validate pipeline with full source ownership and zero unchecked writes.",
+    primaryLabel: "Request an automation sprint",
+    primaryHref: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    secondaryLabel: "Launch Control Tower",
+    secondaryHref: "/demos/aura-ai-control-tower",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },
@@ -134,6 +167,28 @@ export function AgenticWorkflowsPage() {
  * ========================================================================== */
 
 const RAG_KNOWLEDGE_CONFIG: ServicePageConfig = {
+  themeKey: "ai",
+  deliveryPreset: "aura-ai",
+  showCommercialTrust: false,
+  showWhatHappensNext: false,
+  closingModule: "insights",
+  midPageCta: {
+    headline: "Want plain-language reporting without risking core database writes?",
+    subtext: "We isolate queries behind READ_ONLY_VIEW PostgreSQL roles and private pgvector indexes so every answer carries a verifiable citation.",
+    buttonLabel: "Scope a grounded Q&A sprint",
+    href: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    secondaryLabel: "Inspect Control Tower Demo",
+    secondaryHref: "/demos/aura-ai-control-tower",
+  },
+  ctaConfig: {
+    eyebrow: "PRIVATE RAG & READ-ONLY SQL",
+    title: "Ready for cited answers from your docs and live PostgreSQL views?",
+    subtitle: "Connect leadership and operations teams to approved SOPs and read-only SQL views in a focused 1–2 week Beta sprint.",
+    primaryLabel: "Scope your RAG + SQL assistant",
+    primaryHref: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    secondaryLabel: "Explore Aura AI Overview",
+    secondaryHref: "/services/aura-ai",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },
@@ -257,6 +312,28 @@ export function RagKnowledgeSystemsPage() {
  * ========================================================================== */
 
 const WHATSAPP_AUTOMATION_CONFIG: ServicePageConfig = {
+  themeKey: "ai",
+  deliveryPreset: "aura-ai",
+  showCommercialTrust: false,
+  showWhatHappensNext: false,
+  closingModule: "faqs",
+  midPageCta: {
+    headline: "Losing warm enquiries or MoMo confirmations inside busy WhatsApp threads?",
+    subtext: "Turn incoming messages into structured JSON lead cards and policy-grounded staff drafts in a 1–2 week Beta sprint.",
+    buttonLabel: "Scope WhatsApp triage",
+    href: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    secondaryLabel: "Test Control Tower Queue",
+    secondaryHref: "/demos/aura-ai-control-tower",
+  },
+  ctaConfig: {
+    eyebrow: "WHATSAPP BUSINESS TRIAGE",
+    title: "Ready to structure your WhatsApp inbox without losing human control?",
+    subtitle: "Capture clean JSON leads, isolate Mobile Money claims for finance review, and keep one-click staff takeover active.",
+    primaryLabel: "Start WhatsApp triage sprint",
+    primaryHref: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    secondaryLabel: "See AI Governance Specs",
+    secondaryHref: "/services/aura-ai/ai-governance-security",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },
@@ -380,6 +457,28 @@ export function WhatsappAutomationPage() {
  * ========================================================================== */
 
 const AI_GOVERNANCE_CONFIG: ServicePageConfig = {
+  themeKey: "ai",
+  deliveryPreset: "aura-ai",
+  showCommercialTrust: false,
+  showWhatHappensNext: false,
+  closingModule: "highlights",
+  midPageCta: {
+    headline: "Need PII redaction, token caps, and UGX approval gates before launching AI?",
+    subtext: "Wrap new or existing LLM automations behind least-privilege SQL views, append-only audit logs, and operator cost ceilings.",
+    buttonLabel: "Design your AI Control Tower",
+    href: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    secondaryLabel: "Launch Control Tower Sandbox",
+    secondaryHref: "/demos/aura-ai-control-tower",
+  },
+  ctaConfig: {
+    eyebrow: "AI GOVERNANCE & CONTROL TOWER",
+    title: "Ready to enforce strict PII, budget, and human-approval guardrails?",
+    subtitle: "Ship an auditable AI Control Tower in 1–2 weeks with full Source Code and database migration ownership.",
+    primaryLabel: "Scope your governance sprint",
+    primaryHref: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    secondaryLabel: "Open Control Tower Sandbox",
+    secondaryHref: "/demos/aura-ai-control-tower",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },

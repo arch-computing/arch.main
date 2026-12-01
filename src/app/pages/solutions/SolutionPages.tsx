@@ -24,6 +24,7 @@ import {
   ServicePageConfig,
   ServicePageTemplate,
 } from "../../components/shared/ServicePageTemplate";
+import { DOMAIN_THEMES } from "../../data/domainThemes";
 
 /* -------------------------------------------------------------------------- */
 /* 1. Interactive Proof Widgets (Self-Contained Vertical Previews)            */
@@ -36,6 +37,7 @@ type EducationWorkflowKey =
   | "momo-fees";
 
 function EducationSolutionWidget() {
+  const theme = DOMAIN_THEMES.education;
   const [activeTab, setActiveTab] =
     useState<EducationWorkflowKey>("control-room");
   const [isOffline, setIsOffline] = useState(false);
@@ -110,7 +112,10 @@ function EducationSolutionWidget() {
         <div className="flex items-center gap-3">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
           <div>
-            <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
+            <div
+              className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em]"
+              style={{ color: "#93C5FD" }}
+            >
               LIVE PRODUCTION ARCHITECTURE · EDUCATION
             </div>
             <div className="text-sm font-medium text-white">
@@ -121,7 +126,8 @@ function EducationSolutionWidget() {
 
         <Link
           to="/demos/academic-control-room"
-          className="px-4 py-2 rounded-full bg-[#CD5E33] hover:bg-[#B85028] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+          style={{ backgroundColor: theme.accentHex }}
+          className="px-4 py-2 rounded-full hover:opacity-90 text-white text-xs font-medium inline-flex items-center gap-1.5 transition-opacity"
         >
           <span>Launch Interactive Academic Demo</span>
           <ArrowRight size={14} />
@@ -129,7 +135,10 @@ function EducationSolutionWidget() {
       </div>
 
       {/* Role Workflow Tabs */}
-      <div className="px-6 pt-5 pb-3 border-b border-[rgba(18,19,23,0.08)] bg-[#FAF6F3] flex flex-wrap gap-2">
+      <div
+        className="px-6 pt-5 pb-3 border-b border-[rgba(18,19,23,0.08)] flex flex-wrap gap-2"
+        style={{ backgroundColor: theme.softBgHex }}
+      >
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -144,7 +153,7 @@ function EducationSolutionWidget() {
                   : "bg-white text-[#45474D] border border-[rgba(18,19,23,0.08)] hover:text-[#121317]"
               }`}
             >
-              <Icon size={13} className={active ? "text-[#CD5E33]" : ""} />
+              <Icon size={13} style={active ? { color: "#93C5FD" } : undefined} />
               <span>{tab.label}</span>
             </button>
           );
@@ -182,7 +191,7 @@ function EducationSolutionWidget() {
                   <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D]">
                     ROLE-SCOPED WORKFLOW MATRIX
                   </div>
-                  <span className="text-xs text-[#CD5E33] font-medium">
+                  <span className="text-xs font-medium" style={{ color: theme.accentDarkHex }}>
                     20+ teachers · Row-Level Security
                   </span>
                 </div>
@@ -223,7 +232,7 @@ function EducationSolutionWidget() {
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-4">
                 <div className="flex items-center gap-2.5">
                   {isOffline ? (
-                    <WifiOff size={16} className="text-[#CD5E33]" />
+                    <WifiOff size={16} style={{ color: theme.accentHex }} />
                   ) : (
                     <Wifi size={16} className="text-emerald-600" />
                   )}
@@ -270,7 +279,12 @@ function EducationSolutionWidget() {
                   type="button"
                   onClick={handleFlushQueue}
                   disabled={queuedRecords === 0 && !isOffline}
-                  className="px-4 py-2 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.3)] text-[#B54D25] text-xs font-medium disabled:opacity-50"
+                  style={{
+                    backgroundColor: theme.softBgHex,
+                    borderColor: theme.softBorderRgba,
+                    color: theme.accentDarkHex,
+                  }}
+                  className="px-4 py-2 rounded-full border text-xs font-medium disabled:opacity-50"
                 >
                   Flush Queue to PostgreSQL
                 </button>
@@ -310,7 +324,13 @@ function EducationSolutionWidget() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[rgba(18,19,23,0.1)] bg-[#FAF6F3] p-5 space-y-3">
+              <div
+                className="rounded-2xl border p-5 space-y-3"
+                style={{
+                  backgroundColor: theme.softBgHex,
+                  borderColor: theme.softBorderRgba,
+                }}
+              >
                 <div className="flex items-center justify-between border-b border-[rgba(18,19,23,0.08)] pb-3">
                   <div>
                     <div className="text-xs font-semibold text-[#121317]">
@@ -321,7 +341,7 @@ function EducationSolutionWidget() {
                     </div>
                   </div>
                   {reportLang === "bilingual" && (
-                    <div dir="rtl" className="text-xs font-semibold text-[#B54D25]">
+                    <div dir="rtl" className="text-xs font-semibold" style={{ color: theme.accentDarkHex }}>
                       بطاقة التقرير الأكاديمي
                     </div>
                   )}
@@ -399,8 +419,13 @@ function EducationSolutionWidget() {
                         className={`px-2 py-0.5 rounded-full text-[11px] font-medium ${
                           row.status === "Matched"
                             ? "bg-emerald-50 text-emerald-700"
-                            : "bg-[#FAF6F3] text-[#B54D25]"
+                            : ""
                         }`}
+                        style={
+                          row.status === "Matched"
+                            ? undefined
+                            : { backgroundColor: theme.softBgHex, color: theme.accentDarkHex }
+                        }
                       >
                         {row.status}
                       </span>
@@ -414,7 +439,10 @@ function EducationSolutionWidget() {
 
         {/* Right Summary & Launch CTA */}
         <div className="lg:col-span-4 rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 space-y-4">
-          <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
+          <div
+            className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em]"
+            style={{ color: theme.accentDarkHex }}
+          >
             VERIFIED EDUCATION STACK
           </div>
           <h3 className="text-base font-medium text-[#121317]">
@@ -422,15 +450,15 @@ function EducationSolutionWidget() {
           </h3>
           <ul className="space-y-2 text-xs text-[#45474D]">
             <li className="flex items-start gap-2">
-              <CheckCircle2 size={14} className="text-[#CD5E33] shrink-0 mt-0.5" />
+              <CheckCircle2 size={14} style={{ color: theme.accentHex }} className="shrink-0 mt-0.5" />
               <span>1 system live in production with 207 enrolled learners</span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 size={14} className="text-[#CD5E33] shrink-0 mt-0.5" />
+              <CheckCircle2 size={14} style={{ color: theme.accentHex }} className="shrink-0 mt-0.5" />
               <span>19 active staff, 20+ teachers, 19 active cohorts</span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 size={14} className="text-[#CD5E33] shrink-0 mt-0.5" />
+              <CheckCircle2 size={14} style={{ color: theme.accentHex }} className="shrink-0 mt-0.5" />
               <span>1,600+ marks records &amp; automated report cards</span>
             </li>
           </ul>
@@ -488,6 +516,7 @@ const INITIAL_STOCK: Record<
 };
 
 function RetailSmesSolutionWidget() {
+  const theme = DOMAIN_THEMES.retail;
   const [branch, setBranch] = useState<BranchKey>("kampala");
   const [cartQty, setCartQty] = useState<Record<string, number>>({
     "INV-101": 1,
@@ -515,9 +544,12 @@ function RetailSmesSolutionWidget() {
     <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] shadow-sm overflow-hidden">
       <div className="px-6 py-4 bg-[#121317] text-[#F8F9FC] flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Store size={18} className="text-[#CD5E33]" />
+          <Store size={18} style={{ color: "#6EE7B7" }} />
           <div>
-            <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
+            <div
+              className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em]"
+              style={{ color: "#6EE7B7" }}
+            >
               MULTI-BRANCH STOCK &amp; CHECKOUT SIMULATOR
             </div>
             <div className="text-sm font-medium text-white">
@@ -528,7 +560,8 @@ function RetailSmesSolutionWidget() {
 
         <Link
           to="/demos/commerce-pos-momo"
-          className="px-4 py-2 rounded-full bg-[#CD5E33] hover:bg-[#B85028] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+          style={{ backgroundColor: theme.accentHex }}
+          className="px-4 py-2 rounded-full hover:opacity-90 text-white text-xs font-medium inline-flex items-center gap-1.5 transition-opacity"
         >
           <span>Launch Full POS &amp; MoMo Demo</span>
           <ArrowRight size={14} />
@@ -579,7 +612,14 @@ function RetailSmesSolutionWidget() {
                         {item.sku}
                       </span>
                       {isLow && (
-                        <span className="px-2 py-0.5 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.25)] text-[10px] font-medium text-[#B54D25]">
+                        <span
+                          className="px-2 py-0.5 rounded-full border text-[10px] font-medium"
+                          style={{
+                            backgroundColor: theme.softBgHex,
+                            borderColor: theme.softBorderRgba,
+                            color: theme.accentDarkHex,
+                          }}
+                        >
                           Reorder Alert
                         </span>
                       )}
@@ -620,9 +660,18 @@ function RetailSmesSolutionWidget() {
         </div>
 
         {/* Right MoMo Till Checkout */}
-        <div className="lg:col-span-5 rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] p-5 flex flex-col justify-between space-y-5">
+        <div
+          className="lg:col-span-5 rounded-2xl border p-5 flex flex-col justify-between space-y-5"
+          style={{
+            backgroundColor: theme.softBgHex,
+            borderColor: theme.softBorderRgba,
+          }}
+        >
           <div className="space-y-4">
-            <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
+            <div
+              className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em]"
+              style={{ color: theme.accentDarkHex }}
+            >
               COUNTER CHECKOUT &amp; TILL SUMMARY
             </div>
 
@@ -756,6 +805,7 @@ const STAGE_ORDER: ClinicStage[] = [
 ];
 
 function HealthcareSolutionWidget() {
+  const theme = DOMAIN_THEMES.healthcare;
   const [role, setRole] = useState<ClinicRole>("Reception");
   const [queue, setQueue] = useState<PatientQueueRow[]>(INITIAL_PATIENT_QUEUE);
   const [reminderLog, setReminderLog] = useState<string | null>(null);
@@ -786,9 +836,12 @@ function HealthcareSolutionWidget() {
     <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] shadow-sm overflow-hidden">
       <div className="px-6 py-4 bg-[#121317] text-[#F8F9FC] flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Stethoscope size={18} className="text-[#CD5E33]" />
+          <Stethoscope size={18} style={{ color: theme.accentHex }} />
           <div>
-            <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
+            <div
+              className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em]"
+              style={{ color: theme.accentHex }}
+            >
               CLINIC TRIAGE &amp; WHATSAPP REMINDER WORKFLOW
             </div>
             <div className="text-sm font-medium text-white">
@@ -799,7 +852,8 @@ function HealthcareSolutionWidget() {
 
         <Link
           to="/demos/clinic-patient-ops"
-          className="px-4 py-2 rounded-full bg-[#CD5E33] hover:bg-[#B85028] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+          style={{ backgroundColor: theme.accentHex }}
+          className="px-4 py-2 rounded-full hover:opacity-90 text-white text-xs font-medium inline-flex items-center gap-1.5 transition-opacity"
         >
           <span>Launch Clinic Ops Demo</span>
           <ArrowRight size={14} />
@@ -848,7 +902,10 @@ function HealthcareSolutionWidget() {
                   <span className="text-xs font-medium text-[#45474D]">
                     · {row.visitType}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-white border border-[rgba(18,19,23,0.08)] text-[11px] font-medium text-[#CD5E33]">
+                  <span
+                    className="px-2.5 py-0.5 rounded-full bg-white border border-[rgba(18,19,23,0.08)] text-[11px] font-medium"
+                    style={{ color: theme.accentDarkHex }}
+                  >
                     {row.stage}
                   </span>
                 </div>
@@ -856,7 +913,7 @@ function HealthcareSolutionWidget() {
                 <div className="text-xs text-[#45474D]">
                   {role === "Reception" && (
                     <span className="inline-flex items-center gap-1.5 text-[#6B7280]">
-                      <Lock size={12} className="text-[#CD5E33]" />
+                      <Lock size={12} style={{ color: theme.accentHex }} />
                       Clinical notes restricted · Queue &amp; WhatsApp reminders only
                     </span>
                   )}
@@ -871,7 +928,7 @@ function HealthcareSolutionWidget() {
                   onClick={() => sendReminder(row.id, row.patientCode)}
                   className="px-3 py-1.5 rounded-full bg-white border border-[rgba(18,19,23,0.1)] hover:border-[#121317] text-xs font-medium text-[#121317] inline-flex items-center gap-1.5"
                 >
-                  <MessageSquare size={12} className="text-[#CD5E33]" />
+                  <MessageSquare size={12} style={{ color: theme.accentHex }} />
                   <span>
                     {row.reminderStatus === "Sent via WhatsApp"
                       ? "Reminder Sent"
@@ -891,11 +948,18 @@ function HealthcareSolutionWidget() {
         </div>
 
         {reminderLog && (
-          <div className="rounded-xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] px-4 py-3 text-xs text-[#121317] flex items-center justify-between gap-3">
+          <div
+            className="rounded-xl border px-4 py-3 text-xs text-[#121317] flex items-center justify-between gap-3"
+            style={{
+              backgroundColor: theme.softBgHex,
+              borderColor: theme.softBorderRgba,
+            }}
+          >
             <span>{reminderLog}</span>
             <Link
               to="/demos/clinic-patient-ops"
-              className="font-medium text-[#CD5E33] hover:underline shrink-0"
+              className="font-medium hover:underline shrink-0"
+              style={{ color: theme.accentDarkHex }}
             >
               Inspect full demo →
             </Link>
@@ -936,6 +1000,7 @@ const INITIAL_FIELD_LOGS: FieldLogEntry[] = [
 ];
 
 function NgosFieldOpsSolutionWidget() {
+  const theme = DOMAIN_THEMES.ngo;
   const [offlineMode, setOfflineMode] = useState(true);
   const [logs, setLogs] = useState<FieldLogEntry[]>(INITIAL_FIELD_LOGS);
   const [district, setDistrict] = useState("Buikwe Outreach Zone");
@@ -971,9 +1036,12 @@ function NgosFieldOpsSolutionWidget() {
     <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] shadow-sm overflow-hidden">
       <div className="px-6 py-4 bg-[#121317] text-[#F8F9FC] flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Globe2 size={18} className="text-[#CD5E33]" />
+          <Globe2 size={18} style={{ color: "#86EFAC" }} />
           <div>
-            <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
+            <div
+              className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em]"
+              style={{ color: "#86EFAC" }}
+            >
               OFFLINE FIELD CAPTURE &amp; DONOR ACCOUNTABILITY SIMULATOR
             </div>
             <div className="text-sm font-medium text-white">
@@ -984,7 +1052,8 @@ function NgosFieldOpsSolutionWidget() {
 
         <Link
           to="/contact"
-          className="px-4 py-2 rounded-full bg-[#CD5E33] hover:bg-[#B85028] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+          style={{ backgroundColor: theme.accentHex }}
+          className="px-4 py-2 rounded-full hover:opacity-90 text-white text-xs font-medium inline-flex items-center gap-1.5 transition-opacity"
         >
           <span>Scope Your Field System</span>
           <ArrowRight size={14} />
@@ -1000,11 +1069,20 @@ function NgosFieldOpsSolutionWidget() {
             <button
               type="button"
               onClick={() => setOfflineMode((v) => !v)}
-              className={`px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1.5 ${
+              className={`px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1.5 border ${
                 offlineMode
-                  ? "bg-[#FAF6F3] text-[#B54D25] border border-[rgba(205,94,51,0.3)]"
-                  : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                  ? ""
+                  : "bg-emerald-50 text-emerald-700 border-emerald-200"
               }`}
+              style={
+                offlineMode
+                  ? {
+                      backgroundColor: theme.softBgHex,
+                      color: theme.accentDarkHex,
+                      borderColor: theme.softBorderRgba,
+                    }
+                  : undefined
+              }
             >
               {offlineMode ? <CloudOff size={12} /> : <Wifi size={12} />}
               <span>{offlineMode ? "Offline Mode" : "Online Sync"}</span>
@@ -1089,8 +1167,13 @@ function NgosFieldOpsSolutionWidget() {
                   className={`px-3 py-1 rounded-full text-[11px] font-medium ${
                     entry.syncState === "Synced & Verified"
                       ? "bg-emerald-50 text-emerald-700"
-                      : "bg-[#FAF6F3] text-[#B54D25]"
+                      : ""
                   }`}
+                  style={
+                    entry.syncState === "Synced & Verified"
+                      ? undefined
+                      : { backgroundColor: theme.softBgHex, color: theme.accentDarkHex }
+                  }
                 >
                   {entry.syncState}
                 </span>
@@ -1108,6 +1191,7 @@ function NgosFieldOpsSolutionWidget() {
 /* -------------------------------------------------------------------------- */
 
 function ProfessionalServicesSolutionWidget() {
+  const theme = DOMAIN_THEMES.professional;
   const [selectedStage, setSelectedStage] = useState<
     "intake" | "aura-triage" | "billing"
   >("intake");
@@ -1117,9 +1201,12 @@ function ProfessionalServicesSolutionWidget() {
     <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] shadow-sm overflow-hidden">
       <div className="px-6 py-4 bg-[#121317] text-[#F8F9FC] flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Briefcase size={18} className="text-[#CD5E33]" />
+          <Briefcase size={18} style={{ color: "#94A3B8" }} />
           <div>
-            <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
+            <div
+              className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em]"
+              style={{ color: "#94A3B8" }}
+            >
               CLIENT INTAKE, BILLING &amp; AURA AI QUALIFICATION
             </div>
             <div className="text-sm font-medium text-white">
@@ -1130,7 +1217,8 @@ function ProfessionalServicesSolutionWidget() {
 
         <Link
           to="/demos/aura-ai-control-tower"
-          className="px-4 py-2 rounded-full bg-[#CD5E33] hover:bg-[#B85028] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+          style={{ backgroundColor: theme.accentHex }}
+          className="px-4 py-2 rounded-full hover:opacity-90 text-white text-xs font-medium inline-flex items-center gap-1.5 transition-opacity"
         >
           <span>Launch Aura AI Control Tower</span>
           <ArrowRight size={14} />
@@ -1165,7 +1253,10 @@ function ProfessionalServicesSolutionWidget() {
           <div className="lg:col-span-8 rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5">
             {selectedStage === "intake" && (
               <div className="space-y-3">
-                <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
+                <div
+                  className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em]"
+                  style={{ color: theme.accentDarkHex }}
+                >
                   INBOUND WHATSAPP &amp; PORTAL CAPTURE
                 </div>
                 <div className="rounded-xl bg-white border border-[rgba(18,19,23,0.08)] p-4 text-xs space-y-2">
@@ -1187,7 +1278,10 @@ function ProfessionalServicesSolutionWidget() {
             {selectedStage === "aura-triage" && (
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
+                  <span
+                    className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em]"
+                    style={{ color: theme.accentDarkHex }}
+                  >
                     AURA AI (BETA) · HUMAN-IN-THE-LOOP GATE
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-white border border-[rgba(18,19,23,0.08)] text-[11px] font-medium text-[#121317]">
@@ -1220,7 +1314,10 @@ function ProfessionalServicesSolutionWidget() {
 
             {selectedStage === "billing" && (
               <div className="space-y-3">
-                <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
+                <div
+                  className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em]"
+                  style={{ color: theme.accentDarkHex }}
+                >
                   STRUCTURED MILESTONE INVOICING
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
@@ -1247,7 +1344,9 @@ function ProfessionalServicesSolutionWidget() {
                     >
                       <div className="font-medium text-[#121317]">{m.milestone}</div>
                       <div className="text-[#6B7280]">{m.rail}</div>
-                      <div className="text-[#CD5E33] font-medium">{m.state}</div>
+                      <div className="font-medium" style={{ color: theme.accentHex }}>
+                        {m.state}
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -1255,7 +1354,13 @@ function ProfessionalServicesSolutionWidget() {
             )}
           </div>
 
-          <div className="lg:col-span-4 rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] p-5 space-y-3">
+          <div
+            className="lg:col-span-4 rounded-2xl border p-5 space-y-3"
+            style={{
+              backgroundColor: theme.softBgHex,
+              borderColor: theme.softBorderRgba,
+            }}
+          >
             <div className="text-xs font-semibold text-[#121317]">
               Inspect Aura AI Governance Live
             </div>
@@ -1282,6 +1387,41 @@ function ProfessionalServicesSolutionWidget() {
 /* -------------------------------------------------------------------------- */
 
 const EDUCATION_CONFIG: ServicePageConfig = {
+  themeKey: "education",
+  showSectionNav: true,
+  deliveryPreset: "education",
+  closingModule: "sandbox",
+  sandboxSpotlight: {
+    badge: "LIVE EDUCATION SANDBOX · ACADEMIC CONTROL ROOM",
+    title: "Test offline marks entry, bilingual PDFs & role permissions live.",
+    subtitle:
+      "Launch our full-screen Academic Control Room sandbox modeled on our live Ugandan school system (207 learners, 20+ teachers, 1,600+ marks).",
+    href: "/demos/academic-control-room",
+    highlights: [
+      "Editable marks grid with live grade & class average recalculation",
+      "Campus Online / Offline (IndexedDB) sync queue simulation",
+      "Bilingual English LTR + Arabic RTL report card preview",
+    ],
+  },
+  midPageCta: {
+    headline: "Replacing end-of-term Excel chaos or bilingual manual formatting?",
+    subtext:
+      "Bring us your grading scale and cohort structure — we map Teacher, Bursar, and Headteacher roles into a clean 2–4 week build.",
+    buttonLabel: "Scope your school system",
+    href: "/contact?service=Software%20%26%20Data%20Systems",
+    secondaryLabel: "Try Academic Sandbox",
+    secondaryHref: "/demos/academic-control-room",
+  },
+  ctaConfig: {
+    eyebrow: "SCHOOLS & EDUCATION SYSTEMS",
+    title: "Ready to run next term without spreadsheet bottlenecks?",
+    subtitle:
+      "Scope your learner portal, offline marks entry, bilingual PDF engine, and MTN MoMo fee tracking with 100% source ownership.",
+    primaryLabel: "Scope your school system",
+    primaryHref: "/contact?service=Software%20%26%20Data%20Systems",
+    secondaryLabel: "Launch Academic Sandbox",
+    secondaryHref: "/demos/academic-control-room",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Solutions", href: "/use-cases" },
@@ -1436,6 +1576,41 @@ export function EducationSolutionPage() {
 /* -------------------------------------------------------------------------- */
 
 const RETAIL_SMES_CONFIG: ServicePageConfig = {
+  themeKey: "retail",
+  showSectionNav: true,
+  deliveryPreset: "retail",
+  closingModule: "sandbox",
+  sandboxSpotlight: {
+    badge: "COMMERCE SANDBOX · POS & MOBILE MONEY",
+    title: "Test fast counter checkout, branch stock & MoMo settlement live.",
+    subtitle:
+      "Launch our full-screen POS & Mobile Money sandbox to ring up UGX SKUs, switch cashier vs manager views, and simulate MTN MoMo / Airtel Money settlement.",
+    href: "/demos/commerce-pos-momo",
+    highlights: [
+      "Clickable UGX SKU catalog with dynamic stock deduction",
+      "MTN MoMo, Airtel Money & Card payment push simulation",
+      "Live auto-matched settlement ledger with transaction refs",
+    ],
+  },
+  midPageCta: {
+    headline: "Losing margin to untracked branch stock or manual till reconciliation?",
+    subtext:
+      "Share your SKU list and branch setup — we structure counter POS, reorder alerts, and MTN MoMo / Airtel tracking in 2–4 weeks.",
+    buttonLabel: "Scope your retail & POS system",
+    href: "/contact?service=Software%20%26%20Data%20Systems",
+    secondaryLabel: "Try POS & MoMo Sandbox",
+    secondaryHref: "/demos/commerce-pos-momo",
+  },
+  ctaConfig: {
+    eyebrow: "RETAIL, DISTRIBUTION & SMES",
+    title: "Ready for real-time stock control across every branch?",
+    subtitle:
+      "Ship a fast counter POS, multi-branch inventory ledger, and clean Mobile Money cashbook with zero per-branch SaaS lock-in.",
+    primaryLabel: "Scope your retail & POS system",
+    primaryHref: "/contact?service=Software%20%26%20Data%20Systems",
+    secondaryLabel: "Launch POS & MoMo Sandbox",
+    secondaryHref: "/demos/commerce-pos-momo",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Solutions", href: "/use-cases" },
@@ -1576,6 +1751,41 @@ export function RetailSmesSolutionPage() {
 /* -------------------------------------------------------------------------- */
 
 const HEALTHCARE_CONFIG: ServicePageConfig = {
+  themeKey: "healthcare",
+  showSectionNav: true,
+  deliveryPreset: "healthcare",
+  closingModule: "sandbox",
+  sandboxSpotlight: {
+    badge: "HEALTHCARE OPS SANDBOX · CLINIC TRIAGE & PHARMACY",
+    title: "Inspect role-isolated patient queues and pharmacy billing live.",
+    subtitle:
+      "Launch our full-screen Clinic Patient Ops sandbox to switch between Reception, Clinician, and Pharmacy permissions and test Mobile Money visit checkout.",
+    href: "/demos/clinic-patient-ops",
+    highlights: [
+      "Live reception triage queue with priority tags",
+      "Role-locked clinical notes vs front-desk billing visibility",
+      "Pharmacy dispensing tied to stock & MoMo / Card receipts",
+    ],
+  },
+  midPageCta: {
+    headline: "Need strict separation between reception billing and clinical notes?",
+    subtext:
+      "Start with a focused 1–2 week WhatsApp reminder sprint or scope a full 2–4 week outpatient, triage, and dispensary portal.",
+    buttonLabel: "Scope your clinic platform",
+    href: "/contact?service=Software%20%26%20Data%20Systems",
+    secondaryLabel: "Try Clinic Ops Sandbox",
+    secondaryHref: "/demos/clinic-patient-ops",
+  },
+  ctaConfig: {
+    eyebrow: "CLINICS & HEALTHCARE SYSTEMS",
+    title: "Ready to replace paper patient folders with calm, role-safe workflows?",
+    subtitle:
+      "Build outpatient triage, database-enforced clinician privacy, pharmacy stock, and consent-gated WhatsApp reminders with 100% source ownership.",
+    primaryLabel: "Scope your clinic platform",
+    primaryHref: "/contact?service=Software%20%26%20Data%20Systems",
+    secondaryLabel: "Launch Clinic Ops Sandbox",
+    secondaryHref: "/demos/clinic-patient-ops",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Solutions", href: "/use-cases" },
@@ -1716,6 +1926,30 @@ export function HealthcareSolutionPage() {
 /* -------------------------------------------------------------------------- */
 
 const NGOS_FIELD_OPS_CONFIG: ServicePageConfig = {
+  themeKey: "ngo",
+  showSectionNav: true,
+  deliveryPreset: "ngo",
+  closingModule: "highlights",
+  showWhatHappensNext: false,
+  midPageCta: {
+    headline: "Field officers losing survey rows in zero-signal rural districts?",
+    subtext:
+      "Equip your M&E and programme teams with IndexedDB offline capture, idempotent sync, and grant-tagged donor audit exports.",
+    buttonLabel: "Scope your field system",
+    href: "/contact?service=Software%20%26%20Data%20Systems",
+    secondaryLabel: "Inspect Database Architecture",
+    secondaryHref: "/services/database",
+  },
+  ctaConfig: {
+    eyebrow: "NGOS & FIELD OPERATIONS",
+    title: "Ready for zero-loss field capture and donor-ready grant reporting?",
+    subtitle:
+      "Deploy offline-first outreach forms, district-scoped RLS permissions, and Mobile Money disbursement tracking with full source ownership.",
+    primaryLabel: "Scope your field operations system",
+    primaryHref: "/contact?service=Software%20%26%20Data%20Systems",
+    secondaryLabel: "Explore Capabilities",
+    secondaryHref: "/capabilities",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Solutions", href: "/use-cases" },
@@ -1856,6 +2090,29 @@ export function NgosFieldOpsSolutionPage() {
 /* -------------------------------------------------------------------------- */
 
 const PROFESSIONAL_SERVICES_CONFIG: ServicePageConfig = {
+  themeKey: "professional",
+  showSectionNav: true,
+  deliveryPreset: "professional",
+  closingModule: "insights",
+  midPageCta: {
+    headline: "Want partners approving Aura AI enquiry drafts before they reach clients?",
+    subtext:
+      "Combine structured matter intake, private document vaults, and human-gated WhatsApp qualification in a focused 2–4 week build.",
+    buttonLabel: "Scope your client portal",
+    href: "/contact?service=Web%20%26%20E-Commerce",
+    secondaryLabel: "Try Aura AI Control Tower",
+    secondaryHref: "/demos/aura-ai-control-tower",
+  },
+  ctaConfig: {
+    eyebrow: "PROFESSIONAL SERVICES & CONSULTANCIES",
+    title: "Ready to give clients a structured portal and milestone billing experience?",
+    subtitle:
+      "Unify matter onboarding, private document rooms, MTN MoMo / Airtel / Card retainer billing, and Aura AI (Beta) triage with full code ownership.",
+    primaryLabel: "Scope your client portal",
+    primaryHref: "/contact?service=Web%20%26%20E-Commerce",
+    secondaryLabel: "Launch Aura AI Control Tower",
+    secondaryHref: "/demos/aura-ai-control-tower",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Solutions", href: "/use-cases" },

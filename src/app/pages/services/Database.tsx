@@ -2,6 +2,27 @@ import { ServicePageTemplate, ServicePageConfig } from "../../components/shared/
 import { DatabaseSchemaExplorer } from "../../components/interactive/DatabaseSchemaExplorer";
 
 const DATABASE_CONFIG: ServicePageConfig = {
+  themeKey: "data",
+  showSectionNav: true,
+  deliveryPreset: "database",
+  closingModule: "highlights",
+  midPageCta: {
+    headline: "Worried about messy duplicates inside your existing Excel sheets?",
+    subtext: "Share sample CSV or workbook structures with us — we design the canonical schema, deduplicate IDs, and validate every total on staging first.",
+    buttonLabel: "Plan your data migration",
+    href: "/contact?service=Database%20Architecture",
+    secondaryLabel: "Explore Legacy Data Migration",
+    secondaryHref: "/services/database/legacy-data-migration",
+  },
+  ctaConfig: {
+    eyebrow: "DATABASE & CLOUD ARCHITECTURE",
+    title: "Ready for one source of truth across your organization?",
+    subtitle: "Move from fragile workbooks to indexed PostgreSQL schemas with Row-Level Security and full SQL migration ownership.",
+    primaryLabel: "Plan your database build",
+    primaryHref: "/contact?service=Database%20Architecture",
+    secondaryLabel: "Inspect Academic Proof",
+    secondaryHref: "/resources/case-studies",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },

@@ -3,6 +3,27 @@ import { DesignSystemVisual } from "../../components/shared/CapabilityVisuals";
 import { DesignTokenInspector } from "../../components/interactive/DesignTokenInspector";
 
 const DESIGN_CONFIG: ServicePageConfig = {
+  themeKey: "design",
+  showSectionNav: true,
+  deliveryPreset: "design",
+  closingModule: "highlights",
+  midPageCta: {
+    headline: "Want stakeholders clicking realistic screens before writing application code?",
+    subtext: "Run a focused 1–3 week UI/UX prototype sprint first and walk away with complete editable Design Files.",
+    buttonLabel: "Book a design sprint",
+    href: "/contact?service=Brand%20%26%20Product%20Design",
+    secondaryLabel: "Explore Design Systems",
+    secondaryHref: "/services/design/design-systems",
+  },
+  ctaConfig: {
+    eyebrow: "BRAND & PRODUCT DESIGN",
+    title: "Ready to elevate how your product feels to staff and buyers?",
+    subtitle: "Receive clean component tokens, 390px mobile-first screens, and 100% editable design assets on completion.",
+    primaryLabel: "Start a design sprint",
+    primaryHref: "/contact?service=Brand%20%26%20Product%20Design",
+    secondaryLabel: "See Product UI/UX Sprints",
+    secondaryHref: "/services/design/product-ui-ux",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },

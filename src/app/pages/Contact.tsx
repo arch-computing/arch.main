@@ -1138,9 +1138,7 @@ export function Contact() {
                   {/* Phone / WhatsApp */}
                   <div className="rounded-2xl bg-[#1B1C22] border border-white/10 p-4 flex items-center justify-between gap-3">
                     <div className="flex items-start gap-3.5 min-w-0">
-                      <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#CD5E33] shrink-0">
-                        <Phone size={18} />
-                      </div>
+                      <Phone size={20} strokeWidth={1.75} className="text-[#CD5E33] shrink-0 mt-0.5" />
                       <div className="min-w-0">
                         <div className="text-xs text-[#A1A6B3] mb-0.5">
                           WhatsApp &amp; Phone
@@ -1169,9 +1167,7 @@ export function Contact() {
                   {/* Email */}
                   <div className="rounded-2xl bg-[#1B1C22] border border-white/10 p-4 flex items-center justify-between gap-3">
                     <div className="flex items-start gap-3.5 min-w-0">
-                      <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#CD5E33] shrink-0">
-                        <Mail size={18} />
-                      </div>
+                      <Mail size={20} strokeWidth={1.75} className="text-[#CD5E33] shrink-0 mt-0.5" />
                       <div className="min-w-0">
                         <div className="text-xs text-[#A1A6B3] mb-0.5">Email</div>
                         <a
@@ -1195,9 +1191,7 @@ export function Contact() {
 
                   {/* Location */}
                   <div className="rounded-2xl bg-[#1B1C22] border border-white/10 p-4 flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#CD5E33] shrink-0">
-                      <MapPin size={18} />
-                    </div>
+                    <MapPin size={20} strokeWidth={1.75} className="text-[#CD5E33] shrink-0 mt-0.5" />
                     <div>
                       <div className="text-xs text-[#A1A6B3] mb-0.5">Location</div>
                       <div className="text-[15px] font-medium text-white">

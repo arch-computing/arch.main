@@ -3,6 +3,27 @@ import { WebCommerceVisual } from "../../components/shared/CapabilityVisuals";
 import { WebCommercePreview } from "../../components/interactive/WebCommercePreview";
 
 const WEB_CONFIG: ServicePageConfig = {
+  themeKey: "web",
+  showSectionNav: true,
+  deliveryPreset: "web",
+  closingModule: "insights",
+  midPageCta: {
+    headline: "Need Mobile Money (MTN MoMo & Airtel) working cleanly on mobile checkout?",
+    subtext: "Preview how we structure lightweight catalogs, localized UGX/USD pricing, and signed webhook settlements.",
+    buttonLabel: "Scope your web platform",
+    href: "/contact?service=Web%20%26%20E-Commerce",
+    secondaryLabel: "Try POS & MoMo Sandbox",
+    secondaryHref: "/demos/commerce-pos-momo",
+  },
+  ctaConfig: {
+    eyebrow: "WEB & E-COMMERCE PLATFORMS",
+    title: "Ready to launch a faster website, store, or client portal?",
+    subtitle: "Built mobile-first for real bandwidth, wired to MTN MoMo & Card where needed, with full code ownership on completion.",
+    primaryLabel: "Start your web project",
+    primaryHref: "/contact?service=Web%20%26%20E-Commerce",
+    secondaryLabel: "View E-Commerce Specialty",
+    secondaryHref: "/services/web/ecommerce-storefronts",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },

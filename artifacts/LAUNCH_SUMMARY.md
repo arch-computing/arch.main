@@ -10,11 +10,21 @@
 
 Arch Computing's web platform has been expanded into a **41-route interactive, unbundled digital engineering architecture** blending Apple / `antigravity.google` visual clarity with `huraintechnologies.com` buyer-answering conversion depth and `aristeksystems.com` AI orchestration & governance sophistication.
 
-Every tier (`Baseline -> P0 -> P1 -> P2 -> P3 -> P4`) was verified with `npm run build` and Playwright Chromium QA at `1440x900` desktop and `390x844` mobile before being committed cleanly to `build/master-homepage`:
+Every tier (`Baseline -> P0 -> P1 -> P2 -> P3 -> P4` + **Polish Phase (`C1`–`C3`)**) was verified with `npm run build` (`✓ built in 7.65s`, `2,146` modules transformed) and Playwright Chromium QA at `1440x900` desktop and `390x844` mobile before being committed cleanly to `build/master-homepage`:
 
 - **Total Live Registered Routes:** `41` active lazy-loaded routes (+ `/blog` and `/services/pro` legacy redirects)
-- **Full-Site QA Sweep (`npm run build` + Playwright):** `82/82` route/viewport checks passed (`0` console errors, `0` page errors, `0` horizontal overflow issues, `0` dead internal links)
+- **Full-Site QA Sweep (`npm run build` + Playwright):** `82/82` route/viewport checks passed (`C3 FULL SWEEP CHECKED: 82 | ISSUES: 0 | DEAD LINKS: 0`)
 - **Brand Honesty & Verification:** Zero fabricated vanity stats, zero unverified metrics, zero leaked client names. Strictly grounded in Arch Computing's real Uganda practice (`Mukono & Kampala`, `3 years` experience, `2–4 weeks` standard / `1–2 weeks` Aura AI Beta / `1–3 weeks` design sprints, `MTN MoMo`, `Airtel Money`, and `Card` milestones, `100% Source Code & Design Files` ownership, and verified `Smart Report Engine & Academic Control Room` metrics: `1` live production system, `207` learners, `19` staff, `20+` teachers, `19` cohorts, `1,600+` marks).
+
+---
+
+## Polishing Phase Upgrades (`346ac4e`, `9478b79` & Final Rollout)
+
+- **`Platform` Top-Level Menu & Aristek 3-Column Master-Detail Mega-Menu (`346ac4e`):** Added top-level `Platform` navigation spotlighting `Aura AI (Beta)`, `Smart Report Engine`, and `Interactive Sandboxes` alongside `Capabilities`, using Aristek's clean 3-column Master-Detail dropdown structure in [Navbar.tsx](file:///home/hassan-hatim/arch.main/src/app/components/Navbar.tsx) and [siteTaxonomy.ts](file:///home/hassan-hatim/arch.main/src/app/data/siteTaxonomy.ts).
+- **Removed Timeline Badge Spam & Generic Icon Boxes (`346ac4e`, rollout):** Stripped repetitive `2–4 wks` / `1–2 wks` / `1–3 wks` pills from navbar dropdown items, capability cards, and sub-service cards, and replaced generic circular/boxed icon wrappers with open, borderless `lucide-react` icons tinted by domain accents.
+- **Centered Glassmorphic Floating Pill Navigation (`346ac4e`):** Created [FloatingPillNav.tsx](file:///home/hassan-hatim/arch.main/src/app/components/shared/FloatingPillNav.tsx) for category filtering on `/use-cases` and IntersectionObserver section anchor tracking across flagship, sub-service, and vertical solution pages (`showSectionNav`).
+- **Contextual Domain Accent Palette (`346ac4e`, rollout):** Added [domainThemes.ts](file:///home/hassan-hatim/arch.main/src/app/data/domainThemes.ts) (`brand`, `ai`, `data`, `web`, `design`, `education`, `healthcare` `#0F9D76`, `retail`, `ngo`, `professional`) so each capability and sector carries a coherent visual accent instead of one monochrome color everywhere.
+- **Subject-Tailored Pipelines, Inline CTAs & Varied Closing Modules (`9478b79`, rollout):** Parameterized [DeliveryPipelineSection.tsx](file:///home/hassan-hatim/arch.main/src/app/components/shared/DeliveryPipelineSection.tsx) (`10` domain presets), [WhatHappensNextSection.tsx](file:///home/hassan-hatim/arch.main/src/app/components/shared/WhatHappensNextSection.tsx), and [CTASection.tsx](file:///home/hassan-hatim/arch.main/src/app/components/CTASection.tsx); added mid-page [InlineCTABanner.tsx](file:///home/hassan-hatim/arch.main/src/app/components/shared/InlineCTABanner.tsx); and rotated closing modules ([FAQAccordionSection.tsx](file:///home/hassan-hatim/arch.main/src/app/components/shared/FAQAccordionSection.tsx), [RelatedInsightsSection.tsx](file:///home/hassan-hatim/arch.main/src/app/components/shared/RelatedInsightsSection.tsx), [OperationalHighlightsSection.tsx](file:///home/hassan-hatim/arch.main/src/app/components/shared/OperationalHighlightsSection.tsx), and [SandboxSpotlightSection.tsx](file:///home/hassan-hatim/arch.main/src/app/components/shared/SandboxSpotlightSection.tsx)) across flagship capabilities, 16 sub-services, 5 vertical solutions, and company pages.
 
 ---
 

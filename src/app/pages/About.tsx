@@ -335,9 +335,7 @@ export function About() {
                     key={pillar.title}
                     className="bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] p-7 flex flex-col sm:flex-row gap-5 items-start"
                   >
-                    <div className="w-11 h-11 rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] flex items-center justify-center text-[#CD5E33] shrink-0">
-                      <Icon size={20} strokeWidth={1.8} />
-                    </div>
+                    <Icon size={24} strokeWidth={1.75} className="text-[#CD5E33] shrink-0 mt-0.5" />
                     <div>
                       <h3 className="text-xl font-[450] tracking-[-0.015em] text-[#121317] mb-2">
                         {pillar.title}
@@ -642,7 +640,15 @@ export function About() {
 
       <CommercialTrustSection surface="white" />
       <DeliveryPipelineSection surface="whisper" />
-      <CTASection />
+      <CTASection
+        eyebrow="WORK WITH OUR ENGINEERS"
+        title="Want to speak directly with the engineers who will build your system?"
+        subtitle="Share your workflow, timeline, and operational bottlenecks with our Kampala & Mukono team—get a clear milestone plan with Mobile Money or Card billing and 100% source ownership."
+        primaryLabel="Book a Discovery Call"
+        primaryHref="/contact"
+        secondaryLabel="Explore Live Sandboxes"
+        secondaryHref="/demos"
+      />
     </div>
   );
 }

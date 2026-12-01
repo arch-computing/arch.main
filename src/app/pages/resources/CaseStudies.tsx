@@ -401,7 +401,16 @@ export function CaseStudies() {
 
       <DeliveryPipelineSection surface="whisper" />
       <WhatHappensNextSection surface="white" />
-      <CTASection />
+      <CTASection
+        themeKey="education"
+        eyebrow="SIMILAR ARCHITECTURE"
+        title="Want production-grade operations built for your organization?"
+        subtitle="Bring us your operational workflow—we engineer offline-resilient, role-scoped software in 2–4 weeks with Mobile Money or Card milestones and 100% Source Code ownership."
+        primaryLabel="Scope a Similar System"
+        primaryHref="/contact"
+        secondaryLabel="Launch Academic Sandbox"
+        secondaryHref="/demos/academic-control-room"
+      />
     </div>
   );
 }

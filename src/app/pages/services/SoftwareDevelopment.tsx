@@ -2,6 +2,27 @@ import { ServicePageTemplate, ServicePageConfig } from "../../components/shared/
 import { SoftwareArchitectureSim } from "../../components/interactive/SoftwareArchitectureSim";
 
 const SOFTWARE_CONFIG: ServicePageConfig = {
+  themeKey: "brand",
+  showSectionNav: true,
+  deliveryPreset: "software",
+  closingModule: "faqs",
+  midPageCta: {
+    headline: "Replacing spreadsheets or manual branch ledgers?",
+    subtext: "Bring us your current Excel files or paper register workflow — we map roles, offline sync, and milestones into a focused software scope.",
+    buttonLabel: "Scope your software",
+    href: "/contact?service=Software%20%26%20Data%20Systems",
+    secondaryLabel: "Try Academic Control Room Demo",
+    secondaryHref: "/demos/academic-control-room",
+  },
+  ctaConfig: {
+    eyebrow: "CUSTOM OPERATIONAL SOFTWARE",
+    title: "Ready to turn scattered workflows into reliable software?",
+    subtitle: "Discuss your roles, offline requirements, and Mobile Money integrations — leave with a written milestone scope.",
+    primaryLabel: "Discuss software architecture",
+    primaryHref: "/contact?service=Software%20%26%20Data%20Systems",
+    secondaryLabel: "Open Live Sandboxes",
+    secondaryHref: "/demos",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },

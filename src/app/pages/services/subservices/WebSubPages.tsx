@@ -9,6 +9,39 @@ import {
 } from "../../../components/interactive/WebSubWidgets";
 
 const ECOMMERCE_STOREFRONTS_CONFIG: ServicePageConfig = {
+  themeKey: "web",
+  deliveryPreset: "web",
+  showCommercialTrust: false,
+  showWhatHappensNext: false,
+  closingModule: "sandbox",
+  sandboxSpotlight: {
+    badge: "STOREFRONT & MOMO SANDBOX",
+    title: "Test UGX cart checkout & Mobile Money push live.",
+    subtitle: "Open our interactive commerce & POS sandbox to inspect live cart totals, MTN MoMo / Airtel Money prompts, and stock ledger updates.",
+    href: "/demos/commerce-pos-momo",
+    highlights: [
+      "Mobile-friendly UGX item cart",
+      "MTN MoMo, Airtel Money & Card rail simulation",
+      "Real-time inventory & receipt verification",
+    ],
+  },
+  midPageCta: {
+    headline: "Losing buyers to manual WhatsApp DM quotes and card-only templates?",
+    subtext: "Ship a mobile-first store with UGX catalog pricing, MTN MoMo & Airtel Money checkout, and full code ownership in 2–4 weeks.",
+    buttonLabel: "Launch your online store",
+    href: "/contact?service=Web%20%26%20E-Commerce",
+    secondaryLabel: "Try MoMo Checkout Sandbox",
+    secondaryHref: "/demos/commerce-pos-momo",
+  },
+  ctaConfig: {
+    eyebrow: "E-COMMERCE STOREFRONTS",
+    title: "Ready to sell online with native MTN MoMo, Airtel Money & Card?",
+    subtitle: "Own your storefront code, product data, and merchant dashboard outright — billed by milestone with zero monthly platform lock-in.",
+    primaryLabel: "Scope your online store",
+    primaryHref: "/contact?service=Web%20%26%20E-Commerce",
+    secondaryLabel: "Open Commerce Sandbox",
+    secondaryHref: "/demos/commerce-pos-momo",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Web & E-Commerce", href: "/services/web" },
@@ -123,6 +156,28 @@ const ECOMMERCE_STOREFRONTS_CONFIG: ServicePageConfig = {
 };
 
 const CLIENT_PORTALS_CONFIG: ServicePageConfig = {
+  themeKey: "web",
+  deliveryPreset: "web",
+  showCommercialTrust: false,
+  showWhatHappensNext: false,
+  closingModule: "highlights",
+  midPageCta: {
+    headline: "Resending lost fee receipts and signed PDFs on WhatsApp every week?",
+    subtext: "Give parents, wholesale clients, or partners a role-gated portal backed by PostgreSQL RLS and print-ready PDF exports.",
+    buttonLabel: "Scope your portal",
+    href: "/contact?service=Web%20%26%20E-Commerce",
+    secondaryLabel: "Try Academic Control Room",
+    secondaryHref: "/demos/academic-control-room",
+  },
+  ctaConfig: {
+    eyebrow: "AUTHENTICATED CLIENT PORTALS",
+    title: "Ready to give clients and parents secure self-service document access?",
+    subtitle: "Launch a role-isolated portal for statements, fee receipts, and signed PDFs in 2–4 weeks with full Source Code ownership.",
+    primaryLabel: "Design your client portal",
+    primaryHref: "/contact?service=Web%20%26%20E-Commerce",
+    secondaryLabel: "Explore Web Capabilities",
+    secondaryHref: "/services/web",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Web & E-Commerce", href: "/services/web" },
@@ -250,6 +305,28 @@ const CLIENT_PORTALS_CONFIG: ServicePageConfig = {
 };
 
 const HIGH_CONVERSION_SITES_CONFIG: ServicePageConfig = {
+  themeKey: "web",
+  deliveryPreset: "web",
+  showCommercialTrust: false,
+  showWhatHappensNext: false,
+  closingModule: "insights",
+  midPageCta: {
+    headline: "Heavy page-builder templates slowing down your mobile visitors?",
+    subtext: "Upgrade to a lean, code-split React site with 390px mobile readiness, JSON-LD metadata, and direct WhatsApp lead routing.",
+    buttonLabel: "Build your high-speed site",
+    href: "/contact?service=Web%20%26%20E-Commerce",
+    secondaryLabel: "Inspect Web & Commerce",
+    secondaryHref: "/services/web",
+  },
+  ctaConfig: {
+    eyebrow: "HIGH-CONVERSION SITES & SEO",
+    title: "Ready for a faster website engineered to convert mobile traffic?",
+    subtitle: "Launch in 2–3 weeks with semantic HTML, structured JSON-LD schema, and 100% Source Code & Design Files handover.",
+    primaryLabel: "Start your website build",
+    primaryHref: "/contact?service=Web%20%26%20E-Commerce",
+    secondaryLabel: "View E-Commerce Storefronts",
+    secondaryHref: "/services/web/ecommerce-storefronts",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Web & E-Commerce", href: "/services/web" },

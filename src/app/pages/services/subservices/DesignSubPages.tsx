@@ -6,6 +6,28 @@ import {
 } from "../../../components/interactive/DesignSubWidgets";
 
 const PRODUCT_UI_UX_CONFIG: ServicePageConfig = {
+  themeKey: "design",
+  deliveryPreset: "design",
+  showCommercialTrust: false,
+  showWhatHappensNext: false,
+  closingModule: "insights",
+  midPageCta: {
+    headline: "Want your team testing clickable screens before paying for full code?",
+    subtext: "Run a 1–3 week UI/UX sprint from low-fi wireframes to 390px + 1440px production prototypes with complete developer handoff specs.",
+    buttonLabel: "Book a UI/UX sprint",
+    href: "/contact?service=Brand%20%26%20Product%20Design",
+    secondaryLabel: "Explore Design Systems",
+    secondaryHref: "/services/design/design-systems",
+  },
+  ctaConfig: {
+    eyebrow: "PRODUCT UI/UX & PROTOTYPING",
+    title: "Ready to validate every user flow before engineering begins?",
+    subtitle: "Walk away with clickable prototypes, explicit empty/error states, and 100% editable Design Files & Token specs.",
+    primaryLabel: "Start your UI/UX sprint",
+    primaryHref: "/contact?service=Brand%20%26%20Product%20Design",
+    secondaryLabel: "View Brand & Product Design",
+    secondaryHref: "/services/design",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },
@@ -177,6 +199,28 @@ const PRODUCT_UI_UX_CONFIG: ServicePageConfig = {
 };
 
 const DESIGN_SYSTEMS_CONFIG: ServicePageConfig = {
+  themeKey: "design",
+  deliveryPreset: "design",
+  showCommercialTrust: false,
+  showWhatHappensNext: false,
+  closingModule: "highlights",
+  midPageCta: {
+    headline: "Tired of buttons, spacing, and alerts drifting across every new screen?",
+    subtext: "Lock down color polarity, typography scales, and Default/Hover/Focus/Disabled states in a 1–3 week design system sprint.",
+    buttonLabel: "Build your design system",
+    href: "/contact?service=Brand%20%26%20Product%20Design",
+    secondaryLabel: "Explore Product UI/UX Sprints",
+    secondaryHref: "/services/design/product-ui-ux",
+  },
+  ctaConfig: {
+    eyebrow: "TOKENIZED DESIGN SYSTEMS",
+    title: "Ready for design-to-code parity across your entire product suite?",
+    subtitle: "Receive reusable component libraries, copy-ready CSS tokens, and 100% editable Design Files upon full payment.",
+    primaryLabel: "Scope your design system",
+    primaryHref: "/contact?service=Brand%20%26%20Product%20Design",
+    secondaryLabel: "View Brand & Product Design",
+    secondaryHref: "/services/design",
+  },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },
