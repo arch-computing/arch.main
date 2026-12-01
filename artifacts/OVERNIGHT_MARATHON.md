@@ -12,11 +12,11 @@
   - Commit: `274dff8`
   - Proof Gallery: [tier1-home/](file:///home/hassan-hatim/arch.main/artifacts/marathon-proof/tier1-home/) (`desktop` `1440×900` & `mobile` `390×844` verified `0` overflow, `0` broken images; studio renders upgraded for Web Commerce & Design Craft)
 - `[x]` **Tier 2: Design, Branding & Core 5 Flagship Capability Pages (`/services/*`, `/capabilities`)**
-  - Commit: *committing now*
+  - Commit: `65a3b24`
   - Proof Gallery: [tier2-flagships/](file:///home/hassan-hatim/arch.main/artifacts/marathon-proof/tier2-flagships/) (`12/12` checks passed across all 5 flagships + `/capabilities`; 3D interactive cards added to Software, Aura AI, Database, Web; showcase screenshots masked cleanly)
-- `[ ]` **Tier 3: Unify Iconography, Diversify Field Stories & Verify All 16 Sub-Services (`/services/*/*`)**
-  - Commit: *pending*
-  - Proof Gallery: [tier3-subservices/](file:///home/hassan-hatim/arch.main/artifacts/marathon-proof/tier3-subservices/)
+- `[x]` **Tier 3: Unify Iconography, Diversify Field Stories & Verify All 16 Sub-Services (`/services/*/*`)**
+  - Commit: *committing now*
+  - Proof Gallery: [tier3-subservices/](file:///home/hassan-hatim/arch.main/artifacts/marathon-proof/tier3-subservices/) (`32/32` checks passed across all 16 sub-service routes on Desktop `1440×900` & Mobile `390×844`; unified squircle iconography, moved studio stage captions cleanly below media frames, fixed mobile CTA/widget SVG flex guards, and added bespoke 3-card `relevantStories` across Software, Aura AI, Database, and Design sub-services)
 - `[ ]` **Tier 4: Interactive Sandboxes (`/demos/*`) & 5 Vertical Solution Pages (`/solutions/*`)**
   - Commit: *pending*
   - Proof Gallery: [tier4-demos-solutions/](file:///home/hassan-hatim/arch.main/artifacts/marathon-proof/tier4-demos-solutions/)

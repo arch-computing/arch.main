@@ -588,7 +588,7 @@ export function LegacyMigrationWidget() {
 
         {/* Middle Arrow on Desktop */}
         <div className="hidden lg:flex lg:col-span-1 items-center justify-center">
-          <div className="w-9 h-9 rounded-full bg-[#121317] text-white flex items-center justify-center">
+          <div className="w-9 h-9 rounded-xl bg-[#121317] text-white ring-1 ring-inset ring-white/10 flex items-center justify-center">
             <ArrowRight size={16} className="text-[#CD5E33]" />
           </div>
         </div>
@@ -597,7 +597,7 @@ export function LegacyMigrationWidget() {
         <div className="lg:col-span-6 rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 flex flex-col justify-between">
           {!validated ? (
             <div className="h-full min-h-[260px] flex flex-col items-center justify-center text-center p-6">
-              <div className="w-11 h-11 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.3)] flex items-center justify-center mb-3">
+              <div className="w-11 h-11 rounded-xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.3)] flex items-center justify-center mb-3">
                 <AlertTriangle size={18} className="text-[#CD5E33]" />
               </div>
               <p className="text-sm font-medium text-[#121317] mb-1">

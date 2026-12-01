@@ -58,16 +58,16 @@ export function CTASection({
                 type="button"
                 onClick={() => navigate(primaryHref)}
                 style={{ backgroundColor: theme.accentHex }}
-                className="px-7 py-4 rounded-full hover:opacity-90 text-white text-[15px] font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap transition-opacity"
+                className="px-7 py-4 rounded-full hover:opacity-90 active:scale-[0.98] text-white text-[15px] font-medium inline-flex items-center justify-center gap-2 text-center sm:whitespace-nowrap transition-all"
               >
                 <span>{primaryLabel}</span>
-                <ArrowRight size={16} />
+                <ArrowRight size={16} className="shrink-0" />
               </button>
 
               <button
                 type="button"
                 onClick={() => navigate(secondaryHref)}
-                className="px-7 py-4 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-[15px] font-medium inline-flex items-center justify-center whitespace-nowrap"
+                className="px-7 py-4 rounded-full bg-white/10 hover:bg-white/15 active:scale-[0.98] border border-white/15 text-white text-[15px] font-medium inline-flex items-center justify-center text-center sm:whitespace-nowrap transition-all"
               >
                 <span>{secondaryLabel}</span>
               </button>

@@ -620,16 +620,16 @@ export function PerformanceSeoWidget() {
         <div className="lg:col-span-6 rounded-2xl bg-[#121317] text-white p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
-              <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] text-[#FAF6F3]">
-                <Code2 size={14} className="text-[#CD5E33]" />
-                <span>application/ld+json · {spec.routeSample}</span>
+              <div className="min-w-0 inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] text-[#FAF6F3]">
+                <Code2 size={14} className="text-[#CD5E33] shrink-0" />
+                <span className="truncate">application/ld+json · {spec.routeSample}</span>
               </div>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 font-['JetBrains_Mono'] text-[10.5px] text-white inline-flex items-center gap-1 transition-colors"
+                className="shrink-0 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 active:scale-[0.98] font-['JetBrains_Mono'] text-[10.5px] text-white inline-flex items-center gap-1 transition-all"
               >
-                {copied ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
+                {copied ? <Check size={11} className="text-emerald-400 shrink-0" /> : <Copy size={11} className="shrink-0" />}
                 <span>{copied ? "Copied" : "Copy"}</span>
               </button>
             </div>

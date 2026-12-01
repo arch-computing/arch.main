@@ -363,26 +363,25 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
 
         {/* Bespoke Studio Visual Stage (for dedicated sub-service & sector pages) */}
         {showAtmosphereStage && (
-          <div className="mt-10">
+          <div className="mt-10 space-y-3">
             <ParallaxMediaStage
               src={stageMedia.src}
               alt={`${config.title} — ${stageMedia.badge}`}
               aspectClass="aspect-[16/9] sm:aspect-[16/7]"
               dark={themeKey === "ai" || themeKey === "retail"}
-            >
-              <div className="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3 pointer-events-none">
-                <span className="w-fit inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/92 backdrop-blur-md border border-black/10 font-['JetBrains_Mono'] text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#121317] shadow-sm">
-                  <span
-                    className="w-1.5 h-1.5 rounded-full"
-                    style={{ backgroundColor: theme.accentHex }}
-                  />
-                  {stageMedia.badge}
-                </span>
-                <span className="hidden md:inline-block max-w-md px-3.5 py-1.5 rounded-full bg-white/92 backdrop-blur-md border border-black/10 text-xs font-medium text-[#121317] shadow-sm">
-                  {stageMedia.caption}
-                </span>
-              </div>
-            </ParallaxMediaStage>
+            />
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+              <span className="w-fit inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#121317] shadow-2xs">
+                <span
+                  className="w-1.5 h-1.5 rounded-full"
+                  style={{ backgroundColor: theme.accentHex }}
+                />
+                {stageMedia.badge}
+              </span>
+              <span className="text-xs font-medium text-[#45474D]">
+                {stageMedia.caption}
+              </span>
+            </div>
           </div>
         )}
       </section>
@@ -606,7 +605,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
               <ScrollStaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {config.techStack.map((group) => (
                   <ScrollStaggerItem key={group.category}>
-                    <div className="h-full rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-5">
+                    <div className="h-full rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] p-5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(18,19,23,0.04)]">
                       <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#6B7280] mb-3">
                         {group.category}
                       </div>
@@ -703,7 +702,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
             <button
               type="button"
               onClick={() => navigate("/contact")}
-              className="px-7 py-3.5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-sm font-medium inline-flex items-center gap-2"
+              className="px-7 py-3.5 rounded-full bg-[#121317] hover:bg-[#2F3034] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center gap-2 transition-all"
             >
               <span>Request a tailored scope &amp; estimate</span>
               <ArrowRight size={15} />
@@ -727,7 +726,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
             <ScrollStaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {engagementModels.map((model) => (
                 <ScrollStaggerItem key={model.title}>
-                  <div className="h-full rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-6 flex flex-col justify-between">
+                  <div className="h-full rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] hover:bg-white p-6 flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(18,19,23,0.05)]">
                     <div>
                       <span
                         className="inline-block px-2.5 py-0.5 rounded-full bg-white border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10px] font-medium mb-4"

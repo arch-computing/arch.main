@@ -234,11 +234,11 @@ export function ProductUiUxWidget() {
             {/* Body Layout: Mobile Stacked vs Desktop Split */}
             <div
               className={`p-4 grid gap-4 ${
-                isMobile ? "grid-cols-1" : "grid-cols-12"
+                isMobile ? "grid-cols-1" : "grid-cols-1 lg:grid-cols-12"
               }`}
             >
               {/* Task List */}
-              <div className={isMobile ? "space-y-2.5" : "col-span-7 space-y-2.5"}>
+              <div className={isMobile ? "space-y-2.5" : "lg:col-span-7 space-y-2.5"}>
                 <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.12em] text-[#45474D]">
                   {isWireframe ? "SLOT_LIST // TASK PRIORITY" : "Active Queue"}
                 </div>
@@ -289,7 +289,7 @@ export function ProductUiUxWidget() {
 
               {/* Action Detail Inspector */}
               <div
-                className={`${isMobile ? "" : "col-span-5"} rounded-xl p-4 flex flex-col justify-between gap-4 ${
+                className={`${isMobile ? "" : "lg:col-span-5"} rounded-xl p-4 flex flex-col justify-between gap-4 ${
                   isWireframe
                     ? "border border-dashed border-[rgba(18,19,23,0.28)] bg-[#F8F9FC]"
                     : "border border-[rgba(18,19,23,0.09)] bg-[#F8F9FC]"
@@ -338,14 +338,14 @@ export function ProductUiUxWidget() {
                 >
                   {activeRow.status === "Pending Review" ? (
                     <>
-                      <CheckCircle2 size={14} />
+                      <CheckCircle2 size={14} className="shrink-0" />
                       <span>
                         {isWireframe ? "[CTA: MARK_VERIFIED]" : "Verify & Clear Task"}
                       </span>
                     </>
                   ) : (
                     <>
-                      <Clock size={14} />
+                      <Clock size={14} className="shrink-0" />
                       <span>
                         {isWireframe ? "[CTA: REOPEN_TASK]" : "Reopen for Review"}
                       </span>
