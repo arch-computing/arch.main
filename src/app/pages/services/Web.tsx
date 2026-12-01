@@ -1,4 +1,5 @@
 import { ServicePageTemplate, ServicePageConfig } from "../../components/shared/ServicePageTemplate";
+import { WebCommerceVisual } from "../../components/shared/CapabilityVisuals";
 
 const WEB_CONFIG: ServicePageConfig = {
   eyebrow: "WEB & E-COMMERCE",
@@ -9,13 +10,7 @@ const WEB_CONFIG: ServicePageConfig = {
   deliveryWindow: "2–4 weeks",
   heroVisual: (
     <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-3 md:p-4">
-      <div className="rounded-2xl overflow-hidden border border-[rgba(18,19,23,0.08)] bg-[#121317]">
-        <img
-          src="/images/web_bg.png"
-          alt="Responsive web and e-commerce platform architecture"
-          className="w-full h-auto object-cover"
-        />
-      </div>
+      <WebCommerceVisual />
       <div className="pt-3.5 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#45474D]">
         <span className="font-medium text-[#121317]">Mobile-First Web &amp; Commerce</span>
         <span className="font-['JetBrains_Mono'] text-[11px] text-[#CD5E33]">

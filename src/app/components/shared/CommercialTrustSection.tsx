@@ -47,6 +47,29 @@ const PILLARS = [
   },
 ];
 
+const EXAMPLE_MILESTONES = [
+  {
+    stage: "01",
+    milestone: "Kick-off & Written Scope Sign-Off",
+    acceptance: "Workflow map, feature list, and delivery calendar agreed in writing before engineering starts.",
+  },
+  {
+    stage: "02",
+    milestone: "UX Prototypes & Data Schema",
+    acceptance: "Screen layouts and core database structure reviewed and confirmed with your team.",
+  },
+  {
+    stage: "03",
+    milestone: "Working System in Staging",
+    acceptance: "Live staging build tested on real operational data across desktop and mobile phones.",
+  },
+  {
+    stage: "04",
+    milestone: "Production Launch & Full Handover",
+    acceptance: "Live deployment, staff training walkthroughs, and Source Code & Design Files handed over on final payment.",
+  },
+];
+
 export function CommercialTrustSection({ surface = "white" }: { surface?: "white" | "whisper" }) {
   return (
     <section
@@ -109,6 +132,48 @@ export function CommercialTrustSection({ surface = "white" }: { surface?: "white
               </div>
             );
           })}
+        </div>
+
+        {/* Example Milestone Schedule (Hurain-inspired payment clarity) */}
+        <div
+          className={`mt-8 rounded-3xl border border-[rgba(18,19,23,0.08)] overflow-hidden ${
+            surface === "whisper" ? "bg-white" : "bg-[#F8F9FC]"
+          }`}
+        >
+          <div className="px-6 md:px-8 py-5 border-b border-[rgba(18,19,23,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#CD5E33]">
+                EXAMPLE MILESTONE PLAN
+              </div>
+              <h3 className="text-lg font-medium text-[#121317] mt-0.5">
+                How payments align with working software
+              </h3>
+            </div>
+            <span className="font-['JetBrains_Mono'] text-[11px] text-[#6B7280]">
+              Mobile Money &amp; Card accepted
+            </span>
+          </div>
+
+          <div className="divide-y divide-[rgba(18,19,23,0.07)]">
+            {EXAMPLE_MILESTONES.map((m) => (
+              <div
+                key={m.stage}
+                className="px-6 md:px-8 py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-start md:items-center"
+              >
+                <div className="md:col-span-4 flex items-center gap-3">
+                  <span className="font-['JetBrains_Mono'] text-xs font-medium text-[#CD5E33] w-6 shrink-0">
+                    {m.stage}
+                  </span>
+                  <span className="text-sm font-medium text-[#121317]">{m.milestone}</span>
+                </div>
+                <div className="md:col-span-8 text-sm text-[#45474D]">{m.acceptance}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="px-6 md:px-8 py-3.5 bg-[#FAF6F3] border-t border-[rgba(205,94,51,0.16)] text-xs text-[#45474D]">
+            Exact milestone splits and schedule are tailored in writing to your project scope (2–4 weeks standard; 1–2 weeks automation).
+          </div>
         </div>
       </div>
     </section>

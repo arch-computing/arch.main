@@ -24,7 +24,7 @@ const ARTICLES = [
     readTime: "4 min read",
     title: "Practical AI for SMEs: WhatsApp enquiry routing, reporting & receipt matching",
     summary: "Where focused 1–2 week automations save staff hours without over-engineering.",
-    image: "/images/aura_ai_chat.png",
+    image: "/images/showcase/attendance-roster.png",
   },
 ];
 

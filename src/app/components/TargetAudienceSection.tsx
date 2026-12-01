@@ -96,46 +96,52 @@ export function TargetAudienceSection() {
         </div>
 
         {/* Horizontal Snap Carousel */}
-        <div
-          ref={trackRef}
-          className="flex gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-2"
-        >
-          {SECTORS.map((sec) => {
-            const Icon = sec.icon;
-            return (
-              <Link
-                key={sec.id}
-                to={sec.href}
-                className="group min-w-[82%] sm:min-w-[330px] lg:min-w-[350px] snap-start rounded-3xl bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.16)] p-7 flex flex-col justify-between transition-colors"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-6">
-                    <div className="w-11 h-11 rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] flex items-center justify-center text-[#121317]">
-                      <Icon size={20} strokeWidth={1.7} />
+        <div className="relative">
+          <div
+            ref={trackRef}
+            className="flex gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-2 pr-8"
+          >
+            {SECTORS.map((sec) => {
+              const Icon = sec.icon;
+              return (
+                <Link
+                  key={sec.id}
+                  to={sec.href}
+                  className="group min-w-[82%] sm:min-w-[330px] lg:min-w-[350px] snap-start rounded-3xl bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.16)] p-7 flex flex-col justify-between transition-colors"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-6">
+                      <div className="w-11 h-11 rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] flex items-center justify-center text-[#121317]">
+                        <Icon size={20} strokeWidth={1.7} />
+                      </div>
+                      <ArrowUpRight
+                        size={18}
+                        className="text-[#6B7280] group-hover:text-[#CD5E33] transition-colors"
+                      />
                     </div>
-                    <ArrowUpRight
-                      size={18}
-                      className="text-[#6B7280] group-hover:text-[#CD5E33] transition-colors"
-                    />
+
+                    <div className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-2">
+                      {sec.eyebrow}
+                    </div>
+                    <h3 className="text-xl font-[450] tracking-[-0.02em] text-[#121317] mb-2.5">
+                      {sec.title}
+                    </h3>
+                    <p className="text-[14.5px] text-[#45474D] leading-relaxed mb-6">
+                      {sec.desc}
+                    </p>
                   </div>
 
-                  <div className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-2">
-                    {sec.eyebrow}
+                  <div className="pt-4 border-t border-[rgba(18,19,23,0.07)] text-xs font-medium text-[#121317]">
+                    {sec.badge}
                   </div>
-                  <h3 className="text-xl font-[450] tracking-[-0.02em] text-[#121317] mb-2.5">
-                    {sec.title}
-                  </h3>
-                  <p className="text-[14.5px] text-[#45474D] leading-relaxed mb-6">
-                    {sec.desc}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-[rgba(18,19,23,0.07)] text-xs font-medium text-[#121317]">
-                  {sec.badge}
-                </div>
-              </Link>
-            );
-          })}
+                </Link>
+              );
+            })}
+          </div>
+          <div
+            className="hidden sm:block pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-white to-transparent"
+            aria-hidden="true"
+          />
         </div>
       </div>
     </section>

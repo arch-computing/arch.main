@@ -90,7 +90,7 @@ const ARTICLES: InsightArticle[] = [
     title: "Practical AI for SMEs: WhatsApp enquiry routing, reporting & receipt matching",
     summary:
       "Where focused 1–2 week Arch AI (Beta) automations save staff hours without over-engineering or risky autonomy.",
-    image: "/images/aura_ai_chat.png",
+    image: "/images/showcase/report-cards.jpg",
     sections: [
       {
         heading: "Anchored to your verified business data",

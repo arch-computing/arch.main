@@ -1,4 +1,5 @@
 import { ServicePageTemplate, ServicePageConfig } from "../../components/shared/ServicePageTemplate";
+import { ArchAIVisual } from "../../components/shared/CapabilityVisuals";
 
 const ARCH_AI_CONFIG: ServicePageConfig = {
   eyebrow: "AUTOMATION & ARCH AI",
@@ -10,13 +11,7 @@ const ARCH_AI_CONFIG: ServicePageConfig = {
   deliveryWindow: "1–2 weeks",
   heroVisual: (
     <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-3 md:p-4">
-      <div className="rounded-2xl overflow-hidden border border-[rgba(18,19,23,0.08)] bg-[#121317]">
-        <img
-          src="/images/aura_ai_chat.png"
-          alt="Arch AI Beta workflow assistant interface"
-          className="w-full h-auto object-cover"
-        />
-      </div>
+      <ArchAIVisual />
       <div className="pt-3.5 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#45474D]">
         <span className="font-medium text-[#121317]">Arch AI · Operational Assistant (Beta)</span>
         <span className="font-['JetBrains_Mono'] text-[11px] text-[#CD5E33]">

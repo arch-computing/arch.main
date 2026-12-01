@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { ArrowRight, Code2, Globe, Database, Sparkles, Palette, Check } from "lucide-react";
+import { WebCommerceVisual, ArchAIVisual, DesignSystemVisual } from "./shared/CapabilityVisuals";
 
 const CAPABILITIES = [
   {
@@ -18,7 +19,7 @@ const CAPABILITIES = [
     badge: "2–4 weeks",
     tags: ["Company & product sites", "Online storefronts", "MoMo & Card checkout"],
     desc: "Fast, mobile-first websites, client portals, and online stores built cleanly from the ground up — designed to earn trust quickly on Ugandan and international connections alike.",
-    image: "/images/web_bg.png",
+    visual: <WebCommerceVisual compact />,
     href: "/services/web",
     Icon: Globe,
   },
@@ -38,7 +39,7 @@ const CAPABILITIES = [
     badge: "Beta · 1–2 weeks",
     tags: ["WhatsApp lead replies", "Automated reporting", "Receipt matching"],
     desc: "Practical AI workflows connected directly to your databases and WhatsApp channels — qualifying enquiries, generating scheduled summaries, and reconciling receipts without manual busywork.",
-    image: "/images/aura_ai_chat.png",
+    visual: <ArchAIVisual compact />,
     href: "/services/aura-ai",
     Icon: Sparkles,
   },
@@ -48,7 +49,7 @@ const CAPABILITIES = [
     badge: "1–3 weeks",
     tags: ["UI/UX interfaces", "Design systems", "Brand identity"],
     desc: "High-clarity interfaces and cohesive visual identities crafted for usability first — shipped with complete Figma / source design files handed over upon final payment.",
-    image: "/images/team_artifact_1782480085547.png",
+    visual: <DesignSystemVisual compact />,
     href: "/services/design",
     Icon: Palette,
   },
@@ -155,15 +156,31 @@ export function ServicesSection() {
                     </div>
 
                     {/* Visual Frame */}
-                    <div className="md:col-span-5 p-3 md:p-4 flex items-center">
-                      <div className="w-full h-48 md:h-full min-h-[190px] rounded-2xl overflow-hidden border border-[rgba(18,19,23,0.07)] bg-[#121317]">
-                        <img
-                          src={cap.image}
-                          alt={cap.title}
-                          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                          loading="lazy"
-                        />
-                      </div>
+                    <div className="md:col-span-5 p-3.5 md:p-4 flex items-center justify-center bg-[#EFF2F7]/60 border-t md:border-t-0 md:border-l border-[rgba(18,19,23,0.06)]">
+                      {cap.visual ? (
+                        cap.visual
+                      ) : (
+                        <div className="w-full rounded-2xl overflow-hidden border border-[rgba(18,19,23,0.1)] bg-[#121317] shadow-sm">
+                          <div className="px-3 py-1.5 flex items-center justify-between border-b border-white/10">
+                            <div className="flex items-center gap-1.5">
+                              <span className="w-2 h-2 rounded-full bg-[#CD5E33]" />
+                              <span className="w-2 h-2 rounded-full bg-white/25" />
+                              <span className="w-2 h-2 rounded-full bg-white/25" />
+                            </div>
+                            <span className="font-['JetBrains_Mono'] text-[9.5px] text-emerald-400">
+                              PRODUCTION
+                            </span>
+                          </div>
+                          <div className="aspect-[16/10] bg-white overflow-hidden">
+                            <img
+                              src={cap.image}
+                              alt={cap.title}
+                              className="w-full h-full object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.03]"
+                              loading="lazy"
+                            />
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </Link>

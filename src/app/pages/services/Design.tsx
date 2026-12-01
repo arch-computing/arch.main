@@ -1,4 +1,5 @@
 import { ServicePageTemplate, ServicePageConfig } from "../../components/shared/ServicePageTemplate";
+import { DesignSystemVisual } from "../../components/shared/CapabilityVisuals";
 
 const DESIGN_CONFIG: ServicePageConfig = {
   eyebrow: "BRAND & PRODUCT DESIGN",
@@ -9,13 +10,7 @@ const DESIGN_CONFIG: ServicePageConfig = {
   deliveryWindow: "1–3 weeks",
   heroVisual: (
     <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-3 md:p-4">
-      <div className="rounded-2xl overflow-hidden border border-[rgba(18,19,23,0.08)] bg-[#121317]">
-        <img
-          src="/images/team_artifact_1782480085547.png"
-          alt="Arch Computing UI/UX and brand design system deliverables"
-          className="w-full h-auto object-cover"
-        />
-      </div>
+      <DesignSystemVisual />
       <div className="pt-3.5 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#45474D]">
         <span className="font-medium text-[#121317]">Product UI/UX &amp; Design Systems</span>
         <span className="font-['JetBrains_Mono'] text-[11px] text-[#CD5E33]">
