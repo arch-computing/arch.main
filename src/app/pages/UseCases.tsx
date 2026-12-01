@@ -18,6 +18,7 @@ import { RelevantStoriesSection } from "../components/shared/RelevantStoriesSect
 import { getDomainTheme, DomainThemeKey } from "../data/domainThemes";
 import { WhatHappensNextSection } from "../components/shared/WhatHappensNextSection";
 import { CTASection } from "../components/CTASection";
+import { ScrollReveal } from "../components/shared/ScrollMotion";
 
 type SectorId = "all" | "education" | "smes" | "healthcare" | "ngos" | "professional";
 
@@ -330,12 +331,30 @@ const SECTOR_SOLUTION_HREF: Record<Exclude<SectorId, "all">, string> = {
   professional: "/solutions/professional-services",
 };
 
+const SECTOR_MEDIA_MAP: Record<Exclude<SectorId, "all">, string> = {
+  education: "/assets/arch/media/sector-education.png",
+  smes: "/assets/arch/media/sector-commerce.png",
+  healthcare: "/assets/arch/media/sector-healthcare.jpg",
+  ngos: "/assets/arch/media/database-stage.png",
+  professional: "/assets/arch/media/design-craft-stage.png",
+};
+
+function getUseCaseMedia(item: UseCaseCard): string {
+  if (item.contactService.includes("Aura AI")) {
+    return "/assets/arch/media/aura-ring-stage.jpg";
+  }
+  if (item.id === "sme-storefront-momo" || item.id === "pro-client-portal") {
+    return "/assets/arch/media/web-commerce-stage.png";
+  }
+  return SECTOR_MEDIA_MAP[item.sector];
+}
+
   return (
     <div className="min-h-screen bg-white text-[#121317]">
       {/* Calm Hero */}
       <section className="pt-28 md:pt-36 pb-8 md:pb-12 bg-white">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-3xl">
+          <ScrollReveal y={18} className="max-w-3xl">
             <div className="inline-flex items-center gap-2.5 mb-5">
               <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
@@ -343,14 +362,14 @@ const SECTOR_SOLUTION_HREF: Record<Exclude<SectorId, "all">, string> = {
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-[56px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-5">
+            <h1 className="arch-display-xl text-4xl sm:text-5xl md:text-[58px] text-[#121317] mb-5">
               Practical software shaped around how your team actually works.
             </h1>
 
             <p className="text-base md:text-[18px] text-[#45474D] leading-[1.65] max-w-2xl">
               Explore concrete operational workflows we build for Ugandan, East African, and remote organizations — tailored cleanly per department with full source ownership.
             </p>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -368,18 +387,27 @@ const SECTOR_SOLUTION_HREF: Record<Exclude<SectorId, "all">, string> = {
       <section className="py-12 md:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {visibleCases.map((item) => {
+            {visibleCases.map((item, idx) => {
               const Icon = item.icon;
               const t = getDomainTheme(SECTOR_THEME_MAP[item.sector]);
               const solutionHref = SECTOR_SOLUTION_HREF[item.sector];
+              const mediaSrc = getUseCaseMedia(item);
               return (
-                <article
-                  key={item.id}
-                  className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.16)] p-7 md:p-8 flex flex-col justify-between transition-colors"
-                >
-                  <div>
-                    {/* Top Row: Open Borderless Domain-Colored Icon + Sector Label */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <ScrollReveal key={item.id} delay={Math.min(idx * 0.04, 0.16)}>
+                  <article className="group h-full rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.2)] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(18,19,23,0.06)]">
+                    <div>
+                      <div className="aspect-[16/8] w-full overflow-hidden bg-[#EFF2F7] border-b border-[rgba(18,19,23,0.07)]">
+                        <img
+                          src={mediaSrc}
+                          alt={`${item.sectorLabel} — ${item.title}`}
+                          className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+                          loading="lazy"
+                        />
+                      </div>
+
+                      <div className="p-7 md:p-8">
+                        {/* Top Row: Open Borderless Domain-Colored Icon + Sector Label */}
+                        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                       <div className="inline-flex items-center gap-3">
                         <Icon
                           size={24}
@@ -477,24 +505,26 @@ const SECTOR_SOLUTION_HREF: Record<Exclude<SectorId, "all">, string> = {
                           </div>
                         ))}
                       </div>
+                      </div>
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Card Footer CTA */}
-                  <div className="pt-5 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-4">
-                    <span className="text-xs text-[#6B7280]">
-                      Full Source Code &amp; Design Files handed over on completion
-                    </span>
+                    {/* Card Footer CTA */}
+                    <div className="px-7 md:px-8 pb-7 md:pb-8 pt-5 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-4">
+                      <span className="text-xs text-[#6B7280]">
+                        Full Source Code &amp; Design Files handed over on completion
+                      </span>
 
-                    <Link
-                      to={`/contact?service=${encodeURIComponent(item.contactService)}`}
-                      className="px-5 py-2.5 rounded-full bg-[#121317] hover:opacity-90 text-white text-xs font-medium inline-flex items-center gap-2 shrink-0 transition-opacity"
-                    >
-                      <span>Scope this setup</span>
-                      <ArrowRight size={13} style={{ color: t.accentHex }} />
-                    </Link>
-                  </div>
-                </article>
+                      <Link
+                        to={`/contact?service=${encodeURIComponent(item.contactService)}`}
+                        className="px-5 py-2.5 rounded-full bg-[#121317] hover:opacity-90 text-white text-xs font-medium inline-flex items-center gap-2 shrink-0 transition-opacity"
+                      >
+                        <span>Scope this setup</span>
+                        <ArrowRight size={13} style={{ color: t.accentHex }} />
+                      </Link>
+                    </div>
+                  </article>
+                </ScrollReveal>
               );
             })}
           </div>

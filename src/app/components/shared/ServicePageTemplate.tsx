@@ -22,6 +22,68 @@ import { InteractiveFeatureCards, InteractiveFeatureCardItem } from "./Interacti
 import { RelevantStoriesSection, RelevantStoryItem } from "./RelevantStoriesSection";
 import { WhatHappensNextSection } from "./WhatHappensNextSection";
 import { CTASection, CTASectionProps } from "../CTASection";
+import {
+  ParallaxMediaStage,
+  ScrollReveal,
+  ScrollStaggerGroup,
+  ScrollStaggerItem,
+} from "./ScrollMotion";
+
+const DOMAIN_STAGE_MEDIA: Record<
+  DomainThemeKey,
+  { src: string; badge: string; caption: string }
+> = {
+  brand: {
+    src: "/assets/arch/media/software-stage.jpg",
+    badge: "CUSTOM SOFTWARE ARCHITECTURE",
+    caption: "Role-scoped backends, live operational portals & 100% source ownership.",
+  },
+  web: {
+    src: "/assets/arch/media/web-commerce-stage.png",
+    badge: "WEB & MOBILE MONEY COMMERCE",
+    caption: "MTN MoMo, Airtel Money & Card checkouts engineered for fast East African loads.",
+  },
+  data: {
+    src: "/assets/arch/media/database-stage.png",
+    badge: "RELATIONAL DATA PLATFORMS",
+    caption: "Normalized PostgreSQL schemas replacing fragmented multi-sheet workflows.",
+  },
+  ai: {
+    src: "/assets/arch/media/aura-ring-stage.jpg",
+    badge: "AURA AI AUTOMATION (BETA)",
+    caption: "Human-governed WhatsApp triage, read-only SQL Q&A & bounded execution.",
+  },
+  design: {
+    src: "/assets/arch/media/design-craft-stage.png",
+    badge: "BRAND & DESIGN SYSTEMS",
+    caption: "Typography scales, clickable Figma prototypes & editable design tokens.",
+  },
+  education: {
+    src: "/assets/arch/media/sector-education.png",
+    badge: "EDUCATION INFRASTRUCTURE",
+    caption: "Smart Report Engine & Academic Control Room verified across 207+ learners.",
+  },
+  healthcare: {
+    src: "/assets/arch/media/sector-healthcare.jpg",
+    badge: "CLINIC & DIAGNOSTICS SYSTEMS",
+    caption: "Clean patient triage, queue tracking & permission-separated clinical records.",
+  },
+  retail: {
+    src: "/assets/arch/media/sector-commerce.png",
+    badge: "MULTI-BRANCH & RETAIL OPS",
+    caption: "Branch stock reconciliation, till closes & UGX MoMo settlement visibility.",
+  },
+  ngo: {
+    src: "/assets/arch/media/database-stage.png",
+    badge: "NGOs & FIELD REPORTING",
+    caption: "Offline-resilient field intake synced cleanly to grant & compliance exports.",
+  },
+  professional: {
+    src: "/assets/arch/media/design-craft-stage.png",
+    badge: "CLIENT PORTALS & WORKFLOWS",
+    caption: "Structured client onboarding, retainer billing & branded document vaults.",
+  },
+};
 
 export interface ServiceDeliverable {
   title: string;
@@ -77,6 +139,11 @@ export interface ServicePageConfig {
   };
   sandboxSpotlight?: SandboxSpotlightConfig;
   ctaConfig?: Omit<CTASectionProps, "themeKey">;
+  visualBanner?: {
+    image: string;
+    caption: string;
+    badge: string;
+  };
   breadcrumbs?: ServiceBreadcrumb[];
   eyebrow: string;
   badge?: string;
@@ -180,6 +247,15 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
     ...(showDelivery ? [{ id: "delivery-process", label: "Process" }] : []),
   ];
 
+  const stageMedia = config.visualBanner
+    ? {
+        src: config.visualBanner.image,
+        badge: config.visualBanner.badge,
+        caption: config.visualBanner.caption,
+      }
+    : DOMAIN_STAGE_MEDIA[themeKey];
+  const showAtmosphereStage = !config.heroVisual || Boolean(config.visualBanner);
+
   return (
     <div className="bg-white text-[#121317] pt-24 md:pt-28">
       {/* 1. Hero Section */}
@@ -205,7 +281,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className={config.heroVisual ? "lg:col-span-7" : "lg:col-span-9"}>
+          <ScrollReveal y={18} className={config.heroVisual ? "lg:col-span-7" : "lg:col-span-9"}>
             <div className="flex flex-wrap items-center gap-2.5 mb-6">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#45474D]">
                 <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: theme.accentHex }} />
@@ -228,7 +304,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-[58px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-6">
+            <h1 className="arch-display-xl text-4xl sm:text-5xl md:text-[54px] text-[#121317] mb-6">
               {config.title}
             </h1>
 
@@ -255,31 +331,60 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
                 <ArrowUpRight size={16} />
               </a>
             </div>
-          </div>
+          </ScrollReveal>
 
           {config.heroVisual && (
-            <div className="lg:col-span-5">{config.heroVisual}</div>
+            <ScrollReveal delay={0.08} y={24} className="lg:col-span-5">
+              {config.heroVisual}
+            </ScrollReveal>
           )}
         </div>
 
         {/* Quick Answer Bar */}
-        <div
-          className="mt-14 rounded-2xl border p-6 md:p-8"
-          style={{
-            backgroundColor: theme.softBgHex,
-            borderColor: theme.softBorderRgba,
-          }}
-        >
+        <ScrollReveal y={20} className="mt-14">
           <div
-            className="font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.16em] mb-2"
-            style={{ color: theme.accentDarkHex }}
+            className="rounded-2xl p-6 md:p-8 border"
+            style={{
+              backgroundColor: theme.softBgHex,
+              borderColor: theme.softBorderRgba,
+            }}
           >
-            QUICK ANSWER
+            <div
+              className="font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.16em] mb-2"
+              style={{ color: theme.accentDarkHex }}
+            >
+              QUICK ANSWER
+            </div>
+            <p className="text-[15.5px] md:text-[17px] text-[#121317] leading-[1.65] max-w-4xl">
+              {config.quickAnswer}
+            </p>
           </div>
-          <p className="text-[15.5px] md:text-[17px] text-[#121317] leading-[1.65] max-w-4xl">
-            {config.quickAnswer}
-          </p>
-        </div>
+        </ScrollReveal>
+
+        {/* Bespoke Studio Visual Stage (for dedicated sub-service & sector pages) */}
+        {showAtmosphereStage && (
+          <div className="mt-10">
+            <ParallaxMediaStage
+              src={stageMedia.src}
+              alt={`${config.title} — ${stageMedia.badge}`}
+              aspectClass="aspect-[16/9] sm:aspect-[16/7]"
+              dark={themeKey === "ai" || themeKey === "retail"}
+            >
+              <div className="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3 pointer-events-none">
+                <span className="w-fit inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/92 backdrop-blur-md border border-black/10 font-['JetBrains_Mono'] text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#121317] shadow-sm">
+                  <span
+                    className="w-1.5 h-1.5 rounded-full"
+                    style={{ backgroundColor: theme.accentHex }}
+                  />
+                  {stageMedia.badge}
+                </span>
+                <span className="hidden md:inline-block max-w-md px-3.5 py-1.5 rounded-full bg-white/92 backdrop-blur-md border border-black/10 text-xs font-medium text-[#121317] shadow-sm">
+                  {stageMedia.caption}
+                </span>
+              </div>
+            </ParallaxMediaStage>
+          </div>
+        )}
       </section>
 
       {/* Optional Aristek-Inspired Floating Section Anchor Nav */}
@@ -307,22 +412,22 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
           }`}
         >
           <div className="max-w-7xl mx-auto px-6 md:px-12">
-            <div className="max-w-3xl mb-10">
+            <ScrollReveal className="max-w-3xl mb-10">
               <div className="inline-flex items-center gap-2.5 mb-3">
                 <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
                 <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                   {config.interactiveProof.eyebrow}
                 </span>
               </div>
-              <h2 className="text-3xl md:text-[40px] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-3">
+              <h2 className="arch-display-lg text-3xl md:text-[42px] text-[#121317] mb-3">
                 {config.interactiveProof.title}
               </h2>
               <p className="text-[15.5px] text-[#45474D] leading-[1.6]">
                 {config.interactiveProof.subtitle}
               </p>
-            </div>
+            </ScrollReveal>
 
-            {config.interactiveProof.widget}
+            <ScrollReveal delay={0.08}>{config.interactiveProof.widget}</ScrollReveal>
           </div>
         </section>
       )}
@@ -340,14 +445,14 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
+            <ScrollReveal className="lg:sticky lg:top-28">
               <div className="inline-flex items-center gap-2.5 mb-4">
                 <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
                 <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                   WHO THIS IS FOR
                 </span>
               </div>
-              <h2 className="text-3xl md:text-[38px] font-[450] tracking-[-0.025em] leading-[1.15] text-[#121317] mb-6">
+              <h2 className="arch-display-lg text-3xl md:text-[38px] text-[#121317] mb-6">
                 Built around real operational bottlenecks.
               </h2>
               <ul className="space-y-3">
@@ -358,35 +463,36 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
                   </li>
                 ))}
               </ul>
-            </div>
+            </ScrollReveal>
           </div>
 
-          <div className="lg:col-span-7 space-y-4">
+          <ScrollStaggerGroup className="lg:col-span-7 space-y-4">
             {config.problemsSolved.map((p, idx) => (
-              <div
-                key={idx}
-                className={`rounded-2xl border border-[rgba(18,19,23,0.08)] p-6 grid grid-cols-1 sm:grid-cols-2 gap-5 ${
-                  config.interactiveProof ? "bg-[#F8F9FC]" : "bg-white"
-                }`}
-              >
-                <div className="pb-4 sm:pb-0 sm:pr-5 border-b sm:border-b-0 sm:border-r border-[rgba(18,19,23,0.07)]">
-                  <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#6B7280] mb-1.5">
-                    FROM TANGLED
+              <ScrollStaggerItem key={idx}>
+                <div
+                  className={`rounded-2xl border border-[rgba(18,19,23,0.08)] p-6 grid grid-cols-1 sm:grid-cols-2 gap-5 ${
+                    config.interactiveProof ? "bg-[#F8F9FC]" : "bg-white"
+                  }`}
+                >
+                  <div className="pb-4 sm:pb-0 sm:pr-5 border-b sm:border-b-0 sm:border-r border-[rgba(18,19,23,0.07)]">
+                    <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#6B7280] mb-1.5">
+                      FROM TANGLED
+                    </div>
+                    <p className="text-[15px] text-[#45474D] leading-relaxed">{p.before}</p>
                   </div>
-                  <p className="text-[15px] text-[#45474D] leading-relaxed">{p.before}</p>
-                </div>
-                <div>
-                  <div
-                    className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] mb-1.5"
-                    style={{ color: theme.accentDarkHex }}
-                  >
-                    TO HANDLED
+                  <div>
+                    <div
+                      className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] mb-1.5"
+                      style={{ color: theme.accentDarkHex }}
+                    >
+                      TO HANDLED
+                    </div>
+                    <p className="text-[15px] font-medium text-[#121317] leading-relaxed">{p.after}</p>
                   </div>
-                  <p className="text-[15px] font-medium text-[#121317] leading-relaxed">{p.after}</p>
                 </div>
-              </div>
+              </ScrollStaggerItem>
             ))}
-          </div>
+          </ScrollStaggerGroup>
         </div>
       </section>
 
@@ -407,46 +513,47 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-2xl mb-12">
+          <ScrollReveal className="max-w-2xl mb-12">
             <div className="inline-flex items-center gap-2.5 mb-4">
               <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 WHAT YOU GET
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-[42px] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317]">
+            <h2 className="arch-display-lg text-3xl sm:text-4xl md:text-[42px] text-[#121317]">
               Engineered deliverables, end to end.
             </h2>
-          </div>
+          </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <ScrollStaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {config.deliverables.map((d, idx) => (
-              <div
-                key={d.title}
-                className={`rounded-2xl border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] p-7 flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(18,19,23,0.05)] ${
-                  config.interactiveProof ? "bg-white" : "bg-[#F8F9FC]"
-                }`}
-              >
-                <div>
-                  <span
-                    className="font-['JetBrains_Mono'] text-xs font-medium block mb-4"
-                    style={{ color: theme.accentHex }}
-                  >
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-lg font-medium tracking-[-0.015em] text-[#121317] mb-2.5">
-                    {d.title}
-                  </h3>
-                  <p className="text-[14.5px] text-[#45474D] leading-relaxed">{d.desc}</p>
+              <ScrollStaggerItem key={d.title}>
+                <div
+                  className={`h-full rounded-2xl border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] p-7 flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(18,19,23,0.05)] ${
+                    config.interactiveProof ? "bg-white" : "bg-[#F8F9FC]"
+                  }`}
+                >
+                  <div>
+                    <span
+                      className="font-['JetBrains_Mono'] text-xs font-medium block mb-4"
+                      style={{ color: theme.accentHex }}
+                    >
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="text-lg font-medium tracking-[-0.015em] text-[#121317] mb-2.5">
+                      {d.title}
+                    </h3>
+                    <p className="text-[14.5px] text-[#45474D] leading-relaxed">{d.desc}</p>
+                  </div>
                 </div>
-              </div>
+              </ScrollStaggerItem>
             ))}
-          </div>
+          </ScrollStaggerGroup>
 
           {/* Optional Unbundled Sub-Services Explorer (Clean — zero timeline pill clutter) */}
           {config.subServices && config.subServices.length > 0 && (
             <div id="specialties" className="mt-16 pt-12 border-t border-[rgba(18,19,23,0.08)]">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
                   <div
                     className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.16em] mb-2"
@@ -459,32 +566,33 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
                     Inspect dedicated scopes within this discipline
                   </h3>
                 </div>
-              </div>
+              </ScrollReveal>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <ScrollStaggerGroup className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {config.subServices.map((sub) => (
-                  <Link
-                    key={sub.href + sub.title}
-                    to={sub.href}
-                    className="group rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.22)] p-6 flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(18,19,23,0.05)]"
-                  >
-                    <div>
-                      <h4 className="text-lg font-medium text-[#121317] group-hover:underline mb-2">
-                        {sub.title}
-                      </h4>
-                      <p className="text-sm text-[#45474D] leading-relaxed mb-4">{sub.desc}</p>
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#121317]">
-                      <span>View standalone scope</span>
-                      <ArrowRight
-                        size={13}
-                        style={{ color: theme.accentHex }}
-                        className="transition-transform group-hover:translate-x-1"
-                      />
-                    </span>
-                  </Link>
+                  <ScrollStaggerItem key={sub.href + sub.title}>
+                    <Link
+                      to={sub.href}
+                      className="group h-full rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.22)] p-6 flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(18,19,23,0.05)]"
+                    >
+                      <div>
+                        <h4 className="text-lg font-medium text-[#121317] group-hover:underline mb-2">
+                          {sub.title}
+                        </h4>
+                        <p className="text-sm text-[#45474D] leading-relaxed mb-4">{sub.desc}</p>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#121317]">
+                        <span>View standalone scope</span>
+                        <ArrowRight
+                          size={13}
+                          style={{ color: theme.accentHex }}
+                          className="transition-transform group-hover:translate-x-1"
+                        />
+                      </span>
+                    </Link>
+                  </ScrollStaggerItem>
                 ))}
-              </div>
+              </ScrollStaggerGroup>
             </div>
           )}
 
@@ -495,28 +603,27 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
                 <ShieldCheck size={15} style={{ color: theme.accentHex }} />
                 <span>ENGINEERING STACK &amp; STANDARDS</span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <ScrollStaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {config.techStack.map((group) => (
-                  <div
-                    key={group.category}
-                    className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-5"
-                  >
-                    <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#6B7280] mb-3">
-                      {group.category}
+                  <ScrollStaggerItem key={group.category}>
+                    <div className="h-full rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-5">
+                      <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#6B7280] mb-3">
+                        {group.category}
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {group.items.map((item) => (
+                          <span
+                            key={item}
+                            className="px-2.5 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.07)] text-xs font-medium text-[#121317]"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {group.items.map((item) => (
-                        <span
-                          key={item}
-                          className="px-2.5 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.07)] text-xs font-medium text-[#121317]"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                  </ScrollStaggerItem>
                 ))}
-              </div>
+              </ScrollStaggerGroup>
             </div>
           )}
         </div>
@@ -526,12 +633,12 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
       {config.proofHighlight && (
         <section id="proof" className="py-20 md:py-24 bg-[#121317] text-[#F8F9FC]">
           <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className={config.proofHighlight.image ? "lg:col-span-6" : "lg:col-span-10"}>
+            <ScrollReveal className={config.proofHighlight.image ? "lg:col-span-6" : "lg:col-span-10"}>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-xs font-['JetBrains_Mono'] uppercase tracking-[0.14em] text-[#F8F9FC] mb-5">
                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
                 {config.proofHighlight.eyebrow}
               </div>
-              <h2 className="text-3xl md:text-[40px] font-[450] tracking-[-0.025em] leading-[1.14] text-white mb-4">
+              <h2 className="arch-display-lg text-3xl md:text-[40px] text-white mb-4">
                 {config.proofHighlight.title}
               </h2>
               <p className="text-[15.5px] text-[#A1A6B3] leading-[1.65] mb-8">
@@ -551,10 +658,10 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
               {config.proofHighlight.note && (
                 <p className="text-xs text-[#A1A6B3]/80 italic">{config.proofHighlight.note}</p>
               )}
-            </div>
+            </ScrollReveal>
 
             {config.proofHighlight.image && (
-              <div className="lg:col-span-6">
+              <ScrollReveal delay={0.08} className="lg:col-span-6">
                 <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-[#1B1C22]">
                   <img
                     src={config.proofHighlight.image}
@@ -563,7 +670,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
                     loading="lazy"
                   />
                 </div>
-              </div>
+              </ScrollReveal>
             )}
           </div>
         </section>
@@ -572,7 +679,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
       {/* 5. Pricing & Engagement Models */}
       <section id="pricing" className="py-16 md:py-24 bg-white border-t border-[rgba(18,19,23,0.08)]">
         <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-12">
-          <div className="max-w-5xl mx-auto rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-8 md:p-12">
+          <ScrollReveal className="max-w-5xl mx-auto rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-8 md:p-12">
             <div
               className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] mb-3"
               style={{ color: theme.accentDarkHex }}
@@ -601,11 +708,11 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
               <span>Request a tailored scope &amp; estimate</span>
               <ArrowRight size={15} />
             </button>
-          </div>
+          </ScrollReveal>
 
           {/* Engagement Models Comparison Grid */}
           <div>
-            <div className="max-w-2xl mb-8">
+            <ScrollReveal className="max-w-2xl mb-8">
               <div className="inline-flex items-center gap-2.5 mb-3">
                 <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
                 <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
@@ -615,38 +722,37 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
               <h3 className="text-2xl md:text-3xl font-[450] tracking-[-0.02em] text-[#121317]">
                 Choose how we work together
               </h3>
-            </div>
+            </ScrollReveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <ScrollStaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {engagementModels.map((model) => (
-                <div
-                  key={model.title}
-                  className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-6 flex flex-col justify-between"
-                >
-                  <div>
-                    <span
-                      className="inline-block px-2.5 py-0.5 rounded-full bg-white border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10px] font-medium mb-4"
-                      style={{ color: theme.accentDarkHex }}
-                    >
-                      {model.badge}
-                    </span>
-                    <h4 className="text-base font-medium text-[#121317] mb-1.5">{model.title}</h4>
-                    <p className="text-xs text-[#6B7280] mb-3">{model.cadence}</p>
-                    <p className="text-[13.5px] text-[#45474D] leading-relaxed mb-4 pb-4 border-b border-[rgba(18,19,23,0.07)]">
-                      {model.bestFor}
-                    </p>
-                    <ul className="space-y-2">
-                      {model.points.map((pt) => (
-                        <li key={pt} className="flex items-start gap-2 text-xs text-[#121317] leading-relaxed">
-                          <CheckCircle2 size={13} style={{ color: theme.accentHex }} className="shrink-0 mt-0.5" />
-                          <span>{pt}</span>
-                        </li>
-                      ))}
-                    </ul>
+                <ScrollStaggerItem key={model.title}>
+                  <div className="h-full rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-6 flex flex-col justify-between">
+                    <div>
+                      <span
+                        className="inline-block px-2.5 py-0.5 rounded-full bg-white border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10px] font-medium mb-4"
+                        style={{ color: theme.accentDarkHex }}
+                      >
+                        {model.badge}
+                      </span>
+                      <h4 className="text-base font-medium text-[#121317] mb-1.5">{model.title}</h4>
+                      <p className="text-xs text-[#6B7280] mb-3">{model.cadence}</p>
+                      <p className="text-[13.5px] text-[#45474D] leading-relaxed mb-4 pb-4 border-b border-[rgba(18,19,23,0.07)]">
+                        {model.bestFor}
+                      </p>
+                      <ul className="space-y-2">
+                        {model.points.map((pt) => (
+                          <li key={pt} className="flex items-start gap-2 text-xs text-[#121317] leading-relaxed">
+                            <CheckCircle2 size={13} style={{ color: theme.accentHex }} className="shrink-0 mt-0.5" />
+                            <span>{pt}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
-                </div>
+                </ScrollStaggerItem>
               ))}
-            </div>
+            </ScrollStaggerGroup>
           </div>
         </div>
       </section>

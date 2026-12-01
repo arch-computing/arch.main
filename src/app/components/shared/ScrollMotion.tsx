@@ -105,7 +105,7 @@ export function ParallaxMediaStage({
   alt,
   className = "",
   children,
-  aspectClass = "aspect-[16/10] min-h-[280px] sm:min-h-[340px]",
+  aspectClass = "aspect-[4/3] sm:aspect-[16/10]",
   dark = false,
 }: {
   src: string;
@@ -129,7 +129,7 @@ export function ParallaxMediaStage({
     <motion.div
       ref={containerRef}
       style={reduceMotion ? undefined : { scale: outerScale }}
-      className={`relative rounded-[28px] md:rounded-[32px] overflow-hidden border ${
+      className={`relative w-full max-w-full rounded-[28px] md:rounded-[32px] overflow-hidden border ${
         dark
           ? "bg-[#0B0D14] border-white/10 shadow-[0_24px_60px_rgba(6,10,22,0.45)]"
           : "bg-[#F8F9FC] border-[rgba(18,19,23,0.08)] shadow-[0_18px_48px_rgba(18,19,23,0.07)]"

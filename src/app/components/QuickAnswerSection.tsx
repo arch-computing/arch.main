@@ -1,4 +1,5 @@
 import { BRAND } from "../brand";
+import { ScrollReveal, ScrollStaggerGroup, ScrollStaggerItem } from "./shared/ScrollMotion";
 
 const SNAPSHOT_STATS = [
   { value: "3 Years", label: "Engineering Experience", sub: "Building production web & data systems" },
@@ -12,30 +13,32 @@ export function QuickAnswerSection() {
     <section className="py-16 md:py-20 bg-white border-t border-[rgba(18,19,23,0.06)]">
       <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-8">
         {/* Hurain-inspired Quick Answer Container rendered with Antigravity Calm */}
-        <div className="rounded-3xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] p-7 md:p-10">
-          <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#CD5E33] mb-3">
-            QUICK ANSWER · WHAT ARCH COMPUTING DOES
+        <ScrollReveal>
+          <div className="rounded-3xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] p-7 md:p-10">
+            <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#CD5E33] mb-3">
+              QUICK ANSWER · WHAT ARCH COMPUTING DOES
+            </div>
+            <p className="text-[16px] md:text-[18px] text-[#121317] leading-[1.68] max-w-5xl font-normal">
+              Arch Computing is a Ugandan software engineering studio based in Kampala and Mukono, backed by{" "}
+              <strong className="font-medium">3 years of engineering experience</strong>. We design and build custom
+              operational software, school and enterprise databases, high-speed websites and e-commerce stores, product
+              design systems, and practical automation workflows (<strong className="font-medium">Aura AI Beta</strong>).
+              Standard builds ship in <strong className="font-medium">2–4 weeks</strong> (and{" "}
+              <strong className="font-medium">1–2 weeks</strong> for automations), accept{" "}
+              <strong className="font-medium">Mobile Money and Card</strong> by milestone, and hand over 100% of your{" "}
+              <strong className="font-medium">Source Code and Design Files</strong> upon full payment.
+            </p>
+            <div className="mt-5 pt-4 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-3 text-xs text-[#45474D]">
+              <span>Direct engineering contact · {BRAND.contactEmail} · +256 762 336 559</span>
+              <span className="font-['JetBrains_Mono'] text-[#CD5E33]">UGANDA &amp; REMOTE WORLDWIDE</span>
+            </div>
           </div>
-          <p className="text-[16px] md:text-[18px] text-[#121317] leading-[1.68] max-w-5xl font-normal">
-            Arch Computing is a Ugandan software engineering studio based in Kampala and Mukono, backed by{" "}
-            <strong className="font-medium">3 years of engineering experience</strong>. We design and build custom
-            operational software, school and enterprise databases, high-speed websites and e-commerce stores, product
-            design systems, and practical automation workflows (<strong className="font-medium">Aura AI Beta</strong>).
-            Standard builds ship in <strong className="font-medium">2–4 weeks</strong> (and{" "}
-            <strong className="font-medium">1–2 weeks</strong> for automations), accept{" "}
-            <strong className="font-medium">Mobile Money and Card</strong> by milestone, and hand over 100% of your{" "}
-            <strong className="font-medium">Source Code and Design Files</strong> upon full payment.
-          </p>
-          <div className="mt-5 pt-4 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-3 text-xs text-[#45474D]">
-            <span>Direct engineering contact · {BRAND.contactEmail} · +256 762 336 559</span>
-            <span className="font-['JetBrains_Mono'] text-[#CD5E33]">UGANDA &amp; REMOTE WORLDWIDE</span>
-          </div>
-        </div>
+        </ScrollReveal>
 
         {/* Verified Fact Tiles */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+        <ScrollStaggerGroup className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
           {SNAPSHOT_STATS.map((stat) => (
-            <div
+            <ScrollStaggerItem
               key={stat.label}
               className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-6 flex flex-col justify-between"
             >
@@ -46,9 +49,9 @@ export function QuickAnswerSection() {
                 <div className="text-sm font-medium text-[#121317]">{stat.label}</div>
                 <div className="text-xs text-[#6B7280] mt-0.5">{stat.sub}</div>
               </div>
-            </div>
+            </ScrollStaggerItem>
           ))}
-        </div>
+        </ScrollStaggerGroup>
       </div>
     </section>
   );

@@ -10,6 +10,7 @@ import {
   Layers,
   ArrowRight,
 } from "lucide-react";
+import { ScrollReveal, ScrollStaggerGroup, ScrollStaggerItem } from "./shared/ScrollMotion";
 
 const SHOWCASE_SCREENS = [
   {
@@ -89,7 +90,7 @@ export function TrustSection() {
     <section id="proof" className="py-20 md:py-28 bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.08)] mb-4">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -114,12 +115,12 @@ export function TrustSection() {
             <span>Read architecture case study</span>
             <ArrowRight size={14} className="text-[#CD5E33]" />
           </Link>
-        </div>
+        </ScrollReveal>
 
         {/* Verified Stats Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <ScrollStaggerGroup className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           {VERIFIED_STATS.map((stat) => (
-            <div
+            <ScrollStaggerItem
               key={stat.label}
               className="bg-white rounded-2xl p-5 md:p-6 border border-[rgba(18,19,23,0.08)]"
             >
@@ -128,9 +129,9 @@ export function TrustSection() {
               </div>
               <div className="text-sm font-medium text-[#121317]">{stat.label}</div>
               <div className="text-xs text-[#6B7280] mt-0.5">{stat.sub}</div>
-            </div>
+            </ScrollStaggerItem>
           ))}
-        </div>
+        </ScrollStaggerGroup>
 
         {/* Interactive Screenshot Frame */}
         <div className="bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] shadow-[0_16px_44px_rgba(18,19,23,0.05)] overflow-hidden">

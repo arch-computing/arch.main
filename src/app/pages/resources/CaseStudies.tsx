@@ -18,6 +18,7 @@ import { WorkShowcase } from "../../components/WorkShowcase";
 import { DeliveryPipelineSection } from "../../components/shared/DeliveryPipelineSection";
 import { WhatHappensNextSection } from "../../components/shared/WhatHappensNextSection";
 import { CTASection } from "../../components/CTASection";
+import { ScrollReveal } from "../../components/shared/ScrollMotion";
 
 interface ArchitectureLayer {
   id: string;
@@ -159,7 +160,7 @@ export function CaseStudies() {
       {/* Page Hero */}
       <section className="pt-28 md:pt-36 pb-14 md:pb-20 bg-white">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-3xl">
+          <ScrollReveal y={18} className="max-w-3xl">
             <div className="inline-flex items-center gap-2.5 mb-5">
               <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
@@ -167,7 +168,7 @@ export function CaseStudies() {
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-[56px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-5">
+            <h1 className="arch-display-xl text-4xl sm:text-5xl md:text-[58px] text-[#121317] mb-5">
               Verified systems in production, and what we’re building next.
             </h1>
 
@@ -196,7 +197,7 @@ export function CaseStudies() {
                 <span>2–4 weeks standard · 1–2 weeks Aura AI (Beta)</span>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -205,7 +206,7 @@ export function CaseStudies() {
       {/* System Architecture & Offline-Sync Explorer */}
       <section className="py-20 md:py-28 bg-[#FAF6F3] border-t border-[rgba(205,94,51,0.18)]">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 md:mb-12">
+          <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 md:mb-12">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2.5 mb-4">
                 <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
@@ -213,7 +214,7 @@ export function CaseStudies() {
                   SYSTEM ARCHITECTURE &amp; OFFLINE-SYNC EXPLORER
                 </span>
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-[42px] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-3">
+              <h2 className="arch-display-lg text-3xl sm:text-4xl md:text-[42px] text-[#121317] mb-3">
                 How records survive drops, reconcile cleanly, and print in two scripts.
               </h2>
               <p className="text-base md:text-[17px] text-[#45474D] leading-[1.6]">
@@ -228,7 +229,7 @@ export function CaseStudies() {
               <span>Test Offline Sync in Live Sandbox</span>
               <ArrowUpRight size={15} />
             </Link>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* Layer Selector */}

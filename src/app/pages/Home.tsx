@@ -1,5 +1,6 @@
 import { lazy, Suspense, useRef, useState, useEffect } from "react";
 import { AntigravityHero } from "../components/AntigravityHero";
+import { ScrollTypedStatement } from "../components/shared/ScrollMotion";
 import { QuickAnswerSection } from "../components/QuickAnswerSection";
 import { TrustSection } from "../components/TrustSection";
 import { ServicesSection } from "../components/ServicesSection";
@@ -82,6 +83,10 @@ export function Home() {
     <div className="flex flex-col bg-white overflow-x-clip">
       <AntigravityHero />
       <VideoPreviewLoader />
+      <ScrollTypedStatement
+        eyebrow="ARCH COMPUTING · UGANDA"
+        text="Arch Computing is our digital engineering studio—turning tangled operations into fast, owned software."
+      />
       <QuickAnswerSection />
       <TrustSection />
       <ServicesSection />

@@ -1,11 +1,12 @@
 import { MessageSquare, Zap, FileCheck, Database, ArrowRight } from "lucide-react";
 import { Link } from "react-router";
+import { ParallaxMediaStage, ScrollReveal, ScrollStaggerGroup, ScrollStaggerItem } from "./shared/ScrollMotion";
 
 const OUTCOMES = [
   {
     Icon: MessageSquare,
     title: "WhatsApp Lead Replies",
-    desc: "Respond consistently to incoming customer enquiries, collect key details, and route qualified leads cleanly to your team.",
+    desc: "Respond consistently to incoming customer enquiries, collect key details, and route qualified leads cleanly to staff approval.",
   },
   {
     Icon: Zap,
@@ -19,8 +20,8 @@ const OUTCOMES = [
   },
   {
     Icon: Database,
-    title: "Live Database Assistants",
-    desc: "Connect AI workflows safely to your own tables with strict role rules instead of generic public chatbots.",
+    title: "Read-Only Database Assistants",
+    desc: "Connect AI workflows safely to PostgreSQL SELECT-only views with strict role rules and audit logs.",
   },
 ];
 
@@ -31,60 +32,84 @@ export function AuraAISection() {
       className="py-20 md:py-28 bg-white border-t border-[rgba(18,19,23,0.08)]"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="rounded-[32px] bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-8 md:p-14 lg:p-16">
-          <div className="max-w-3xl mx-auto text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[rgba(18,19,23,0.09)] mb-6">
-              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#121317]">
-                AURA AI
-              </span>
-              <span className="px-2 py-0.5 rounded-full bg-[rgba(205,94,51,0.12)] font-['JetBrains_Mono'] text-[10px] font-semibold uppercase tracking-wider text-[#B54D25]">
-                BETA
-              </span>
+        <div className="rounded-[32px] bg-[#121317] text-white border border-white/10 p-7 sm:p-10 md:p-14 lg:p-16 overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Copy & Outcome Grid */}
+            <div className="lg:col-span-7">
+              <ScrollReveal>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 mb-6">
+                  <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-white">
+                    AURA AI
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-[#5B4CE6]/30 font-['JetBrains_Mono'] text-[10px] font-semibold uppercase tracking-wider text-[#C7D2FE]">
+                    BETA
+                  </span>
+                </div>
+
+                <h2 className="arch-display-lg text-white mb-5">
+                  Practical automation around your workflows.
+                </h2>
+
+                <p className="text-base md:text-[17px] text-[#A1A6B3] leading-[1.6] max-w-2xl mb-8">
+                  Currently in active Beta — Aura AI connects language models and workflow triggers directly to WhatsApp enquiries, reports, and operational databases. Focused automation sprints deliver in 1–2 weeks with human approval gates.
+                </p>
+              </ScrollReveal>
+
+              <ScrollStaggerGroup className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-9">
+                {OUTCOMES.map(({ Icon, title, desc }) => (
+                  <ScrollStaggerItem
+                    key={title}
+                    className="rounded-2xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 p-5 md:p-6 transition-colors"
+                  >
+                    <Icon
+                      size={22}
+                      strokeWidth={1.65}
+                      className="text-[#818CF8] mb-3.5"
+                      aria-hidden="true"
+                    />
+                    <h3 className="text-[17px] font-medium tracking-[-0.015em] text-white mb-1.5">
+                      {title}
+                    </h3>
+                    <p className="text-[13.5px] text-[#A1A6B3] leading-relaxed">{desc}</p>
+                  </ScrollStaggerItem>
+                ))}
+              </ScrollStaggerGroup>
+
+              <div className="flex flex-wrap items-center gap-3.5">
+                <Link
+                  to="/services/aura-ai"
+                  className="px-7 py-3.5 rounded-full bg-[#5B4CE6] hover:bg-[#4F40D8] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                >
+                  <span>Explore Aura AI (Beta)</span>
+                  <ArrowRight size={15} />
+                </Link>
+                <Link
+                  to="/demos/aura-ai-control-tower"
+                  className="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-medium"
+                >
+                  Launch Control Tower Demo
+                </Link>
+              </div>
             </div>
 
-            <h2 className="text-4xl sm:text-5xl md:text-[56px] font-[450] tracking-[-0.03em] leading-[1.06] text-[#121317] mb-5">
-              Practical automation around your workflows.
-            </h2>
-
-            <p className="text-base md:text-lg text-[#45474D] leading-[1.6] max-w-2xl mx-auto">
-              Currently in active Beta — Aura AI connects language models and workflow triggers to your WhatsApp enquiries, reports, and operational databases. Focused automation sprints deliver in 1–2 weeks.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5 mb-10">
-            {OUTCOMES.map(({ Icon, title, desc }) => (
-              <div
-                key={title}
-                className="bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] p-6 md:p-7 text-left"
+            {/* Right Obsidian Luminous Ring Visual */}
+            <div className="lg:col-span-5">
+              <ParallaxMediaStage
+                src="/assets/arch/media/aura-ring-stage.jpg"
+                alt="Aura AI luminous indigo orchestration ring"
+                dark
+                aspectClass="aspect-[4/3] sm:aspect-square"
               >
-                <Icon
-                  size={24}
-                  strokeWidth={1.6}
-                  className="text-[#5B4CE6] mb-4"
-                  aria-hidden="true"
-                />
-                <h3 className="text-lg font-medium tracking-[-0.015em] text-[#121317] mb-2">
-                  {title}
-                </h3>
-                <p className="text-[14.5px] text-[#45474D] leading-relaxed">{desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-3.5">
-            <Link
-              to="/services/aura-ai"
-              className="px-7 py-3.5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-sm font-medium inline-flex items-center gap-2"
-            >
-              <span>Explore Aura AI (Beta)</span>
-              <ArrowRight size={15} />
-            </Link>
-            <Link
-              to="/contact"
-              className="px-6 py-3.5 rounded-full bg-white hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-[#121317] text-sm font-medium"
-            >
-              Request an automation sprint
-            </Link>
+                <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#0B0D14]/90 via-[#0B0D14]/40 to-transparent pointer-events-none">
+                  <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.16em] text-[#818CF8]">
+                    READ-ONLY SQL · AUDIT LOGGED
+                  </div>
+                  <div className="text-sm font-medium text-white mt-0.5">
+                    Human sign-off enforced on every action
+                  </div>
+                </div>
+              </ParallaxMediaStage>
+            </div>
           </div>
         </div>
       </div>

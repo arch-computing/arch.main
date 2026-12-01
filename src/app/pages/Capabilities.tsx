@@ -8,13 +8,60 @@ import { DeliveryPipelineSection } from "../components/shared/DeliveryPipelineSe
 import { CommercialTrustSection } from "../components/shared/CommercialTrustSection";
 import { WhatHappensNextSection } from "../components/shared/WhatHappensNextSection";
 import { CTASection } from "../components/CTASection";
+import {
+  ScrollReveal,
+  ScrollStaggerGroup,
+  ScrollStaggerItem,
+} from "../components/shared/ScrollMotion";
 
-const CAPABILITY_PILLS: { label: string; href: string; themeKey: DomainThemeKey; Icon: typeof Code2 }[] = [
-  { label: "Software & Data Systems", href: "/services/software-development", themeKey: "brand", Icon: Code2 },
-  { label: "Web & E-Commerce", href: "/services/web", themeKey: "web", Icon: Globe },
-  { label: "Database Architecture", href: "/services/database", themeKey: "data", Icon: Database },
-  { label: "Aura AI (Beta)", href: "/services/aura-ai", themeKey: "ai", Icon: Sparkles },
-  { label: "Brand & Product Design", href: "/services/design", themeKey: "design", Icon: Palette },
+const CAPABILITY_PILLS: {
+  label: string;
+  desc: string;
+  href: string;
+  themeKey: DomainThemeKey;
+  Icon: typeof Code2;
+  image: string;
+}[] = [
+  {
+    label: "Software & Data Systems",
+    desc: "Custom operational portals, school/clinic systems & ERPs.",
+    href: "/services/software-development",
+    themeKey: "brand",
+    Icon: Code2,
+    image: "/assets/arch/media/software-stage.jpg",
+  },
+  {
+    label: "Web & E-Commerce",
+    desc: "High-speed sites, booking flows & Mobile Money commerce.",
+    href: "/services/web",
+    themeKey: "web",
+    Icon: Globe,
+    image: "/assets/arch/media/web-commerce-stage.png",
+  },
+  {
+    label: "Database Architecture",
+    desc: "PostgreSQL schemas, clean migrations & role audit logs.",
+    href: "/services/database",
+    themeKey: "data",
+    Icon: Database,
+    image: "/assets/arch/media/database-stage.png",
+  },
+  {
+    label: "Aura AI (Beta)",
+    desc: "WhatsApp intake routing & read-only operational Q&A.",
+    href: "/services/aura-ai",
+    themeKey: "ai",
+    Icon: Sparkles,
+    image: "/assets/arch/media/aura-ring-stage.jpg",
+  },
+  {
+    label: "Brand & Product Design",
+    desc: "Visual identity, clickable Figma systems & design tokens.",
+    href: "/services/design",
+    themeKey: "design",
+    Icon: Palette,
+    image: "/assets/arch/media/design-craft-stage.png",
+  },
 ];
 
 export function Capabilities() {
@@ -24,13 +71,13 @@ export function Capabilities() {
     <div className="bg-white text-[#121317] pt-24 md:pt-28">
       {/* 1. Editorial Hero on Pure White */}
       <section className="py-12 md:py-20 px-6 md:px-12 max-w-7xl mx-auto">
-        <div className="max-w-4xl">
+        <ScrollReveal y={18} className="max-w-4xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#45474D] mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-[#CD5E33]" />
             <span>CAPABILITIES · 3 YEARS OF ENGINEERING EXPERIENCE</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-[60px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-6">
+          <h1 className="arch-display-xl text-4xl sm:text-5xl md:text-[62px] text-[#121317] mb-6">
             Capabilities built around real workflows.
           </h1>
 
@@ -57,29 +104,50 @@ export function Capabilities() {
               <ArrowUpRight size={16} />
             </a>
           </div>
+        </ScrollReveal>
 
-          {/* Direct Pill Links to the 5 Core Services */}
-          <div className="pt-8 border-t border-[rgba(18,19,23,0.08)]">
-            <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#6B7280] mb-3.5">
-              JUMP TO A CAPABILITY
-            </div>
-            <div className="flex flex-wrap gap-2.5">
-              {CAPABILITY_PILLS.map((pill) => {
-                const Icon = pill.Icon;
-                const t = DOMAIN_THEMES[pill.themeKey];
-                return (
-                  <Link
-                    key={pill.href}
-                    to={pill.href}
-                    className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] text-sm font-medium text-[#121317] transition-colors"
-                  >
-                    <Icon size={16} style={{ color: t.accentHex }} strokeWidth={1.7} />
-                    <span>{pill.label}</span>
-                  </Link>
-                );
-              })}
-            </div>
+        {/* Visual Capability Deck Linking to the 5 Core Services */}
+        <div className="pt-8 border-t border-[rgba(18,19,23,0.08)]">
+          <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#6B7280] mb-4">
+            JUMP TO A CAPABILITY
           </div>
+          <ScrollStaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            {CAPABILITY_PILLS.map((pill) => {
+              const Icon = pill.Icon;
+              const t = DOMAIN_THEMES[pill.themeKey];
+              return (
+                <ScrollStaggerItem key={pill.href}>
+                  <Link
+                    to={pill.href}
+                    className="group h-full rounded-2xl bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.2)] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(18,19,23,0.06)]"
+                  >
+                    <div>
+                      <div className="aspect-[16/9] w-full overflow-hidden bg-[#EFF2F7] border-b border-[rgba(18,19,23,0.07)]">
+                        <img
+                          src={pill.image}
+                          alt={pill.label}
+                          className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                          loading="lazy"
+                        />
+                      </div>
+                      <div className="p-4 pb-1.5">
+                        <div className="flex items-center justify-between mb-2">
+                          <Icon size={16} style={{ color: t.accentHex }} strokeWidth={1.7} />
+                          <ArrowUpRight size={13} className="text-[#45474D] group-hover:text-[#121317] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                        </div>
+                        <div className="text-sm font-medium text-[#121317] mb-1">
+                          {pill.label}
+                        </div>
+                      </div>
+                    </div>
+                    <p className="px-4 pb-4 text-xs text-[#45474D] leading-relaxed">
+                      {pill.desc}
+                    </p>
+                  </Link>
+                </ScrollStaggerItem>
+              );
+            })}
+          </ScrollStaggerGroup>
         </div>
       </section>
 

@@ -21,6 +21,12 @@ import { BRAND } from "../brand";
 import { CommercialTrustSection } from "../components/shared/CommercialTrustSection";
 import { DeliveryPipelineSection } from "../components/shared/DeliveryPipelineSection";
 import { CTASection } from "../components/CTASection";
+import {
+  ParallaxMediaStage,
+  ScrollReveal,
+  ScrollStaggerGroup,
+  ScrollStaggerItem,
+} from "../components/shared/ScrollMotion";
 
 const STUDIO_FACTS = [
   {
@@ -217,7 +223,7 @@ export function About() {
       {/* 1. Hero Section */}
       <section className="pt-28 md:pt-36 pb-16 md:pb-24 bg-white">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-4xl mb-12 md:mb-14">
+          <ScrollReveal y={18} className="max-w-4xl mb-12 md:mb-14">
             <div className="inline-flex items-center gap-2.5 mb-5">
               <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
@@ -225,7 +231,7 @@ export function About() {
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-[56px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-6">
+            <h1 className="arch-display-xl text-4xl sm:text-5xl md:text-[58px] text-[#121317] mb-6">
               Ugandan engineering studio built on clear systems and full client ownership.
             </h1>
 
@@ -251,27 +257,44 @@ export function About() {
                 <ArrowRight size={15} />
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
+
+          {/* Studio Visual Atmosphere Stage */}
+          <ParallaxMediaStage
+            src="/assets/arch/media/software-stage.jpg"
+            alt="Arch Computing engineering systems in Mukono & Kampala, Uganda"
+            aspectClass="aspect-[16/9] sm:aspect-[16/7]"
+            className="mb-12"
+          >
+            <div className="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/92 backdrop-blur-md border border-black/10 font-['JetBrains_Mono'] text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#121317] shadow-sm">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#CD5E33]" />
+                MUKONO &amp; KAMPALA · FOUNDER-LED STUDIO
+              </span>
+              <span className="hidden sm:inline-block px-3.5 py-1.5 rounded-full bg-white/92 backdrop-blur-md border border-black/10 text-xs font-medium text-[#121317] shadow-sm">
+                100% Source Code &amp; Design Files · Zero Lock-In
+              </span>
+            </div>
+          </ParallaxMediaStage>
 
           {/* Verified Studio Metrics Strip */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <ScrollStaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {STUDIO_FACTS.map((fact) => (
-              <div
-                key={fact.label}
-                className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-7"
-              >
-                <div className="text-3xl md:text-4xl font-[450] tracking-[-0.025em] text-[#121317] mb-2">
-                  {fact.value}
+              <ScrollStaggerItem key={fact.label}>
+                <div className="h-full rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-7">
+                  <div className="text-3xl md:text-4xl font-[450] tracking-[-0.025em] text-[#121317] mb-2">
+                    {fact.value}
+                  </div>
+                  <div className="text-[15px] font-medium text-[#121317] mb-1">
+                    {fact.label}
+                  </div>
+                  <p className="text-sm text-[#45474D] leading-relaxed">
+                    {fact.detail}
+                  </p>
                 </div>
-                <div className="text-[15px] font-medium text-[#121317] mb-1">
-                  {fact.label}
-                </div>
-                <p className="text-sm text-[#45474D] leading-relaxed">
-                  {fact.detail}
-                </p>
-              </div>
+              </ScrollStaggerItem>
             ))}
-          </div>
+          </ScrollStaggerGroup>
         </div>
       </section>
 
@@ -279,7 +302,7 @@ export function About() {
       <section className="py-20 md:py-28 bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            <div className="lg:col-span-5">
+            <ScrollReveal className="lg:col-span-5">
               <div className="inline-flex items-center gap-2.5 mb-4">
                 <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
                 <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
@@ -287,7 +310,7 @@ export function About() {
                 </span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-4">
+              <h2 className="arch-display-lg text-3xl sm:text-4xl text-[#121317] mb-4">
                 Designed from Mukono &amp; Kampala for real operating conditions.
               </h2>
 
@@ -325,29 +348,28 @@ export function About() {
                   </a>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
-            <div className="lg:col-span-7 grid grid-cols-1 gap-5">
+            <ScrollStaggerGroup className="lg:col-span-7 grid grid-cols-1 gap-5">
               {UGANDA_PILLARS.map((pillar) => {
                 const Icon = pillar.icon;
                 return (
-                  <div
-                    key={pillar.title}
-                    className="bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] p-7 flex flex-col sm:flex-row gap-5 items-start"
-                  >
-                    <Icon size={24} strokeWidth={1.75} className="text-[#CD5E33] shrink-0 mt-0.5" />
-                    <div>
-                      <h3 className="text-xl font-[450] tracking-[-0.015em] text-[#121317] mb-2">
-                        {pillar.title}
-                      </h3>
-                      <p className="text-[15px] text-[#45474D] leading-relaxed">
-                        {pillar.desc}
-                      </p>
+                  <ScrollStaggerItem key={pillar.title}>
+                    <div className="bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] p-7 flex flex-col sm:flex-row gap-5 items-start">
+                      <Icon size={24} strokeWidth={1.75} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                      <div>
+                        <h3 className="text-xl font-[450] tracking-[-0.015em] text-[#121317] mb-2">
+                          {pillar.title}
+                        </h3>
+                        <p className="text-[15px] text-[#45474D] leading-relaxed">
+                          {pillar.desc}
+                        </p>
+                      </div>
                     </div>
-                  </div>
+                  </ScrollStaggerItem>
                 );
               })}
-            </div>
+            </ScrollStaggerGroup>
           </div>
         </div>
       </section>
@@ -355,36 +377,35 @@ export function About() {
       {/* 3. 4 Crisp Engineering Principles */}
       <section className="py-20 md:py-28 bg-white border-t border-[rgba(18,19,23,0.08)]">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-2xl mb-12 md:mb-14">
+          <ScrollReveal className="max-w-2xl mb-12 md:mb-14">
             <div className="inline-flex items-center gap-2.5 mb-4">
               <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 ENGINEERING PRINCIPLES
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-[42px] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317]">
+            <h2 className="arch-display-lg text-3xl sm:text-4xl md:text-[42px] text-[#121317]">
               How we keep every build honest, clean, and durable.
             </h2>
-          </div>
+          </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+          <ScrollStaggerGroup className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
             {ENGINEERING_PRINCIPLES.map((principle) => (
-              <div
-                key={principle.num}
-                className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-7 md:p-9"
-              >
-                <div className="font-['JetBrains_Mono'] text-xs font-medium text-[#CD5E33] mb-4">
-                  {principle.num}
+              <ScrollStaggerItem key={principle.num}>
+                <div className="h-full rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-7 md:p-9">
+                  <div className="font-['JetBrains_Mono'] text-xs font-medium text-[#CD5E33] mb-4">
+                    {principle.num}
+                  </div>
+                  <h3 className="text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
+                    {principle.title}
+                  </h3>
+                  <p className="text-[15px] text-[#45474D] leading-relaxed">
+                    {principle.desc}
+                  </p>
                 </div>
-                <h3 className="text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
-                  {principle.title}
-                </h3>
-                <p className="text-[15px] text-[#45474D] leading-relaxed">
-                  {principle.desc}
-                </p>
-              </div>
+              </ScrollStaggerItem>
             ))}
-          </div>
+          </ScrollStaggerGroup>
         </div>
       </section>
 
