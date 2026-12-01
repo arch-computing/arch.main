@@ -4,7 +4,6 @@ import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { ScrollToTop } from "./ScrollToTop";
 import { FloatingScrollButton } from "./FloatingScrollButton";
-import { MobileActionBar } from "./shared/MobileActionBar";
 import { FloatingWhatsAppButton } from "./shared/FloatingWhatsAppButton";
 import { ContactSection } from "./ContactSection";
 
@@ -32,7 +31,6 @@ export function Root() {
       <Footer />
       <FloatingScrollButton />
       <FloatingWhatsAppButton />
-      <MobileActionBar />
 
       <AnimatePresence>
         {isContactOpen && <ContactSection onClose={closeContact} />}

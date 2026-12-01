@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { ChevronLeft, ChevronRight, ArrowUpRight, GraduationCap, Store, HeartPulse, Globe2, Briefcase } from "lucide-react";
 import { DomainThemeKey, getDomainTheme } from "../data/domainThemes";
@@ -74,16 +74,61 @@ const SECTORS: {
 
 export function TargetAudienceSection() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+
+  const syncScrollState = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const left = el.scrollLeft;
+
+    setCanPrev(left > 12);
+    setCanNext(left < maxScroll - 12);
+
+    const children = Array.from(el.children) as HTMLElement[];
+    if (children.length === 0) return;
+
+    let closest = 0;
+    let closestDist = Infinity;
+    children.forEach((child, idx) => {
+      const dist = Math.abs(child.offsetLeft - left);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closest = idx;
+      }
+    });
+    setActiveIndex(closest);
+  }, []);
+
+  useEffect(() => {
+    syncScrollState();
+    window.addEventListener("resize", syncScrollState, { passive: true });
+    return () => window.removeEventListener("resize", syncScrollState);
+  }, [syncScrollState]);
+
+  const scrollToIndex = (index: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(SECTORS.length - 1, index));
+    const child = el.children[clamped] as HTMLElement | undefined;
+    if (child) {
+      el.scrollTo({ left: child.offsetLeft, behavior: "smooth" });
+      setActiveIndex(clamped);
+      setCanPrev(clamped > 0);
+      setCanNext(clamped < SECTORS.length - 1);
+    }
+  };
 
   const scrollByCard = (dir: -1 | 1) => {
-    if (!trackRef.current) return;
-    trackRef.current.scrollBy({ left: dir * 380, behavior: "smooth" });
+    scrollToIndex(activeIndex + dir);
   };
 
   return (
     <section className="py-20 md:py-28 bg-white border-t border-[rgba(18,19,23,0.08)]">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        {/* Header with Antigravity Circular Arrow Controls */}
+        {/* Header */}
         <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 mb-4">
@@ -97,31 +142,21 @@ export function TargetAudienceSection() {
             </h2>
           </div>
 
-          <div className="hidden sm:flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => scrollByCard(-1)}
-              aria-label="Scroll sectors left"
-              className="w-10 h-10 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.08)] flex items-center justify-center text-[#121317]"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollByCard(1)}
-              aria-label="Scroll sectors right"
-              className="w-10 h-10 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.08)] flex items-center justify-center text-[#121317]"
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
+          <Link
+            to="/use-cases"
+            className="w-fit px-5 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] active:scale-[0.98] border border-[rgba(18,19,23,0.09)] text-sm font-medium text-[#121317] inline-flex items-center gap-2 transition-all shrink-0"
+          >
+            <span>Explore all use cases</span>
+            <ArrowUpRight size={15} className="text-[#CD5E33]" />
+          </Link>
         </ScrollReveal>
 
         {/* Horizontal Snap Visual Carousel */}
         <div className="relative">
           <div
             ref={trackRef}
-            className="flex gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-3 pr-8"
+            onScroll={syncScrollState}
+            className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-3 pr-6 sm:pr-8 scroll-smooth"
           >
             {SECTORS.map((sec) => {
               const Icon = sec.icon;
@@ -130,7 +165,7 @@ export function TargetAudienceSection() {
                 <Link
                   key={sec.id}
                   to={sec.href}
-                  className="group min-w-[85%] sm:min-w-[360px] lg:min-w-[390px] snap-start rounded-[28px] bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] overflow-hidden flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(18,19,23,0.06)]"
+                  className="group min-w-[86%] sm:min-w-[360px] lg:min-w-[390px] snap-start rounded-[28px] bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] overflow-hidden flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(18,19,23,0.06)] active:scale-[0.99]"
                 >
                   <div>
                     {/* Upper Studio Visual Cover */}
@@ -140,6 +175,10 @@ export function TargetAudienceSection() {
                         alt={sec.title}
                         decoding="async"
                         className="w-full h-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                      />
+                      <div
+                        className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/[0.06]"
+                        aria-hidden="true"
                       />
                     </div>
 
@@ -188,6 +227,52 @@ export function TargetAudienceSection() {
             className="hidden sm:block pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-white to-transparent"
             aria-hidden="true"
           />
+        </div>
+
+        {/* Antigravity Unified Capsule Controls + Progress Dots (Mobile & Desktop) */}
+        <div className="mt-6 flex items-center justify-between sm:justify-center gap-5">
+          {/* Interactive Progress Dots */}
+          <div className="flex items-center gap-2" role="tablist" aria-label="Select sector slide">
+            {SECTORS.map((sec, idx) => {
+              const active = idx === activeIndex;
+              return (
+                <button
+                  key={sec.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-label={`Jump to ${sec.title}`}
+                  onClick={() => scrollToIndex(idx)}
+                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    active ? "w-6 bg-[#CD5E33]" : "w-1.5 bg-[#121317]/20 hover:bg-[#121317]/40"
+                  }`}
+                />
+              );
+            })}
+          </div>
+
+          {/* Joined Previous / Next Pill Capsule */}
+          <div className="inline-flex items-center rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.1)] p-1 shadow-xs">
+            <button
+              type="button"
+              onClick={() => scrollByCard(-1)}
+              disabled={!canPrev}
+              aria-label="Scroll sectors left"
+              className="w-9 h-9 rounded-full flex items-center justify-center text-[#121317] hover:bg-white active:scale-95 disabled:opacity-35 disabled:pointer-events-none transition-all cursor-pointer"
+            >
+              <ChevronLeft size={17} />
+            </button>
+            <div className="w-px h-4 bg-[rgba(18,19,23,0.1)]" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={() => scrollByCard(1)}
+              disabled={!canNext}
+              aria-label="Scroll sectors right"
+              className="w-9 h-9 rounded-full flex items-center justify-center text-[#121317] hover:bg-white active:scale-95 disabled:opacity-35 disabled:pointer-events-none transition-all cursor-pointer"
+            >
+              <ChevronRight size={17} />
+            </button>
+          </div>
         </div>
       </div>
     </section>

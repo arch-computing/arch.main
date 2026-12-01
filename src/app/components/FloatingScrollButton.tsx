@@ -26,7 +26,8 @@ export function FloatingScrollButton() {
           exit={{ opacity: 0, scale: 0.85, y: 8 }}
           transition={{ duration: 0.2 }}
           onClick={scrollToTop}
-          className="fixed bottom-20 right-4 lg:bottom-20 lg:right-7 z-[87] w-10 h-10 bg-white text-[#121317] border border-[rgba(18,19,23,0.12)] rounded-full flex items-center justify-center hover:bg-[#F8F9FC] shadow-md transition-colors"
+          style={{ marginBottom: "env(safe-area-inset-bottom, 0px)" }}
+          className="fixed bottom-[68px] right-4 lg:bottom-[76px] lg:right-7 z-[87] w-10 h-10 bg-white/95 backdrop-blur-md text-[#121317] border border-[rgba(18,19,23,0.12)] rounded-full flex items-center justify-center hover:bg-[#F8F9FC] active:scale-95 shadow-md transition-all"
           aria-label="Scroll to top"
         >
           <ChevronUp size={18} />

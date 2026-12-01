@@ -40,7 +40,7 @@ export function QuickAnswerSection() {
           {SNAPSHOT_STATS.map((stat) => (
             <ScrollStaggerItem
               key={stat.label}
-              className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-6 flex flex-col justify-between"
+              className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] hover:bg-white hover:border-[rgba(18,19,23,0.16)] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(18,19,23,0.04)] transition-all duration-200 p-6 flex flex-col justify-between"
             >
               <div className="text-3xl md:text-4xl font-[450] tracking-[-0.03em] text-[#121317] mb-2">
                 {stat.value}

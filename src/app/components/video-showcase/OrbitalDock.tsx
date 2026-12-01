@@ -1,5 +1,14 @@
 import { useRef, useState } from "react";
-import { motion, useScroll, useTransform, useSpring, useAnimationFrame, useMotionValue, useReducedMotion } from "motion/react";
+import {
+  motion,
+  MotionValue,
+  useAnimationFrame,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import {
   CheckCircle2,
   Box,
@@ -40,6 +49,7 @@ const DockIcon = ({
   index,
   isActive,
   reduceMotion,
+  scrollYProgress,
 }: {
   Icon: LucideIcon;
   label: string;
@@ -47,19 +57,26 @@ const DockIcon = ({
   index: number;
   isActive: boolean;
   reduceMotion: boolean | null;
+  scrollYProgress: MotionValue<number>;
 }) => {
   const y = useMotionValue(0);
+  const rotate = useMotionValue(0);
   const [hovered, setHovered] = useState(false);
 
+  // Combine smooth wave cycle + scroll-linked phase progression (pure GPU transform)
   useAnimationFrame((t) => {
     if (reduceMotion) return;
-    y.set(Math.sin(t * 0.0007 + index * 0.65) * 14);
+    const scrollPhase = scrollYProgress.get() * Math.PI * 2.2;
+    const phase = t * 0.00085 + index * 0.62 + scrollPhase;
+    y.set(Math.sin(phase) * 30);
+    rotate.set(Math.cos(phase * 0.85) * 4.5);
   });
 
   return (
     <motion.li
       style={{
         y: reduceMotion ? 0 : y,
+        rotate: reduceMotion ? 0 : rotate,
         borderColor: hovered && !isActive ? accent : undefined,
       }}
       onMouseEnter={() => setHovered(true)}
@@ -68,16 +85,16 @@ const DockIcon = ({
         reduceMotion
           ? undefined
           : {
-              scale: 1.09,
-              y: -6,
-              rotate: [-2.5, 2.5, 0],
-              transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+              scale: 1.14,
+              rotate: [-4, 4, 0],
+              transition: { type: "spring", stiffness: 320, damping: 18 },
             }
       }
-      className={`group relative flex items-center justify-center rounded-[20px] mx-2.5 border min-w-[68px] min-h-[68px] w-[68px] h-[68px] transition-colors duration-300 ${
+      whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+      className={`group relative flex items-center justify-center rounded-full mx-2 sm:mx-2.5 border min-w-[60px] min-h-[60px] w-[60px] h-[60px] sm:min-w-[74px] sm:min-h-[74px] sm:w-[74px] sm:h-[74px] transition-colors duration-300 cursor-pointer ${
         isActive
-          ? "bg-[#121317] text-white border-[#121317] shadow-[0_12px_28px_rgba(18,19,23,0.18)]"
-          : "bg-white border-[rgba(18,19,23,0.09)] text-[#45474D] shadow-[0_4px_16px_rgba(18,19,23,0.04)]"
+          ? "bg-[#121317] text-white border-[#121317] shadow-[0_14px_32px_rgba(18,19,23,0.2)]"
+          : "bg-white border-[rgba(18,19,23,0.08)] text-[#45474D] shadow-[0_6px_22px_rgba(18,19,23,0.05)]"
       }`}
       title={label}
     >
@@ -88,7 +105,7 @@ const DockIcon = ({
         className="transition-colors duration-200"
         aria-hidden="true"
       />
-      <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded-full bg-[#121317] text-white font-['JetBrains_Mono'] text-[10px]">
+      <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-0.5 rounded-full bg-[#121317] text-white font-['JetBrains_Mono'] text-[10px] shadow-sm">
         {label}
       </span>
     </motion.li>
@@ -104,17 +121,17 @@ export const OrbitalDock = () => {
     offset: ["start end", "end start"],
   });
 
-  const rawX = useTransform(scrollYProgress, [0, 1], [140, -140]);
-  const driftX = useSpring(rawX, { stiffness: 60, damping: 20, mass: 0.8 });
+  const rawX = useTransform(scrollYProgress, [0, 1], [150, -150]);
+  const driftX = useSpring(rawX, { stiffness: 65, damping: 20, mass: 0.8 });
 
   return (
     <div
-      className="orbital-dock w-full overflow-hidden py-14 relative flex justify-center"
+      className="orbital-dock w-full overflow-hidden py-16 md:py-20 relative flex justify-center"
       aria-label="Engineering capabilities ribbon"
       ref={dockRef}
     >
-      <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-      <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+      <div className="hidden sm:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+      <div className="hidden sm:block absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
       <motion.ul
         style={{
@@ -135,6 +152,7 @@ export const OrbitalDock = () => {
             index={idx}
             isActive={label === "Aura AI (Beta)"}
             reduceMotion={reduceMotion}
+            scrollYProgress={scrollYProgress}
           />
         ))}
       </motion.ul>

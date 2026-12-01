@@ -108,14 +108,14 @@ export function ServicesSection() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               to="/capabilities"
-              className="px-6 py-3 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-sm font-medium inline-flex items-center gap-2"
+              className="px-6 py-3 rounded-full bg-[#121317] hover:bg-[#2F3034] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center gap-2 transition-all"
             >
               <span>Explore all capabilities</span>
               <ArrowRight size={15} />
             </Link>
             <Link
               to="/resources/case-studies"
-              className="px-5 py-3 rounded-full bg-[#EFF2F7] hover:bg-[#E6EAF0] text-[#121317] text-sm font-medium"
+              className="px-5 py-3 rounded-full bg-[#EFF2F7] hover:bg-[#E6EAF0] active:scale-[0.98] text-[#121317] text-sm font-medium transition-all"
             >
               See live proof
             </Link>
@@ -132,7 +132,7 @@ export function ServicesSection() {
             return (
               <div
                 key={cap.num}
-                className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
+                className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-10 lg:gap-14 items-center"
               >
                 {/* Copy Column */}
                 <ScrollReveal
@@ -170,7 +170,7 @@ export function ServicesSection() {
 
                   <Link
                     to={cap.href}
-                    className="group px-6 py-3 rounded-full bg-[#EFF2F7] hover:bg-[#121317] text-[#121317] hover:text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                    className="group px-6 py-3 rounded-full bg-[#EFF2F7] hover:bg-[#121317] active:scale-[0.98] text-[#121317] hover:text-white text-sm font-medium inline-flex items-center gap-2 transition-all"
                   >
                     <span>Explore {cap.title}</span>
                     <ArrowRight
@@ -180,33 +180,56 @@ export function ServicesSection() {
                   </Link>
                 </ScrollReveal>
 
-                {/* Luminous Parallax Media Stage */}
+                {/* Cohesive Studio Frame with Dedicated Bottom Chrome (Zero Image Overlay Collisions) */}
                 <div className={`lg:col-span-7 ${reverseDesktop ? "lg:order-1" : "lg:order-2"}`}>
-                  <Link to={cap.href} className="group block">
+                  <Link
+                    to={cap.href}
+                    className={`group block rounded-[28px] md:rounded-[32px] border overflow-hidden transition-all duration-300 active:scale-[0.99] ${
+                      cap.dark
+                        ? "bg-[#0B0D14] border-white/10 shadow-[0_24px_60px_rgba(6,10,22,0.42)] hover:border-white/25"
+                        : "bg-white border-[rgba(18,19,23,0.09)] shadow-[0_18px_48px_rgba(18,19,23,0.06)] hover:border-[rgba(18,19,23,0.2)] hover:shadow-[0_24px_56px_rgba(18,19,23,0.09)]"
+                    }`}
+                  >
                     <ParallaxMediaStage
                       src={cap.image}
                       alt={cap.imageAlt}
                       dark={cap.dark}
-                      aspectClass="aspect-[16/10] min-h-[260px] sm:min-h-[360px]"
+                      aspectClass="aspect-[4/3] sm:aspect-[16/10]"
+                      className="rounded-none border-0 shadow-none"
                     >
-                      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 pointer-events-none flex items-center justify-between gap-2">
-                        <span
-                          className={`font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] px-3 py-1.5 rounded-full backdrop-blur-md border ${
-                            cap.dark
-                              ? "bg-[#121317]/75 text-white border-white/15"
-                              : "bg-white/85 text-[#121317] border-[rgba(18,19,23,0.08)]"
-                          }`}
-                        >
-                          {cap.stageTag}
-                        </span>
-                        <span
-                          className="w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md bg-white/90 text-[#121317] border border-[rgba(18,19,23,0.08)] shadow-sm transition-transform duration-300 group-hover:scale-105"
-                          aria-hidden="true"
-                        >
-                          <ArrowRight size={15} style={{ color: t.accentHex }} />
-                        </span>
-                      </div>
+                      <div
+                        className={`pointer-events-none absolute inset-0 ring-1 ring-inset ${
+                          cap.dark ? "ring-white/[0.06]" : "ring-black/[0.04]"
+                        }`}
+                        aria-hidden="true"
+                      />
                     </ParallaxMediaStage>
+
+                    <div
+                      className={`px-5 py-3.5 sm:px-6 sm:py-4 flex items-center justify-between gap-3 border-t ${
+                        cap.dark
+                          ? "bg-[#14161F] border-white/10 text-white"
+                          : "bg-[#F8F9FC] border-[rgba(18,19,23,0.07)] text-[#121317]"
+                      }`}
+                    >
+                      <span
+                        className={`font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] truncate ${
+                          cap.dark ? "text-[#A1A6B3]" : "text-[#45474D]"
+                        }`}
+                      >
+                        {cap.stageTag}
+                      </span>
+                      <span
+                        className={`w-8 h-8 rounded-full flex items-center justify-center border shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 ${
+                          cap.dark
+                            ? "bg-white/10 border-white/15 text-white"
+                            : "bg-white border-[rgba(18,19,23,0.09)] text-[#121317] shadow-xs"
+                        }`}
+                        aria-hidden="true"
+                      >
+                        <ArrowRight size={14} style={{ color: t.accentHex }} />
+                      </span>
+                    </div>
                   </Link>
                 </div>
               </div>

@@ -300,6 +300,7 @@ export function DeliveryPipelineSection({
           >
             {spec.stages.map((stage, idx) => {
               const selected = idx === selectedIdx;
+              const isLastMobileOdd = spec.stages.length === 7 && idx === 6;
               return (
                 <button
                   key={stage.num}
@@ -315,7 +316,9 @@ export function DeliveryPipelineSection({
                         }
                       : undefined
                   }
-                  className={`text-left px-3.5 py-3 rounded-2xl border transition-all duration-200 ${
+                  className={`text-left px-3.5 py-3 rounded-2xl border transition-all duration-200 active:scale-[0.98] ${
+                    isLastMobileOdd ? "col-span-2 sm:col-span-1" : ""
+                  } ${
                     selected
                       ? "shadow-xs"
                       : "bg-[#F8F9FC] border-[rgba(18,19,23,0.06)] hover:bg-white hover:border-[rgba(18,19,23,0.16)]"

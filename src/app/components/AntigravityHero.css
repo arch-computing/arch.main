@@ -1,13 +1,13 @@
 .antigravity-hero {
   position: relative;
   width: 100%;
-  min-height: calc(100svh - 16px);
+  min-height: calc(100svh - 24px);
   background: linear-gradient(180deg, #ffffff 0%, #fffaf7 55%, #ffffff 100%);
   color: #121317;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 5.5rem 1.5rem 4.5rem;
+  padding: 6.25rem 1.5rem 4.5rem;
   overflow: hidden;
 }
 
@@ -18,27 +18,67 @@
   pointer-events: none;
 }
 
-.hero-glow {
+.hero-dot-grid {
   position: absolute;
-  inset: -12% 0 auto 0;
-  height: 55%;
-  background: radial-gradient(circle at 50% 0%, rgba(205, 94, 51, 0.08) 0%, rgba(248, 249, 252, 0.4) 40%, transparent 72%);
-  filter: blur(40px);
+  inset: 0;
+  background-image: radial-gradient(rgba(18, 19, 23, 0.11) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 42%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 68% at 50% 42%, #000 35%, transparent 100%);
+  opacity: 0.72;
 }
 
-.hero-wave-field {
+.hero-glow {
   position: absolute;
-  inset: 14% -8% -8% -8%;
-  width: calc(100% + 16%);
-  height: 86%;
-  opacity: 0.72;
-  transform-origin: center center;
+  inset: -14% 0 auto 0;
+  height: 60%;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(205, 94, 51, 0.09) 0%, transparent 56%),
+    radial-gradient(circle at 30% 34%, rgba(37, 99, 235, 0.045) 0%, transparent 45%);
+  filter: blur(42px);
+}
+
+.hero-orbit-rings {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: min(1160px, 145vw);
+  height: min(1160px, 145vw);
+  transform: translate(-50%, -50%);
+  opacity: 0.85;
+}
+
+.hero-orbit-slow {
+  transform-origin: 500px 500px;
+  animation: hero-orbit-spin 85s linear infinite;
+}
+
+.hero-orbit-reverse {
+  transform-origin: 500px 500px;
+  animation: hero-orbit-spin-rev 110s linear infinite;
+}
+
+@keyframes hero-orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hero-orbit-spin-rev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit-slow,
+  .hero-orbit-reverse {
+    animation: none;
+  }
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
-  width: min(1080px, 100%);
+  width: min(1060px, 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -51,83 +91,75 @@
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  margin-bottom: 1.5rem;
+  gap: 0.4rem 1.25rem;
+  margin-bottom: 1.25rem;
   padding: 0 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #45474D;
+  max-width: 100%;
 }
 
 .hero-nav-item {
   display: inline-block;
   color: inherit;
-  padding: 4px 8px;
+  padding: 5px 10px;
   border-radius: 9999px;
   font-weight: 500;
-  transition: color 160ms ease, background-color 160ms ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
 }
 
 .hero-nav-item:hover,
 .hero-nav-item:focus-visible {
   color: #CD5E33;
-  background: rgba(205, 94, 51, 0.07);
+  background: rgba(205, 94, 51, 0.08);
+}
+
+.hero-nav-item:active {
+  transform: scale(0.97);
 }
 
 .hero-divider {
-  width: min(100%, 760px);
+  width: min(100%, 720px);
   height: 1px;
-  background: rgba(18, 19, 23, 0.08);
-  margin: 0 auto 2.5rem;
+  background: linear-gradient(90deg, transparent, rgba(18, 19, 23, 0.1), transparent);
+  margin: 0 auto 2.25rem;
 }
 
 .hero-headline {
-  max-width: 15ch;
+  max-width: 16ch;
   margin: 0;
   color: #121317;
   font-family: var(--font-sans);
-  font-size: clamp(2.6rem, 5.4vw, 5.25rem);
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.55rem, 5.4vw, 5.15rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   font-weight: 450;
+  font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
-  min-height: 2.15em;
   text-wrap: balance;
 }
 
-.typing-cursor {
-  display: inline-block;
-  width: 2.5px;
-  height: 0.85em;
-  background: #CD5E33;
-  vertical-align: -0.08em;
-  margin-left: 4px;
-  border-radius: 2px;
-  animation: hero-cursor-blink 0.8s step-end infinite;
-}
-
-@keyframes hero-cursor-blink {
-  0%, 50% { opacity: 1; }
-  50.01%, 100% { opacity: 0; }
-}
-
 .hero-subtitle {
-  width: min(44rem, 92%);
-  margin: 1.75rem auto 0;
+  width: min(44rem, 94%);
+  margin: 1.5rem auto 0;
   color: #45474D;
   font-family: var(--font-sans);
-  font-size: clamp(1.0625rem, 1.45vw, 1.3125rem);
+  font-size: clamp(1.03rem, 1.4vw, 1.28rem);
   line-height: 1.55;
   letter-spacing: -0.01em;
   font-weight: 400;
 }
 
 .hero-subtitle-term {
+  display: inline-block;
   color: #121317;
   font-weight: 500;
-  border-bottom: 1.5px solid rgba(205, 94, 51, 0.45);
+  border-bottom: 1.5px solid rgba(205, 94, 51, 0.55);
   padding-bottom: 1px;
 }
 
@@ -136,7 +168,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.875rem;
-  margin-top: 2.25rem;
+  margin-top: 2rem;
   flex-wrap: wrap;
 }
 
@@ -178,25 +210,47 @@
   border-color: rgba(18, 19, 23, 0.14);
 }
 
+.hero-cta:active {
+  transform: scale(0.98);
+}
+
 @media (max-width: 768px) {
   .antigravity-hero {
     min-height: auto;
-    padding: 5.75rem 1.25rem 3.5rem;
+    padding: 5.5rem 1.25rem 3.25rem;
   }
 
   .hero-nav {
-    gap: 0.35rem 0.75rem;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.35rem;
     margin-bottom: 1rem;
-    font-size: 0.68rem;
+    padding: 0 1.5rem 0.25rem 0.25rem;
+    font-size: 0.67rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
+  }
+
+  .hero-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-nav-item {
+    background: rgba(248, 249, 252, 0.9);
+    border: 1px solid rgba(18, 19, 23, 0.08);
+    padding: 5px 11px;
   }
 
   .hero-divider {
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.5rem;
   }
 
   .hero-headline {
-    font-size: clamp(2.35rem, 10vw, 3.25rem);
-    min-height: 2.2em;
+    font-size: clamp(2.2rem, 9.5vw, 3.05rem);
+    max-width: 14ch;
   }
 
   .hero-actions {
@@ -206,6 +260,6 @@
 
   .hero-cta {
     width: 100%;
-    max-width: 320px;
+    max-width: 340px;
   }
 }

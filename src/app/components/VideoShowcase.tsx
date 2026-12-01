@@ -47,88 +47,6 @@ const SCENES: StageScene[] = [
 
 const SERVICE_INTERVAL_MS = 2800;
 
-const ParticleStarfield = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const reduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || reduceMotion) return;
-    const ctx = canvas.getContext("2d", { alpha: true });
-    if (!ctx) return;
-
-    const particles: Array<{ x: number; y: number; vx: number; vy: number; radius: number; opacity: number }> = [];
-    let animationId = 0;
-    let isVisible = true;
-    let width = 0;
-    let height = 0;
-
-    const initParticles = () => {
-      particles.length = 0;
-      for (let i = 0; i < 32; i++) {
-        particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.3,
-          vy: (Math.random() - 0.5) * 0.3,
-          radius: Math.random() * 1.4 + 0.5,
-          opacity: Math.random() * 0.35 + 0.12,
-        });
-      }
-    };
-
-    const resizeCanvas = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = canvas.offsetWidth;
-      height = canvas.offsetHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initParticles();
-    };
-
-    const animate = () => {
-      if (isVisible) {
-        ctx.clearRect(0, 0, width, height);
-        particles.forEach((p) => {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0) p.x = width;
-          if (p.x > width) p.x = 0;
-          if (p.y < 0) p.y = height;
-          if (p.y > height) p.y = 0;
-          ctx.fillStyle = `rgba(248, 249, 252, ${p.opacity})`;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          ctx.fill();
-        });
-      }
-      animationId = requestAnimationFrame(animate);
-    };
-
-    const visObserver = new IntersectionObserver(
-      ([entry]) => {
-        isVisible = entry.isIntersecting;
-      },
-      { threshold: 0.05 }
-    );
-    visObserver.observe(canvas);
-
-    resizeCanvas();
-    animate();
-    const resizeObserver = new ResizeObserver(resizeCanvas);
-    resizeObserver.observe(canvas);
-
-    return () => {
-      cancelAnimationFrame(animationId);
-      resizeObserver.disconnect();
-      visObserver.disconnect();
-    };
-  }, [reduceMotion]);
-
-  return <canvas ref={canvasRef} className="particle-starfield" aria-hidden="true" />;
-};
-
 function ArchitecturalSceneSvg({
   sceneIndex,
   accent,
@@ -143,47 +61,57 @@ function ArchitecturalSceneSvg({
       <motion.svg
         key={sceneIndex}
         viewBox="0 0 960 440"
-        className="absolute inset-0 w-full h-full pointer-events-none opacity-45"
+        className="hidden sm:block absolute inset-0 w-full h-full pointer-events-none opacity-65"
         fill="none"
         aria-hidden="true"
         initial={reduceMotion ? false : { opacity: 0, scale: 0.985 }}
-        animate={{ opacity: 0.45, scale: 1 }}
+        animate={{ opacity: 0.65, scale: 1 }}
         exit={reduceMotion ? undefined : { opacity: 0 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       >
         {/* Subtle structural coordinate ring */}
-        <circle cx="480" cy="220" r="168" stroke="#ffffff" strokeOpacity="0.06" strokeDasharray="6 8" />
-        <circle cx="480" cy="220" r="244" stroke={accent} strokeOpacity="0.16" strokeDasharray="3 9" />
+        <circle cx="480" cy="220" r="168" stroke="#ffffff" strokeOpacity="0.08" strokeDasharray="6 8" />
+        <circle cx="480" cy="220" r="244" stroke={accent} strokeOpacity="0.2" strokeDasharray="3 9" />
 
         {sceneIndex === 0 && (
           <>
-            <rect x="86" y="132" width="160" height="84" rx="14" stroke="#ffffff" strokeOpacity="0.18" />
-            <rect x="714" y="132" width="160" height="84" rx="14" stroke={accent} strokeOpacity="0.45" />
+            <rect x="76" y="132" width="164" height="84" rx="14" stroke="#ffffff" strokeOpacity="0.22" fill="rgba(255,255,255,0.02)" />
+            <text x="96" y="168" fill="rgba(255,255,255,0.55)" fontSize="11" fontFamily="monospace">PORTAL CLIENT</text>
+            <text x="96" y="190" fill={accent} fontSize="10" fontFamily="monospace">IndexedDB Cache</text>
+            <rect x="720" y="132" width="164" height="84" rx="14" stroke={accent} strokeOpacity="0.52" fill="rgba(205,94,51,0.06)" />
+            <text x="740" y="168" fill="#ffffff" fontSize="11" fontFamily="monospace">API CLUSTER</text>
+            <text x="740" y="190" fill="rgba(255,255,255,0.65)" fontSize="10" fontFamily="monospace">Role-Scoped Sync</text>
             <motion.path
-              d="M246 174 H390 M570 174 H714"
+              d="M240 174 H378 M582 174 H720"
               stroke={accent}
-              strokeOpacity="0.55"
-              strokeWidth="1.5"
+              strokeOpacity="0.6"
+              strokeWidth="1.6"
               strokeDasharray="6 6"
               initial={reduceMotion ? false : { pathLength: 0 }}
               animate={{ pathLength: 1 }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             />
-            <circle cx="246" cy="174" r="4" fill="#ffffff" fillOpacity="0.6" />
-            <circle cx="714" cy="174" r="5" fill={accent} />
+            <circle cx="240" cy="174" r="4" fill="#ffffff" fillOpacity="0.7" />
+            <circle cx="720" cy="174" r="5" fill={accent} />
           </>
         )}
 
         {sceneIndex === 1 && (
           <>
-            <rect x="92" y="110" width="144" height="62" rx="10" stroke="#ffffff" strokeOpacity="0.18" />
-            <rect x="92" y="256" width="144" height="62" rx="10" stroke="#ffffff" strokeOpacity="0.18" />
-            <rect x="724" y="182" width="148" height="68" rx="10" stroke={accent} strokeOpacity="0.5" />
+            <rect x="76" y="106" width="168" height="68" rx="12" stroke="#ffffff" strokeOpacity="0.22" fill="rgba(255,255,255,0.02)" />
+            <text x="96" y="136" fill="#ffffff" fontSize="11" fontFamily="monospace">learners (PK uuid)</text>
+            <text x="96" y="156" fill={accent} fontSize="10" fontFamily="monospace">RLS Enabled</text>
+            <rect x="76" y="254" width="168" height="68" rx="12" stroke="#ffffff" strokeOpacity="0.22" fill="rgba(255,255,255,0.02)" />
+            <text x="96" y="284" fill="#ffffff" fontSize="11" fontFamily="monospace">marks_ledger (FK)</text>
+            <text x="96" y="304" fill="#34D399" fontSize="10" fontFamily="monospace">0 Duplicates</text>
+            <rect x="716" y="180" width="168" height="72" rx="12" stroke={accent} strokeOpacity="0.58" fill="rgba(59,130,246,0.08)" />
+            <text x="736" y="210" fill="#ffffff" fontSize="11" fontFamily="monospace">PostgreSQL 16</text>
+            <text x="736" y="232" fill="rgba(255,255,255,0.65)" fontSize="10" fontFamily="monospace">BTREE + Snapshot</text>
             <motion.path
-              d="M236 141 C 340 141, 340 216, 440 216 M236 287 C 340 287, 340 216, 440 216 M520 216 H724"
+              d="M244 140 C 330 140, 330 216, 400 216 M244 288 C 330 288, 330 216, 400 216 M560 216 H716"
               stroke={accent}
-              strokeOpacity="0.5"
-              strokeWidth="1.5"
+              strokeOpacity="0.55"
+              strokeWidth="1.6"
               initial={reduceMotion ? false : { pathLength: 0 }}
               animate={{ pathLength: 1 }}
               transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
@@ -193,40 +121,48 @@ function ArchitecturalSceneSvg({
 
         {sceneIndex === 2 && (
           <>
-            <rect x="92" y="116" width="128" height="206" rx="18" stroke="#ffffff" strokeOpacity="0.2" />
-            <rect x="724" y="128" width="152" height="106" rx="14" stroke={accent} strokeOpacity="0.48" />
-            <line x1="116" y1="154" x2="196" y2="154" stroke={accent} strokeOpacity="0.5" strokeWidth="2" />
-            <line x1="116" y1="184" x2="184" y2="184" stroke="#ffffff" strokeOpacity="0.16" strokeWidth="1.5" />
+            <rect x="84" y="114" width="136" height="206" rx="18" stroke="#ffffff" strokeOpacity="0.24" fill="rgba(255,255,255,0.02)" />
+            <text x="108" y="152" fill={accent} fontSize="10" fontFamily="monospace">390px MOBILE</text>
+            <rect x="108" y="264" width="88" height="24" rx="12" fill={accent} fillOpacity="0.3" />
+            <rect x="716" y="132" width="168" height="106" rx="14" stroke={accent} strokeOpacity="0.55" fill="rgba(20,184,166,0.07)" />
+            <text x="736" y="172" fill="#ffffff" fontSize="11" fontFamily="monospace">MoMo → Verified</text>
+            <text x="736" y="196" fill={accent} fontSize="10" fontFamily="monospace">MTN · Airtel · Card</text>
+            <line x1="108" y1="184" x2="188" y2="184" stroke="#ffffff" strokeOpacity="0.18" strokeWidth="1.5" />
           </>
         )}
 
         {sceneIndex === 3 && (
           <>
             <path
-              d="M480 62 L548 92 V146 C548 188 518 214 480 226 C442 214 412 188 412 146 V92 L480 62 Z"
+              d="M480 56 L552 88 V144 C552 188 520 214 480 228 C440 214 408 188 408 144 V88 L480 56 Z"
               stroke={accent}
-              strokeOpacity="0.35"
-              strokeWidth="1.4"
+              strokeOpacity="0.42"
+              strokeWidth="1.5"
+              fill="rgba(139,92,246,0.06)"
             />
-            <circle cx="148" cy="216" r="24" stroke="#ffffff" strokeOpacity="0.2" />
-            <circle cx="812" cy="216" r="24" stroke={accent} strokeOpacity="0.48" />
-            <line x1="172" y1="216" x2="412" y2="216" stroke="#ffffff" strokeOpacity="0.16" strokeDasharray="4 6" />
-            <line x1="548" y1="216" x2="788" y2="216" stroke={accent} strokeOpacity="0.45" strokeDasharray="4 6" />
+            <text x="443" y="106" fill={accent} fontSize="10" fontFamily="monospace">HUMAN GATE</text>
+            <rect x="78" y="186" width="144" height="60" rx="12" stroke="#ffffff" strokeOpacity="0.22" />
+            <text x="98" y="220" fill="rgba(255,255,255,0.65)" fontSize="11" fontFamily="monospace">WhatsApp Trigger</text>
+            <rect x="738" y="186" width="144" height="60" rx="12" stroke={accent} strokeOpacity="0.52" />
+            <text x="758" y="220" fill="#ffffff" fontSize="11" fontFamily="monospace">Read-Only SQL</text>
+            <line x1="222" y1="216" x2="408" y2="216" stroke="#ffffff" strokeOpacity="0.2" strokeDasharray="4 6" />
+            <line x1="552" y1="216" x2="738" y2="216" stroke={accent} strokeOpacity="0.55" strokeDasharray="4 6" />
           </>
         )}
 
         {sceneIndex === 4 && (
           <>
-            <rect x="88" y="112" width="152" height="106" rx="16" stroke={accent} strokeOpacity="0.45" />
-            <rect x="136" y="160" width="152" height="106" rx="16" stroke="#ffffff" strokeOpacity="0.18" strokeDasharray="4 4" />
+            <rect x="84" y="112" width="152" height="106" rx="16" stroke={accent} strokeOpacity="0.52" fill="rgba(236,72,153,0.06)" />
+            <text x="108" y="168" fill="#ffffff" fontSize="28" fontWeight="600" fontFamily="sans-serif">Aa</text>
+            <rect x="136" y="166" width="152" height="106" rx="16" stroke="#ffffff" strokeOpacity="0.2" strokeDasharray="4 4" />
             <path
               d="M668 256 C 724 146, 796 292, 868 158"
               stroke={accent}
-              strokeOpacity="0.55"
-              strokeWidth="1.6"
+              strokeOpacity="0.6"
+              strokeWidth="1.8"
             />
-            <circle cx="724" cy="186" r="4" fill={accent} />
-            <circle cx="796" cy="242" r="4" fill="#ffffff" fillOpacity="0.65" />
+            <circle cx="724" cy="186" r="4.5" fill={accent} />
+            <circle cx="796" cy="242" r="4.5" fill="#ffffff" fillOpacity="0.7" />
           </>
         )}
       </motion.svg>
@@ -310,7 +246,7 @@ export const VideoShowcase = () => {
               background: `radial-gradient(circle at 50% 34%, ${activeScene.accent}24, transparent 58%), #121317`,
             }}
           >
-            <ParticleStarfield />
+            <div className="particle-starfield" aria-hidden="true" />
             <ArchitecturalSceneSvg
               sceneIndex={currentServiceIndex}
               accent={activeScene.accent}

@@ -60,14 +60,18 @@ export function NewsSection() {
             <ScrollStaggerItem key={a.id} className="h-full">
               <Link
                 to="/resources/insights"
-                className="group h-full bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] overflow-hidden flex flex-col hover:border-[rgba(18,19,23,0.18)] hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(18,19,23,0.05)] transition-all duration-300"
+                className="group h-full bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] overflow-hidden flex flex-col hover:border-[rgba(18,19,23,0.18)] hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(18,19,23,0.05)] active:scale-[0.99] transition-all duration-300"
               >
-                <div className="aspect-[16/10] bg-[#121317] overflow-hidden border-b border-[rgba(18,19,23,0.06)]">
+                <div className="relative aspect-[16/10] bg-[#121317] overflow-hidden border-b border-[rgba(18,19,23,0.06)]">
                   <img
                     src={a.image}
                     alt={a.title}
                     className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
                     loading="lazy"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/[0.06]"
+                    aria-hidden="true"
                   />
                 </div>
 
