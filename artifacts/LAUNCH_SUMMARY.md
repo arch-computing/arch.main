@@ -1,0 +1,82 @@
+# Arch Computing — Launch Summary (`LAUNCH_SUMMARY.md`)
+
+> **Branch:** `build/master-homepage`  
+> **Brand Truth Anchor:** [BRAND_CONTEXT.md](file:///home/hassan-hatim/arch.main/artifacts/BRAND_CONTEXT.md)  
+> **Build Queue Status:** [BUILD_QUEUE.md](file:///home/hassan-hatim/arch.main/artifacts/BUILD_QUEUE.md) — **100% Complete (`P0`–`P4` checked `[x]`)**
+
+---
+
+## Executive Summary
+
+Arch Computing's web platform has been expanded into a **41-route interactive, unbundled digital engineering architecture** blending Apple / `antigravity.google` visual clarity with `huraintechnologies.com` buyer-answering conversion depth and `aristeksystems.com` AI orchestration & governance sophistication.
+
+Every tier (`Baseline -> P0 -> P1 -> P2 -> P3 -> P4`) was verified with `npm run build` and Playwright Chromium QA at `1440x900` desktop and `390x844` mobile before being committed cleanly to `build/master-homepage`:
+
+- **Total Live Registered Routes:** `41` active lazy-loaded routes (+ `/blog` and `/services/pro` legacy redirects)
+- **Full-Site QA Sweep (`npm run build` + Playwright):** `82/82` route/viewport checks passed (`0` console errors, `0` page errors, `0` horizontal overflow issues, `0` dead internal links)
+- **Brand Honesty & Verification:** Zero fabricated vanity stats, zero unverified metrics, zero leaked client names. Strictly grounded in Arch Computing's real Uganda practice (`Mukono & Kampala`, `3 years` experience, `2–4 weeks` standard / `1–2 weeks` Aura AI Beta / `1–3 weeks` design sprints, `MTN MoMo`, `Airtel Money`, and `Card` milestones, `100% Source Code & Design Files` ownership, and verified `Smart Report Engine & Academic Control Room` metrics: `1` live production system, `207` learners, `19` staff, `20+` teachers, `19` cohorts, `1,600+` marks).
+
+---
+
+## Route Inventory & Interactive Capabilities Built
+
+### 1. Global Chrome & Homepage (`P0`)
+- **`/` (`Home.tsx`)**: Fixed mobile `LIVE PROOF` badge wrapping (`whitespace-nowrap shrink-0`), standardized **Aura AI (Beta)** naming, upgraded capability visuals, and added tabbed [InteractiveDemosSection.tsx](file:///home/hassan-hatim/arch.main/src/app/components/shared/InteractiveDemosSection.tsx) (`Academic Control Room`, `Retail POS & MoMo`, `Aura AI Control Tower`).
+- **`Navbar.tsx` & `Footer.tsx`**: Driven by single-source [siteTaxonomy.ts](file:///home/hassan-hatim/arch.main/src/app/data/siteTaxonomy.ts) with 5 categorized desktop mega-menus (`Capabilities`, `Aura AI`, `Solutions`, `Live Demos`, `Company`), mobile drawer accordions, and a multi-column dark sitemap footer.
+- **`ServicePageTemplate.tsx`**: Extended with breadcrumb hierarchy, `interactiveProof` stage, unbundled `subServices` cards, `techStack` strip, and 4-column **Engagement Models** comparison (`Fixed-Milestone Scope`, `Focused Automation Sprint`, `Discovery & Prototype Sprint`, `Post-Launch SLA Continuity`).
+
+### 2. Core Flagship Capability Pages (`P1`)
+| Route | Page Module | Stateful Interactive Architecture Proof |
+| :--- | :--- | :--- |
+| `/services/software-development` | [SoftwareDevelopment.tsx](file:///home/hassan-hatim/arch.main/src/app/pages/services/SoftwareDevelopment.tsx) | [SoftwareArchitectureSim.tsx](file:///home/hassan-hatim/arch.main/src/app/components/interactive/SoftwareArchitectureSim.tsx) (Role permissions `Teacher`/`Finance`/`Admin`, IndexedDB offline queue & live sync payload) |
+| `/services/aura-ai` | [AuraAI.tsx](file:///home/hassan-hatim/arch.main/src/app/pages/services/AuraAI.tsx) | [AuraAIControlTowerWidget.tsx](file:///home/hassan-hatim/arch.main/src/app/components/interactive/AuraAIControlTowerWidget.tsx) (Agentic replay trace, RAG/SQL grounding, JSON payload & human approval gate) |
+| `/services/database` | [Database.tsx](file:///home/hassan-hatim/arch.main/src/app/pages/services/Database.tsx) | [DatabaseSchemaExplorer.tsx](file:///home/hassan-hatim/arch.main/src/app/components/interactive/DatabaseSchemaExplorer.tsx) (Relational table inspector & live PostgreSQL RLS role evaluation) |
+| `/services/web` | [Web.tsx](file:///home/hassan-hatim/arch.main/src/app/pages/services/Web.tsx) | [WebCommercePreview.tsx](file:///home/hassan-hatim/arch.main/src/app/components/interactive/WebCommercePreview.tsx) (UGX/USD checkout toggle, cart math, MTN MoMo / Airtel / Card push simulation) |
+| `/services/design` | [Design.tsx](file:///home/hassan-hatim/arch.main/src/app/pages/services/Design.tsx) | [DesignTokenInspector.tsx](file:///home/hassan-hatim/arch.main/src/app/components/interactive/DesignTokenInspector.tsx) (Light / Whisper / Obsidian surface polarity, radius toggle & CSS token copy) |
+
+### 3. 16 Unbundled Sub-Service Deep-Dive Routes (`P2`)
+- **Software (`SoftwareSubPages.tsx` + `SoftwareSubWidgets.tsx`):**
+  - `/services/software-development/custom-saas` — Multi-tenant workspace & row-isolation tester
+  - `/services/software-development/internal-tools-erp` — Interactive department approval queue & KPI filter
+  - `/services/software-development/pos-inventory` — Multi-branch stock counter & low-stock alerts
+  - `/services/software-development/api-payment-integrations` — MTN MoMo / Airtel / Card HMAC webhook verifier
+- **Aura AI (`AuraAISubPages.tsx` + `AuraAISubWidgets.tsx`):**
+  - `/services/aura-ai/agentic-workflows` — Interactive 4-node workflow step executor
+  - `/services/aura-ai/rag-knowledge-systems` — NL-to-SQL & document citation inspector (`READ_ONLY_VIEW`)
+  - `/services/aura-ai/whatsapp-automation` — WhatsApp lead qualification simulator & structured CRM JSON output
+  - `/services/aura-ai/ai-governance-security` — PII redaction, SQL read-only, approval gate & token cap toggles
+- **Database (`DatabaseSubPages.tsx` + `DatabaseSubWidgets.tsx`):**
+  - `/services/database/postgresql-supabase-architecture` — ER join path & BTREE index query simulator
+  - `/services/database/legacy-data-migration` — Interactive CSV/Excel anomaly cleaner & canonical diff
+  - `/services/database/cloud-devops-security` — Backup snapshot timeline, SSL check & zero-downtime deploy toggle
+- **Web & E-Commerce (`WebSubPages.tsx` + `WebSubWidgets.tsx`):**
+  - `/services/web/ecommerce-storefronts` — Mobile catalog & UGX MoMo checkout preview
+  - `/services/web/client-portals` — Role-gated portal document filter & download toast
+  - `/services/web/high-conversion-sites` — Bundle budget, Core Web Vitals targets & JSON-LD snippet inspector
+- **Design (`DesignSubPages.tsx` + `DesignSubWidgets.tsx`):**
+  - `/services/design/product-ui-ux` — Low-fi wireframe vs. production UI & 390px/1440px toggle
+  - `/services/design/design-systems` — Live UI component state playground & CSS token export
+
+### 4. Interactive Prototypes Hub, 4 Role-Based Sandboxes & 5 Vertical Solutions (`P3`)
+- **Demos Hub (`/demos`):** [DemosHub.tsx](file:///home/hassan-hatim/arch.main/src/app/pages/demos/DemosHub.tsx) — Filterable launcher across all 4 sandboxes.
+- **Role-Based Interactive Sandboxes:**
+  - `/demos/academic-control-room` ([AcademicControlRoomDemo.tsx](file:///home/hassan-hatim/arch.main/src/app/pages/demos/AcademicControlRoomDemo.tsx)): `Teacher` / `Principal` / `Bursar` roles, live marks grid + grade calc, IndexedDB offline queue & flush, bilingual English LTR + Arabic RTL report card preview.
+  - `/demos/commerce-pos-momo` ([CommercePosMomoDemo.tsx](file:///home/hassan-hatim/arch.main/src/app/pages/demos/CommercePosMomoDemo.tsx)): `Cashier Counter` / `Branch Manager` roles, SKU cart, MoMo/Airtel/Card push simulation & live settlement ledger.
+  - `/demos/aura-ai-control-tower` ([AuraAIControlTowerDemo.tsx](file:///home/hassan-hatim/arch.main/src/app/pages/demos/AuraAIControlTowerDemo.tsx)): Policy switches, 4-node orchestration trace, and interactive Pending Human Review Queue.
+  - `/demos/clinic-patient-ops` ([ClinicPatientOpsDemo.tsx](file:///home/hassan-hatim/arch.main/src/app/pages/demos/ClinicPatientOpsDemo.tsx)): `Front Desk Reception` / `Duty Clinician` roles, triage stage board & locked clinical notes privacy enforcement.
+- **5 Vertical Solution Pages ([SolutionPages.tsx](file:///home/hassan-hatim/arch.main/src/app/pages/solutions/SolutionPages.tsx)):** `/solutions/education`, `/solutions/retail-smes`, `/solutions/healthcare`, `/solutions/ngos-field-ops`, `/solutions/professional-services`.
+
+### 5. Conversion, Proof & Trust Upgrades (`P4`)
+- **`/contact` ([Contact.tsx](file:///home/hassan-hatim/arch.main/src/app/pages/Contact.tsx))**: 3-step guided Interactive Project Scoping Flow with capability/specialty selection, integrations + engagement model picker, real-time M1–M4 milestone schedule preview, and one-click structured WhatsApp/Email handoff.
+- **`/resources/case-studies` ([CaseStudies.tsx](file:///home/hassan-hatim/arch.main/src/app/pages/resources/CaseStudies.tsx))**: 3-layer System Architecture & Offline-Sync Explorer + direct CTA to `/demos/academic-control-room`.
+- **`/about` ([About.tsx](file:///home/hassan-hatim/arch.main/src/app/pages/About.tsx))**: Interactive 100% IP & Source Handover Verification card + cross-links to `/demos` and `/capabilities`.
+- **`/support` ([Support.tsx](file:///home/hassan-hatim/arch.main/src/app/pages/Support.tsx))**: Interactive Post-Launch SLA & Continuity Selector + WhatsApp/clipboard Issue Triage Helper.
+- **`/resources/faqs` ([FAQs.tsx](file:///home/hassan-hatim/arch.main/src/app/pages/resources/FAQs.tsx))**: Expanded to 17 searchable buyer FAQs with `#id` shareable deep-links.
+
+---
+
+## Founder Customization & Next Notes
+
+1. **WhatsApp & Email Targets:** All scoping CTAs, support ticket builders, and consultation flows read dynamically from [src/app/brand.ts](file:///home/hassan-hatim/arch.main/src/app/brand.ts) (`+256762336559`, `archcomputing3@gmail.com`). Updating that file updates every contact touchpoint globally.
+2. **Mega-Menu & Footer Taxonomy:** All top navigation mega-menus and footer columns live cleanly inside [src/app/data/siteTaxonomy.ts](file:///home/hassan-hatim/arch.main/src/app/data/siteTaxonomy.ts) for fast label or ordering updates.
+3. **Production Deployment Check:** Before merging `build/master-homepage` into `master`, run `npm run build` and verify any host rewrite rules (e.g., SPA fallback to `index.html` for nested routes like `/services/*/*`, `/demos/*`, and `/solutions/*`).

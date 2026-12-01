@@ -1,11 +1,159 @@
+import { useState } from "react";
 import { Link } from "react-router";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Database,
+  FileText,
+  KeyRound,
+  Layers,
+  Play,
+  RefreshCw,
+  ShieldCheck,
+  WifiOff,
+} from "lucide-react";
 import { WorkShowcase } from "../../components/WorkShowcase";
 import { DeliveryPipelineSection } from "../../components/shared/DeliveryPipelineSection";
 import { WhatHappensNextSection } from "../../components/shared/WhatHappensNextSection";
 import { CTASection } from "../../components/CTASection";
 
+interface ArchitectureLayer {
+  id: string;
+  code: string;
+  title: string;
+  shortLabel: string;
+  badge: string;
+  headline: string;
+  summary: string;
+  icon: typeof WifiOff;
+  guarantees: string[];
+  traceTitle: string;
+  traceSteps: {
+    step: string;
+    detail: string;
+    status: string;
+  }[];
+  verifiedStat: string;
+}
+
+const ARCHITECTURE_LAYERS: ArchitectureLayer[] = [
+  {
+    id: "indexeddb-offline",
+    code: "01",
+    title: "01 Offline IndexedDB Layer",
+    shortLabel: "Offline IndexedDB Layer",
+    badge: "ZERO LOST MARKS ON CAMPUS",
+    headline: "Local-first queuing when campus Wi-Fi or mobile data drops.",
+    summary:
+      "During busy end-of-term grading windows, 20+ teachers cannot stop working whenever campus internet fluctuates. Every mark entry and daily attendance roll call writes immediately to a browser IndexedDB outbox with deterministic local state, so screens stay responsive offline and auto-flush once connectivity returns.",
+    icon: WifiOff,
+    guarantees: [
+      "Optimistic UI updates keep keyboard marks entry instant even at 0 kbps",
+      "Each queued mutation carries a client-generated idempotency key and timestamp",
+      "Pending sync queue survives browser refreshes and laptop sleep cycles",
+    ],
+    traceTitle: "OFFLINE MUTATION QUEUE · INDEXEDDB OUTBOX",
+    traceSteps: [
+      {
+        step: "marks.upsert · Cohort P5-B",
+        detail: "idempotency_key: mk_8f21a9c4 · cached locally in IndexedDB",
+        status: "QUEUED OFFLINE",
+      },
+      {
+        step: "attendance.rollcall · Cohort P3-A",
+        detail: "idempotency_key: at_44c9e102 · 28 learner states persisted",
+        status: "QUEUED OFFLINE",
+      },
+      {
+        step: "navigator.onLine → true",
+        detail: "Background worker drains outbox in chronological order",
+        status: "RECONCILING",
+      },
+    ],
+    verifiedStat: "Built for 20+ teachers entering 1,600+ marks records reliably",
+  },
+  {
+    id: "postgres-rls",
+    code: "02",
+    title: "02 PostgreSQL & Supabase RLS",
+    shortLabel: "PostgreSQL & Supabase RLS",
+    badge: "IDEMPOTENT RECONCILIATION",
+    headline: "Conflict-safe sync keys and strict role-scoped database security.",
+    summary:
+      "When queued records reach the server, PostgreSQL reconciles them via idempotent sync keys so retries never create duplicate marks or overwritten tallies. Supabase Row-Level Security (RLS) enforces role boundaries directly inside the database across all 19 active staff and 19 active cohorts.",
+    icon: Database,
+    guarantees: [
+      "Idempotent upsert constraints prevent duplicate writes on flaky retries",
+      "PostgreSQL RLS policies scope subject teachers, class leads, and leadership",
+      "Audit timestamps preserve who logged or updated each assessment score",
+    ],
+    traceTitle: "POSTGRESQL RECONCILIATION & RLS POLICY GUARD",
+    traceSteps: [
+      {
+        step: "ON CONFLICT (idempotency_key) DO UPDATE",
+        detail: "Safely deduplicates replayed requests after intermittent drops",
+        status: "COMMITTED",
+      },
+      {
+        step: "RLS Policy: cohort_staff_scope",
+        detail: "Verifies staff_id against 19 active staff & assigned cohorts",
+        status: "ENFORCED",
+      },
+      {
+        step: "Term Roll-Up Trigger",
+        detail: "Recalculates weighted totals across 207 enrolled learners",
+        status: "VERIFIED",
+      },
+    ],
+    verifiedStat: "1 system in production · 207 enrolled learners · 19 active cohorts",
+  },
+  {
+    id: "bilingual-pdf",
+    code: "03",
+    title: "03 Bilingual LTR/RTL PDF Engine",
+    shortLabel: "Bilingual LTR/RTL PDF Engine",
+    badge: "PRINT-READY COMPOSITE DOSSIERS",
+    headline: "Unified English LTR and Arabic RTL report cards compiled in one pass.",
+    summary:
+      "Dual-curriculum schools often waste days manually formatting separate secular and theology reports in word processors. Our deterministic PDF engine pulls reconciled PostgreSQL records and attendance tallies to render aligned English left-to-right and Arabic right-to-left composite report cards ready for print.",
+    icon: FileText,
+    guarantees: [
+      "True bidirectional English LTR and Arabic RTL typography on a single sheet",
+      "Automatic term means, grading keys, and attendance tallies from live data",
+      "One-click batch generation across any of the 19 active cohorts",
+    ],
+    traceTitle: "COMPOSITE REPORT COMPILER · DUAL-CURRICULUM",
+    traceSteps: [
+      {
+        step: "Fetch Cohort Snapshot",
+        detail: "Joins secular marks, theology grades, and daily attendance roll-up",
+        status: "HYDRATED",
+      },
+      {
+        step: "Bidirectional Layout Pass",
+        detail: "Renders English LTR columns alongside native Arabic RTL tables",
+        status: "ALIGNED",
+      },
+      {
+        step: "Batch PDF Export",
+        detail: "Outputs print-calibrated A4 dossiers with signature & stamp blocks",
+        status: "PRINT READY",
+      },
+    ],
+    verifiedStat: "Zero manual desktop publishing per learner across 19 active cohorts",
+  },
+];
+
 export function CaseStudies() {
+  const [activeLayerId, setActiveLayerId] = useState<string>(ARCHITECTURE_LAYERS[0].id);
+  const shouldReduceMotion = useReducedMotion();
+
+  const activeLayer =
+    ARCHITECTURE_LAYERS.find((layer) => layer.id === activeLayerId) ?? ARCHITECTURE_LAYERS[0];
+  const ActiveIcon = activeLayer.icon;
+
   return (
     <div className="min-h-screen bg-white text-[#121317]">
       {/* Page Hero */}
@@ -27,17 +175,25 @@ export function CaseStudies() {
               We don’t pad our portfolio with fictional case studies or inflated numbers. Inspect the real modules of our live Ugandan school platform alongside our internal Labs tools in active development.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3.5">
+              <Link
+                to="/demos/academic-control-room"
+                className="px-6 py-3.5 rounded-full bg-[#CD5E33] hover:bg-[#121317] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+              >
+                <Play size={14} className="fill-current" />
+                <span>Launch Interactive Academic Sandbox</span>
+                <ArrowUpRight size={15} />
+              </Link>
               <Link
                 to="/contact"
-                className="px-6 py-3.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-sm font-medium inline-flex items-center gap-2"
+                className="px-6 py-3.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
               >
                 <span>Discuss a similar system</span>
                 <ArrowRight size={15} />
               </Link>
-              <div className="inline-flex items-center gap-2 text-xs text-[#45474D]">
+              <div className="inline-flex items-center gap-2 text-xs text-[#45474D] pt-1 sm:pt-0">
                 <CheckCircle2 size={15} className="text-[#CD5E33]" />
-                <span>2–4 weeks standard · 1–2 weeks automation</span>
+                <span>2–4 weeks standard · 1–2 weeks Aura AI (Beta)</span>
               </div>
             </div>
           </div>
@@ -46,9 +202,207 @@ export function CaseStudies() {
 
       <WorkShowcase showIntro={false} />
 
+      {/* System Architecture & Offline-Sync Explorer */}
+      <section className="py-20 md:py-28 bg-[#FAF6F3] border-t border-[rgba(205,94,51,0.18)]">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 md:mb-12">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2.5 mb-4">
+                <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+                <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+                  SYSTEM ARCHITECTURE &amp; OFFLINE-SYNC EXPLORER
+                </span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl md:text-[42px] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-3">
+                How records survive drops, reconcile cleanly, and print in two scripts.
+              </h2>
+              <p className="text-base md:text-[17px] text-[#45474D] leading-[1.6]">
+                Inspect the three core layers powering our Smart Report Engine &amp; Academic Control Room in live Ugandan production—engineered for real campus connectivity without sacrificing data integrity.
+              </p>
+            </div>
+
+            <Link
+              to="/demos/academic-control-room"
+              className="w-fit px-5 py-3 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors shrink-0"
+            >
+              <span>Test Offline Sync in Live Sandbox</span>
+              <ArrowUpRight size={15} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* Layer Selector */}
+            <div
+              className="lg:col-span-5 flex flex-col gap-3.5"
+              role="tablist"
+              aria-label="System Architecture Layers"
+            >
+              {ARCHITECTURE_LAYERS.map((layer) => {
+                const LayerIcon = layer.icon;
+                const isSelected = layer.id === activeLayer.id;
+                return (
+                  <button
+                    key={layer.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveLayerId(layer.id)}
+                    className={`text-left rounded-3xl p-6 border transition-all cursor-pointer ${
+                      isSelected
+                        ? "bg-[#121317] text-white border-[#121317] shadow-[0_14px_34px_rgba(18,19,23,0.12)]"
+                        : "bg-white text-[#121317] border-[rgba(18,19,23,0.08)] hover:border-[#CD5E33]/50"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-3 mb-3">
+                      <span
+                        className={`font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] ${
+                          isSelected ? "text-[#CD5E33]" : "text-[#45474D]"
+                        }`}
+                      >
+                        LAYER {layer.code}
+                      </span>
+                      <div
+                        className={`w-9 h-9 rounded-2xl flex items-center justify-center ${
+                          isSelected
+                            ? "bg-white/10 text-[#CD5E33]"
+                            : "bg-[#FAF6F3] text-[#CD5E33] border border-[rgba(205,94,51,0.2)]"
+                        }`}
+                      >
+                        <LayerIcon size={17} strokeWidth={1.8} />
+                      </div>
+                    </div>
+
+                    <div className="text-lg sm:text-xl font-[450] tracking-[-0.015em] mb-1.5">
+                      {layer.title}
+                    </div>
+                    <p
+                      className={`text-sm leading-relaxed ${
+                        isSelected ? "text-[#B8BCC6]" : "text-[#45474D]"
+                      }`}
+                    >
+                      {layer.headline}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Active Layer Blueprint Panel */}
+            <div className="lg:col-span-7">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeLayer.id}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  role="tabpanel"
+                  className="h-full rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-7 md:p-9 flex flex-col justify-between shadow-[0_12px_36px_rgba(18,19,23,0.04)]"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                      <div className="inline-flex items-center gap-2.5">
+                        <div className="w-10 h-10 rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] flex items-center justify-center text-[#CD5E33]">
+                          <ActiveIcon size={19} strokeWidth={1.8} />
+                        </div>
+                        <div>
+                          <div className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#CD5E33]">
+                            {activeLayer.badge}
+                          </div>
+                          <h3 className="text-xl sm:text-2xl font-[450] tracking-[-0.02em] text-[#121317]">
+                            {activeLayer.title}
+                          </h3>
+                        </div>
+                      </div>
+
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[11px] text-[#45474D]">
+                        <Layers size={12} className="text-[#CD5E33]" />
+                        <span>{activeLayer.shortLabel}</span>
+                      </span>
+                    </div>
+
+                    <p className="text-[15px] md:text-base text-[#45474D] leading-[1.65] mb-6">
+                      {activeLayer.summary}
+                    </p>
+
+                    <ul className="space-y-2.5 mb-7">
+                      {activeLayer.guarantees.map((guarantee) => (
+                        <li
+                          key={guarantee}
+                          className="flex items-start gap-2.5 text-sm text-[#121317]"
+                        >
+                          <CheckCircle2 size={16} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                          <span>{guarantee}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {/* Technical Pipeline Trace Card */}
+                    <div className="rounded-2xl bg-[#121317] text-white p-5 border border-white/10">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10">
+                        <span className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] inline-flex items-center gap-2">
+                          {activeLayer.id === "indexeddb-offline" ? (
+                            <RefreshCw size={12} />
+                          ) : activeLayer.id === "postgres-rls" ? (
+                            <KeyRound size={12} />
+                          ) : (
+                            <FileText size={12} />
+                          )}
+                          <span>{activeLayer.traceTitle}</span>
+                        </span>
+                        <span className="font-['JetBrains_Mono'] text-[10.5px] text-emerald-400">
+                          PRODUCTION PATTERN
+                        </span>
+                      </div>
+
+                      <div className="space-y-2.5">
+                        {activeLayer.traceSteps.map((item) => (
+                          <div
+                            key={item.step}
+                            className="rounded-xl bg-white/[0.04] border border-white/[0.07] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                          >
+                            <div>
+                              <div className="font-['JetBrains_Mono'] text-xs text-white font-medium">
+                                {item.step}
+                              </div>
+                              <div className="font-['JetBrains_Mono'] text-[11px] text-[#A1A6B3] mt-0.5">
+                                {item.detail}
+                              </div>
+                            </div>
+                            <span className="w-fit font-['JetBrains_Mono'] text-[10px] font-medium uppercase tracking-[0.12em] px-2.5 py-1 rounded-full bg-[#CD5E33]/15 text-[#F69D7B] border border-[#CD5E33]/30 shrink-0">
+                              {item.status}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 pt-5 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-4">
+                    <div className="inline-flex items-center gap-2 text-xs text-[#45474D]">
+                      <ShieldCheck size={15} className="text-[#CD5E33] shrink-0" />
+                      <span>{activeLayer.verifiedStat}</span>
+                    </div>
+
+                    <Link
+                      to="/demos/academic-control-room"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-[#121317] hover:text-[#CD5E33] transition-colors"
+                    >
+                      <span>Try in Academic Control Room</span>
+                      <ArrowUpRight size={15} className="text-[#CD5E33]" />
+                    </Link>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <DeliveryPipelineSection surface="whisper" />
       <WhatHappensNextSection surface="white" />
       <CTASection />
     </div>
   );
 }
+

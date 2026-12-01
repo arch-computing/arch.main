@@ -1,11 +1,20 @@
+import { useState } from "react";
 import { Link } from "react-router";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
+  CheckCircle2,
   Code2,
+  Database,
+  Figma,
+  FolderGit2,
+  Layers,
   MapPin,
+  Play,
   ShieldCheck,
   Smartphone,
+  Users,
   WifiOff,
 } from "lucide-react";
 import { BRAND } from "../brand";
@@ -80,7 +89,129 @@ const PRODUCTION_PROOF_METRICS = [
   { value: "1,600+", label: "Marks Records Logged" },
 ];
 
+interface HandoverArtifact {
+  id: string;
+  num: string;
+  title: string;
+  formatTag: string;
+  icon: typeof FolderGit2;
+  summary: string;
+  ownershipRule: string;
+  deliverables: string[];
+  manifestPreview: {
+    label: string;
+    items: string[];
+  };
+}
+
+const HANDOVER_ARTIFACTS: HandoverArtifact[] = [
+  {
+    id: "git-source",
+    num: "01",
+    title: "Clean Git Source Code Repository",
+    formatTag: "GITHUB / ZIP ARCHIVE",
+    icon: FolderGit2,
+    summary:
+      "Full frontend, backend, and automation source code transferred directly to your organization’s Git repository with clean commit history, environment templates, and build scripts.",
+    ownershipRule: "100% IP & Source Code transferred upon completion of full payment.",
+    deliverables: [
+      "Complete TypeScript / React / API codebase with zero obfuscated bundles",
+      "Documented .env.example and deployment configuration for independent hosting",
+      "Zero proprietary Arch Computing runtime dependencies or license traps",
+    ],
+    manifestPreview: {
+      label: "REPOSITORY HANDOVER MANIFEST",
+      items: [
+        "├── src/ (Modular application & UI components)",
+        "├── supabase/ & api/ (Functions, edge handlers & webhooks)",
+        "├── .env.example (All required integration keys documented)",
+        "└── README.md (Local setup, build & production deploy steps)",
+      ],
+    },
+  },
+  {
+    id: "postgres-migrations",
+    num: "02",
+    title: "PostgreSQL Migrations & Schema Docs",
+    formatTag: "SQL MIGRATIONS & RLS",
+    icon: Database,
+    summary:
+      "Every table definition, foreign-key constraint, index, and Row-Level Security (RLS) policy is versioned as repeatable SQL migrations alongside plain-English entity documentation.",
+    ownershipRule: "Your data model stays portable across Supabase, RDS, or self-hosted Postgres.",
+    deliverables: [
+      "Ordered SQL migration files for clean environment reproduction",
+      "Row-Level Security policy matrix mapped to each staff and admin role",
+      "Backup, export, and disaster-recovery verification checklist",
+    ],
+    manifestPreview: {
+      label: "DATABASE ARTIFACT BUNDLE",
+      items: [
+        "├── migrations/0001_core_schema.sql (Tables, constraints & indexes)",
+        "├── migrations/0002_rls_policies.sql (Role-scoped access rules)",
+        "├── docs/schema-overview.md (Entity relationships & key flows)",
+        "└── scripts/backup-verify.sh (Standard pg_dump recovery guide)",
+      ],
+    },
+  },
+  {
+    id: "figma-design",
+    num: "03",
+    title: "Editable Figma / Design Files",
+    formatTag: "FIGMA & TOKENS",
+    icon: Figma,
+    summary:
+      "Your team receives the editable Figma project containing all screen layouts, responsive breakpoints, component variants, typography rules, and exported brand assets.",
+    ownershipRule: "Full Design Files handed over alongside source code on final payment.",
+    deliverables: [
+      "Editable Figma file with named frames for desktop, tablet, and mobile views",
+      "Reusable component library, color tokens, and typography scale",
+      "Print/PDF templates and SVG brand assets ready for future designers",
+    ],
+    manifestPreview: {
+      label: "DESIGN SYSTEM & ASSET PACK",
+      items: [
+        "├── 01_Design_Tokens (Color, spacing & typography styles)",
+        "├── 02_Components (Buttons, forms, tables & status badges)",
+        "├── 03_Production_Screens (Every approved workflow & role view)",
+        "└── exports/ (Optimized SVG icons, logos & print templates)",
+      ],
+    },
+  },
+  {
+    id: "staff-walkthroughs",
+    num: "04",
+    title: "Role-Based Staff Walkthroughs",
+    formatTag: "TRAINING & SOPs",
+    icon: Users,
+    summary:
+      "Software only delivers value when everyday operators know how to run it confidently. We conduct role-based walkthroughs tailored to admins, clerks, teachers, or finance leads.",
+    ownershipRule: "Structured operational handover before final sign-off—never drop-and-run.",
+    deliverables: [
+      "Focused live training sessions grouped by daily user role",
+      "Recorded video walkthroughs and quick-reference operator checklists",
+      "Direct WhatsApp & email engineering channel during launch transition",
+    ],
+    manifestPreview: {
+      label: "OPERATIONAL ENABLEMENT KIT",
+      items: [
+        "├── Admin_Walkthrough (Permissions, backups & milestone settings)",
+        "├── Operator_Guide (Daily entries, Mobile Money & offline sync)",
+        "├── Finance_Reporting (Audit exports, reconciliations & PDF batches)",
+        "└── Launch_Support (Direct Kampala/Mukono & remote transition window)",
+      ],
+    },
+  },
+];
+
 export function About() {
+  const [activeArtifactId, setActiveArtifactId] = useState<string>(HANDOVER_ARTIFACTS[0].id);
+  const shouldReduceMotion = useReducedMotion();
+
+  const activeArtifact =
+    HANDOVER_ARTIFACTS.find((artifact) => artifact.id === activeArtifactId) ??
+    HANDOVER_ARTIFACTS[0];
+  const ActiveArtifactIcon = activeArtifact.icon;
+
   return (
     <div className="min-h-screen bg-white text-[#121317]">
       {/* 1. Hero Section */}
@@ -98,9 +229,28 @@ export function About() {
               Ugandan engineering studio built on clear systems and full client ownership.
             </h1>
 
-            <p className="text-base md:text-[18px] text-[#45474D] leading-[1.65] max-w-3xl">
+            <p className="text-base md:text-[18px] text-[#45474D] leading-[1.65] max-w-3xl mb-8">
               Arch Computing is a founder-led engineering team operating out of Mukono and Kampala, Uganda. With 3 years of engineering experience, we build custom web platforms, operational databases, and practical automation systems for Ugandan, East African, and remote teams—with honest timelines and zero lock-in.
             </p>
+
+            <div className="flex flex-wrap items-center gap-3.5">
+              <Link
+                to="/demos"
+                className="px-6 py-3.5 rounded-full bg-[#CD5E33] hover:bg-[#121317] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+              >
+                <Play size={14} className="fill-current" />
+                <span>Explore Live Sandboxes</span>
+                <ArrowUpRight size={15} />
+              </Link>
+              <Link
+                to="/capabilities"
+                className="px-6 py-3.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+              >
+                <Layers size={15} />
+                <span>Inspect Unbundled Capabilities</span>
+                <ArrowRight size={15} />
+              </Link>
+            </div>
           </div>
 
           {/* Verified Studio Metrics Strip */}
@@ -240,7 +390,179 @@ export function About() {
         </div>
       </section>
 
-      {/* 4. Verified Production Proof Summary */}
+      {/* 4. Interactive 100% IP & Source Handover Verification */}
+      <section className="py-20 md:py-28 bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-7 md:p-11 shadow-[0_12px_40px_rgba(18,19,23,0.04)]">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[rgba(18,19,23,0.08)]">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-2.5 mb-4">
+                  <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+                  <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+                    100% IP &amp; SOURCE HANDOVER VERIFICATION
+                  </span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl md:text-[36px] font-[450] tracking-[-0.025em] leading-[1.15] text-[#121317] mb-3">
+                  Inspect every artifact handed over upon full payment.
+                </h2>
+                <p className="text-[15px] md:text-base text-[#45474D] leading-relaxed">
+                  Toggle through the four deliverables included in every completed engagement—funded transparently across Mobile Money (MTN MoMo &amp; Airtel Money) or Card milestones.
+                </p>
+              </div>
+
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.25)] font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.12em] text-[#121317] w-fit shrink-0">
+                <ShieldCheck size={14} className="text-[#CD5E33]" />
+                <span>4 / 4 ARTIFACTS INCLUDED · ZERO LOCK-IN</span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-8 items-stretch">
+              {/* 4 Toggleable Handover Artifacts */}
+              <div
+                className="lg:col-span-5 flex flex-col gap-3"
+                role="tablist"
+                aria-label="Handover Artifacts"
+              >
+                {HANDOVER_ARTIFACTS.map((artifact) => {
+                  const Icon = artifact.icon;
+                  const isActive = artifact.id === activeArtifact.id;
+                  return (
+                    <button
+                      key={artifact.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveArtifactId(artifact.id)}
+                      className={`text-left rounded-2xl p-5 border transition-all cursor-pointer ${
+                        isActive
+                          ? "bg-[#121317] text-white border-[#121317] shadow-[0_12px_28px_rgba(18,19,23,0.12)]"
+                          : "bg-[#F8F9FC] text-[#121317] border-[rgba(18,19,23,0.08)] hover:border-[#CD5E33]/50 hover:bg-white"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-3 mb-2">
+                        <span
+                          className={`font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] ${
+                            isActive ? "text-[#CD5E33]" : "text-[#45474D]"
+                          }`}
+                        >
+                          ARTIFACT {artifact.num} · {artifact.formatTag}
+                        </span>
+                        <Icon
+                          size={16}
+                          className={isActive ? "text-[#CD5E33]" : "text-[#45474D]"}
+                        />
+                      </div>
+                      <div className="text-[16px] font-medium tracking-[-0.01em] flex items-center justify-between gap-2">
+                        <span>{artifact.title}</span>
+                        <CheckCircle2
+                          size={16}
+                          className={`shrink-0 ${
+                            isActive ? "text-[#CD5E33]" : "text-emerald-600"
+                          }`}
+                        />
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Active Artifact Inspector */}
+              <div className="lg:col-span-7">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeArtifact.id}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    role="tabpanel"
+                    className="h-full rounded-3xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] p-6 md:p-8 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-2xl bg-white border border-[rgba(205,94,51,0.22)] flex items-center justify-center text-[#CD5E33]">
+                            <ActiveArtifactIcon size={19} strokeWidth={1.8} />
+                          </div>
+                          <div>
+                            <div className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#CD5E33]">
+                              HANDOVER ARTIFACT {activeArtifact.num}
+                            </div>
+                            <h3 className="text-xl font-[450] tracking-[-0.015em] text-[#121317]">
+                              {activeArtifact.title}
+                            </h3>
+                          </div>
+                        </div>
+
+                        <span className="font-['JetBrains_Mono'] text-[10.5px] px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.08)] text-[#121317]">
+                          RELEASED ON FULL PAYMENT
+                        </span>
+                      </div>
+
+                      <p className="text-[15px] text-[#45474D] leading-relaxed mb-5">
+                        {activeArtifact.summary}
+                      </p>
+
+                      <ul className="space-y-2.5 mb-6">
+                        {activeArtifact.deliverables.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2.5 text-sm text-[#121317]"
+                          >
+                            <CheckCircle2
+                              size={16}
+                              className="text-[#CD5E33] shrink-0 mt-0.5"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="rounded-2xl bg-[#121317] text-white p-5 border border-white/10">
+                        <div className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-3">
+                          {activeArtifact.manifestPreview.label}
+                        </div>
+                        <div className="space-y-1.5 font-['JetBrains_Mono'] text-xs text-[#E5E7EB]">
+                          {activeArtifact.manifestPreview.items.map((line) => (
+                            <div key={line} className="leading-relaxed">
+                              {line}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="mt-6 pt-5 border-t border-[rgba(18,19,23,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="text-xs text-[#45474D] font-medium">
+                        {activeArtifact.ownershipRule}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-3 shrink-0">
+                        <Link
+                          to="/demos"
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#121317] hover:text-[#CD5E33] transition-colors"
+                        >
+                          <span>Explore Live Sandboxes</span>
+                          <ArrowUpRight size={14} className="text-[#CD5E33]" />
+                        </Link>
+                        <Link
+                          to="/capabilities"
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#121317] hover:text-[#CD5E33] transition-colors"
+                        >
+                          <span>Inspect Unbundled Capabilities</span>
+                          <ArrowRight size={14} className="text-[#CD5E33]" />
+                        </Link>
+                      </div>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Verified Production Proof Summary */}
       <section className="py-16 md:py-24 bg-[#FAF6F3] border-t border-[rgba(205,94,51,0.18)]">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-7 md:p-11">
@@ -260,13 +582,22 @@ export function About() {
                 </p>
               </div>
 
-              <Link
-                to="/resources/case-studies"
-                className="w-fit px-6 py-3.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-sm font-medium inline-flex items-center gap-2 shrink-0"
-              >
-                <span>Inspect 5 live modules</span>
-                <ArrowUpRight size={15} />
-              </Link>
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <Link
+                  to="/demos"
+                  className="w-fit px-5 py-3.5 rounded-full bg-[#CD5E33] hover:bg-[#121317] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                >
+                  <span>Explore Live Sandboxes</span>
+                  <ArrowUpRight size={15} />
+                </Link>
+                <Link
+                  to="/resources/case-studies"
+                  className="w-fit px-6 py-3.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                >
+                  <span>Inspect 5 live modules</span>
+                  <ArrowUpRight size={15} />
+                </Link>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 pt-6 border-t border-[rgba(18,19,23,0.08)]">
@@ -288,13 +619,22 @@ export function About() {
                 <ShieldCheck size={15} className="text-[#CD5E33]" />
                 <span>All production figures verified directly from live deployment</span>
               </div>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-1.5 font-medium text-[#121317] hover:text-[#CD5E33]"
-              >
-                <span>Start a consultation</span>
-                <ArrowRight size={13} />
-              </Link>
+              <div className="flex flex-wrap items-center gap-5">
+                <Link
+                  to="/capabilities"
+                  className="inline-flex items-center gap-1.5 font-medium text-[#121317] hover:text-[#CD5E33]"
+                >
+                  <span>Inspect Unbundled Capabilities</span>
+                  <ArrowRight size={13} />
+                </Link>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-1.5 font-medium text-[#121317] hover:text-[#CD5E33]"
+                >
+                  <span>Start a consultation</span>
+                  <ArrowRight size={13} />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -306,3 +646,4 @@ export function About() {
     </div>
   );
 }
+

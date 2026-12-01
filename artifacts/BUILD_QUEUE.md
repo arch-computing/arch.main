@@ -109,9 +109,9 @@
 
 ## P4 — Conversion, Proof & Trust Polish
 
-- [ ] **P4.1 — Contact Page Interactive Project Scoping Flow** (`/contact`) — Multi-step guided scope builder (Capability -> Sub-Services & Integrations -> Timeline & Engagement Model -> Live Milestone Schedule Preview -> One-click WhatsApp / Email handoff with structured brief).
-- [ ] **P4.2 — Case Studies Deep Architecture Breakdown** (`/resources/case-studies`) — Upgrade with interactive architecture topology diagram, offline-sync walkthrough, and live link to `/demos/academic-control-room` alongside transparent Labs roadmap.
-- [ ] **P4.3 — About Page Founder & Engineering Standards Polish** (`/about`) — Add interactive engineering workflow & IP/Source ownership verification cards and cross-links to `/demos` and `/capabilities`.
-- [ ] **P4.4 — Support Page Interactive SLA & Maintenance Matrix** (`/support`) — Add interactive post-launch support tier selector (Launch Warranty, Continuity Retainer, Ad-Hoc Sprint) and structured issue triage checklist.
-- [ ] **P4.5 — FAQs Expansion & Deep-Link Anchors** (`/resources/faqs`) — Expand searchable buyer FAQs covering unbundled sub-services, Aura AI governance/data boundaries, and engagement models, with direct anchor links.
-- [ ] **P4.6 — Final Full-Site Verification & Launch Summary Artifact** — Zero dead links across all routes, `npm run build` clean, Playwright visual & console QA across `1440x900` and `390x844` on all new/upgraded routes, and final `LAUNCH_SUMMARY.md` artifact.
+- [x] **P4.1 — Contact Page Interactive Project Scoping Flow** (`/contact`) — Multi-step guided scope builder (Capability -> Sub-Services & Integrations -> Timeline & Engagement Model -> Live Milestone Schedule Preview -> One-click WhatsApp / Email handoff with structured brief).
+- [x] **P4.2 — Case Studies Deep Architecture Breakdown** (`/resources/case-studies`) — Upgrade with interactive architecture topology diagram, offline-sync walkthrough, and live link to `/demos/academic-control-room` alongside transparent Labs roadmap.
+- [x] **P4.3 — About Page Founder & Engineering Standards Polish** (`/about`) — Add interactive engineering workflow & IP/Source ownership verification cards and cross-links to `/demos` and `/capabilities`.
+- [x] **P4.4 — Support Page Interactive SLA & Maintenance Matrix** (`/support`) — Add interactive post-launch support tier selector (Launch Warranty, Continuity Retainer, Ad-Hoc Sprint) and structured issue triage checklist.
+- [x] **P4.5 — FAQs Expansion & Deep-Link Anchors** (`/resources/faqs`) — Expand searchable buyer FAQs covering unbundled sub-services, Aura AI governance/data boundaries, and engagement models, with direct anchor links.
+- [x] **P4.6 — Final Full-Site Verification & Launch Summary Artifact** — Zero dead links across all routes, `npm run build` clean, Playwright visual & console QA across `1440x900` and `390x844` on all new/upgraded routes, and final `LAUNCH_SUMMARY.md` artifact.

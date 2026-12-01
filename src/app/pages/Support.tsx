@@ -1,17 +1,29 @@
+import { useMemo, useState } from "react";
 import { Link } from "react-router";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
+  AlertTriangle,
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  Check,
   CheckCircle2,
+  Clock,
+  Copy,
+  CreditCard,
+  Database,
   FileCode2,
   HelpCircle,
+  KeyRound,
   LifeBuoy,
   Mail,
   MapPin,
   MessageSquare,
   RefreshCw,
+  ShieldCheck,
+  Sparkles,
   Users,
+  Wrench,
 } from "lucide-react";
 import { BRAND } from "../brand";
 import { FAQAccordionSection, FAQItem } from "../components/shared/FAQAccordionSection";
@@ -124,7 +136,193 @@ const SUPPORT_FAQS: FAQItem[] = [
   },
 ];
 
+interface ContinuityTrack {
+  id: "handover" | "maintenance" | "sprint";
+  code: string;
+  label: string;
+  windowLabel: string;
+  headline: string;
+  summary: string;
+  inclusions: string[];
+  responseWorkflow: {
+    step: string;
+    detail: string;
+  }[];
+  billingStructure: {
+    model: string;
+    methods: string;
+    ownershipNote: string;
+  };
+}
+
+const CONTINUITY_TRACKS: ContinuityTrack[] = [
+  {
+    id: "handover",
+    code: "01",
+    label: "01 Launch Handover",
+    windowLabel: "Included at Go-Live",
+    headline: "Guided role training & full asset transfer from day one.",
+    summary:
+      "Every shipped project concludes with a structured handover so administrators, teachers, or counter staff run daily workflows without dependency.",
+    inclusions: [
+      "Role-based live walkthroughs for admins, operators, and teachers",
+      "Written admin, role-permission, and operational checklist notes",
+      "100% Source Code and Design Files transferred upon full payment",
+      "Production environment, database backup, and access verification",
+    ],
+    responseWorkflow: [
+      {
+        step: "Direct Check-In",
+        detail: "Reach Kampala & Mukono engineers on WhatsApp (+256 762 336 559) or email during launch week.",
+      },
+      {
+        step: "Guided Onboarding",
+        detail: "Screen-share or on-site walkthroughs for staff questions and role edge cases.",
+      },
+      {
+        step: "Clean Sign-Off",
+        detail: "Confirm staging-to-production stability before closing the final milestone.",
+      },
+    ],
+    billingStructure: {
+      model: "Included inside your final delivery milestone—zero hidden handover fees.",
+      methods: "Mobile Money (MTN MoMo & Airtel Money) or Card.",
+      ownershipNote: "100% Source Code & Design ownership transferred on final payment.",
+    },
+  },
+  {
+    id: "maintenance",
+    code: "02",
+    label: "02 Continuity Maintenance",
+    windowLabel: "Ongoing Stability",
+    headline: "Keep production databases, backups, and staff access dependable.",
+    summary:
+      "Designed for teams running mission-critical operations—like our live Smart Report Engine serving 207 learners, 19 staff, 20+ teachers, 19 cohorts, and 1,600+ marks.",
+    inclusions: [
+      "Direct bug triage and fixes with the engineers who built your codebase",
+      "Scheduled PostgreSQL / Supabase health checks and backup verification",
+      "Staff role updates, onboarding refreshers, and access permission audits",
+      "Low-bandwidth reliability tuning and dependency security updates",
+    ],
+    responseWorkflow: [
+      {
+        step: "Severity Triage",
+        detail: "Flag incidents as Routine or Blocking Staff using the Triage Helper below.",
+      },
+      {
+        step: "Direct Diagnosis",
+        detail: "Blocking Staff issues jump straight to engineering inspection—no call-center layers.",
+      },
+      {
+        step: "Verified Resolution",
+        detail: "Fix verified on staging or production data with a short summary back to your lead.",
+      },
+    ],
+    billingStructure: {
+      model: "Optional continuity arrangement or scoped checkup—pause or self-host anytime.",
+      methods: "Mobile Money (MTN MoMo & Airtel Money) or Card.",
+      ownershipNote: "Zero lock-in: you always hold 100% of your Source Code and Design Files.",
+    },
+  },
+  {
+    id: "sprint",
+    code: "03",
+    label: "03 Focused Feature Sprint",
+    windowLabel: "1–2 wks or 2–4 wks",
+    headline: "Ship new modules, MoMo integrations, or Aura AI (Beta) workflows.",
+    summary:
+      "Expand an existing platform incrementally without rewriting what already works—scoped in tight, inspectable delivery windows.",
+    inclusions: [
+      "1–2 week sprints for Aura AI (Beta) automations, WhatsApp routing, or read-only SQL views",
+      "2–4 week sprints for new portals, MTN MoMo / Airtel Money APIs, or reporting modules",
+      "Written scope brief and acceptance checklist agreed before coding begins",
+      "Staging preview on real workflows followed by updated staff handover notes",
+    ],
+    responseWorkflow: [
+      {
+        step: "Scope Brief",
+        detail: "Share your target workflow via WhatsApp, email, or the Triage Helper.",
+      },
+      {
+        step: "Milestone Plan",
+        detail: "Receive a written 1–2 week or 2–4 week sprint breakdown with clear deliverables.",
+      },
+      {
+        step: "Staging & Release",
+        detail: "Test working progress on staging before releasing the milestone to live staff.",
+      },
+    ],
+    billingStructure: {
+      model: "Fixed-milestone pricing agreed upfront in writing per sprint increment.",
+      methods: "Mobile Money (MTN MoMo & Airtel Money) or Card tied to milestone sign-off.",
+      ownershipNote: "100% Source Code & Design ownership of every new module on full payment.",
+    },
+  },
+];
+
+type IssueType =
+  | "Operational Bug"
+  | "Access / Role Update"
+  | "Database / Backup Check"
+  | "New Feature / Sprint";
+
+type SeverityLevel = "Routine" | "Blocking Staff";
+
+const ISSUE_TYPES: {
+  id: IssueType;
+  hint: string;
+  icon: typeof Wrench;
+}[] = [
+  { id: "Operational Bug", hint: "Screen error, report layout, or sync issue", icon: Wrench },
+  { id: "Access / Role Update", hint: "New staff account, role change, or permissions", icon: KeyRound },
+  { id: "Database / Backup Check", hint: "Data export, backup audit, or ledger check", icon: Database },
+  { id: "New Feature / Sprint", hint: "1–2 wk Aura AI (Beta) or 2–4 wk module", icon: Sparkles },
+];
+
+const SEVERITIES: {
+  id: SeverityLevel;
+  desc: string;
+}[] = [
+  { id: "Routine", desc: "Non-urgent fix, staff update, or planned sprint" },
+  { id: "Blocking Staff", desc: "Active team workflow halted (marks, billing, logins)" },
+];
+
 export function Support() {
+  const prefersReducedMotion = useReducedMotion();
+  const [activeTrackId, setActiveTrackId] = useState<ContinuityTrack["id"]>("handover");
+  const [issueType, setIssueType] = useState<IssueType>("Operational Bug");
+  const [severity, setSeverity] = useState<SeverityLevel>("Routine");
+  const [summary, setSummary] = useState("");
+  const [copiedTicket, setCopiedTicket] = useState(false);
+
+  const activeTrack = useMemo(
+    () => CONTINUITY_TRACKS.find((t) => t.id === activeTrackId) ?? CONTINUITY_TRACKS[0],
+    [activeTrackId]
+  );
+
+  const formattedTicket = useMemo(() => {
+    const cleanSummary = summary.trim() || "[Describe affected screen, workflow, or goal]";
+    return [
+      "ARCH COMPUTING · SUPPORT TRIAGE PACKET",
+      `Issue Type: ${issueType}`,
+      `Severity: ${severity}`,
+      `Continuity Context: ${activeTrack.label} (${activeTrack.windowLabel})`,
+      `Summary: ${cleanSummary}`,
+      "Preferred Channel: WhatsApp (+256 762 336 559) / archcomputing3@gmail.com",
+    ].join("\n");
+  }, [issueType, severity, activeTrack, summary]);
+
+  const whatsappTicketHref = useMemo(
+    () => `${BRAND.whatsappUrl}?text=${encodeURIComponent(formattedTicket)}`,
+    [formattedTicket]
+  );
+
+  const handleCopyTicket = () => {
+    navigator.clipboard?.writeText(formattedTicket).catch(() => {});
+    setCopiedTicket(true);
+    window.setTimeout(() => setCopiedTicket(false), 2200);
+  };
+
   return (
     <div className="flex flex-col bg-white overflow-x-clip">
       {/* Hero */}
@@ -271,6 +469,351 @@ export function Support() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Post-Launch SLA & Continuity Selector */}
+      <section className="py-16 md:py-24 bg-white border-t border-[rgba(18,19,23,0.08)]">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="max-w-2xl mb-10">
+            <div className="inline-flex items-center gap-2.5 mb-3">
+              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+                POST-LAUNCH SLA &amp; CONTINUITY SELECTOR
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-3">
+              Choose the continuity track that fits your stage.
+            </h2>
+            <p className="text-base text-[#45474D] leading-[1.6]">
+              Inspect exact inclusions, engineering response workflow, and Mobile Money or Card billing structure before you commit.
+            </p>
+          </div>
+
+          <div
+            className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8"
+            role="tablist"
+            aria-label="Post-launch continuity tracks"
+          >
+            {CONTINUITY_TRACKS.map((track) => {
+              const isSelected = track.id === activeTrackId;
+              return (
+                <button
+                  key={track.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveTrackId(track.id)}
+                  className={`text-left rounded-2xl border p-5 transition-colors cursor-pointer ${
+                    isSelected
+                      ? "bg-[#121317] border-[#121317] text-white"
+                      : "bg-[#F8F9FC] hover:bg-[#FAF6F3] border-[rgba(18,19,23,0.08)] text-[#121317]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-3 mb-2">
+                    <span
+                      className={`font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] ${
+                        isSelected ? "text-[#CD5E33]" : "text-[#CD5E33]"
+                      }`}
+                    >
+                      {track.windowLabel}
+                    </span>
+                    <span
+                      className={`w-2 h-2 rounded-full ${
+                        isSelected ? "bg-[#CD5E33]" : "bg-[rgba(18,19,23,0.16)]"
+                      }`}
+                    />
+                  </div>
+                  <div className="text-base sm:text-[17px] font-[450] tracking-[-0.01em]">
+                    {track.label}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTrack.id}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+              className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-6 md:p-9"
+            >
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-7 mb-7 border-b border-[rgba(18,19,23,0.08)]">
+                <div className="max-w-2xl">
+                  <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33] mb-2">
+                    <span>{activeTrack.label}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{activeTrack.windowLabel}</span>
+                  </div>
+                  <h3 className="text-2xl md:text-[28px] font-[450] tracking-[-0.02em] text-[#121317] mb-2.5">
+                    {activeTrack.headline}
+                  </h3>
+                  <p className="text-[15px] text-[#45474D] leading-[1.6]">
+                    {activeTrack.summary}
+                  </p>
+                </div>
+
+                <Link
+                  to="/contact"
+                  className="w-fit shrink-0 px-5 py-3 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-sm font-medium inline-flex items-center gap-2"
+                >
+                  <span>Discuss {activeTrack.label}</span>
+                  <ArrowRight size={14} className="text-[#CD5E33]" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Exact Inclusions */}
+                <div className="bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] p-6">
+                  <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D] mb-4">
+                    <ShieldCheck size={14} className="text-[#CD5E33]" />
+                    <span>EXACT INCLUSIONS</span>
+                  </div>
+                  <ul className="space-y-3">
+                    {activeTrack.inclusions.map((inc) => (
+                      <li key={inc} className="flex items-start gap-2.5 text-sm text-[#45474D] leading-[1.55]">
+                        <CheckCircle2 size={15} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                        <span>{inc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Response Workflow */}
+                <div className="bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] p-6">
+                  <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D] mb-4">
+                    <Clock size={14} className="text-[#CD5E33]" />
+                    <span>RESPONSE WORKFLOW</span>
+                  </div>
+                  <div className="space-y-4">
+                    {activeTrack.responseWorkflow.map((item, idx) => (
+                      <div key={item.step} className="flex items-start gap-3">
+                        <span className="w-6 h-6 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] font-['JetBrains_Mono'] text-[11px] font-medium text-[#CD5E33] flex items-center justify-center shrink-0 mt-0.5">
+                          {idx + 1}
+                        </span>
+                        <div>
+                          <div className="text-sm font-medium text-[#121317] mb-0.5">
+                            {item.step}
+                          </div>
+                          <p className="text-xs text-[#45474D] leading-[1.55]">
+                            {item.detail}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Billing Structure */}
+                <div className="bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] p-6 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D] mb-4">
+                      <CreditCard size={14} className="text-[#CD5E33]" />
+                      <span>BILLING STRUCTURE</span>
+                    </div>
+                    <p className="text-sm text-[#121317] font-[450] leading-[1.55] mb-4">
+                      {activeTrack.billingStructure.model}
+                    </p>
+                    <div className="rounded-xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.06)] p-3.5 mb-3">
+                      <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#6B7280] mb-1">
+                        ACCEPTED PAYMENTS
+                      </div>
+                      <div className="text-xs text-[#45474D]">
+                        {activeTrack.billingStructure.methods}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="rounded-xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.18)] p-3.5 text-xs text-[#121317] leading-[1.5]">
+                    {activeTrack.billingStructure.ownershipNote}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </section>
+
+      {/* Interactive Support Issue Triage Helper */}
+      <section className="py-16 md:py-24 bg-[#FAF6F3] border-t border-[rgba(18,19,23,0.08)]">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="max-w-2xl mb-10">
+            <div className="inline-flex items-center gap-2.5 mb-3">
+              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+                SUPPORT ISSUE TRIAGE HELPER
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-3">
+              Format a structured support report in seconds.
+            </h2>
+            <p className="text-base text-[#45474D] leading-[1.6]">
+              Pick the issue category and urgency so our engineers in Kampala &amp; Mukono get the exact context on the first message.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Left Controls */}
+            <div className="lg:col-span-7 bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] p-6 md:p-8 space-y-6">
+              <div>
+                <label className="block font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D] mb-3">
+                  1 · ISSUE TYPE
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {ISSUE_TYPES.map((item) => {
+                    const Icon = item.icon;
+                    const active = issueType === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setIssueType(item.id)}
+                        className={`text-left rounded-2xl border p-4 transition-colors cursor-pointer ${
+                          active
+                            ? "bg-[#121317] border-[#121317] text-white"
+                            : "bg-[#F8F9FC] hover:bg-white border-[rgba(18,19,23,0.08)] text-[#121317]"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2 mb-1.5">
+                          <span className="text-sm font-medium">{item.id}</span>
+                          <Icon
+                            size={15}
+                            className={active ? "text-[#CD5E33]" : "text-[#45474D]"}
+                          />
+                        </div>
+                        <p
+                          className={`text-xs leading-[1.45] ${
+                            active ? "text-white/75" : "text-[#6B7280]"
+                          }`}
+                        >
+                          {item.hint}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <label className="block font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D] mb-3">
+                  2 · SEVERITY
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {SEVERITIES.map((sev) => {
+                    const active = severity === sev.id;
+                    const isBlocking = sev.id === "Blocking Staff";
+                    return (
+                      <button
+                        key={sev.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setSeverity(sev.id)}
+                        className={`text-left rounded-2xl border p-4 transition-colors cursor-pointer ${
+                          active
+                            ? isBlocking
+                              ? "bg-[#CD5E33] border-[#CD5E33] text-white"
+                              : "bg-[#121317] border-[#121317] text-white"
+                            : "bg-[#F8F9FC] hover:bg-white border-[rgba(18,19,23,0.08)] text-[#121317]"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <span className="text-sm font-medium">{sev.id}</span>
+                          {isBlocking && (
+                            <AlertTriangle
+                              size={15}
+                              className={active ? "text-white" : "text-[#CD5E33]"}
+                            />
+                          )}
+                        </div>
+                        <p
+                          className={`text-xs leading-[1.45] ${
+                            active ? "text-white/85" : "text-[#6B7280]"
+                          }`}
+                        >
+                          {sev.desc}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="support-triage-summary"
+                  className="block font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D] mb-2.5"
+                >
+                  3 · SHORT SUMMARY
+                </label>
+                <textarea
+                  id="support-triage-summary"
+                  rows={3}
+                  value={summary}
+                  onChange={(e) => setSummary(e.target.value)}
+                  placeholder="e.g., S.3 marks export timing out on mobile data, or add bursar role for new staff member..."
+                  className="w-full rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.1)] focus:border-[#CD5E33] focus:bg-white focus:outline-none p-4 text-sm text-[#121317] placeholder:text-[#6B7280] transition-colors resize-y"
+                />
+              </div>
+            </div>
+
+            {/* Right Packet Preview + Actions */}
+            <div className="lg:col-span-5 bg-[#121317] text-white rounded-3xl border border-[rgba(18,19,23,0.12)] p-6 md:p-8 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
+                    FORMATTED TICKET PACKET
+                  </span>
+                  <span
+                    className={`px-2.5 py-1 rounded-full font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.1em] ${
+                      severity === "Blocking Staff"
+                        ? "bg-[#CD5E33]/20 text-[#FCA585] border border-[#CD5E33]/40"
+                        : "bg-white/10 text-white/80"
+                    }`}
+                  >
+                    {severity}
+                  </span>
+                </div>
+
+                <pre className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 font-['JetBrains_Mono'] text-xs text-white/85 whitespace-pre-wrap break-words leading-[1.65] mb-6">
+                  {formattedTicket}
+                </pre>
+              </div>
+
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
+                <a
+                  href={whatsappTicketHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full px-5 py-3.5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
+                >
+                  <MessageSquare size={16} />
+                  <span>Open Triage Ticket via WhatsApp</span>
+                  <ArrowUpRight size={15} />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyTicket}
+                  className="w-full px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  {copiedTicket ? (
+                    <>
+                      <Check size={15} className="text-[#CD5E33]" />
+                      <span>Copied Ticket Packet</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={15} />
+                      <span>Copy Ticket Packet</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
