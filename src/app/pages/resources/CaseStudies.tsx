@@ -261,15 +261,7 @@ export function CaseStudies() {
                       >
                         LAYER {layer.code}
                       </span>
-                      <div
-                        className={`w-9 h-9 rounded-2xl flex items-center justify-center ${
-                          isSelected
-                            ? "bg-white/10 text-[#CD5E33]"
-                            : "bg-[#FAF6F3] text-[#CD5E33] border border-[rgba(205,94,51,0.2)]"
-                        }`}
-                      >
-                        <LayerIcon size={17} strokeWidth={1.8} />
-                      </div>
+                      <LayerIcon size={20} strokeWidth={1.65} className="text-[#CD5E33]" />
                     </div>
 
                     <div className="text-lg sm:text-xl font-[450] tracking-[-0.015em] mb-1.5">
@@ -301,10 +293,8 @@ export function CaseStudies() {
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-                      <div className="inline-flex items-center gap-2.5">
-                        <div className="w-10 h-10 rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] flex items-center justify-center text-[#CD5E33]">
-                          <ActiveIcon size={19} strokeWidth={1.8} />
-                        </div>
+                      <div className="inline-flex items-center gap-3">
+                        <ActiveIcon size={24} strokeWidth={1.65} className="text-[#CD5E33] shrink-0" />
                         <div>
                           <div className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#CD5E33]">
                             {activeLayer.badge}

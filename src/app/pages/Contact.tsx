@@ -30,7 +30,9 @@ type StepId = 1 | 2 | 3;
 interface CapabilityOption {
   label: string;
   summary: string;
-  hint: string;
+  accentHex: string;
+  softBgHex: string;
+  borderRgba: string;
   icon: typeof Database;
 }
 
@@ -38,37 +40,49 @@ const CAPABILITY_OPTIONS: CapabilityOption[] = [
   {
     label: "Software & Data Systems",
     summary: "Operational portals, school/clinic systems, POS & custom ERPs.",
-    hint: "2–4 weeks standard",
+    accentHex: "#CD5E33",
+    softBgHex: "#FAF6F3",
+    borderRgba: "rgba(205, 94, 51, 0.35)",
     icon: Layers,
   },
   {
     label: "Web & E-Commerce",
     summary: "High-trust websites, booking portals & Mobile Money storefronts.",
-    hint: "2–4 weeks standard",
+    accentHex: "#0F766E",
+    softBgHex: "#F0FDFA",
+    borderRgba: "rgba(15, 118, 110, 0.35)",
     icon: Globe,
   },
   {
     label: "Database Architecture",
     summary: "PostgreSQL schema design, spreadsheet migration & audit trails.",
-    hint: "Clean source data",
+    accentHex: "#2563EB",
+    softBgHex: "#EFF6FF",
+    borderRgba: "rgba(37, 99, 235, 0.35)",
     icon: Database,
   },
   {
     label: "Automation & Aura AI (Beta)",
     summary: "WhatsApp intake routing, read-only SQL Q&A & human guardrails.",
-    hint: "1–2 weeks sprint",
+    accentHex: "#5B4CE6",
+    softBgHex: "#F4F3FF",
+    borderRgba: "rgba(91, 76, 230, 0.35)",
     icon: Bot,
   },
   {
     label: "Brand & Product Design",
     summary: "Brand identity systems, UI/UX prototypes & Figma component specs.",
-    hint: "1–3 weeks sprint",
+    accentHex: "#BE185D",
+    softBgHex: "#FDF2F8",
+    borderRgba: "rgba(190, 24, 93, 0.35)",
     icon: Palette,
   },
   {
     label: "Not sure yet — need advice",
     summary: "Bring the workflow bottleneck and we’ll map the cleanest architecture.",
-    hint: "Discovery-first",
+    accentHex: "#334155",
+    softBgHex: "#F8FAFC",
+    borderRgba: "rgba(51, 65, 85, 0.35)",
     icon: Compass,
   },
 ];
@@ -498,8 +512,8 @@ export function Contact() {
             <div className="lg:col-span-7 bg-[#F8F9FC] rounded-3xl border border-[rgba(18,19,23,0.08)] p-5 sm:p-8 md:p-9">
               {submittedVia ? (
                 <div className="py-4">
-                  <div className="w-12 h-12 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.25)] text-[#CD5E33] flex items-center justify-center mb-5">
-                    <CheckCircle2 size={24} />
+                  <div className="w-12 h-12 rounded-[14px] bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] text-[#CD5E33] flex items-center justify-center mb-5">
+                    <CheckCircle2 size={24} strokeWidth={1.65} />
                   </div>
 
                   <h2 className="text-2xl md:text-3xl font-[450] tracking-[-0.02em] text-[#121317] mb-2">
@@ -659,25 +673,36 @@ export function Contact() {
                                   type="button"
                                   aria-pressed={selected}
                                   onClick={() => setService(option.label)}
-                                  className={`text-left p-4 rounded-2xl border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
+                                  style={
                                     selected
-                                      ? "bg-[#FAF6F3] border-[#CD5E33] ring-1 ring-[#CD5E33]/30"
-                                      : "bg-white border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.25)]"
+                                      ? {
+                                          backgroundColor: option.softBgHex,
+                                          borderColor: option.accentHex,
+                                          boxShadow: `0 8px 24px rgba(18, 19, 23, 0.05), 0 0 0 1px ${option.borderRgba}`,
+                                        }
+                                      : undefined
+                                  }
+                                  className={`text-left p-5 rounded-2xl border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
+                                    selected
+                                      ? ""
+                                      : "bg-white border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.24)] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(18,19,23,0.06)]"
                                   }`}
                                 >
-                                  <div className="flex items-start justify-between gap-2 mb-2">
-                                    <div
-                                      className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                                        selected
-                                          ? "bg-[#CD5E33] text-white"
-                                          : "bg-[#F8F9FC] text-[#121317] border border-[rgba(18,19,23,0.08)]"
-                                      }`}
-                                    >
-                                      <Icon size={16} />
-                                    </div>
-                                    <span className="font-['JetBrains_Mono'] text-[10px] px-2 py-0.5 rounded-full bg-white border border-[rgba(18,19,23,0.08)] text-[#45474D]">
-                                      {option.hint}
-                                    </span>
+                                  <div className="flex items-center justify-between gap-2 mb-3">
+                                    <Icon
+                                      size={22}
+                                      strokeWidth={1.65}
+                                      style={{ color: option.accentHex }}
+                                      aria-hidden="true"
+                                    />
+                                    {selected && (
+                                      <Check
+                                        size={16}
+                                        strokeWidth={2}
+                                        style={{ color: option.accentHex }}
+                                        aria-hidden="true"
+                                      />
+                                    )}
                                   </div>
                                   <div className="text-sm font-semibold text-[#121317] mb-1">
                                     {option.label}

@@ -7,7 +7,6 @@ import {
   Bot,
   CheckCircle2,
   ChevronRight,
-  Clock,
   Code2,
   GraduationCap,
   Layers,
@@ -301,21 +300,25 @@ export function DemosHub() {
                   >
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span
-                            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.12em] ${badgeStyles}`}
-                          >
-                            {proto.badge}
-                          </span>
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] text-[11px] font-medium text-[#45474D]">
-                            <Clock size={12} className="text-[#CD5E33]" />
-                            {proto.deliveryWindow}
-                          </span>
-                        </div>
+                        <span
+                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.12em] ${badgeStyles}`}
+                        >
+                          {proto.badge}
+                        </span>
 
-                        <div className="w-10 h-10 rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] flex items-center justify-center text-[#121317]">
-                          <Icon size={18} />
-                        </div>
+                        <Icon
+                          size={22}
+                          strokeWidth={1.65}
+                          className={
+                            proto.theme === "ai"
+                              ? "text-[#5B4CE6]"
+                              : proto.theme === "retail"
+                              ? "text-[#059669]"
+                              : proto.theme === "healthcare"
+                              ? "text-[#0F9D76]"
+                              : "text-[#2563EB]"
+                          }
+                        />
                       </div>
 
                       <h3 className="text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
@@ -399,10 +402,8 @@ export function DemosHub() {
       <section className="py-14 md:py-20 bg-white border-t border-[rgba(18,19,23,0.08)]">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-6">
-              <div className="w-10 h-10 rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] flex items-center justify-center text-[#CD5E33] mb-4">
-                <Layers size={18} />
-              </div>
+            <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-6 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white">
+              <Layers size={22} strokeWidth={1.65} className="text-[#CD5E33] mb-4" />
               <h3 className="text-lg font-medium text-[#121317] mb-2">
                 Click-through clarity upfront
               </h3>
@@ -412,10 +413,8 @@ export function DemosHub() {
               </p>
             </div>
 
-            <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-6">
-              <div className="w-10 h-10 rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] flex items-center justify-center text-[#CD5E33] mb-4">
-                <Sparkles size={18} />
-              </div>
+            <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-6 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white">
+              <Sparkles size={22} strokeWidth={1.65} className="text-[#5B4CE6] mb-4" />
               <h3 className="text-lg font-medium text-[#121317] mb-2">
                 Built for Ugandan realities
               </h3>
@@ -425,10 +424,8 @@ export function DemosHub() {
               </p>
             </div>
 
-            <div className="rounded-3xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] p-6">
-              <div className="w-10 h-10 rounded-2xl bg-white border border-[rgba(205,94,51,0.2)] flex items-center justify-center text-[#CD5E33] mb-4">
-                <Code2 size={18} />
-              </div>
+            <div className="rounded-3xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] p-6 transition-all duration-300 hover:-translate-y-0.5">
+              <Code2 size={22} strokeWidth={1.65} className="text-[#CD5E33] mb-4" />
               <h3 className="text-lg font-medium text-[#121317] mb-2">
                 100% Source Code &amp; Design ownership
               </h3>

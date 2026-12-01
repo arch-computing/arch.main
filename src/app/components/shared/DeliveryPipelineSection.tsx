@@ -1,4 +1,6 @@
-import { Check } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Activity, CalendarCheck, Check, CheckCircle2, ShieldCheck } from "lucide-react";
 import { DomainThemeKey, getDomainTheme } from "../../data/domainThemes";
 
 interface PipelineStage {
@@ -206,41 +208,41 @@ const DELIVERY_PRESETS: Record<DeliveryPresetKey, DeliveryPreset> = {
   },
 };
 
-const CADENCE_CARDS = [
+const CADENCE_ITEMS = [
   {
     num: "01",
     title: "Progress updates",
-    accent: true,
     kicker: "REGULAR WORKING DAYS",
+    icon: Activity,
     bullets: [
-      "What was built and tested",
-      "What is scheduled next",
-      "Any decisions needed from your team",
-      "Direct links to staging previews",
+      "What was built and verified on staging",
+      "What is scheduled for the next session",
+      "Decisions needed before the next gate",
+      "Direct test links for your phone or laptop",
     ],
   },
   {
     num: "02",
-    title: "Weekly review",
-    accent: false,
-    kicker: "SCHEDULED CHECK-IN IN YOUR HOURS",
+    title: "Weekly walkthroughs",
+    kicker: "LIVE CHECK-IN IN YOUR HOURS",
+    icon: CalendarCheck,
     bullets: [
-      "Completed features walked through live",
-      "Progress measured against milestones",
-      "Feedback captured straight into the build",
-      "Priorities confirmed for the week ahead",
+      "Completed workflows clicked through live",
+      "Progress checked against agreed scope",
+      "Stakeholder feedback folded straight in",
+      "Clear priorities for the coming week",
     ],
   },
   {
     num: "03",
     title: "Milestone sign-off",
-    accent: false,
     kicker: "AT EACH AGREED MILESTONE",
+    icon: ShieldCheck,
     bullets: [
-      "Working software verified on real data",
-      "Mobile and desktop checklists passed",
-      "Clear deliverable summary shared",
-      "Written approval before next payment",
+      "Working screens validated on real data",
+      "390px mobile & 1440px desktop checks passed",
+      "Written deliverable confirmation shared",
+      "Payment released only after inspection",
     ],
   },
 ];
@@ -256,6 +258,13 @@ export function DeliveryPipelineSection({
 }) {
   const spec = DELIVERY_PRESETS[preset] ?? DELIVERY_PRESETS.software;
   const theme = getDomainTheme(themeKey);
+  const reduceMotion = useReducedMotion();
+  const initialHighlightIdx = Math.max(
+    0,
+    spec.stages.findIndex((s) => s.highlight)
+  );
+  const [selectedIdx, setSelectedIdx] = useState<number>(initialHighlightIdx);
+  const activeStage = spec.stages[selectedIdx] ?? spec.stages[0];
 
   return (
     <section
@@ -266,7 +275,7 @@ export function DeliveryPipelineSection({
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Top Heading */}
-        <div className="max-w-3xl mb-12 md:mb-14">
+        <div className="max-w-3xl mb-10 md:mb-12">
           <div className="inline-flex items-center gap-2.5 mb-4">
             <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
             <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
@@ -281,116 +290,183 @@ export function DeliveryPipelineSection({
           </p>
         </div>
 
-        {/* 7-Stage Pipeline */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 mb-5">
-          {spec.stages.map((stage) => (
-            <div
-              key={stage.num}
-              className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] overflow-hidden flex flex-col justify-between"
-            >
-              <div>
-                {/* Dark / Domain Header Bar */}
-                <div
-                  className="px-4 py-3 text-xs font-medium flex items-center gap-1.5 text-white"
-                  style={{
-                    backgroundColor: stage.highlight ? theme.accentHex : "#121317",
-                  }}
+        {/* Interactive Stage Rail + Spotlight Blueprint */}
+        <div className="rounded-[28px] bg-white border border-[rgba(18,19,23,0.08)] p-5 sm:p-7 md:p-8 shadow-[0_1px_2px_rgba(18,19,23,0.03)] mb-12">
+          {/* Interactive 7-Stage Selector Rail */}
+          <div
+            role="tablist"
+            aria-label="Delivery stages"
+            className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 pb-6 border-b border-[rgba(18,19,23,0.08)]"
+          >
+            {spec.stages.map((stage, idx) => {
+              const selected = idx === selectedIdx;
+              return (
+                <button
+                  key={stage.num}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setSelectedIdx(idx)}
+                  style={
+                    selected
+                      ? {
+                          backgroundColor: theme.softBgHex,
+                          borderColor: theme.accentHex,
+                        }
+                      : undefined
+                  }
+                  className={`text-left px-3.5 py-3 rounded-2xl border transition-all duration-200 ${
+                    selected
+                      ? "shadow-xs"
+                      : "bg-[#F8F9FC] border-[rgba(18,19,23,0.06)] hover:bg-white hover:border-[rgba(18,19,23,0.16)]"
+                  }`}
                 >
-                  <span className="font-['JetBrains_Mono'] text-[10px] opacity-80">
-                    {stage.num}
-                  </span>
-                  <span className="font-semibold tracking-tight">{stage.title}</span>
-                </div>
-
-                {/* Stage Bullets */}
-                <ul className="p-4 space-y-2.5">
-                  {stage.bullets.map((b) => (
-                    <li
-                      key={b}
-                      className="text-[12.5px] text-[#45474D] leading-snug pb-2 border-b border-[rgba(18,19,23,0.05)] last:border-b-0 last:pb-0"
+                  <div className="flex items-center justify-between gap-1.5 mb-1">
+                    <span
+                      className="font-['JetBrains_Mono'] text-[11px] font-semibold"
+                      style={{ color: selected ? theme.accentDarkHex : "#6B7280" }}
                     >
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                      {stage.num}
+                    </span>
+                    {stage.highlight && (
+                      <span
+                        className="w-1.5 h-1.5 rounded-full"
+                        style={{ backgroundColor: theme.accentHex }}
+                        title="Core verification gate"
+                      />
+                    )}
+                  </div>
+                  <div className="text-[13px] font-medium text-[#121317] truncate">
+                    {stage.title}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
 
-              {/* Gate Pill */}
-              <div className="px-3.5 pb-3.5">
-                <div
-                  className="rounded-xl px-2.5 py-1.5 text-[11px] font-medium text-[#121317] flex items-center justify-center gap-1 text-center border"
-                  style={{
-                    backgroundColor: theme.softBgHex,
-                    borderColor: theme.softBorderRgba,
-                  }}
-                >
-                  <Check size={11} style={{ color: theme.accentHex }} className="shrink-0" />
-                  <span>{stage.gateLabel}</span>
+          {/* Active Stage Spotlight Panel */}
+          <div className="pt-6 md:pt-7">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${preset}-${activeStage.num}`}
+                role="tabpanel"
+                initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+              >
+                <div className="lg:col-span-5">
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <span
+                      className="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-[0.14em]"
+                      style={{ color: theme.accentDarkHex }}
+                    >
+                      STAGE {activeStage.num} OF 07
+                    </span>
+                    <span className="h-px w-8 bg-[rgba(18,19,23,0.12)]" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[#121317]">
+                      <Check size={12} style={{ color: theme.accentHex }} />
+                      <span>{activeStage.gateLabel}</span>
+                    </span>
+                  </div>
+                  <h3 className="text-2xl md:text-3xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
+                    {activeStage.title}
+                  </h3>
+                  <p className="text-sm text-[#45474D] leading-relaxed mb-4">
+                    {spec.signoffNote}
+                  </p>
+                  {/* Step progress track */}
+                  <div className="h-1.5 w-full rounded-full bg-[#EFF2F7] overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all duration-300"
+                      style={{
+                        width: `${((selectedIdx + 1) / spec.stages.length) * 100}%`,
+                        backgroundColor: theme.accentHex,
+                      }}
+                    />
+                  </div>
                 </div>
-              </div>
-            </div>
-          ))}
+
+                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {activeStage.bullets.map((bullet, bIdx) => (
+                    <div
+                      key={bullet}
+                      className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.06)] px-4 py-3.5 flex items-start gap-3"
+                    >
+                      <CheckCircle2
+                        size={16}
+                        strokeWidth={1.75}
+                        style={{ color: theme.accentHex }}
+                        className="shrink-0 mt-0.5"
+                      />
+                      <div>
+                        <span className="font-['JetBrains_Mono'] text-[10px] text-[#6B7280] block mb-0.5">
+                          0{bIdx + 1}
+                        </span>
+                        <span className="text-[13.5px] font-medium text-[#121317] leading-snug">
+                          {bullet}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
 
-        {/* Milestone Sign-off Banner */}
-        <div
-          className="rounded-xl border px-5 py-3 text-center text-xs md:text-sm font-medium text-[#121317] flex items-center justify-center gap-2 mb-16"
-          style={{
-            backgroundColor: theme.softBgHex,
-            borderColor: theme.softBorderRgba,
-          }}
-        >
-          <Check size={14} style={{ color: theme.accentHex }} className="shrink-0" />
-          <span>{spec.signoffNote}</span>
-        </div>
-
-        {/* Cadence Section */}
+        {/* Calm Hairline-Divided Cadence Strip */}
         <div>
-          <div className="max-w-2xl mb-8">
-            <h3 className="text-2xl md:text-3xl font-[450] tracking-[-0.02em] text-[#121317] mb-2">
+          <div className="max-w-2xl mb-6">
+            <h3 className="text-2xl md:text-[28px] font-[450] tracking-[-0.02em] text-[#121317] mb-1.5">
               You always know what was built — and what happens next
             </h3>
             <p className="text-[15px] text-[#45474D] leading-relaxed">
-              Clear written updates, live staging links, and structured milestone reviews so there are never surprises at launch.
+              Structured cadence across every sprint so milestone reviews feel straightforward.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {CADENCE_CARDS.map((card) => (
-              <div
-                key={card.num}
-                className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] overflow-hidden"
-              >
-                <div
-                  className="px-5 py-3.5 text-sm font-medium text-white flex items-center gap-2"
-                  style={{
-                    backgroundColor: card.accent ? theme.accentHex : "#121317",
-                  }}
-                >
-                  <span className="font-['JetBrains_Mono'] text-xs opacity-80">
-                    {card.num}
-                  </span>
-                  <span>{card.title}</span>
-                </div>
+          <div className="rounded-[24px] bg-white border border-[rgba(18,19,23,0.08)] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[rgba(18,19,23,0.08)] overflow-hidden">
+            {CADENCE_ITEMS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.num} className="p-6 md:p-7 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-5">
+                      <Icon
+                        size={20}
+                        strokeWidth={1.65}
+                        style={{ color: theme.accentHex }}
+                        aria-hidden="true"
+                      />
+                      <span className="font-['JetBrains_Mono'] text-[11px] font-medium text-[#6B7280]">
+                        {item.num}
+                      </span>
+                    </div>
 
-                <div className="p-5">
-                  <div
-                    className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] mb-4"
-                    style={{ color: theme.accentDarkHex }}
-                  >
-                    {card.kicker}
+                    <div
+                      className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] mb-1.5"
+                      style={{ color: theme.accentDarkHex }}
+                    >
+                      {item.kicker}
+                    </div>
+                    <h4 className="text-lg font-medium tracking-[-0.01em] text-[#121317] mb-4">
+                      {item.title}
+                    </h4>
+
+                    <ul className="space-y-2.5">
+                      {item.bullets.map((b) => (
+                        <li key={b} className="flex items-start gap-2.5 text-sm text-[#45474D]">
+                          <Check size={14} style={{ color: theme.accentHex }} className="shrink-0 mt-1" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <ul className="space-y-2.5">
-                    {card.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-2 text-sm text-[#45474D]">
-                        <Check size={14} style={{ color: theme.accentHex }} className="shrink-0 mt-1" />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

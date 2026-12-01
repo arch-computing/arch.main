@@ -479,9 +479,7 @@ export function About() {
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-2xl bg-white border border-[rgba(205,94,51,0.22)] flex items-center justify-center text-[#CD5E33]">
-                            <ActiveArtifactIcon size={19} strokeWidth={1.8} />
-                          </div>
+                          <ActiveArtifactIcon size={24} strokeWidth={1.65} className="text-[#CD5E33] shrink-0" />
                           <div>
                             <div className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#CD5E33]">
                               HANDOVER ARTIFACT {activeArtifact.num}

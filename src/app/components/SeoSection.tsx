@@ -44,10 +44,8 @@ export function SeoSection() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               {features.map((feat, idx) => (
-                <div key={idx} className="space-y-3">
-                  <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center">
-                    {feat.icon}
-                  </div>
+                <div key={idx} className="space-y-2.5">
+                  <div className="inline-flex items-center text-[#CD5E33]">{feat.icon}</div>
                   <h3 className="font-['Inter'] font-bold text-lg text-slate-900">{feat.title}</h3>
                   <p className="text-sm text-slate-500">{feat.desc}</p>
                 </div>

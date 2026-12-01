@@ -857,9 +857,7 @@ export function Support() {
                       <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33] font-medium">
                         {item.eyebrow}
                       </span>
-                      <div className="w-9 h-9 rounded-full bg-white border border-[rgba(18,19,23,0.08)] flex items-center justify-center text-[#121317]">
-                        <Icon size={16} />
-                      </div>
+                      <Icon size={20} strokeWidth={1.65} className="text-[#121317]" />
                     </div>
 
                     <h3 className="text-xl font-[450] tracking-[-0.015em] text-[#121317] group-hover:text-[#CD5E33] transition-colors mb-2.5">

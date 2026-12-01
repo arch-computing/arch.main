@@ -109,8 +109,8 @@ export function ContactSection({ onClose }: Props) {
 
           {submittedVia ? (
             <div className="p-8 md:p-12 text-center">
-              <div className="w-12 h-12 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.25)] text-[#CD5E33] flex items-center justify-center mx-auto mb-5">
-                <CheckCircle2 size={24} />
+              <div className="w-12 h-12 rounded-[14px] bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] text-[#CD5E33] flex items-center justify-center mx-auto mb-5">
+                <CheckCircle2 size={24} strokeWidth={1.65} />
               </div>
               <h3 className="text-2xl font-[450] tracking-tight text-[#121317] mb-2">
                 {submittedVia === "whatsapp" ? "WhatsApp draft opened" : "Email client opened"}

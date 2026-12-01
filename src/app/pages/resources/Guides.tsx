@@ -222,9 +222,7 @@ export function Guides() {
                     {/* Warm Header Strip */}
                     <div className="bg-[#FAF6F3] px-7 py-5 border-b border-[rgba(18,19,23,0.06)] flex items-center justify-between gap-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-full bg-white border border-[rgba(18,19,23,0.08)] flex items-center justify-center text-[#CD5E33]">
-                          <Icon size={16} />
-                        </div>
+                        <Icon size={20} strokeWidth={1.65} className="text-[#CD5E33] shrink-0" />
                         <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.12em] text-[#45474D]">
                           {guide.category}
                         </span>
