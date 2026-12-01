@@ -106,19 +106,19 @@ export function DatabaseSchemaExplorer() {
   const policy = current.rls[role];
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden">
+    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] ring-1 ring-inset ring-black/[0.04] shadow-[0_14px_38px_rgba(18,19,23,0.06)] overflow-hidden">
       <div className="px-5 md:px-7 py-4 bg-[#121317] text-white flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs font-medium">
           <Database size={15} className="text-[#CD5E33]" />
           <span>PostgreSQL &amp; Supabase Relational Schema + RLS Explorer</span>
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {(["teacher", "bursar", "admin"] as DbRole[]).map((r) => (
             <button
               key={r}
               type="button"
               onClick={() => setRole(r)}
-              className={`px-3 py-1 rounded-full text-[11px] font-['JetBrains_Mono'] capitalize transition-colors ${
+              className={`px-3 py-1 rounded-full text-[11px] font-['JetBrains_Mono'] capitalize transition-all active:scale-[0.97] cursor-pointer ${
                 role === r ? "bg-[#CD5E33] text-white" : "bg-white/10 text-[#D1D5DB] hover:bg-white/20"
               }`}
             >
@@ -142,9 +142,9 @@ export function DatabaseSchemaExplorer() {
                 key={key}
                 type="button"
                 onClick={() => setTable(key)}
-                className={`w-full p-3.5 rounded-xl border text-left flex items-center justify-between transition-colors ${
+                className={`w-full p-3.5 rounded-xl border text-left flex items-center justify-between gap-2 transition-all active:scale-[0.98] cursor-pointer ${
                   active
-                    ? "bg-[#121317] text-white border-[#121317]"
+                    ? "bg-[#121317] text-white border-[#121317] shadow-xs"
                     : "bg-[#F8F9FC] text-[#121317] border-[rgba(18,19,23,0.08)] hover:bg-[#EFF2F7]"
                 }`}
               >
@@ -171,10 +171,10 @@ export function DatabaseSchemaExplorer() {
               {current.columns.map((col) => (
                 <div
                   key={col.name}
-                  className="px-3.5 py-2 rounded-lg bg-white border border-[rgba(18,19,23,0.07)] flex items-center justify-between gap-2 text-xs"
+                  className="px-3.5 py-2 rounded-lg bg-white border border-[rgba(18,19,23,0.07)] flex flex-wrap items-center justify-between gap-2 text-xs"
                 >
                   <span className="font-['JetBrains_Mono'] font-medium text-[#121317]">{col.name}</span>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-['JetBrains_Mono'] text-[#6B7280]">{col.type}</span>
                     {col.key && (
                       <span className="px-2 py-0.5 rounded bg-[#FAF6F3] text-[#B54D25] font-['JetBrains_Mono'] text-[10px] inline-flex items-center gap-1">
@@ -195,18 +195,18 @@ export function DatabaseSchemaExplorer() {
                 : "bg-[#FAF6F3] border-[rgba(205,94,51,0.28)]"
             }`}
           >
-            <div className="flex items-center justify-between gap-2 mb-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
               <span className="inline-flex items-center gap-1.5 font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-wider text-[#121317]">
                 {policy.allowed ? (
-                  <CheckCircle2 size={14} className="text-emerald-600" />
+                  <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
                 ) : (
-                  <Lock size={14} className="text-[#CD5E33]" />
+                  <Lock size={14} className="text-[#CD5E33] shrink-0" />
                 )}
                 RLS CHECK FOR ROLE {role.toUpperCase()}: {policy.access}
               </span>
-              <ShieldCheck size={15} className="text-[#45474D]" />
+              <ShieldCheck size={15} className="text-[#45474D] shrink-0" />
             </div>
-            <p className="font-['JetBrains_Mono'] text-xs text-[#45474D]">{policy.rule}</p>
+            <p className="font-['JetBrains_Mono'] text-xs text-[#45474D] break-all sm:break-normal">{policy.rule}</p>
           </div>
         </div>
       </div>

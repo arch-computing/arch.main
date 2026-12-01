@@ -8,12 +8,12 @@
 
 ## Execution Progress
 
-- `[ ]` **Tier 1: Homepage (`/`) Second-Pass Studio Elevation**
-  - Commit: *pending*
-  - Proof Gallery: [tier1-home/](file:///home/hassan-hatim/arch.main/artifacts/marathon-proof/tier1-home/)
-- `[ ]` **Tier 2: Design, Branding & Core 5 Flagship Capability Pages (`/services/*`, `/capabilities`)**
-  - Commit: *pending*
-  - Proof Gallery: [tier2-flagships/](file:///home/hassan-hatim/arch.main/artifacts/marathon-proof/tier2-flagships/)
+- `[x]` **Tier 1: Homepage (`/`) Second-Pass Studio Elevation**
+  - Commit: `274dff8`
+  - Proof Gallery: [tier1-home/](file:///home/hassan-hatim/arch.main/artifacts/marathon-proof/tier1-home/) (`desktop` `1440×900` & `mobile` `390×844` verified `0` overflow, `0` broken images; studio renders upgraded for Web Commerce & Design Craft)
+- `[x]` **Tier 2: Design, Branding & Core 5 Flagship Capability Pages (`/services/*`, `/capabilities`)**
+  - Commit: *committing now*
+  - Proof Gallery: [tier2-flagships/](file:///home/hassan-hatim/arch.main/artifacts/marathon-proof/tier2-flagships/) (`12/12` checks passed across all 5 flagships + `/capabilities`; 3D interactive cards added to Software, Aura AI, Database, Web; showcase screenshots masked cleanly)
 - `[ ]` **Tier 3: Unify Iconography, Diversify Field Stories & Verify All 16 Sub-Services (`/services/*/*`)**
   - Commit: *pending*
   - Proof Gallery: [tier3-subservices/](file:///home/hassan-hatim/arch.main/artifacts/marathon-proof/tier3-subservices/)

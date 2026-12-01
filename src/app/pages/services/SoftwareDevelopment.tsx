@@ -1,3 +1,4 @@
+import { GitBranch, ShieldCheck, WifiOff } from "lucide-react";
 import { ServicePageTemplate, ServicePageConfig } from "../../components/shared/ServicePageTemplate";
 import { SoftwareArchitectureSim } from "../../components/interactive/SoftwareArchitectureSim";
 
@@ -6,6 +7,53 @@ const SOFTWARE_CONFIG: ServicePageConfig = {
   showSectionNav: true,
   deliveryPreset: "software",
   closingModule: "faqs",
+  featureShowcase: {
+    eyebrow: "CORE ENGINEERING PILLARS",
+    title: "Production software built around staff workflows and local realities.",
+    subtitle:
+      "Every internal tool, POS, and multi-tenant system combines strict PostgreSQL role boundaries with offline-resilient UI and clean source handover.",
+    cards: [
+      {
+        eyebrow: "01 · ROLE ARCHITECTURE",
+        title: "Permission-Isolated Screens",
+        description:
+          "Teachers, bursars, cashiers, and directors see only what their job requires — enforced consistently across both UI routes and database policies.",
+        icon: ShieldCheck,
+        accentHex: "#CD5E33",
+        spotlightRgba: "rgba(205, 94, 51, 0.28)",
+        bgStart: "#140D0A",
+        bgEnd: "#241611",
+        pattern: "viewport-grid",
+        metaLabel: "RBAC + RLS ENFORCED",
+      },
+      {
+        eyebrow: "02 · REAL CONNECTIVITY",
+        title: "Offline-First IndexedDB Sync",
+        description:
+          "Records save locally during campus or branch internet drops and reconcile cleanly with zero duplicates once signal returns.",
+        icon: WifiOff,
+        accentHex: "#10B981",
+        spotlightRgba: "rgba(16, 185, 129, 0.25)",
+        bgStart: "#091512",
+        bgEnd: "#102721",
+        pattern: "motion-wave",
+        metaLabel: "ZERO LOST ENTRIES",
+      },
+      {
+        eyebrow: "03 · FULL OWNERSHIP",
+        title: "100% Source Code & Design IP",
+        description:
+          "Pay by milestone via MTN MoMo, Airtel Money, or Card and take complete Git repository & Figma ownership on final completion.",
+        icon: GitBranch,
+        accentHex: "#3B82F6",
+        spotlightRgba: "rgba(59, 130, 246, 0.26)",
+        bgStart: "#0B111E",
+        bgEnd: "#131F36",
+        pattern: "token-prism",
+        metaLabel: "ZERO VENDOR LOCK-IN",
+      },
+    ],
+  },
   midPageCta: {
     headline: "Replacing spreadsheets or manual branch ledgers?",
     subtext: "Bring us your current Excel files or paper register workflow — we map roles, offline sync, and milestones into a focused software scope.",

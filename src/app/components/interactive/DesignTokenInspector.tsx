@@ -24,7 +24,7 @@ export function DesignTokenInspector() {
   };
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden">
+    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] ring-1 ring-inset ring-black/[0.04] shadow-[0_14px_38px_rgba(18,19,23,0.06)] overflow-hidden">
       <div className="px-5 md:px-7 py-4 bg-[#FAF6F3] border-b border-[rgba(205,94,51,0.18)] flex flex-wrap items-center justify-between gap-3">
         <span className="font-['JetBrains_Mono'] text-xs font-medium text-[#121317]">
           LIVE DESIGN TOKEN &amp; SURFACE INSPECTOR

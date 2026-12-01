@@ -144,9 +144,9 @@ export function AuraAIControlTowerWidget() {
                     setStepCursor(4);
                     setGateStatus("pending");
                   }}
-                  className={`w-full px-4 py-3 rounded-xl border text-left flex items-center justify-between transition-colors ${
+                  className={`w-full px-4 py-3 rounded-xl border text-left flex items-center justify-between transition-all active:scale-[0.98] cursor-pointer ${
                     active
-                      ? "bg-white text-[#121317] border-white"
+                      ? "bg-white text-[#121317] border-white shadow-xs"
                       : "bg-[#1B1C22] text-[#D1D5DB] border-white/10 hover:border-white/25"
                   }`}
                 >

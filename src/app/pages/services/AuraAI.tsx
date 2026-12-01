@@ -1,3 +1,4 @@
+import { Database, MessageSquare, UserCheck } from "lucide-react";
 import { ServicePageTemplate, ServicePageConfig } from "../../components/shared/ServicePageTemplate";
 import { ArchAIVisual } from "../../components/shared/CapabilityVisuals";
 import { AuraAIControlTowerWidget } from "../../components/interactive/AuraAIControlTowerWidget";
@@ -7,6 +8,53 @@ const AURA_AI_CONFIG: ServicePageConfig = {
   showSectionNav: true,
   deliveryPreset: "aura-ai",
   closingModule: "sandbox",
+  featureShowcase: {
+    eyebrow: "AURA AI GOVERNANCE ARCHITECTURE",
+    title: "Practical AI workflows grounded in read-only data and human approval.",
+    subtitle:
+      "We ship tightly bounded 1–2 week Beta pilots built around real WhatsApp enquiries, Mobile Money receipts, and audited SQL views.",
+    cards: [
+      {
+        eyebrow: "01 · SCHEMA GROUNDING",
+        title: "Read-Only SQL & Private RAG",
+        description:
+          "Aura AI reads exclusively from parameterized read-only PostgreSQL views and approved policy docs — preventing invented prices or unchecked mutations.",
+        icon: Database,
+        accentHex: "#8B5CF6",
+        spotlightRgba: "rgba(139, 92, 246, 0.28)",
+        bgStart: "#100D1E",
+        bgEnd: "#1C1636",
+        pattern: "node-mesh",
+        metaLabel: "SELECT-ONLY VIEWS",
+      },
+      {
+        eyebrow: "02 · HUMAN CONTROL",
+        title: "Approval & Escalation Gates",
+        description:
+          "Financial ledger matches, edge-case replies, and low-confidence intents pause cleanly inside an operator review queue for human confirmation.",
+        icon: UserCheck,
+        accentHex: "#CD5E33",
+        spotlightRgba: "rgba(205, 94, 51, 0.28)",
+        bgStart: "#160D0A",
+        bgEnd: "#261712",
+        pattern: "token-prism",
+        metaLabel: "AUDIT-LOGGED GATE",
+      },
+      {
+        eyebrow: "03 · CHANNEL ROUTING",
+        title: "WhatsApp & Webhook Automation",
+        description:
+          "Qualify leads, parse MoMo payment confirmations, and post structured JSON summaries straight into your CRM or school operations desk.",
+        icon: MessageSquare,
+        accentHex: "#10B981",
+        spotlightRgba: "rgba(16, 185, 129, 0.25)",
+        bgStart: "#0A1512",
+        bgEnd: "#122620",
+        pattern: "motion-wave",
+        metaLabel: "1–2 WEEK SPRINTS",
+      },
+    ],
+  },
   sandboxSpotlight: {
     badge: "AURA AI CONTROL TOWER · BETA SANDBOX",
     title: "Test orchestrations, PII scrubbing & human gates live.",

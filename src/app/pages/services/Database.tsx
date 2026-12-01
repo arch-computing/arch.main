@@ -1,3 +1,4 @@
+import { Database as DbIcon, Lock, RefreshCw } from "lucide-react";
 import { ServicePageTemplate, ServicePageConfig } from "../../components/shared/ServicePageTemplate";
 import { DatabaseSchemaExplorer } from "../../components/interactive/DatabaseSchemaExplorer";
 
@@ -6,6 +7,53 @@ const DATABASE_CONFIG: ServicePageConfig = {
   showSectionNav: true,
   deliveryPreset: "database",
   closingModule: "highlights",
+  featureShowcase: {
+    eyebrow: "RELATIONAL ENGINEERING STANDARDS",
+    title: "One normalized PostgreSQL source of truth with zero spreadsheet chaos.",
+    subtitle:
+      "Built for fast querying, strict foreign-key integrity, and clean role separation across every school, clinic, or branch desk.",
+    cards: [
+      {
+        eyebrow: "01 · SCHEMA INTEGRITY",
+        title: "Normalized Relational Design",
+        description:
+          "Foreign keys, unique constraints, and BTREE indexes eliminate duplicate learner IDs, orphaned payments, and slow manual lookups.",
+        icon: DbIcon,
+        accentHex: "#2563EB",
+        spotlightRgba: "rgba(37, 99, 235, 0.28)",
+        bgStart: "#0B111E",
+        bgEnd: "#142038",
+        pattern: "viewport-grid",
+        metaLabel: "POSTGRESQL 16 + BTREE",
+      },
+      {
+        eyebrow: "02 · ENGINE SECURITY",
+        title: "Row-Level Security Policies",
+        description:
+          "Financial tables remain invisible to academic or clinical views directly inside the database engine — backed by immutable timestamped audit logs.",
+        icon: Lock,
+        accentHex: "#10B981",
+        spotlightRgba: "rgba(16, 185, 129, 0.25)",
+        bgStart: "#091512",
+        bgEnd: "#112822",
+        pattern: "token-prism",
+        metaLabel: "RLS ROLE MATRIX",
+      },
+      {
+        eyebrow: "03 · LEGACY RESCUE",
+        title: "Zero-Loss Excel Migration",
+        description:
+          "We clean phone formats, deduplicate legacy workbooks, verify row-by-row totals on staging, and hand over full SQL migration scripts.",
+        icon: RefreshCw,
+        accentHex: "#CD5E33",
+        spotlightRgba: "rgba(205, 94, 51, 0.28)",
+        bgStart: "#150D0A",
+        bgEnd: "#261712",
+        pattern: "node-mesh",
+        metaLabel: "DRY-RUN VERIFIED",
+      },
+    ],
+  },
   midPageCta: {
     headline: "Worried about messy duplicates inside your existing Excel sheets?",
     subtext: "Share sample CSV or workbook structures with us — we design the canonical schema, deduplicate IDs, and validate every total on staging first.",

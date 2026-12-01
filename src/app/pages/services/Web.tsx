@@ -1,3 +1,4 @@
+import { CreditCard, Search, Smartphone } from "lucide-react";
 import { ServicePageTemplate, ServicePageConfig } from "../../components/shared/ServicePageTemplate";
 import { WebCommerceVisual } from "../../components/shared/CapabilityVisuals";
 import { WebCommercePreview } from "../../components/interactive/WebCommercePreview";
@@ -7,6 +8,53 @@ const WEB_CONFIG: ServicePageConfig = {
   showSectionNav: true,
   deliveryPreset: "web",
   closingModule: "insights",
+  featureShowcase: {
+    eyebrow: "WEB & COMMERCE ENGINEERING",
+    title: "Built to load fast on 3G/4G phones and settle locally via MoMo & Card.",
+    subtitle:
+      "Every company site, portal, and online store pairs lean frontend bundles with frictionless East African checkout and search clarity.",
+    cards: [
+      {
+        eyebrow: "01 · MOBILE VELOCITY",
+        title: "390px Performance Budgets",
+        description:
+          "Featherweight React & TypeScript bundles engineered for instant first paint on mobile data across Kampala, Mukono, and remote regions.",
+        icon: Smartphone,
+        accentHex: "#14B8A6",
+        spotlightRgba: "rgba(20, 184, 166, 0.28)",
+        bgStart: "#091616",
+        bgEnd: "#102A2A",
+        pattern: "viewport-grid",
+        metaLabel: "390PX MOBILE-FIRST",
+      },
+      {
+        eyebrow: "02 · UGX & USD RAILS",
+        title: "MTN MoMo, Airtel & Card",
+        description:
+          "Clean multi-rail payment flows with instant Mobile Money prompt feedback, HMAC-signed webhook verification, and inventory-linked order state.",
+        icon: CreditCard,
+        accentHex: "#CD5E33",
+        spotlightRgba: "rgba(205, 94, 51, 0.28)",
+        bgStart: "#150D0A",
+        bgEnd: "#261712",
+        pattern: "motion-wave",
+        metaLabel: "VERIFIED CHECKOUT",
+      },
+      {
+        eyebrow: "03 · BUYER CONVERSION",
+        title: "Structured SEO & Portals",
+        description:
+          "Semantic HTML, JSON-LD metadata, WhatsApp lead capture, and role-gated client/parent portals — shipped with 100% Source Code ownership.",
+        icon: Search,
+        accentHex: "#3B82F6",
+        spotlightRgba: "rgba(59, 130, 246, 0.26)",
+        bgStart: "#0B111E",
+        bgEnd: "#142038",
+        pattern: "token-prism",
+        metaLabel: "100% CODE HANDOVER",
+      },
+    ],
+  },
   midPageCta: {
     headline: "Need Mobile Money (MTN MoMo & Airtel) working cleanly on mobile checkout?",
     subtext: "Preview how we structure lightweight catalogs, localized UGX/USD pricing, and signed webhook settlements.",

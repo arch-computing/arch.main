@@ -76,7 +76,7 @@ export function SoftwareArchitectureSim() {
   };
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden">
+    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] ring-1 ring-inset ring-black/[0.04] shadow-[0_14px_38px_rgba(18,19,23,0.06)] overflow-hidden">
       {/* Top Window Chrome */}
       <div className="px-5 py-3.5 bg-[#121317] text-white flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 text-xs font-medium">
@@ -118,9 +118,9 @@ export function SoftwareArchitectureSim() {
                     setRole(key);
                     setSyncedNotice(false);
                   }}
-                  className={`py-2.5 px-3 rounded-xl text-xs font-medium border transition-colors ${
+                  className={`py-2.5 px-3 rounded-xl text-xs font-medium border transition-all active:scale-[0.98] cursor-pointer ${
                     role === key
-                      ? "bg-[#121317] text-white border-[#121317]"
+                      ? "bg-[#121317] text-white border-[#121317] shadow-xs"
                       : "bg-[#F8F9FC] text-[#45474D] border-[rgba(18,19,23,0.08)] hover:bg-[#EFF2F7]"
                   }`}
                 >
