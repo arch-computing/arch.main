@@ -57,9 +57,12 @@ export function AuraAISection() {
                 key={title}
                 className="bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] p-6 md:p-7 text-left"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] flex items-center justify-center text-[#CD5E33] mb-4">
-                  <Icon size={18} strokeWidth={1.8} />
-                </div>
+                <Icon
+                  size={24}
+                  strokeWidth={1.6}
+                  className="text-[#5B4CE6] mb-4"
+                  aria-hidden="true"
+                />
                 <h3 className="text-lg font-medium tracking-[-0.015em] text-[#121317] mb-2">
                   {title}
                 </h3>

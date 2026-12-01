@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router";
 import { ArrowRight, ArrowUpRight, Code2, Globe, Database, Sparkles, Palette } from "lucide-react";
 import { BRAND } from "../brand";
+import { DOMAIN_THEMES, DomainThemeKey } from "../data/domainThemes";
 import { QuickAnswerSection } from "../components/QuickAnswerSection";
 import { ServicesSection } from "../components/ServicesSection";
 import { DeliveryPipelineSection } from "../components/shared/DeliveryPipelineSection";
@@ -8,12 +9,12 @@ import { CommercialTrustSection } from "../components/shared/CommercialTrustSect
 import { WhatHappensNextSection } from "../components/shared/WhatHappensNextSection";
 import { CTASection } from "../components/CTASection";
 
-const CAPABILITY_PILLS = [
-  { label: "Software & Data Systems", href: "/services/software-development", window: "2–4 wks", Icon: Code2 },
-  { label: "Web & E-Commerce", href: "/services/web", window: "2–4 wks", Icon: Globe },
-  { label: "Database Architecture", href: "/services/database", window: "2–4 wks", Icon: Database },
-  { label: "Automation & Aura AI", href: "/services/aura-ai", window: "Beta · 1–2 wks", Icon: Sparkles },
-  { label: "Brand & Product Design", href: "/services/design", window: "1–3 wks", Icon: Palette },
+const CAPABILITY_PILLS: { label: string; href: string; themeKey: DomainThemeKey; Icon: typeof Code2 }[] = [
+  { label: "Software & Data Systems", href: "/services/software-development", themeKey: "brand", Icon: Code2 },
+  { label: "Web & E-Commerce", href: "/services/web", themeKey: "web", Icon: Globe },
+  { label: "Database Architecture", href: "/services/database", themeKey: "data", Icon: Database },
+  { label: "Aura AI (Beta)", href: "/services/aura-ai", themeKey: "ai", Icon: Sparkles },
+  { label: "Brand & Product Design", href: "/services/design", themeKey: "design", Icon: Palette },
 ];
 
 export function Capabilities() {
@@ -65,17 +66,15 @@ export function Capabilities() {
             <div className="flex flex-wrap gap-2.5">
               {CAPABILITY_PILLS.map((pill) => {
                 const Icon = pill.Icon;
+                const t = DOMAIN_THEMES[pill.themeKey];
                 return (
                   <Link
                     key={pill.href}
                     to={pill.href}
-                    className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(205,94,51,0.35)] text-sm font-medium text-[#121317]"
+                    className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] text-sm font-medium text-[#121317] transition-colors"
                   >
-                    <Icon size={15} className="text-[#CD5E33] shrink-0" strokeWidth={1.8} />
+                    <Icon size={16} style={{ color: t.accentHex }} strokeWidth={1.7} />
                     <span>{pill.label}</span>
-                    <span className="font-['JetBrains_Mono'] text-[11px] text-[#6B7280] group-hover:text-[#CD5E33]">
-                      {pill.window}
-                    </span>
                   </Link>
                 );
               })}

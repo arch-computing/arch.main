@@ -1,12 +1,23 @@
 import { Link } from "react-router";
 import { ArrowRight, Code2, Globe, Database, Sparkles, Palette, Check } from "lucide-react";
 import { WebCommerceVisual, ArchAIVisual, DesignSystemVisual } from "./shared/CapabilityVisuals";
+import { DomainThemeKey, getDomainTheme } from "../data/domainThemes";
 
-const CAPABILITIES = [
+const CAPABILITIES: {
+  num: string;
+  themeKey: DomainThemeKey;
+  title: string;
+  tags: string[];
+  desc: string;
+  image?: string;
+  visual?: React.ReactNode;
+  href: string;
+  Icon: typeof Code2;
+}[] = [
   {
     num: "01",
+    themeKey: "brand",
     title: "Software & Data Systems",
-    badge: "2–4 weeks",
     tags: ["Internal dashboards", "POS & inventory", "Mobile Money integrations"],
     desc: "Replace fragile spreadsheets and disconnected tools with custom operational software engineered around how your staff actually work — complete with role permissions, offline resilience, and MoMo/Card workflows.",
     image: "/images/showcase/control-room.jpg",
@@ -15,8 +26,8 @@ const CAPABILITIES = [
   },
   {
     num: "02",
+    themeKey: "web",
     title: "Web & E-Commerce",
-    badge: "2–4 weeks",
     tags: ["Company & product sites", "Online storefronts", "MoMo & Card checkout"],
     desc: "Fast, mobile-first websites, client portals, and online stores built cleanly from the ground up — designed to earn trust quickly on Ugandan and international connections alike.",
     visual: <WebCommerceVisual compact />,
@@ -25,8 +36,8 @@ const CAPABILITIES = [
   },
   {
     num: "03",
+    themeKey: "data",
     title: "Database Architecture",
-    badge: "2–4 weeks",
     tags: ["Schema design", "Spreadsheet migration", "Offline-first sync"],
     desc: "Turn scattered Excel sheets and manual registers into clean, relational PostgreSQL / Supabase databases with automated backups, audit trails, and conflict-free reporting.",
     image: "/images/showcase/marks-entry.jpg",
@@ -35,8 +46,8 @@ const CAPABILITIES = [
   },
   {
     num: "04",
+    themeKey: "ai",
     title: "Automation & Aura AI",
-    badge: "Beta · 1–2 weeks",
     tags: ["WhatsApp lead replies", "Automated reporting", "Receipt matching"],
     desc: "Practical AI workflows connected directly to your databases and WhatsApp channels — qualifying enquiries, generating scheduled summaries, and reconciling receipts without manual busywork.",
     visual: <ArchAIVisual compact />,
@@ -45,8 +56,8 @@ const CAPABILITIES = [
   },
   {
     num: "05",
+    themeKey: "design",
     title: "Brand & Product Design",
-    badge: "1–3 weeks",
     tags: ["UI/UX interfaces", "Design systems", "Brand identity"],
     desc: "High-clarity interfaces and cohesive visual identities crafted for usability first — shipped with complete Figma / source design files handed over upon final payment.",
     visual: <DesignSystemVisual compact />,
@@ -101,6 +112,7 @@ export function ServicesSection() {
           <div className="lg:col-span-7 space-y-6">
             {CAPABILITIES.map((cap) => {
               const Icon = cap.Icon;
+              const t = getDomainTheme(cap.themeKey);
               return (
                 <Link
                   key={cap.num}
@@ -111,19 +123,17 @@ export function ServicesSection() {
                     {/* Text Content */}
                     <div className="md:col-span-7 p-6 md:p-8 flex flex-col justify-between">
                       <div>
-                        <div className="flex items-center justify-between gap-2 mb-4">
-                          <div className="flex items-center gap-2.5">
-                            <span className="font-['JetBrains_Mono'] text-xs font-medium text-[#CD5E33]">
-                              {cap.num}
-                            </span>
-                            <Icon size={17} className="text-[#121317]" strokeWidth={1.8} />
-                          </div>
-                          <span className="px-2.5 py-0.5 rounded-full bg-white border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[11px] font-medium text-[#45474D]">
-                            {cap.badge}
+                        <div className="flex items-center gap-2.5 mb-4">
+                          <Icon size={20} strokeWidth={1.65} style={{ color: t.accentHex }} />
+                          <span
+                            className="font-['JetBrains_Mono'] text-xs font-medium"
+                            style={{ color: t.accentDarkHex }}
+                          >
+                            {cap.num}
                           </span>
                         </div>
 
-                        <h3 className="text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-2.5 group-hover:text-[#CD5E33] transition-colors">
+                        <h3 className="text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-2.5 transition-colors">
                           {cap.title}
                         </h3>
 
@@ -139,7 +149,7 @@ export function ServicesSection() {
                               key={tag}
                               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.07)] text-xs text-[#45474D]"
                             >
-                              <Check size={11} className="text-[#CD5E33]" />
+                              <Check size={11} style={{ color: t.accentHex }} />
                               {tag}
                             </span>
                           ))}
@@ -149,7 +159,8 @@ export function ServicesSection() {
                           <span>View scope &amp; deliverables</span>
                           <ArrowRight
                             size={13}
-                            className="transition-transform group-hover:translate-x-1 text-[#CD5E33]"
+                            className="transition-transform group-hover:translate-x-1"
+                            style={{ color: t.accentHex }}
                           />
                         </div>
                       </div>

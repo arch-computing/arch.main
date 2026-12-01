@@ -1,179 +1,324 @@
-export interface TaxonomyLink {
+import { DomainThemeKey } from "./domainThemes";
+
+export type TaxonomyIconName =
+  | "code"
+  | "globe"
+  | "database"
+  | "bot"
+  | "palette"
+  | "layers"
+  | "shield"
+  | "workflow"
+  | "message"
+  | "terminal"
+  | "cart"
+  | "building"
+  | "stethoscope"
+  | "graduation"
+  | "briefcase"
+  | "globe2"
+  | "file"
+  | "book"
+  | "help"
+  | "lifebuoy"
+  | "play";
+
+export interface MegaMenuLinkItem {
   label: string;
   desc?: string;
   href: string;
   badge?: string;
-  iconName?:
-    | "code"
-    | "globe"
-    | "database"
-    | "bot"
-    | "palette"
-    | "layers"
-    | "shield"
-    | "workflow"
-    | "message"
-    | "terminal"
-    | "cart"
-    | "building"
-    | "stethoscope"
-    | "graduation"
-    | "briefcase"
-    | "globe2"
-    | "file"
-    | "book"
-    | "help"
-    | "lifebuoy"
-    | "play";
+  iconName?: TaxonomyIconName;
+  themeKey?: DomainThemeKey;
+}
+
+export interface MegaMenuCategory {
+  id: string;
+  label: string;
+  themeKey: DomainThemeKey;
+  overviewHref: string;
+  items: MegaMenuLinkItem[];
 }
 
 export interface MegaMenuColumn {
   heading: string;
-  items: TaxonomyLink[];
+  items: MegaMenuLinkItem[];
 }
 
 export interface MegaMenuConfig {
-  key: "capabilities" | "auraAi" | "solutions" | "demos" | "company";
+  key: "platform" | "capabilities" | "solutions" | "work" | "company";
   label: string;
   statement: string;
   description: string;
   ctaLabel: string;
   ctaHref: string;
-  columns: MegaMenuColumn[];
+  layout: "master-detail" | "columns";
+  categories?: MegaMenuCategory[];
+  columns?: MegaMenuColumn[];
 }
 
 /**
- * Single-source taxonomy driving Navbar Mega-Menus & Enterprise Footer Sitemap.
- * Safe routes in P0 point to verified parent/hub routes until P2/P3 flip dedicated routes live.
+ * Single-source Navigation & Footer Taxonomy.
+ * Clean Aristek-inspired 3-column Master-Detail architecture for `Platform` & `Capabilities`,
+ * with ZERO timeline pill spam (`2-4 wks` / `1-2 wks` removed cleanly).
  */
 export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
-  capabilities: {
-    key: "capabilities",
-    label: "Capabilities",
-    statement: "Unbundled engineering capabilities",
+  platform: {
+    key: "platform",
+    label: "Platform",
+    statement: "Proprietary engineering platforms built by Arch Computing",
     description:
-      "Every discipline is scoped independently with clear milestones, Mobile Money & Card payments, and 100% Source Code & Design ownership.",
-    ctaLabel: "Explore all capabilities",
-    ctaHref: "/capabilities",
-    columns: [
+      "Explore our two flagship product foundations — Aura AI (Beta) for controlled enterprise automation and our Smart Report Engine serving live operations in Uganda.",
+    ctaLabel: "Open Live Demos Hub",
+    ctaHref: "/demos",
+    layout: "master-detail",
+    categories: [
       {
-        heading: "Software & Data",
+        id: "aura-ai",
+        label: "Aura AI",
+        themeKey: "ai",
+        overviewHref: "/services/aura-ai",
         items: [
           {
-            label: "Software Development",
-            desc: "Custom dashboards, ERPs & operational tools",
-            href: "/services/software-development",
-            badge: "2–4 wks",
-            iconName: "code",
+            label: "Aura AI Platform Overview",
+            href: "/services/aura-ai",
+            badge: "Beta",
+            themeKey: "ai",
           },
           {
-            label: "Custom SaaS & Multi-Tenant Platforms",
-            desc: "Organization-isolated workspaces & billing logic",
-            href: "/services/software-development/custom-saas",
-            iconName: "layers",
+            label: "Agentic Multi-Step Workflows",
+            href: "/services/aura-ai/agentic-workflows",
+            themeKey: "ai",
           },
           {
-            label: "POS, Inventory & API Integrations",
-            desc: "MTN MoMo, Airtel Money & stock ledgers",
-            href: "/services/software-development/pos-inventory",
-            iconName: "terminal",
+            label: "Private RAG & DB Assistants",
+            href: "/services/aura-ai/rag-knowledge-systems",
+            themeKey: "ai",
           },
           {
-            label: "Database Architecture",
-            desc: "PostgreSQL, Supabase, RLS & clean migrations",
-            href: "/services/database",
-            badge: "2–4 wks",
-            iconName: "database",
+            label: "WhatsApp Lead & Intake Routing",
+            href: "/services/aura-ai/whatsapp-automation",
+            themeKey: "ai",
+          },
+          {
+            label: "AI Governance & Control Towers",
+            href: "/services/aura-ai/ai-governance-security",
+            themeKey: "ai",
+          },
+          {
+            label: "Launch Aura AI Control Tower Sandbox",
+            href: "/demos/aura-ai-control-tower",
+            themeKey: "ai",
           },
         ],
       },
       {
-        heading: "Web, AI & Design",
+        id: "smart-report-engine",
+        label: "Smart Report Engine",
+        themeKey: "education",
+        overviewHref: "/resources/case-studies",
         items: [
           {
-            label: "Web & E-Commerce",
-            desc: "High-speed stores & portals with MoMo checkout",
-            href: "/services/web",
-            badge: "2–4 wks",
-            iconName: "globe",
+            label: "Production Case Study & Proof",
+            href: "/resources/case-studies",
+            badge: "Live",
+            themeKey: "education",
           },
           {
-            label: "Aura AI & Automation (Beta)",
-            desc: "Agentic workflows, RAG & WhatsApp triage",
-            href: "/services/aura-ai",
-            badge: "1–2 wks",
-            iconName: "bot",
+            label: "Academic Control Room Sandbox",
+            href: "/demos/academic-control-room",
+            themeKey: "education",
           },
           {
-            label: "Brand & Product Design",
-            desc: "Tokenized UI/UX systems & editable assets",
-            href: "/services/design",
-            badge: "1–3 wks",
-            iconName: "palette",
+            label: "Schools & Education Solution",
+            href: "/solutions/education",
+            themeKey: "education",
           },
           {
-            label: "All Capabilities Matrix",
-            desc: "Compare scopes, timelines & deliverables",
-            href: "/capabilities",
-            iconName: "layers",
+            label: "Offline Sync & Relational Architecture",
+            href: "/services/database",
+            themeKey: "data",
+          },
+        ],
+      },
+      {
+        id: "sandboxes",
+        label: "Interactive Sandboxes",
+        themeKey: "brand",
+        overviewHref: "/demos",
+        items: [
+          {
+            label: "All Interactive Sandboxes",
+            href: "/demos",
+            themeKey: "brand",
+          },
+          {
+            label: "Retail POS & MoMo Sandbox",
+            href: "/demos/commerce-pos-momo",
+            themeKey: "retail",
+          },
+          {
+            label: "Clinic Intake & Queue Sandbox",
+            href: "/demos/clinic-patient-ops",
+            themeKey: "healthcare",
           },
         ],
       },
     ],
   },
-  auraAi: {
-    key: "auraAi",
-    label: "Aura AI",
-    statement: "Aura AI · Controlled Operations (Beta)",
+  capabilities: {
+    key: "capabilities",
+    label: "Capabilities",
+    statement: "These are the engineering capabilities behind the systems we design and build",
     description:
-      "Practical AI agents, private RAG database assistants, and WhatsApp lead routing governed by read-only boundaries and human handoff.",
-    ctaLabel: "Explore Aura AI (Beta)",
-    ctaHref: "/services/aura-ai",
-    columns: [
+      "Each discipline stands alone with structured requirements, milestone transparency, and 100% Source Code & Design ownership.",
+    ctaLabel: "All Capabilities",
+    ctaHref: "/capabilities",
+    layout: "master-detail",
+    categories: [
       {
-        heading: "Core AI Engineering",
+        id: "software",
+        label: "Software Engineering",
+        themeKey: "brand",
+        overviewHref: "/services/software-development",
         items: [
           {
-            label: "Aura AI Platform Overview",
-            desc: "Agentic orchestration & Beta automation sprints",
-            href: "/services/aura-ai",
-            badge: "Beta",
-            iconName: "bot",
+            label: "Software Engineering Overview",
+            href: "/services/software-development",
+            themeKey: "brand",
           },
           {
-            label: "Agentic Multi-Step Workflows",
-            desc: "Tool-calling automation with fallback rules",
-            href: "/services/aura-ai/agentic-workflows",
-            iconName: "workflow",
+            label: "Custom SaaS & Multi-Tenant Platforms",
+            href: "/services/software-development/custom-saas",
+            themeKey: "brand",
           },
           {
-            label: "Private RAG & DB Assistants",
-            desc: "Read-scoped natural language queries over live data",
-            href: "/services/aura-ai/rag-knowledge-systems",
-            iconName: "database",
+            label: "Internal Dashboards, ERPs & Portals",
+            href: "/services/software-development/internal-tools-erp",
+            themeKey: "brand",
+          },
+          {
+            label: "POS, Inventory & Branch Operations",
+            href: "/services/software-development/pos-inventory",
+            themeKey: "retail",
+          },
+          {
+            label: "API Engineering & Payment Integrations",
+            href: "/services/software-development/api-payment-integrations",
+            themeKey: "brand",
           },
         ],
       },
       {
-        heading: "Channels & Governance",
+        id: "ai-automation",
+        label: "Aura AI & Automation",
+        themeKey: "ai",
+        overviewHref: "/services/aura-ai",
         items: [
           {
-            label: "WhatsApp Lead & Intake Routing",
-            desc: "Structured enquiry capture & staff escalation",
+            label: "Aura AI Overview",
+            href: "/services/aura-ai",
+            badge: "Beta",
+            themeKey: "ai",
+          },
+          {
+            label: "Custom AI Agents & Orchestration",
+            href: "/services/aura-ai/agentic-workflows",
+            themeKey: "ai",
+          },
+          {
+            label: "Private RAG & Live DB Assistants",
+            href: "/services/aura-ai/rag-knowledge-systems",
+            themeKey: "ai",
+          },
+          {
+            label: "WhatsApp Business Triage",
             href: "/services/aura-ai/whatsapp-automation",
-            iconName: "message",
+            themeKey: "ai",
           },
           {
             label: "AI Governance & Guardrails",
-            desc: "Audit logs, PII checks & human approval gates",
             href: "/services/aura-ai/ai-governance-security",
-            iconName: "shield",
+            themeKey: "ai",
+          },
+        ],
+      },
+      {
+        id: "database",
+        label: "Database & Cloud",
+        themeKey: "data",
+        overviewHref: "/services/database",
+        items: [
+          {
+            label: "Database Architecture Overview",
+            href: "/services/database",
+            themeKey: "data",
           },
           {
-            label: "Book an AI Automation Pilot",
-            desc: "1–2 week scoped sprint with Source Code",
-            href: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
-            iconName: "terminal",
+            label: "PostgreSQL & Supabase Architecture",
+            href: "/services/database/postgresql-supabase-architecture",
+            themeKey: "data",
+          },
+          {
+            label: "Spreadsheet & Legacy Data Migration",
+            href: "/services/database/legacy-data-migration",
+            themeKey: "data",
+          },
+          {
+            label: "Cloud Modernization, Backups & Security",
+            href: "/services/database/cloud-devops-security",
+            themeKey: "data",
+          },
+        ],
+      },
+      {
+        id: "web",
+        label: "Web & E-Commerce",
+        themeKey: "web",
+        overviewHref: "/services/web",
+        items: [
+          {
+            label: "Web & E-Commerce Overview",
+            href: "/services/web",
+            themeKey: "web",
+          },
+          {
+            label: "E-Commerce Stores with MoMo & Card",
+            href: "/services/web/ecommerce-storefronts",
+            themeKey: "web",
+          },
+          {
+            label: "Authenticated Client & Parent Portals",
+            href: "/services/web/client-portals",
+            themeKey: "web",
+          },
+          {
+            label: "High-Performance Websites & SEO",
+            href: "/services/web/high-conversion-sites",
+            themeKey: "web",
+          },
+        ],
+      },
+      {
+        id: "design",
+        label: "Brand & Product Design",
+        themeKey: "design",
+        overviewHref: "/services/design",
+        items: [
+          {
+            label: "Product Design Overview",
+            href: "/services/design",
+            themeKey: "design",
+          },
+          {
+            label: "Product UI/UX & Prototyping",
+            href: "/services/design/product-ui-ux",
+            themeKey: "design",
+          },
+          {
+            label: "Tokenized Design Systems & Libraries",
+            href: "/services/design/design-systems",
+            themeKey: "design",
           },
         ],
       },
@@ -182,33 +327,37 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
   solutions: {
     key: "solutions",
     label: "Solutions",
-    statement: "Built for high-trust sectors",
+    statement: "Built for real operational sectors",
     description:
-      "Vertical software systems tailored for Ugandan connectivity, Mobile Money workflows, and role-based accountability.",
-    ctaLabel: "Browse all sector solutions",
+      "Vertical software systems engineered around local connectivity, Mobile Money reconciliation, and clean staff accountability.",
+    ctaLabel: "Browse use cases",
     ctaHref: "/use-cases",
+    layout: "columns",
     columns: [
       {
         heading: "Primary Verticals",
         items: [
           {
-            label: "Schools & Training Institutions",
-            desc: "Live production proof: 207 learners, 1,600+ marks",
+            label: "Schools & Education Institutions",
+            desc: "Bilingual reports, cohort marks & fee ledgers",
             href: "/solutions/education",
             badge: "Verified",
             iconName: "graduation",
+            themeKey: "education",
           },
           {
-            label: "Shops, Retail & Distribution",
-            desc: "POS, stock control & MoMo reconciliation",
+            label: "Retail, Distribution & SMEs",
+            desc: "Multi-branch POS, inventory & MoMo settlement",
             href: "/solutions/retail-smes",
             iconName: "cart",
+            themeKey: "retail",
           },
           {
             label: "Clinics & Health Practices",
-            desc: "Patient intake queues & role-scoped records",
+            desc: "Patient intake queues, clinical privacy & reminders",
             href: "/solutions/healthcare",
             iconName: "stethoscope",
+            themeKey: "healthcare",
           },
         ],
       },
@@ -217,82 +366,75 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
         items: [
           {
             label: "NGOs & Field Operations",
-            desc: "Offline-first field logs & donor reporting",
+            desc: "Offline-first field capture & donor audit trails",
             href: "/solutions/ngos-field-ops",
             iconName: "globe2",
+            themeKey: "ngo",
           },
           {
             label: "Professional Services",
-            desc: "Client portals, billing & automated triage",
+            desc: "Client intake portals, milestones & Aura AI triage",
             href: "/solutions/professional-services",
             iconName: "briefcase",
+            themeKey: "professional",
           },
           {
-            label: "All Sector Use Cases",
-            desc: "Filter solutions by workflow and delivery window",
+            label: "Filter All Use Cases",
+            desc: "Compare concrete operational modules by sector",
             href: "/use-cases",
             iconName: "building",
+            themeKey: "brand",
           },
         ],
       },
     ],
   },
-  demos: {
-    key: "demos",
-    label: "Live Demos",
-    statement: "Clickable role-based sandboxes",
+  work: {
+    key: "work",
+    label: "Work",
+    statement: "Verified systems & interactive sandboxes",
     description:
-      "Switch staff roles, simulate offline sync, test Mobile Money settlement, and inspect Aura AI Control Tower traces before scoping.",
-    ctaLabel: "Open Live Demos Hub",
-    ctaHref: "/demos",
+      "Inspect working role-based software previews, read our production school engineering proof, and review technical field notes.",
+    ctaLabel: "Case Studies & Proof",
+    ctaHref: "/resources/case-studies",
+    layout: "columns",
     columns: [
       {
-        heading: "Interactive Product Sandboxes",
+        heading: "Proof & Live Demos",
         items: [
           {
-            label: "Academic Control Room Sandbox",
-            desc: "Principal, Teacher & Bursar views + Offline Queue",
-            href: "/demos/academic-control-room",
-            badge: "Production UI",
-            iconName: "graduation",
+            label: "Case Studies & Architecture",
+            desc: "Smart Report Engine production proof & Labs roadmap",
+            href: "/resources/case-studies",
+            badge: "Production",
+            iconName: "file",
+            themeKey: "education",
           },
           {
-            label: "Retail POS & MoMo Sandbox",
-            desc: "Cashier basket, MTN MoMo push & branch ledger",
-            href: "/demos/commerce-pos-momo",
-            badge: "Interactive",
-            iconName: "cart",
-          },
-          {
-            label: "Aura AI Control Tower Sandbox",
-            desc: "Agent trace, PII guard & Human-in-the-Loop queue",
-            href: "/demos/aura-ai-control-tower",
-            badge: "Beta",
-            iconName: "bot",
+            label: "Interactive Sandboxes Hub",
+            desc: "Test School, POS MoMo, Aura AI & Clinic demos live",
+            href: "/demos",
+            iconName: "play",
+            themeKey: "brand",
           },
         ],
       },
       {
-        heading: "More Sandboxes & Proof",
+        heading: "Knowledge & Guides",
         items: [
           {
-            label: "Clinic Intake & Patient Queue",
-            desc: "Reception & Clinician role triage board",
-            href: "/demos/clinic-patient-ops",
-            iconName: "stethoscope",
+            label: "Implementation Guides",
+            desc: "Checklists for data migration & milestone launches",
+            href: "/resources/guides",
+            iconName: "book",
+            themeKey: "data",
           },
           {
-            label: "Smart Report Engine Proof",
-            desc: "1 live school system · 19 staff · 20+ teachers",
-            href: "/resources/case-studies",
-            badge: "Production",
-            iconName: "file",
-          },
-          {
-            label: "All Interactive Sandboxes",
-            desc: "Filter and launch every live prototype",
-            href: "/demos",
-            iconName: "play",
+            label: "Engineering Insights",
+            desc: "Architecture notes from Kampala & Mukono builds",
+            href: "/resources/insights",
+            iconName: "book",
+            themeKey: "ai",
           },
         ],
       },
@@ -303,30 +445,34 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
     label: "Company",
     statement: "Founder-led engineering in Uganda",
     description:
-      "3 years of hands-on software engineering in Mukono & Kampala. Transparent milestones, full IP ownership, zero agency fluff.",
+      "3 years of hands-on software engineering in Mukono & Kampala. Transparent milestones, full IP ownership, zero agency bloat.",
     ctaLabel: "About Arch Computing",
     ctaHref: "/about",
+    layout: "columns",
     columns: [
       {
         heading: "Company & Trust",
         items: [
           {
             label: "About Arch Computing",
-            desc: "Our engineering team, values & Uganda focus",
+            desc: "Our engineering team, standards & Uganda focus",
             href: "/about",
             iconName: "building",
+            themeKey: "brand",
           },
           {
             label: "Frequently Asked Questions",
-            desc: "Timelines, MoMo milestones & IP handover",
+            desc: "Timelines, MoMo milestones & IP ownership",
             href: "/resources/faqs",
             iconName: "help",
+            themeKey: "data",
           },
           {
             label: "Client Support Desk",
-            desc: "Direct WhatsApp & SLA maintenance continuity",
+            desc: "Direct WhatsApp & post-launch continuity",
             href: "/support",
             iconName: "lifebuoy",
+            themeKey: "web",
           },
         ],
       },
@@ -334,17 +480,18 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
         heading: "Start a Project",
         items: [
           {
-            label: "Book a Consultation",
-            desc: "Share your workflow for a tailored milestone scope",
+            label: "Interactive Project Scoping",
+            desc: "3-step scope builder with live milestone plan",
             href: "/contact",
-            badge: "Same-day reply",
             iconName: "message",
+            themeKey: "brand",
           },
           {
-            label: "Case Studies & Labs",
-            desc: "Verified client deployments & internal R&D",
-            href: "/resources/case-studies",
-            iconName: "file",
+            label: "Capability Overview",
+            desc: "Explore all engineering practices side by side",
+            href: "/capabilities",
+            iconName: "layers",
+            themeKey: "brand",
           },
         ],
       },
@@ -359,24 +506,24 @@ export interface FooterColumn {
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
-    title: "Capabilities",
+    title: "Platform & Core",
     links: [
+      { label: "Aura AI Platform (Beta)", href: "/services/aura-ai" },
+      { label: "Smart Report Engine", href: "/resources/case-studies" },
       { label: "Software Development", href: "/services/software-development" },
       { label: "Web & E-Commerce", href: "/services/web" },
       { label: "Database Architecture", href: "/services/database" },
-      { label: "Aura AI (Beta)", href: "/services/aura-ai" },
       { label: "Brand & Product Design", href: "/services/design" },
-      { label: "All Capabilities", href: "/capabilities" },
     ],
   },
   {
     title: "Specialties",
     links: [
+      { label: "Custom SaaS & Portals", href: "/services/software-development/custom-saas" },
       { label: "Operational Dashboards", href: "/services/software-development/internal-tools-erp" },
       { label: "MoMo & API Integrations", href: "/services/software-development/api-payment-integrations" },
       { label: "Spreadsheet Migrations", href: "/services/database/legacy-data-migration" },
-      { label: "Agentic AI & WhatsApp", href: "/services/aura-ai/whatsapp-automation" },
-      { label: "Design Systems & UI/UX", href: "/services/design/design-systems" },
+      { label: "WhatsApp & AI Governance", href: "/services/aura-ai/ai-governance-security" },
     ],
   },
   {
@@ -390,10 +537,10 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: "Proof & Company",
+    title: "Demos & Company",
     links: [
-      { label: "Live Interactive Demos", href: "/demos" },
-      { label: "Case Studies & Proof", href: "/resources/case-studies" },
+      { label: "Interactive Sandboxes", href: "/demos" },
+      { label: "Use Cases Explorer", href: "/use-cases" },
       { label: "Guides & FAQs", href: "/resources/faqs" },
       { label: "About Arch Computing", href: "/about" },
       { label: "Client Support", href: "/support" },

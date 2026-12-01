@@ -1,10 +1,21 @@
 import { useRef } from "react";
 import { Link } from "react-router";
 import { ChevronLeft, ChevronRight, ArrowUpRight, GraduationCap, Store, HeartPulse, Globe2, Briefcase } from "lucide-react";
+import { DomainThemeKey, getDomainTheme } from "../data/domainThemes";
 
-const SECTORS = [
+const SECTORS: {
+  id: string;
+  themeKey: DomainThemeKey;
+  icon: typeof GraduationCap;
+  eyebrow: string;
+  title: string;
+  desc: string;
+  badge: string;
+  href: string;
+}[] = [
   {
     id: "education",
+    themeKey: "education",
     icon: GraduationCap,
     eyebrow: "EDUCATION · VERIFIED PRODUCTION",
     title: "Schools & Training Institutions",
@@ -14,15 +25,17 @@ const SECTORS = [
   },
   {
     id: "smes",
+    themeKey: "retail",
     icon: Store,
     eyebrow: "SMES & RETAIL",
     title: "Shops, Distributors & Growing Teams",
     desc: "POS & stock dashboards, supplier tracking, Mobile Money reconciliation, and clean customer storefronts built for fast everyday operations.",
-    badge: "2–4 week delivery",
+    badge: "POS, stock & MoMo reconciliation",
     href: "/solutions/retail-smes",
   },
   {
     id: "healthcare",
+    themeKey: "healthcare",
     icon: HeartPulse,
     eyebrow: "HEALTHCARE",
     title: "Clinics & Health Practices",
@@ -32,6 +45,7 @@ const SECTORS = [
   },
   {
     id: "ngos",
+    themeKey: "ngo",
     icon: Globe2,
     eyebrow: "NGOS & ORGANIZATIONS",
     title: "Non-Profits & Field Programmes",
@@ -41,6 +55,7 @@ const SECTORS = [
   },
   {
     id: "professional",
+    themeKey: "professional",
     icon: Briefcase,
     eyebrow: "PROFESSIONAL SERVICES",
     title: "Consultancies, Law & Agencies",
@@ -103,6 +118,7 @@ export function TargetAudienceSection() {
           >
             {SECTORS.map((sec) => {
               const Icon = sec.icon;
+              const t = getDomainTheme(sec.themeKey);
               return (
                 <Link
                   key={sec.id}
@@ -111,16 +127,23 @@ export function TargetAudienceSection() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-6">
-                      <div className="w-11 h-11 rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] flex items-center justify-center text-[#121317]">
-                        <Icon size={20} strokeWidth={1.7} />
-                      </div>
+                      <Icon
+                        size={26}
+                        strokeWidth={1.6}
+                        style={{ color: t.accentHex }}
+                        aria-hidden="true"
+                      />
                       <ArrowUpRight
                         size={18}
-                        className="text-[#6B7280] group-hover:text-[#CD5E33] transition-colors"
+                        className="text-[#6B7280] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                        style={{ color: undefined }}
                       />
                     </div>
 
-                    <div className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-2">
+                    <div
+                      className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] mb-2"
+                      style={{ color: t.accentDarkHex }}
+                    >
                       {sec.eyebrow}
                     </div>
                     <h3 className="text-xl font-[450] tracking-[-0.02em] text-[#121317] mb-2.5">

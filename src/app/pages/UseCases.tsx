@@ -6,7 +6,6 @@ import {
   Bot,
   Briefcase,
   CheckCircle2,
-  Clock,
   Globe2,
   GraduationCap,
   HeartPulse,
@@ -14,6 +13,8 @@ import {
   ShieldCheck,
   Store,
 } from "lucide-react";
+import { FloatingPillNav } from "../components/shared/FloatingPillNav";
+import { getDomainTheme, DomainThemeKey } from "../data/domainThemes";
 import { WhatHappensNextSection } from "../components/shared/WhatHappensNextSection";
 import { CTASection } from "../components/CTASection";
 
@@ -312,10 +313,26 @@ export function UseCases() {
       ? USE_CASES
       : USE_CASES.filter((item) => item.sector === activeFilter);
 
+const SECTOR_THEME_MAP: Record<Exclude<SectorId, "all">, DomainThemeKey> = {
+  education: "education",
+  smes: "retail",
+  healthcare: "healthcare",
+  ngos: "ngo",
+  professional: "professional",
+};
+
+const SECTOR_SOLUTION_HREF: Record<Exclude<SectorId, "all">, string> = {
+  education: "/solutions/education",
+  smes: "/solutions/retail-smes",
+  healthcare: "/solutions/healthcare",
+  ngos: "/solutions/ngos-field-ops",
+  professional: "/solutions/professional-services",
+};
+
   return (
     <div className="min-h-screen bg-white text-[#121317]">
       {/* Calm Hero */}
-      <section className="pt-28 md:pt-36 pb-10 md:pb-14 bg-white">
+      <section className="pt-28 md:pt-36 pb-8 md:pb-12 bg-white">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2.5 mb-5">
@@ -330,46 +347,21 @@ export function UseCases() {
             </h1>
 
             <p className="text-base md:text-[18px] text-[#45474D] leading-[1.65] max-w-2xl">
-              Explore concrete modules we build for Ugandan, East African, and remote organizations—scoped for 2–4 week standard delivery or 1–2 week automation sprints.
+              Explore concrete operational workflows we build for Ugandan, East African, and remote organizations — tailored cleanly per department with full source ownership.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Sticky Filter Bar (modeled on antigravity.google/use-cases) */}
-      <div className="sticky top-[64px] md:top-[72px] z-30 bg-white/95 backdrop-blur-md border-y border-[rgba(18,19,23,0.08)]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 py-3.5 flex items-center justify-between gap-4">
-          <div
-            role="tablist"
-            aria-label="Filter use cases by sector"
-            className="flex items-center gap-2 overflow-x-auto hide-scrollbar py-0.5"
-          >
-            {FILTER_CATEGORIES.map((cat) => {
-              const isActive = activeFilter === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => handleSelectFilter(cat.id)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors border ${
-                    isActive
-                      ? "bg-[#121317] text-white border-[#121317]"
-                      : "bg-[#F8F9FC] text-[#45474D] border-[rgba(18,19,23,0.08)] hover:bg-[#EFF2F7] hover:text-[#121317]"
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <span className="hidden md:inline-block font-['JetBrains_Mono'] text-xs text-[#6B7280] shrink-0">
-            {visibleCases.length} {visibleCases.length === 1 ? "workflow" : "workflows"}
-          </span>
-        </div>
-      </div>
+      {/* Aristek-Inspired Floating Pill Filter Nav */}
+      <FloatingPillNav
+        mode="filter"
+        items={FILTER_CATEGORIES}
+        activeId={activeFilter}
+        onSelect={(id) => handleSelectFilter(id as SectorId)}
+        themeKey={activeFilter === "all" ? "brand" : SECTOR_THEME_MAP[activeFilter]}
+        rightMeta={`${visibleCases.length} ${visibleCases.length === 1 ? "workflow" : "workflows"}`}
+      />
 
       {/* Sector Cards Grid */}
       <section className="py-12 md:py-16 bg-white">
@@ -377,28 +369,38 @@ export function UseCases() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {visibleCases.map((item) => {
               const Icon = item.icon;
+              const t = getDomainTheme(SECTOR_THEME_MAP[item.sector]);
+              const solutionHref = SECTOR_SOLUTION_HREF[item.sector];
               return (
                 <article
                   key={item.id}
                   className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.16)] p-7 md:p-8 flex flex-col justify-between transition-colors"
                 >
                   <div>
-                    {/* Top Row: Sector + Delivery Window */}
+                    {/* Top Row: Open Borderless Domain-Colored Icon + Sector Label */}
                     <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                      <div className="inline-flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-xl bg-white border border-[rgba(18,19,23,0.08)] flex items-center justify-center text-[#121317]">
-                          <Icon size={17} strokeWidth={1.8} />
-                        </div>
-                        <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33]">
+                      <div className="inline-flex items-center gap-3">
+                        <Icon
+                          size={24}
+                          strokeWidth={1.6}
+                          style={{ color: t.accentHex }}
+                          aria-hidden="true"
+                        />
+                        <span
+                          className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em]"
+                          style={{ color: t.accentDarkHex }}
+                        >
                           {item.sectorLabel}
                         </span>
                       </div>
 
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.08)] text-xs font-medium text-[#121317]">
-                        <Clock size={12} className="text-[#CD5E33]" />
-                        <span>{item.deliveryWindow}</span>
-                        <span className="text-[#6B7280]">· {item.deliveryNote}</span>
-                      </div>
+                      <Link
+                        to={solutionHref}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#45474D] hover:text-[#121317] transition-colors"
+                      >
+                        <span>Sector solution</span>
+                        <ArrowUpRight size={13} style={{ color: t.accentHex }} />
+                      </Link>
                     </div>
 
                     {/* Optional Verified Production Badge (Education) */}
@@ -407,15 +409,19 @@ export function UseCases() {
                         {item.verifiedLink ? (
                           <Link
                             to={item.verifiedLink}
-                            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.24)] text-xs font-medium text-[#121317] hover:border-[#CD5E33]"
+                            style={{ backgroundColor: t.softBgHex, borderColor: t.softBorderRgba }}
+                            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium text-[#121317] hover:opacity-90"
                           >
                             <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
                             <span>{item.verifiedBadge}</span>
-                            <ArrowUpRight size={13} className="text-[#CD5E33]" />
+                            <ArrowUpRight size={13} style={{ color: t.accentHex }} />
                           </Link>
                         ) : (
-                          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.24)] text-xs font-medium text-[#121317]">
-                            <ShieldCheck size={13} className="text-[#CD5E33]" />
+                          <span
+                            style={{ backgroundColor: t.softBgHex, borderColor: t.softBorderRgba }}
+                            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium text-[#121317]"
+                          >
+                            <ShieldCheck size={13} style={{ color: t.accentHex }} />
                             <span>{item.verifiedBadge}</span>
                           </span>
                         )}
@@ -440,7 +446,10 @@ export function UseCases() {
                             key={pain}
                             className="flex items-start gap-2.5 text-sm text-[#45474D] leading-relaxed"
                           >
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#CD5E33] mt-2 shrink-0" />
+                            <span
+                              className="w-1.5 h-1.5 rounded-full mt-2 shrink-0"
+                              style={{ backgroundColor: t.accentHex }}
+                            />
                             <span>{pain}</span>
                           </li>
                         ))}
@@ -458,7 +467,11 @@ export function UseCases() {
                             key={mod}
                             className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-[rgba(18,19,23,0.07)] text-[13px] text-[#121317]"
                           >
-                            <CheckCircle2 size={14} className="text-[#CD5E33] shrink-0" />
+                            <CheckCircle2
+                              size={14}
+                              className="shrink-0"
+                              style={{ color: t.accentHex }}
+                            />
                             <span>{mod}</span>
                           </div>
                         ))}
@@ -474,10 +487,10 @@ export function UseCases() {
 
                     <Link
                       to={`/contact?service=${encodeURIComponent(item.contactService)}`}
-                      className="px-5 py-2.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-xs font-medium inline-flex items-center gap-2 shrink-0"
+                      className="px-5 py-2.5 rounded-full bg-[#121317] hover:opacity-90 text-white text-xs font-medium inline-flex items-center gap-2 shrink-0 transition-opacity"
                     >
                       <span>Scope this setup</span>
-                      <ArrowRight size={13} />
+                      <ArrowRight size={13} style={{ color: t.accentHex }} />
                     </Link>
                   </div>
                 </article>

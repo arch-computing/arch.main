@@ -4,6 +4,7 @@ import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
   ChevronDown,
+  ChevronRight,
   Globe,
   Palette,
   Bot,
@@ -30,64 +31,65 @@ import {
   Play,
 } from "lucide-react";
 import { BRAND, BRAND_LOGO } from "../brand";
-import { MEGA_MENUS, TaxonomyLink } from "../data/siteTaxonomy";
+import { MEGA_MENUS, MegaMenuConfig, TaxonomyIconName } from "../data/siteTaxonomy";
+import { getDomainTheme } from "../data/domainThemes";
 // @ts-ignore - allow side-effect CSS import in TS
 import "./Navbar.css";
 
-function renderTaxonomyIcon(iconName?: TaxonomyLink["iconName"]) {
+function renderTaxonomyIcon(iconName?: TaxonomyIconName) {
   switch (iconName) {
     case "code":
-      return <Sparkles size={16} />;
+      return <Sparkles size={17} strokeWidth={1.65} />;
     case "globe":
-      return <Globe size={16} />;
+      return <Globe size={17} strokeWidth={1.65} />;
     case "database":
-      return <Server size={16} />;
+      return <Server size={17} strokeWidth={1.65} />;
     case "bot":
-      return <Bot size={16} />;
+      return <Bot size={17} strokeWidth={1.65} />;
     case "palette":
-      return <Palette size={16} />;
+      return <Palette size={17} strokeWidth={1.65} />;
     case "layers":
-      return <Layers size={16} />;
+      return <Layers size={17} strokeWidth={1.65} />;
     case "shield":
-      return <ShieldCheck size={16} />;
+      return <ShieldCheck size={17} strokeWidth={1.65} />;
     case "workflow":
-      return <Workflow size={16} />;
+      return <Workflow size={17} strokeWidth={1.65} />;
     case "message":
-      return <MessageSquare size={16} />;
+      return <MessageSquare size={17} strokeWidth={1.65} />;
     case "terminal":
-      return <Terminal size={16} />;
+      return <Terminal size={17} strokeWidth={1.65} />;
     case "cart":
-      return <ShoppingCart size={16} />;
+      return <ShoppingCart size={17} strokeWidth={1.65} />;
     case "building":
-      return <Building2 size={16} />;
+      return <Building2 size={17} strokeWidth={1.65} />;
     case "stethoscope":
-      return <Stethoscope size={16} />;
+      return <Stethoscope size={17} strokeWidth={1.65} />;
     case "graduation":
-      return <GraduationCap size={16} />;
+      return <GraduationCap size={17} strokeWidth={1.65} />;
     case "briefcase":
-      return <Briefcase size={16} />;
+      return <Briefcase size={17} strokeWidth={1.65} />;
     case "globe2":
-      return <Globe2 size={16} />;
+      return <Globe2 size={17} strokeWidth={1.65} />;
     case "file":
-      return <FileCheck2 size={16} />;
+      return <FileCheck2 size={17} strokeWidth={1.65} />;
     case "book":
-      return <BookOpen size={16} />;
+      return <BookOpen size={17} strokeWidth={1.65} />;
     case "help":
-      return <HelpCircle size={16} />;
+      return <HelpCircle size={17} strokeWidth={1.65} />;
     case "lifebuoy":
-      return <LifeBuoy size={16} />;
+      return <LifeBuoy size={17} strokeWidth={1.65} />;
     case "play":
-      return <Play size={16} />;
+      return <Play size={17} strokeWidth={1.65} />;
     default:
-      return <Sparkles size={16} />;
+      return <Sparkles size={17} strokeWidth={1.65} />;
   }
 }
 
-const DESKTOP_MENU_KEYS: Array<keyof typeof MEGA_MENUS> = [
+const DESKTOP_MENU_KEYS: Array<MegaMenuConfig["key"]> = [
+  "platform",
   "capabilities",
-  "auraAi",
   "solutions",
-  "demos",
+  "work",
   "company",
 ];
 
@@ -97,7 +99,11 @@ export function Navbar() {
   const isHome = location.pathname === "/";
   const shouldReduceMotion = useReducedMotion();
 
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [activeDropdown, setActiveDropdown] = useState<MegaMenuConfig["key"] | null>(null);
+  const [activeCategoryId, setActiveCategoryId] = useState<Record<string, string>>({
+    platform: "aura-ai",
+    capabilities: "software",
+  });
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [navHidden, setNavHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -136,7 +142,7 @@ export function Navbar() {
     return () => root?.classList.remove("nav-open-scale");
   }, [isMobileMenuOpen, shouldReduceMotion]);
 
-  const handleMouseEnter = (key: string) => {
+  const handleMouseEnter = (key: MegaMenuConfig["key"]) => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     setActiveDropdown(key);
   };
@@ -268,10 +274,15 @@ export function Navbar() {
           </div>
         </nav>
 
-        {/* Desktop Categorized Mega-Menus */}
+        {/* Desktop Aristek-Inspired Mega-Menus */}
         {DESKTOP_MENU_KEYS.map((key) => {
           const menu = MEGA_MENUS[key];
           const isOpen = activeDropdown === key;
+          const activeCat =
+            menu.layout === "master-detail" && menu.categories
+              ? menu.categories.find((c) => c.id === activeCategoryId[key]) ?? menu.categories[0]
+              : null;
+
           return (
             <AnimatePresence key={key}>
               {isOpen && (
@@ -284,51 +295,149 @@ export function Navbar() {
                   onMouseEnter={() => handleMouseEnter(key)}
                   onMouseLeave={handleMouseLeave}
                 >
-                  <div className="dropdown-inner">
-                    <div className="dropdown-left">
-                      <div className="dropdown-heading">{menu.statement}</div>
-                      <p className="dropdown-description">{menu.description}</p>
-                      <button
-                        type="button"
-                        className="dropdown-overview-btn"
-                        onClick={() => handleNavClick(menu.ctaHref)}
-                      >
-                        <span>{menu.ctaLabel}</span>
-                        <ArrowUpRight size={14} />
-                      </button>
-                    </div>
+                  {menu.layout === "master-detail" && menu.categories && activeCat ? (
+                    <div className="dropdown-inner-3col">
+                      {/* Left Context Blurb */}
+                      <div className="dropdown-left">
+                        <div className="dropdown-heading">{menu.statement}</div>
+                        <p className="dropdown-description">{menu.description}</p>
+                        <button
+                          type="button"
+                          className="dropdown-overview-btn"
+                          onClick={() => handleNavClick(menu.ctaHref)}
+                        >
+                          <span>{menu.ctaLabel}</span>
+                          <ArrowUpRight size={14} />
+                        </button>
+                      </div>
 
-                    <div className="dropdown-columns">
-                      {menu.columns.map((col) => (
-                        <div key={col.heading} className="dropdown-column">
-                          <div className="dropdown-col-heading">{col.heading}</div>
-                          <div className="dropdown-col-list">
-                            {col.items.map((item) => (
-                              <button
-                                key={item.href + item.label}
-                                type="button"
-                                className="dropdown-link"
-                                onClick={() => handleNavClick(item.href)}
-                              >
-                                <span className="link-icon">{renderTaxonomyIcon(item.iconName)}</span>
-                                <span className="min-w-0 flex-1">
-                                  <span className="flex items-center gap-2">
-                                    <span className="dropdown-link-text truncate">{item.label}</span>
-                                    {item.badge && (
-                                      <span className="dropdown-badge">{item.badge}</span>
-                                    )}
-                                  </span>
-                                  {item.desc && (
-                                    <span className="dropdown-link-desc">{item.desc}</span>
-                                  )}
+                      {/* Center Category Master List */}
+                      <div className="dropdown-master-col">
+                        {menu.categories.map((cat) => {
+                          const catTheme = getDomainTheme(cat.themeKey);
+                          const isCatActive = cat.id === activeCat.id;
+                          return (
+                            <button
+                              key={cat.id}
+                              type="button"
+                              onMouseEnter={() =>
+                                setActiveCategoryId((prev) => ({ ...prev, [key]: cat.id }))
+                              }
+                              onClick={() => handleNavClick(cat.overviewHref)}
+                              style={
+                                isCatActive
+                                  ? { color: catTheme.accentHex, backgroundColor: catTheme.softBgHex }
+                                  : undefined
+                              }
+                              className={`dropdown-master-btn ${isCatActive ? "active" : ""}`}
+                            >
+                              <span>{cat.label}</span>
+                              <ChevronRight
+                                size={15}
+                                className={isCatActive ? "opacity-100" : "opacity-40"}
+                              />
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {/* Right Unbundled Sub-Links */}
+                      <div className="dropdown-detail-col">
+                        {activeCat.items.map((item) => {
+                          const itemTheme = getDomainTheme(item.themeKey ?? activeCat.themeKey);
+                          return (
+                            <button
+                              key={item.href + item.label}
+                              type="button"
+                              className="dropdown-detail-link"
+                              onClick={() => handleNavClick(item.href)}
+                            >
+                              <span
+                                className="dropdown-detail-dot"
+                                style={{ backgroundColor: itemTheme.accentHex }}
+                              />
+                              <span className="dropdown-detail-text">{item.label}</span>
+                              {item.badge && (
+                                <span
+                                  className="dropdown-badge"
+                                  style={{
+                                    color: itemTheme.accentDarkHex,
+                                    backgroundColor: itemTheme.softBgHex,
+                                    borderColor: itemTheme.softBorderRgba,
+                                  }}
+                                >
+                                  {item.badge}
                                 </span>
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      ))}
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
+                  ) : (
+                    <div className="dropdown-inner">
+                      <div className="dropdown-left">
+                        <div className="dropdown-heading">{menu.statement}</div>
+                        <p className="dropdown-description">{menu.description}</p>
+                        <button
+                          type="button"
+                          className="dropdown-overview-btn"
+                          onClick={() => handleNavClick(menu.ctaHref)}
+                        >
+                          <span>{menu.ctaLabel}</span>
+                          <ArrowUpRight size={14} />
+                        </button>
+                      </div>
+
+                      <div className="dropdown-columns">
+                        {(menu.columns ?? []).map((col) => (
+                          <div key={col.heading} className="dropdown-column">
+                            <div className="dropdown-col-heading">{col.heading}</div>
+                            <div className="dropdown-col-list">
+                              {col.items.map((item) => {
+                                const itemTheme = getDomainTheme(item.themeKey);
+                                return (
+                                  <button
+                                    key={item.href + item.label}
+                                    type="button"
+                                    className="dropdown-link"
+                                    onClick={() => handleNavClick(item.href)}
+                                  >
+                                    <span
+                                      className="link-icon-open"
+                                      style={{ color: itemTheme.accentHex }}
+                                    >
+                                      {renderTaxonomyIcon(item.iconName)}
+                                    </span>
+                                    <span className="min-w-0 flex-1">
+                                      <span className="flex items-center gap-2">
+                                        <span className="dropdown-link-text truncate">{item.label}</span>
+                                        {item.badge && (
+                                          <span
+                                            className="dropdown-badge"
+                                            style={{
+                                              color: itemTheme.accentDarkHex,
+                                              backgroundColor: itemTheme.softBgHex,
+                                              borderColor: itemTheme.softBorderRgba,
+                                            }}
+                                          >
+                                            {item.badge}
+                                          </span>
+                                        )}
+                                      </span>
+                                      {item.desc && (
+                                        <span className="dropdown-link-desc">{item.desc}</span>
+                                      )}
+                                    </span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -362,6 +471,11 @@ export function Navbar() {
                   {DESKTOP_MENU_KEYS.map((key) => {
                     const menu = MEGA_MENUS[key];
                     const isOpen = mobileDropdown === key;
+                    const groups =
+                      menu.layout === "master-detail" && menu.categories
+                        ? menu.categories.map((c) => ({ heading: c.label, items: c.items }))
+                        : (menu.columns ?? []).map((c) => ({ heading: c.heading, items: c.items }));
+
                     return (
                       <div key={key} className="border-b border-[rgba(18,19,23,0.08)] py-2">
                         <button
@@ -377,26 +491,35 @@ export function Navbar() {
                         </button>
                         {isOpen && (
                           <div className="pb-3 pl-2 space-y-3">
-                            {menu.columns.map((col) => (
-                              <div key={col.heading} className="space-y-1">
+                            {groups.map((grp) => (
+                              <div key={grp.heading} className="space-y-1">
                                 <div className="px-3 pt-1 font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.14em] text-[#6B7280]">
-                                  {col.heading}
+                                  {grp.heading}
                                 </div>
-                                {col.items.map((item) => (
-                                  <button
-                                    key={item.href + item.label}
-                                    type="button"
-                                    onClick={() => handleNavClick(item.href)}
-                                    className="w-full text-left py-2 px-3 rounded-lg text-[14.5px] text-[#121317] hover:bg-[#F8F9FC] flex items-center justify-between gap-2"
-                                  >
-                                    <span>{item.label}</span>
-                                    {item.badge && (
-                                      <span className="px-2 py-0.5 rounded-full bg-[#FAF6F3] text-[10px] font-['JetBrains_Mono'] text-[#CD5E33]">
-                                        {item.badge}
-                                      </span>
-                                    )}
-                                  </button>
-                                ))}
+                                {grp.items.map((item) => {
+                                  const t = getDomainTheme(item.themeKey);
+                                  return (
+                                    <button
+                                      key={item.href + item.label}
+                                      type="button"
+                                      onClick={() => handleNavClick(item.href)}
+                                      className="w-full text-left py-2 px-3 rounded-lg text-[14.5px] text-[#121317] hover:bg-[#F8F9FC] flex items-center justify-between gap-2"
+                                    >
+                                      <span>{item.label}</span>
+                                      {item.badge && (
+                                        <span
+                                          className="px-2 py-0.5 rounded-full text-[10px] font-['JetBrains_Mono']"
+                                          style={{
+                                            color: t.accentDarkHex,
+                                            backgroundColor: t.softBgHex,
+                                          }}
+                                        >
+                                          {item.badge}
+                                        </span>
+                                      )}
+                                    </button>
+                                  );
+                                })}
                               </div>
                             ))}
                           </div>

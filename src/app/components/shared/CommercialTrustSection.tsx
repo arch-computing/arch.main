@@ -108,9 +108,7 @@ export function CommercialTrustSection({ surface = "white" }: { surface?: "white
                     <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33]">
                       {pillar.eyebrow}
                     </span>
-                    <div className="w-10 h-10 rounded-full bg-white border border-[rgba(18,19,23,0.08)] flex items-center justify-center text-[#121317]">
-                      <Icon size={18} strokeWidth={1.8} />
-                    </div>
+                    <Icon size={22} strokeWidth={1.6} className="text-[#121317] opacity-80" aria-hidden="true" />
                   </div>
 
                   <h3 className="text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
