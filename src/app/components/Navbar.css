@@ -257,7 +257,22 @@
 }
 
 .dropdown-link:hover .link-icon-open {
-  transform: scale(1.08);
+  transform: scale(1.1);
+}
+
+.dropdown-item-arrow {
+  opacity: 0;
+  color: #6B7280;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-detail-link:hover .dropdown-item-arrow,
+.dropdown-detail-link:focus-visible .dropdown-item-arrow,
+.dropdown-link:hover .dropdown-item-arrow,
+.dropdown-link:focus-visible .dropdown-item-arrow {
+  opacity: 1;
+  color: #121317;
+  transform: translate(2px, -2px);
 }
 
 .nav-overlay {
@@ -282,12 +297,12 @@
   font-size: 14.5px;
   font-weight: 450;
   color: #45474D;
-  transition: background-color 0.16s cubic-bezier(0.165, 0.84, 0.44, 1), color 0.16s ease;
+  z-index: 1;
+  transition: color 0.16s ease;
 }
 
 .nav-link-btn:hover,
 .nav-link-btn.nav-link-active {
-  background: rgba(18, 19, 23, 0.05);
   color: #121317;
 }
 

@@ -100,6 +100,7 @@ export function Navbar() {
   const shouldReduceMotion = useReducedMotion();
 
   const [activeDropdown, setActiveDropdown] = useState<MegaMenuConfig["key"] | null>(null);
+  const [hoveredNav, setHoveredNav] = useState<MegaMenuConfig["key"] | null>(null);
   const [activeCategoryId, setActiveCategoryId] = useState<Record<string, string>>({
     platform: "aura-ai",
     capabilities: "software",
@@ -224,24 +225,43 @@ export function Navbar() {
           </div>
 
           {/* Center Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center gap-1 h-full">
+          <div
+            className="hidden lg:flex items-center gap-1 h-full"
+            onMouseLeave={() => setHoveredNav(null)}
+          >
             {DESKTOP_MENU_KEYS.map((key) => {
               const menu = MEGA_MENUS[key];
+              const isHighlighted = hoveredNav === key || activeDropdown === key;
               return (
                 <div
                   key={key}
                   className="h-full flex items-center"
-                  onMouseEnter={() => handleMouseEnter(key)}
+                  onMouseEnter={() => {
+                    setHoveredNav(key);
+                    handleMouseEnter(key);
+                  }}
                   onMouseLeave={handleMouseLeave}
                 >
                   <button
                     type="button"
                     onClick={() => handleNavClick(menu.ctaHref)}
-                    className={`nav-link-btn flex items-center gap-1 ${
+                    className={`nav-link-btn relative flex items-center gap-1 ${
                       activeDropdown === key ? "nav-link-active" : ""
                     }`}
                     aria-expanded={activeDropdown === key}
                   >
+                    {isHighlighted && (
+                      <motion.span
+                        layoutId="desktopNavHoverPill"
+                        transition={
+                          shouldReduceMotion
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 420, damping: 34 }
+                        }
+                        className="absolute inset-0 rounded-full bg-[rgba(18,19,23,0.055)] -z-10"
+                        aria-hidden="true"
+                      />
+                    )}
                     <span>{menu.label}</span>
                     <ChevronDown
                       size={14}
@@ -287,39 +307,66 @@ export function Navbar() {
             <AnimatePresence key={key}>
               {isOpen && (
                 <motion.div
-                  initial={{ opacity: 0, y: -6 }}
+                  initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: [0.165, 0.84, 0.44, 1] }}
+                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.28,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className="dropdown-panel"
                   onMouseEnter={() => handleMouseEnter(key)}
                   onMouseLeave={handleMouseLeave}
                 >
                   {menu.layout === "master-detail" && menu.categories && activeCat ? (
                     <div className="dropdown-inner-3col">
-                      {/* Left Context Blurb */}
+                      {/* Left Context Blurb — Antigravity individual element stagger */}
                       <div className="dropdown-left">
-                        <div className="dropdown-heading">{menu.statement}</div>
-                        <p className="dropdown-description">{menu.description}</p>
-                        <button
+                        <motion.div
+                          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.28, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+                          className="dropdown-heading"
+                        >
+                          {menu.statement}
+                        </motion.div>
+                        <motion.p
+                          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.28, delay: 0.09, ease: [0.22, 1, 0.36, 1] }}
+                          className="dropdown-description"
+                        >
+                          {menu.description}
+                        </motion.p>
+                        <motion.button
                           type="button"
+                          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.28, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
                           className="dropdown-overview-btn"
                           onClick={() => handleNavClick(menu.ctaHref)}
                         >
                           <span>{menu.ctaLabel}</span>
                           <ArrowUpRight size={14} />
-                        </button>
+                        </motion.button>
                       </div>
 
-                      {/* Center Category Master List */}
+                      {/* Center Category Master List — individual stagger */}
                       <div className="dropdown-master-col">
-                        {menu.categories.map((cat) => {
+                        {menu.categories.map((cat, cIdx) => {
                           const catTheme = getDomainTheme(cat.themeKey);
                           const isCatActive = cat.id === activeCat.id;
                           return (
-                            <button
+                            <motion.button
                               key={cat.id}
                               type="button"
+                              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{
+                                duration: 0.24,
+                                delay: shouldReduceMotion ? 0 : 0.06 + cIdx * 0.035,
+                                ease: [0.22, 1, 0.36, 1],
+                              }}
                               onMouseEnter={() =>
                                 setActiveCategoryId((prev) => ({ ...prev, [key]: cat.id }))
                               }
@@ -336,20 +383,30 @@ export function Navbar() {
                                 size={15}
                                 className={isCatActive ? "opacity-100" : "opacity-40"}
                               />
-                            </button>
+                            </motion.button>
                           );
                         })}
                       </div>
 
-                      {/* Right Unbundled Sub-Links */}
-                      <div className="dropdown-detail-col">
-                        {activeCat.items.map((item) => {
+                      {/* Right Unbundled Sub-Links — re-staggers cleanly per active category */}
+                      <motion.div
+                        key={activeCat.id}
+                        className="dropdown-detail-col"
+                      >
+                        {activeCat.items.map((item, iIdx) => {
                           const itemTheme = getDomainTheme(item.themeKey ?? activeCat.themeKey);
                           return (
-                            <button
+                            <motion.button
                               key={item.href + item.label}
                               type="button"
-                              className="dropdown-detail-link"
+                              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{
+                                duration: 0.24,
+                                delay: shouldReduceMotion ? 0 : 0.05 + iIdx * 0.035,
+                                ease: [0.22, 1, 0.36, 1],
+                              }}
+                              className="dropdown-detail-link group"
                               onClick={() => handleNavClick(item.href)}
                             >
                               <span
@@ -369,38 +426,74 @@ export function Navbar() {
                                   {item.badge}
                                 </span>
                               )}
-                            </button>
+                              <ArrowUpRight size={14} className="dropdown-item-arrow ml-auto" />
+                            </motion.button>
                           );
                         })}
-                      </div>
+                      </motion.div>
                     </div>
                   ) : (
                     <div className="dropdown-inner">
                       <div className="dropdown-left">
-                        <div className="dropdown-heading">{menu.statement}</div>
-                        <p className="dropdown-description">{menu.description}</p>
-                        <button
+                        <motion.div
+                          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.28, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+                          className="dropdown-heading"
+                        >
+                          {menu.statement}
+                        </motion.div>
+                        <motion.p
+                          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.28, delay: 0.09, ease: [0.22, 1, 0.36, 1] }}
+                          className="dropdown-description"
+                        >
+                          {menu.description}
+                        </motion.p>
+                        <motion.button
                           type="button"
+                          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.28, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
                           className="dropdown-overview-btn"
                           onClick={() => handleNavClick(menu.ctaHref)}
                         >
                           <span>{menu.ctaLabel}</span>
                           <ArrowUpRight size={14} />
-                        </button>
+                        </motion.button>
                       </div>
 
                       <div className="dropdown-columns">
-                        {(menu.columns ?? []).map((col) => (
+                        {(menu.columns ?? []).map((col, colIdx) => (
                           <div key={col.heading} className="dropdown-column">
-                            <div className="dropdown-col-heading">{col.heading}</div>
+                            <motion.div
+                              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{
+                                duration: 0.24,
+                                delay: shouldReduceMotion ? 0 : 0.05 + colIdx * 0.05,
+                                ease: [0.22, 1, 0.36, 1],
+                              }}
+                              className="dropdown-col-heading"
+                            >
+                              {col.heading}
+                            </motion.div>
                             <div className="dropdown-col-list">
-                              {col.items.map((item) => {
+                              {col.items.map((item, itemIdx) => {
                                 const itemTheme = getDomainTheme(item.themeKey);
                                 return (
-                                  <button
+                                  <motion.button
                                     key={item.href + item.label}
                                     type="button"
-                                    className="dropdown-link"
+                                    initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{
+                                      duration: 0.25,
+                                      delay: shouldReduceMotion ? 0 : 0.07 + itemIdx * 0.032 + colIdx * 0.04,
+                                      ease: [0.22, 1, 0.36, 1],
+                                    }}
+                                    className="dropdown-link group"
                                     onClick={() => handleNavClick(item.href)}
                                   >
                                     <span
@@ -429,7 +522,8 @@ export function Navbar() {
                                         <span className="dropdown-link-desc">{item.desc}</span>
                                       )}
                                     </span>
-                                  </button>
+                                    <ArrowUpRight size={14} className="dropdown-item-arrow shrink-0 mt-0.5" />
+                                  </motion.button>
                                 );
                               })}
                             </div>
