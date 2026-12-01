@@ -99,6 +99,50 @@ export const router = createBrowserRouter([
         path: "services/design/design-systems",
         lazy: async () => ({ Component: (await import("./pages/services/subservices/DesignSubPages")).DesignSystemsPage }),
       },
+
+      // Live Interactive Product Sandboxes
+      {
+        path: "demos",
+        lazy: async () => ({ Component: (await import("./pages/demos/DemosHub")).DemosHub }),
+      },
+      {
+        path: "demos/academic-control-room",
+        lazy: async () => ({ Component: (await import("./pages/demos/AcademicControlRoomDemo")).AcademicControlRoomDemo }),
+      },
+      {
+        path: "demos/commerce-pos-momo",
+        lazy: async () => ({ Component: (await import("./pages/demos/CommercePosMomoDemo")).CommercePosMomoDemo }),
+      },
+      {
+        path: "demos/aura-ai-control-tower",
+        lazy: async () => ({ Component: (await import("./pages/demos/AuraAIControlTowerDemo")).AuraAIControlTowerDemo }),
+      },
+      {
+        path: "demos/clinic-patient-ops",
+        lazy: async () => ({ Component: (await import("./pages/demos/ClinicPatientOpsDemo")).ClinicPatientOpsDemo }),
+      },
+
+      // Standalone Vertical Solution Pages
+      {
+        path: "solutions/education",
+        lazy: async () => ({ Component: (await import("./pages/solutions/SolutionPages")).EducationSolutionPage }),
+      },
+      {
+        path: "solutions/retail-smes",
+        lazy: async () => ({ Component: (await import("./pages/solutions/SolutionPages")).RetailSmesSolutionPage }),
+      },
+      {
+        path: "solutions/healthcare",
+        lazy: async () => ({ Component: (await import("./pages/solutions/SolutionPages")).HealthcareSolutionPage }),
+      },
+      {
+        path: "solutions/ngos-field-ops",
+        lazy: async () => ({ Component: (await import("./pages/solutions/SolutionPages")).NgosFieldOpsSolutionPage }),
+      },
+      {
+        path: "solutions/professional-services",
+        lazy: async () => ({ Component: (await import("./pages/solutions/SolutionPages")).ProfessionalServicesSolutionPage }),
+      },
     ],
   },
 ]);

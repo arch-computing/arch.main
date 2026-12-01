@@ -92,18 +92,18 @@
 ## P3 — Vertical Solutions & Clickable Interactive Product Sandboxes
 
 ### Interactive Prototypes Hub & Role-Based Sandboxes (Inspired by Hurain `/demos/*`)
-- [ ] **P3.1 — Interactive Prototypes Hub** (`/demos`) — Filterable gallery of Arch Computing's clickable, role-switching product sandboxes with instant launch links and scoping CTAs.
-- [ ] **P3.2 — Sandbox: Academic Control Room & Bilingual Report Engine** (`/demos/academic-control-room`) — Role switcher (`Principal`, `Teacher`, `Bursar`), editable sample marks grid, offline IndexedDB queue toggle + sync simulation, and bilingual LTR/RTL report card preview.
-- [ ] **P3.3 — Sandbox: Retail POS & Mobile Money Reconciliation** (`/demos/commerce-pos-momo`) — Role switcher (`Cashier`, `Branch Manager`), clickable SKU cart, MTN MoMo / Airtel Money push simulation, and auto-matched settlement ledger.
-- [ ] **P3.4 — Sandbox: Aura AI Control Tower** (`/demos/aura-ai-control-tower`) — Interactive multi-agent operations console with live scenario triggers, animated execution trace, JSON tool payloads, and human-in-the-loop approve/reject controls.
-- [ ] **P3.5 — Sandbox: Clinic Intake & Patient Queue Portal** (`/demos/clinic-patient-ops`) — Role switcher (`Reception`, `Clinician`), live queue triage board, role-scoped visit notes, and WhatsApp appointment reminder preview.
+- [x] **P3.1 — Interactive Prototypes Hub** (`/demos`) — Filterable gallery of Arch Computing's clickable, role-switching product sandboxes with instant launch links and scoping CTAs.
+- [x] **P3.2 — Sandbox: Academic Control Room & Bilingual Report Engine** (`/demos/academic-control-room`) — Role switcher (`Principal`, `Teacher`, `Bursar`), editable sample marks grid, offline IndexedDB queue toggle + sync simulation, and bilingual LTR/RTL report card preview.
+- [x] **P3.3 — Sandbox: Retail POS & Mobile Money Reconciliation** (`/demos/commerce-pos-momo`) — Role switcher (`Cashier`, `Branch Manager`), clickable SKU cart, MTN MoMo / Airtel Money push simulation, and auto-matched settlement ledger.
+- [x] **P3.4 — Sandbox: Aura AI Control Tower** (`/demos/aura-ai-control-tower`) — Interactive multi-agent operations console with live scenario triggers, animated execution trace, JSON tool payloads, and human-in-the-loop approve/reject controls.
+- [x] **P3.5 — Sandbox: Clinic Intake & Patient Queue Portal** (`/demos/clinic-patient-ops`) — Role switcher (`Reception`, `Clinician`), live queue triage board, role-scoped visit notes, and WhatsApp appointment reminder preview.
 
 ### Dedicated Vertical Solution Pages
-- [ ] **P3.6 — Schools & Education Institutions** (`/solutions/education`) — Grounded in our live production school system (`207 learners`, `19 cohorts`, `20+ teachers`, `1,600+ marks`) + direct link to `/demos/academic-control-room`.
-- [ ] **P3.7 — Retail, Distribution & Growing SMEs** (`/solutions/retail-smes`) — Multi-branch POS, supplier stock, MoMo reconciliation + direct link to `/demos/commerce-pos-momo`.
-- [ ] **P3.8 — Clinics, Pharmacies & Healthcare Practices** (`/solutions/healthcare`) — Patient queues, role-scoped records, WhatsApp reminders + direct link to `/demos/clinic-patient-ops`.
-- [ ] **P3.9 — NGOs & Field Operations** (`/solutions/ngos-field-ops`) — Offline-first field capture, donor reporting dashboards, and structured audit trails.
-- [ ] **P3.10 — Professional Services & Consultancies** (`/solutions/professional-services`) — Client intake portals, milestone billing, document hubs, and Aura AI triage.
+- [x] **P3.6 — Schools & Education Institutions** (`/solutions/education`) — Grounded in our live production school system (`207 learners`, `19 cohorts`, `20+ teachers`, `1,600+ marks`) + direct link to `/demos/academic-control-room`.
+- [x] **P3.7 — Retail, Distribution & Growing SMEs** (`/solutions/retail-smes`) — Multi-branch POS, supplier stock, MoMo reconciliation + direct link to `/demos/commerce-pos-momo`.
+- [x] **P3.8 — Clinics, Pharmacies & Healthcare Practices** (`/solutions/healthcare`) — Patient queues, role-scoped records, WhatsApp reminders + direct link to `/demos/clinic-patient-ops`.
+- [x] **P3.9 — NGOs & Field Operations** (`/solutions/ngos-field-ops`) — Offline-first field capture, donor reporting dashboards, and structured audit trails.
+- [x] **P3.10 — Professional Services & Consultancies** (`/solutions/professional-services`) — Client intake portals, milestone billing, document hubs, and Aura AI triage.
 
 ---
 

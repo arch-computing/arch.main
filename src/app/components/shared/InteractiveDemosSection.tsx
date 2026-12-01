@@ -67,10 +67,10 @@ export function InteractiveDemosSection() {
           </div>
 
           <Link
-            to="/resources/case-studies"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#EFF2F7] hover:bg-[#E6EAF0] text-[#121317] text-sm font-medium w-fit"
+            to="/demos"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-sm font-medium w-fit transition-colors"
           >
-            <span>Inspect production proof</span>
+            <span>Launch full-screen sandboxes</span>
             <ArrowRight size={15} />
           </Link>
         </div>
@@ -185,13 +185,21 @@ export function InteractiveDemosSection() {
                     </div>
                   </div>
 
-                  <Link
-                    to="/services/software-development"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#CD5E33] hover:text-[#121317]"
-                  >
-                    <span>See Software &amp; Data Systems scope</span>
-                    <ArrowRight size={14} />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <Link
+                      to="/demos/academic-control-room"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#CD5E33] hover:text-[#121317]"
+                    >
+                      <span>Open full-screen Academic sandbox</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                    <Link
+                      to="/services/software-development"
+                      className="text-xs font-medium text-[#45474D] hover:text-[#121317]"
+                    >
+                      Software scope →
+                    </Link>
+                  </div>
                 </div>
 
                 {/* Interactive Console Preview */}
@@ -315,13 +323,21 @@ export function InteractiveDemosSection() {
                     </div>
                   </div>
 
-                  <Link
-                    to="/services/web"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#CD5E33] hover:text-[#121317]"
-                  >
-                    <span>Explore Web &amp; E-Commerce builds</span>
-                    <ArrowRight size={14} />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <Link
+                      to="/demos/commerce-pos-momo"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#CD5E33] hover:text-[#121317]"
+                    >
+                      <span>Open full-screen POS &amp; MoMo sandbox</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                    <Link
+                      to="/services/web"
+                      className="text-xs font-medium text-[#45474D] hover:text-[#121317]"
+                    >
+                      Web &amp; Commerce →
+                    </Link>
+                  </div>
                 </div>
 
                 <div className="lg:col-span-7 rounded-2xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden">
@@ -438,13 +454,21 @@ export function InteractiveDemosSection() {
                     ))}
                   </div>
 
-                  <Link
-                    to="/services/aura-ai"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#CD5E33] hover:text-[#121317]"
-                  >
-                    <span>Explore Aura AI Architecture (Beta)</span>
-                    <ArrowRight size={14} />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <Link
+                      to="/demos/aura-ai-control-tower"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#CD5E33] hover:text-[#121317]"
+                    >
+                      <span>Open full-screen Control Tower sandbox</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                    <Link
+                      to="/services/aura-ai"
+                      className="text-xs font-medium text-[#45474D] hover:text-[#121317]"
+                    >
+                      Aura AI specs →
+                    </Link>
+                  </div>
                 </div>
 
                 <div className="lg:col-span-7 rounded-2xl bg-[#121317] border border-white/10 text-white overflow-hidden">

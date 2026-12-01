@@ -194,20 +194,20 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
           {
             label: "Schools & Training Institutions",
             desc: "Live production proof: 207 learners, 1,600+ marks",
-            href: "/use-cases?filter=education",
+            href: "/solutions/education",
             badge: "Verified",
             iconName: "graduation",
           },
           {
             label: "Shops, Retail & Distribution",
             desc: "POS, stock control & MoMo reconciliation",
-            href: "/use-cases?filter=smes",
+            href: "/solutions/retail-smes",
             iconName: "cart",
           },
           {
             label: "Clinics & Health Practices",
             desc: "Patient intake queues & role-scoped records",
-            href: "/use-cases?filter=healthcare",
+            href: "/solutions/healthcare",
             iconName: "stethoscope",
           },
         ],
@@ -218,13 +218,13 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
           {
             label: "NGOs & Field Operations",
             desc: "Offline-first field logs & donor reporting",
-            href: "/use-cases?filter=ngos",
+            href: "/solutions/ngos-field-ops",
             iconName: "globe2",
           },
           {
             label: "Professional Services",
             desc: "Client portals, billing & automated triage",
-            href: "/use-cases?filter=professional",
+            href: "/solutions/professional-services",
             iconName: "briefcase",
           },
           {
@@ -240,21 +240,46 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
   demos: {
     key: "demos",
     label: "Live Demos",
-    statement: "Interactive proofs & production systems",
+    statement: "Clickable role-based sandboxes",
     description:
-      "Inspect real working architecture, toggle user roles, and test interactive workflows before committing to your project scope.",
-    ctaLabel: "View Case Studies & Proof",
-    ctaHref: "/resources/case-studies",
+      "Switch staff roles, simulate offline sync, test Mobile Money settlement, and inspect Aura AI Control Tower traces before scoping.",
+    ctaLabel: "Open Live Demos Hub",
+    ctaHref: "/demos",
     columns: [
       {
-        heading: "Interactive Previews",
+        heading: "Interactive Product Sandboxes",
         items: [
           {
-            label: "Homepage Prototype Explorer",
-            desc: "Test Academic Control Room, POS & Aura AI previews",
-            href: "/#interactive-demos",
+            label: "Academic Control Room Sandbox",
+            desc: "Principal, Teacher & Bursar views + Offline Queue",
+            href: "/demos/academic-control-room",
+            badge: "Production UI",
+            iconName: "graduation",
+          },
+          {
+            label: "Retail POS & MoMo Sandbox",
+            desc: "Cashier basket, MTN MoMo push & branch ledger",
+            href: "/demos/commerce-pos-momo",
             badge: "Interactive",
-            iconName: "play",
+            iconName: "cart",
+          },
+          {
+            label: "Aura AI Control Tower Sandbox",
+            desc: "Agent trace, PII guard & Human-in-the-Loop queue",
+            href: "/demos/aura-ai-control-tower",
+            badge: "Beta",
+            iconName: "bot",
+          },
+        ],
+      },
+      {
+        heading: "More Sandboxes & Proof",
+        items: [
+          {
+            label: "Clinic Intake & Patient Queue",
+            desc: "Reception & Clinician role triage board",
+            href: "/demos/clinic-patient-ops",
+            iconName: "stethoscope",
           },
           {
             label: "Smart Report Engine Proof",
@@ -263,22 +288,11 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
             badge: "Production",
             iconName: "file",
           },
-        ],
-      },
-      {
-        heading: "Engineering Guides",
-        items: [
           {
-            label: "Implementation Guides",
-            desc: "Checklists for data migration & milestone launches",
-            href: "/resources/guides",
-            iconName: "book",
-          },
-          {
-            label: "Engineering Insights",
-            desc: "Field notes from building software in Uganda",
-            href: "/resources/insights",
-            iconName: "book",
+            label: "All Interactive Sandboxes",
+            desc: "Filter and launch every live prototype",
+            href: "/demos",
+            iconName: "play",
           },
         ],
       },
@@ -368,17 +382,17 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: "Verticals",
     links: [
-      { label: "Schools & Education", href: "/use-cases?filter=education" },
-      { label: "SMEs & Retail POS", href: "/use-cases?filter=smes" },
-      { label: "Clinics & Healthcare", href: "/use-cases?filter=healthcare" },
-      { label: "NGOs & Field Ops", href: "/use-cases?filter=ngos" },
-      { label: "Professional Services", href: "/use-cases?filter=professional" },
+      { label: "Schools & Education", href: "/solutions/education" },
+      { label: "SMEs & Retail POS", href: "/solutions/retail-smes" },
+      { label: "Clinics & Healthcare", href: "/solutions/healthcare" },
+      { label: "NGOs & Field Ops", href: "/solutions/ngos-field-ops" },
+      { label: "Professional Services", href: "/solutions/professional-services" },
     ],
   },
   {
     title: "Proof & Company",
     links: [
-      { label: "Interactive Previews", href: "/#interactive-demos" },
+      { label: "Live Interactive Demos", href: "/demos" },
       { label: "Case Studies & Proof", href: "/resources/case-studies" },
       { label: "Guides & FAQs", href: "/resources/faqs" },
       { label: "About Arch Computing", href: "/about" },

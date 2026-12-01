@@ -10,7 +10,7 @@ const SECTORS = [
     title: "Schools & Training Institutions",
     desc: "Marks pipelines, bilingual PDF report cards, daily roll call, fees tracking, and parent communication tools engineered for offline resilience.",
     badge: "Live proof: 207 learners & 1,600+ records",
-    href: "/use-cases?filter=education",
+    href: "/solutions/education",
   },
   {
     id: "smes",
@@ -19,7 +19,7 @@ const SECTORS = [
     title: "Shops, Distributors & Growing Teams",
     desc: "POS & stock dashboards, supplier tracking, Mobile Money reconciliation, and clean customer storefronts built for fast everyday operations.",
     badge: "2–4 week delivery",
-    href: "/use-cases?filter=e-com",
+    href: "/solutions/retail-smes",
   },
   {
     id: "healthcare",
@@ -28,7 +28,7 @@ const SECTORS = [
     title: "Clinics & Health Practices",
     desc: "Patient intake queues, appointment scheduling, role-scoped clinical records, and automated WhatsApp appointment reminders.",
     badge: "Structured permissions",
-    href: "/use-cases?filter=healthcare",
+    href: "/solutions/healthcare",
   },
   {
     id: "ngos",
@@ -37,7 +37,7 @@ const SECTORS = [
     title: "Non-Profits & Field Programmes",
     desc: "Field data collection synced cleanly into central dashboards, beneficiary tracking, and automated donor reporting workflows.",
     badge: "Offline-capable forms",
-    href: "/use-cases?filter=ngos",
+    href: "/solutions/ngos-field-ops",
   },
   {
     id: "professional",
@@ -46,7 +46,7 @@ const SECTORS = [
     title: "Consultancies, Law & Agencies",
     desc: "Client portals, automated document intake, invoice/receipt matching, and authoritative company websites designed for trust.",
     badge: "Full source ownership",
-    href: "/use-cases?filter=professional",
+    href: "/solutions/professional-services",
   },
 ];
 
