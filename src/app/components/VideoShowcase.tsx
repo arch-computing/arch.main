@@ -5,15 +5,47 @@ import { OrbitalDock } from "./video-showcase/OrbitalDock";
 // @ts-ignore - allow side-effect CSS import in TS
 import "./VideoShowcase.css";
 
-const SERVICES = [
-  "Software Systems",
-  "Database Architecture",
-  "Web & E-Commerce",
-  "Aura AI Automation",
-  "Product & UI Design",
+interface StageScene {
+  label: string;
+  code: string;
+  accent: string;
+  spec: string;
+}
+
+const SCENES: StageScene[] = [
+  {
+    label: "Software Systems",
+    code: "01",
+    accent: "#CD5E33",
+    spec: "Role-scoped dashboards · Offline IndexedDB sync",
+  },
+  {
+    label: "Database Architecture",
+    code: "02",
+    accent: "#3B82F6",
+    spec: "Normalized PostgreSQL schemas · Row-Level Security",
+  },
+  {
+    label: "Web & E-Commerce",
+    code: "03",
+    accent: "#14B8A6",
+    spec: "390px mobile-first storefronts · MTN MoMo & Card",
+  },
+  {
+    label: "Aura AI Automation",
+    code: "04",
+    accent: "#8B5CF6",
+    spec: "Read-only SQL views · Human-in-the-loop gate (Beta)",
+  },
+  {
+    label: "Product & UI Design",
+    code: "05",
+    accent: "#EC4899",
+    spec: "Tokenized systems · 100% Editable Design Files",
+  },
 ];
 
-const SERVICE_INTERVAL_MS = 2400;
+const SERVICE_INTERVAL_MS = 2800;
 
 const ParticleStarfield = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -33,14 +65,14 @@ const ParticleStarfield = () => {
 
     const initParticles = () => {
       particles.length = 0;
-      for (let i = 0; i < 36; i++) {
+      for (let i = 0; i < 32; i++) {
         particles.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
           radius: Math.random() * 1.4 + 0.5,
-          opacity: Math.random() * 0.4 + 0.15,
+          opacity: Math.random() * 0.35 + 0.12,
         });
       }
     };
@@ -97,6 +129,111 @@ const ParticleStarfield = () => {
   return <canvas ref={canvasRef} className="particle-starfield" aria-hidden="true" />;
 };
 
+function ArchitecturalSceneSvg({
+  sceneIndex,
+  accent,
+  reduceMotion,
+}: {
+  sceneIndex: number;
+  accent: string;
+  reduceMotion: boolean | null;
+}) {
+  return (
+    <AnimatePresence mode="wait">
+      <motion.svg
+        key={sceneIndex}
+        viewBox="0 0 960 440"
+        className="absolute inset-0 w-full h-full pointer-events-none opacity-45"
+        fill="none"
+        aria-hidden="true"
+        initial={reduceMotion ? false : { opacity: 0, scale: 0.985 }}
+        animate={{ opacity: 0.45, scale: 1 }}
+        exit={reduceMotion ? undefined : { opacity: 0 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {/* Subtle structural coordinate ring */}
+        <circle cx="480" cy="220" r="168" stroke="#ffffff" strokeOpacity="0.06" strokeDasharray="6 8" />
+        <circle cx="480" cy="220" r="244" stroke={accent} strokeOpacity="0.16" strokeDasharray="3 9" />
+
+        {sceneIndex === 0 && (
+          <>
+            <rect x="86" y="132" width="160" height="84" rx="14" stroke="#ffffff" strokeOpacity="0.18" />
+            <rect x="714" y="132" width="160" height="84" rx="14" stroke={accent} strokeOpacity="0.45" />
+            <motion.path
+              d="M246 174 H390 M570 174 H714"
+              stroke={accent}
+              strokeOpacity="0.55"
+              strokeWidth="1.5"
+              strokeDasharray="6 6"
+              initial={reduceMotion ? false : { pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            />
+            <circle cx="246" cy="174" r="4" fill="#ffffff" fillOpacity="0.6" />
+            <circle cx="714" cy="174" r="5" fill={accent} />
+          </>
+        )}
+
+        {sceneIndex === 1 && (
+          <>
+            <rect x="92" y="110" width="144" height="62" rx="10" stroke="#ffffff" strokeOpacity="0.18" />
+            <rect x="92" y="256" width="144" height="62" rx="10" stroke="#ffffff" strokeOpacity="0.18" />
+            <rect x="724" y="182" width="148" height="68" rx="10" stroke={accent} strokeOpacity="0.5" />
+            <motion.path
+              d="M236 141 C 340 141, 340 216, 440 216 M236 287 C 340 287, 340 216, 440 216 M520 216 H724"
+              stroke={accent}
+              strokeOpacity="0.5"
+              strokeWidth="1.5"
+              initial={reduceMotion ? false : { pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            />
+          </>
+        )}
+
+        {sceneIndex === 2 && (
+          <>
+            <rect x="92" y="116" width="128" height="206" rx="18" stroke="#ffffff" strokeOpacity="0.2" />
+            <rect x="724" y="128" width="152" height="106" rx="14" stroke={accent} strokeOpacity="0.48" />
+            <line x1="116" y1="154" x2="196" y2="154" stroke={accent} strokeOpacity="0.5" strokeWidth="2" />
+            <line x1="116" y1="184" x2="184" y2="184" stroke="#ffffff" strokeOpacity="0.16" strokeWidth="1.5" />
+          </>
+        )}
+
+        {sceneIndex === 3 && (
+          <>
+            <path
+              d="M480 62 L548 92 V146 C548 188 518 214 480 226 C442 214 412 188 412 146 V92 L480 62 Z"
+              stroke={accent}
+              strokeOpacity="0.35"
+              strokeWidth="1.4"
+            />
+            <circle cx="148" cy="216" r="24" stroke="#ffffff" strokeOpacity="0.2" />
+            <circle cx="812" cy="216" r="24" stroke={accent} strokeOpacity="0.48" />
+            <line x1="172" y1="216" x2="412" y2="216" stroke="#ffffff" strokeOpacity="0.16" strokeDasharray="4 6" />
+            <line x1="548" y1="216" x2="788" y2="216" stroke={accent} strokeOpacity="0.45" strokeDasharray="4 6" />
+          </>
+        )}
+
+        {sceneIndex === 4 && (
+          <>
+            <rect x="88" y="112" width="152" height="106" rx="16" stroke={accent} strokeOpacity="0.45" />
+            <rect x="136" y="160" width="152" height="106" rx="16" stroke="#ffffff" strokeOpacity="0.18" strokeDasharray="4 4" />
+            <path
+              d="M668 256 C 724 146, 796 292, 868 158"
+              stroke={accent}
+              strokeOpacity="0.55"
+              strokeWidth="1.6"
+            />
+            <circle cx="724" cy="186" r="4" fill={accent} />
+            <circle cx="796" cy="242" r="4" fill="#ffffff" fillOpacity="0.65" />
+          </>
+        )}
+      </motion.svg>
+    </AnimatePresence>
+  );
+}
+
 export const VideoShowcase = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -124,7 +261,7 @@ export const VideoShowcase = () => {
   useEffect(() => {
     if (!isInView || isModalOpen) return;
     const interval = window.setInterval(() => {
-      setCurrentServiceIndex((prev) => (prev + 1) % SERVICES.length);
+      setCurrentServiceIndex((prev) => (prev + 1) % SCENES.length);
     }, SERVICE_INTERVAL_MS);
     return () => window.clearInterval(interval);
   }, [isInView, isModalOpen]);
@@ -143,6 +280,7 @@ export const VideoShowcase = () => {
   const rawScale = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [1, 1] : [0.93, 1]);
   const scale = useSpring(rawScale, { stiffness: 80, damping: 24 });
 
+  const activeScene = SCENES[currentServiceIndex];
   const showPlayCursor = isHovering && !isModalOpen;
 
   return (
@@ -166,36 +304,78 @@ export const VideoShowcase = () => {
             }
           }}
         >
-          <div className="cinematic-stage">
+          <div
+            className="cinematic-stage"
+            style={{
+              background: `radial-gradient(circle at 50% 34%, ${activeScene.accent}24, transparent 58%), #121317`,
+            }}
+          >
             <ParticleStarfield />
+            <ArchitecturalSceneSvg
+              sceneIndex={currentServiceIndex}
+              accent={activeScene.accent}
+              reduceMotion={shouldReduceMotion}
+            />
 
             <div className="services-loop-container">
-              <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.18em] text-[#CD5E33] mb-4">
-                WHAT WE ENGINEER
+              <span
+                className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.18em] mb-4 transition-colors duration-300"
+                style={{ color: activeScene.accent }}
+              >
+                {activeScene.code} · WHAT WE ENGINEER
               </span>
               <AnimatePresence mode="wait">
-                <motion.p
+                <motion.div
                   key={currentServiceIndex}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -16 }}
-                  transition={{ duration: 0.4, ease: [0.165, 0.84, 0.44, 1] }}
-                  className="services-text"
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -14 }}
+                  transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex flex-col items-center"
                 >
-                  {SERVICES[currentServiceIndex]}
-                </motion.p>
+                  <p className="services-text">{activeScene.label}</p>
+                  <p className="mt-3 text-xs sm:text-sm font-['JetBrains_Mono'] text-[#A1A6B3] tracking-wide">
+                    {activeScene.spec}
+                  </p>
+                </motion.div>
               </AnimatePresence>
             </div>
 
-            <div className="stage-branding">
-              <span className="stage-title">ARCH COMPUTING · UGANDA</span>
-              <span className="stage-subtitle">CLICK TO INSPECT LIVE SYSTEM</span>
+            {/* Bottom bar: interactive scene selector pills + staging CTA */}
+            <div className="stage-branding pointer-events-auto">
+              <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+                {SCENES.map((sc, idx) => {
+                  const active = idx === currentServiceIndex;
+                  return (
+                    <button
+                      key={sc.code}
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setCurrentServiceIndex(idx);
+                      }}
+                      aria-label={`Preview scene ${sc.label}`}
+                      aria-pressed={active}
+                      className={`h-7 px-2.5 rounded-full font-['JetBrains_Mono'] text-[10.5px] border transition-all cursor-pointer ${
+                        active
+                          ? "bg-white text-[#121317] border-white font-semibold"
+                          : "bg-white/5 text-[#A1A6B3] border-white/10 hover:bg-white/15 hover:text-white"
+                      }`}
+                    >
+                      {sc.code}
+                    </button>
+                  );
+                })}
+              </div>
+              <span className="hidden sm:inline stage-subtitle" style={{ color: activeScene.accent }}>
+                CLICK STAGE TO INSPECT LIVE SYSTEM
+              </span>
             </div>
 
-            <div className="absolute bottom-6 right-6 z-40">
+            <div className="absolute bottom-5 right-5 md:bottom-6 md:right-6 z-40">
               <button
                 type="button"
-                className="play-circle"
+                className="play-circle cursor-pointer"
                 onClick={(e) => {
                   e.stopPropagation();
                   setIsModalOpen(true);

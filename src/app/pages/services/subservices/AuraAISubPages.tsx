@@ -316,7 +316,7 @@ const WHATSAPP_AUTOMATION_CONFIG: ServicePageConfig = {
   deliveryPreset: "aura-ai",
   showCommercialTrust: false,
   showWhatHappensNext: false,
-  closingModule: "faqs",
+  closingModule: "stories",
   midPageCta: {
     headline: "Losing warm enquiries or MoMo confirmations inside busy WhatsApp threads?",
     subtext: "Turn incoming messages into structured JSON lead cards and policy-grounded staff drafts in a 1–2 week Beta sprint.",

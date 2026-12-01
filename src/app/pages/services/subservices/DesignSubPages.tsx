@@ -1,4 +1,14 @@
-import { Layers, LayoutGrid, Smartphone, Sparkles } from "lucide-react";
+import {
+  Component,
+  Layers,
+  LayoutGrid,
+  MonitorSmartphone,
+  MousePointerClick,
+  Palette,
+  Sliders,
+  Smartphone,
+  Sparkles,
+} from "lucide-react";
 import { ServicePageTemplate, ServicePageConfig } from "../../../components/shared/ServicePageTemplate";
 import {
   ProductUiUxWidget,
@@ -10,7 +20,51 @@ const PRODUCT_UI_UX_CONFIG: ServicePageConfig = {
   deliveryPreset: "design",
   showCommercialTrust: false,
   showWhatHappensNext: false,
-  closingModule: "insights",
+  closingModule: "stories",
+  featureShowcase: {
+    eyebrow: "SPRINT ARCHITECTURE",
+    title: "From low-fi wireframes to click-tested production clarity.",
+    subtitle:
+      "Every UX sprint separates layout logic from styling upfront so staff workflows feel obvious on first click.",
+    cards: [
+      {
+        eyebrow: "STAGE 01",
+        title: "Task-First Wireframe Skeletons",
+        description:
+          "Lock navigation hierarchy, form field ordering, and role permissions before spending budget on visual styling.",
+        icon: LayoutGrid,
+        accentHex: "#F472B6",
+        bgStart: "#140A14",
+        bgEnd: "#241122",
+        pattern: "viewport-grid",
+        metaLabel: "STRUCTURE FIRST",
+      },
+      {
+        eyebrow: "STAGE 02",
+        title: "390px + 1440px Responsive Proof",
+        description:
+          "Explicit table-to-card adaptations and comfortable touch spacing tuned for everyday mobile operators and busy desks.",
+        icon: MonitorSmartphone,
+        accentHex: "#38BDF8",
+        bgStart: "#08121E",
+        bgEnd: "#0F2238",
+        pattern: "motion-wave",
+        metaLabel: "RESPONSIVE",
+      },
+      {
+        eyebrow: "STAGE 03",
+        title: "Developer-Ready Interactive Specs",
+        description:
+          "Clickable prototypes paired with empty, loading, and validation states — built with 3 years of engineering experience.",
+        icon: MousePointerClick,
+        accentHex: "#CD5E33",
+        bgStart: "#140E0A",
+        bgEnd: "#261812",
+        pattern: "token-prism",
+        metaLabel: "ZERO TRANSLATION GAP",
+      },
+    ],
+  },
   midPageCta: {
     headline: "Want your team testing clickable screens before paying for full code?",
     subtext: "Run a 1–3 week UI/UX sprint from low-fi wireframes to 390px + 1440px production prototypes with complete developer handoff specs.",
@@ -203,7 +257,51 @@ const DESIGN_SYSTEMS_CONFIG: ServicePageConfig = {
   deliveryPreset: "design",
   showCommercialTrust: false,
   showWhatHappensNext: false,
-  closingModule: "highlights",
+  closingModule: "insights",
+  featureShowcase: {
+    eyebrow: "SYSTEM ARCHITECTURE",
+    title: "Reusable primitives that eliminate UI drift across sprints.",
+    subtitle:
+      "Consistent color polarity, typography scales, and explicit interactive states shipped with matching CSS custom properties.",
+    cards: [
+      {
+        eyebrow: "SURFACE POLARITY",
+        title: "Multi-Surface Palette & Contrast",
+        description:
+          "Crisp white, whisper grey, warm tint, and obsidian dark rules engineered for AA readability across web and print.",
+        icon: Palette,
+        accentHex: "#F472B6",
+        bgStart: "#150914",
+        bgEnd: "#261124",
+        pattern: "token-prism",
+        metaLabel: "WCAG AA",
+      },
+      {
+        eyebrow: "INTERACTION STATES",
+        title: "Complete Component Matrix",
+        description:
+          "Default, Hover, Focus Ring, Active Press, and Disabled rules specified for every button, input, pill, and modal.",
+        icon: Sliders,
+        accentHex: "#A78BFA",
+        bgStart: "#0D0A1C",
+        bgEnd: "#1A1336",
+        pattern: "motion-wave",
+        metaLabel: "A11Y READY",
+      },
+      {
+        eyebrow: "CODE PARITY",
+        title: "CSS Variable & Component Specs",
+        description:
+          "Direct Figma-to-React variable parity handed over cleanly with full editable source libraries upon completion.",
+        icon: Component,
+        accentHex: "#2DD4BF",
+        bgStart: "#071418",
+        bgEnd: "#0E262E",
+        pattern: "viewport-grid",
+        metaLabel: "TOKENIZED",
+      },
+    ],
+  },
   midPageCta: {
     headline: "Tired of buttons, spacing, and alerts drifting across every new screen?",
     subtext: "Lock down color polarity, typography scales, and Default/Hover/Focus/Disabled states in a 1–3 week design system sprint.",

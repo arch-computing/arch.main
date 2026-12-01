@@ -355,7 +355,7 @@ const CLOUD_DEVOPS_SECURITY_CONFIG: ServicePageConfig = {
   deliveryPreset: "database",
   showCommercialTrust: false,
   showWhatHappensNext: false,
-  closingModule: "faqs",
+  closingModule: "stories",
   midPageCta: {
     headline: "Running live records without Point-in-Time Recovery or verified SSL?",
     subtext: "Harden production databases with continuous WAL archiving, staged cutover checks, and pgBouncer pooling in 1–2 weeks.",

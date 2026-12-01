@@ -537,7 +537,7 @@ const API_PAYMENTS_CONFIG: ServicePageConfig = {
   deliveryPreset: "software",
   showCommercialTrust: false,
   showWhatHappensNext: false,
-  closingModule: "faqs",
+  closingModule: "stories",
   midPageCta: {
     headline: "Need reliable MTN MoMo, Airtel Money, or Card webhooks in 1–3 weeks?",
     subtext: "Stop verifying payment SMS screenshots by hand — we wire HMAC-signed callbacks and idempotent ledger reconciliation.",

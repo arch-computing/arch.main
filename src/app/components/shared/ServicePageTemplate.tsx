@@ -18,6 +18,8 @@ import { FAQAccordionSection, FAQItem } from "./FAQAccordionSection";
 import { RelatedInsightsSection } from "./RelatedInsightsSection";
 import { OperationalHighlightsSection } from "./OperationalHighlightsSection";
 import { SandboxSpotlightSection, SandboxSpotlightConfig } from "./SandboxSpotlightSection";
+import { InteractiveFeatureCards, InteractiveFeatureCardItem } from "./InteractiveFeatureCards";
+import { RelevantStoriesSection, RelevantStoryItem } from "./RelevantStoriesSection";
 import { WhatHappensNextSection } from "./WhatHappensNextSection";
 import { CTASection, CTASectionProps } from "../CTASection";
 
@@ -65,7 +67,14 @@ export interface ServicePageConfig {
   showCommercialTrust?: boolean;
   showWhatHappensNext?: boolean;
   midPageCta?: Omit<InlineCTABannerProps, "themeKey" | "surface">;
-  closingModule?: "faqs" | "insights" | "highlights" | "sandbox";
+  closingModule?: "faqs" | "stories" | "insights" | "highlights" | "sandbox";
+  relevantStories?: RelevantStoryItem[];
+  featureShowcase?: {
+    eyebrow: string;
+    title: string;
+    subtitle?: string;
+    cards: InteractiveFeatureCardItem[];
+  };
   sandboxSpotlight?: SandboxSpotlightConfig;
   ctaConfig?: Omit<CTASectionProps, "themeKey">;
   breadcrumbs?: ServiceBreadcrumb[];
@@ -278,11 +287,24 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
         <FloatingPillNav items={sectionNavItems} mode="anchors" themeKey={themeKey} />
       )}
 
+      {/* Optional Antigravity 3D Interactive Feature Pillars */}
+      {config.featureShowcase && (
+        <InteractiveFeatureCards
+          eyebrow={config.featureShowcase.eyebrow}
+          title={config.featureShowcase.title}
+          subtitle={config.featureShowcase.subtitle}
+          cards={config.featureShowcase.cards}
+          surface="whisper"
+        />
+      )}
+
       {/* Optional Interactive Architecture / Product Proof Stage */}
       {config.interactiveProof && (
         <section
           id="interactive-proof"
-          className="py-16 md:py-24 bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]"
+          className={`py-16 md:py-24 border-t border-[rgba(18,19,23,0.08)] ${
+            config.featureShowcase ? "bg-white" : "bg-[#F8F9FC]"
+          }`}
         >
           <div className="max-w-7xl mx-auto px-6 md:px-12">
             <div className="max-w-3xl mb-10">
@@ -309,7 +331,11 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
       <section
         id="problems"
         className={`py-16 md:py-24 border-t border-[rgba(18,19,23,0.08)] ${
-          config.interactiveProof ? "bg-white" : "bg-[#F8F9FC]"
+          config.featureShowcase && config.interactiveProof
+            ? "bg-[#F8F9FC]"
+            : config.interactiveProof || config.featureShowcase
+              ? "bg-white"
+              : "bg-[#F8F9FC]"
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -397,7 +423,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
             {config.deliverables.map((d, idx) => (
               <div
                 key={d.title}
-                className={`rounded-2xl border border-[rgba(18,19,23,0.08)] p-7 flex flex-col justify-between ${
+                className={`rounded-2xl border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] p-7 flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(18,19,23,0.05)] ${
                   config.interactiveProof ? "bg-white" : "bg-[#F8F9FC]"
                 }`}
               >
@@ -440,7 +466,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
                   <Link
                     key={sub.href + sub.title}
                     to={sub.href}
-                    className="group rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.22)] p-6 flex flex-col justify-between transition-colors"
+                    className="group rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.22)] p-6 flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(18,19,23,0.05)]"
                   >
                     <div>
                       <h4 className="text-lg font-medium text-[#121317] group-hover:underline mb-2">
@@ -637,9 +663,16 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
         <CommercialTrustSection surface={showDelivery ? "white" : "whisper"} themeKey={themeKey} />
       )}
 
-      {/* 7. Varied Closing Knowledge / Outcomes / Sandbox / FAQs Module */}
+      {/* 7. Varied Closing Knowledge / Stories / Outcomes / Sandbox / FAQs Module */}
       {closingMode === "faqs" && (
         <FAQAccordionSection items={config.faqs} surface="whisper" />
+      )}
+      {closingMode === "stories" && (
+        <RelevantStoriesSection
+          themeKey={themeKey}
+          stories={config.relevantStories}
+          surface="whisper"
+        />
       )}
       {closingMode === "insights" && (
         <RelatedInsightsSection themeKey={themeKey} surface="whisper" />

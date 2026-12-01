@@ -14,6 +14,7 @@ import {
   Store,
 } from "lucide-react";
 import { FloatingPillNav } from "../components/shared/FloatingPillNav";
+import { RelevantStoriesSection } from "../components/shared/RelevantStoriesSection";
 import { getDomainTheme, DomainThemeKey } from "../data/domainThemes";
 import { WhatHappensNextSection } from "../components/shared/WhatHappensNextSection";
 import { CTASection } from "../components/CTASection";
@@ -500,6 +501,7 @@ const SECTOR_SOLUTION_HREF: Record<Exclude<SectorId, "all">, string> = {
         </div>
       </section>
 
+      <RelevantStoriesSection themeKey="brand" surface="white" />
       <WhatHappensNextSection surface="whisper" />
       <CTASection />
     </div>

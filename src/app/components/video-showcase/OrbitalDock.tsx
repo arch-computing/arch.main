@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useScroll, useTransform, useSpring, useAnimationFrame, useMotionValue, useReducedMotion } from "motion/react";
 import {
   CheckCircle2,
@@ -17,53 +17,80 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
-const DOCK_ICONS: Array<{ Icon: LucideIcon; label: string }> = [
-  { Icon: PenTool, label: "Design Systems" },
-  { Icon: CheckCircle2, label: "QA Verification" },
-  { Icon: Box, label: "Modules" },
-  { Icon: RotateCcw, label: "Offline Sync" },
-  { Icon: Grip, label: "Structured Data" },
-  { Icon: ArrowRightToLine, label: "API Pipelines" },
-  { Icon: Sparkles, label: "Aura AI Beta" },
-  { Icon: GitCommit, label: "Milestones" },
-  { Icon: Code2, label: "React & TypeScript" },
-  { Icon: TerminalSquare, label: "Automation" },
-  { Icon: Copy, label: "PDF Generation" },
-  { Icon: GitBranch, label: "Source Handover" },
-  { Icon: Braces, label: "Schemas" },
+const DOCK_ICONS: Array<{ Icon: LucideIcon; label: string; accent: string }> = [
+  { Icon: PenTool, label: "Design Systems", accent: "#BE185D" },
+  { Icon: CheckCircle2, label: "QA Verification", accent: "#0F9D76" },
+  { Icon: Box, label: "Modules", accent: "#CD5E33" },
+  { Icon: RotateCcw, label: "Offline Sync", accent: "#2563EB" },
+  { Icon: Grip, label: "Structured Data", accent: "#0F766E" },
+  { Icon: ArrowRightToLine, label: "API Pipelines", accent: "#CD5E33" },
+  { Icon: Sparkles, label: "Aura AI (Beta)", accent: "#5B4CE6" },
+  { Icon: GitCommit, label: "Milestones", accent: "#CD5E33" },
+  { Icon: Code2, label: "React & TypeScript", accent: "#0F766E" },
+  { Icon: TerminalSquare, label: "Automation", accent: "#5B4CE6" },
+  { Icon: Copy, label: "PDF Generation", accent: "#2563EB" },
+  { Icon: GitBranch, label: "Source Handover", accent: "#059669" },
+  { Icon: Braces, label: "Schemas", accent: "#334155" },
 ];
 
 const DockIcon = ({
   Icon,
   label,
+  accent,
   index,
   isActive,
   reduceMotion,
 }: {
   Icon: LucideIcon;
   label: string;
+  accent: string;
   index: number;
   isActive: boolean;
   reduceMotion: boolean | null;
 }) => {
   const y = useMotionValue(0);
+  const [hovered, setHovered] = useState(false);
 
   useAnimationFrame((t) => {
     if (reduceMotion) return;
-    y.set(Math.sin(t * 0.0006 + index * 0.6) * 28);
+    y.set(Math.sin(t * 0.0007 + index * 0.65) * 14);
   });
 
   return (
     <motion.li
-      style={{ y: reduceMotion ? 0 : y }}
-      className={`flex items-center justify-center p-4 rounded-full mx-2.5 border min-w-[74px] min-h-[74px] w-[74px] h-[74px] transition-colors duration-300 ${
+      style={{
+        y: reduceMotion ? 0 : y,
+        borderColor: hovered && !isActive ? accent : undefined,
+      }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      whileHover={
+        reduceMotion
+          ? undefined
+          : {
+              scale: 1.09,
+              y: -6,
+              rotate: [-2.5, 2.5, 0],
+              transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+            }
+      }
+      className={`group relative flex items-center justify-center rounded-[20px] mx-2.5 border min-w-[68px] min-h-[68px] w-[68px] h-[68px] transition-colors duration-300 ${
         isActive
-          ? "bg-[#121317] text-white border-[#121317] shadow-[0_10px_28px_rgba(18,19,23,0.18)]"
-          : "bg-white border-[rgba(18,19,23,0.09)] text-[#45474D] shadow-[0_4px_16px_rgba(18,19,23,0.04)] hover:border-[rgba(205,94,51,0.4)] hover:text-[#CD5E33]"
+          ? "bg-[#121317] text-white border-[#121317] shadow-[0_12px_28px_rgba(18,19,23,0.18)]"
+          : "bg-white border-[rgba(18,19,23,0.09)] text-[#45474D] shadow-[0_4px_16px_rgba(18,19,23,0.04)]"
       }`}
       title={label}
     >
-      <Icon size={isActive ? 26 : 22} strokeWidth={1.6} aria-hidden="true" />
+      <Icon
+        size={isActive ? 25 : 22}
+        strokeWidth={1.65}
+        style={{ color: isActive ? "#FFFFFF" : hovered ? accent : undefined }}
+        className="transition-colors duration-200"
+        aria-hidden="true"
+      />
+      <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded-full bg-[#121317] text-white font-['JetBrains_Mono'] text-[10px]">
+        {label}
+      </span>
     </motion.li>
   );
 };
@@ -77,7 +104,7 @@ export const OrbitalDock = () => {
     offset: ["start end", "end start"],
   });
 
-  const rawX = useTransform(scrollYProgress, [0, 1], [160, -160]);
+  const rawX = useTransform(scrollYProgress, [0, 1], [140, -140]);
   const driftX = useSpring(rawX, { stiffness: 60, damping: 20, mass: 0.8 });
 
   return (
@@ -99,13 +126,14 @@ export const OrbitalDock = () => {
           width: "max-content",
         }}
       >
-        {DOCK_ICONS.map(({ Icon, label }, idx) => (
+        {DOCK_ICONS.map(({ Icon, label, accent }, idx) => (
           <DockIcon
             key={label}
             Icon={Icon}
             label={label}
+            accent={accent}
             index={idx}
-            isActive={label === "Aura AI Beta"}
+            isActive={label === "Aura AI (Beta)"}
             reduceMotion={reduceMotion}
           />
         ))}

@@ -18,21 +18,21 @@
   - `WhatHappensNextSection.tsx`: replace 4 Hurain beige-cap SVG line cards with an interactive 4-step Arch Onboarding Track (hover/click stage highlight, hairline top rail, large `JetBrains Mono` step numerals `01`–`04`, borderless icons, hover elevation).
   - `DeliveryPipelineSection.tsx`: preserve all 10 `DELIVERY_PRESETS` and exported props while replacing Hurain's black/orange cap table + 3 dark-cap cadence boxes with an Interactive Stage Rail (`01`–`07`) + `AnimatePresence` Stage Spotlight + scannable overview pills + calm hairline-divided 3-column Architectural Cadence Strip.
 
-- [ ] **Q4 — New `InteractiveFeatureCards.tsx` & `RelevantStoriesSection.tsx` + `ServicePageTemplate.tsx` Wiring**
+- [x] **Q4 — New `InteractiveFeatureCards.tsx` & `RelevantStoriesSection.tsx` + `ServicePageTemplate.tsx` Wiring**
   - Build `src/app/components/shared/InteractiveFeatureCards.tsx` implementing pointer-tracked spotlight, 1.5px masked specular border glow, subtle 3D perspective tilt, counter-parallax squircle icon stage + dashed ring, and `prefers-reduced-motion` safety.
   - Build `src/app/components/shared/RelevantStoriesSection.tsx` implementing Antigravity's 12-column asymmetric Bento Grid (`3` cards `4/4/4` or `4` cards `7/5/5/7`) with domain-tailored practitioner workflows & field notes (zero fake quotes/clients).
   - Extend `ServicePageTemplate.tsx` with `featureShowcase`, `"stories"` closing mode (`relevantStories`), and hover elevation on `deliverables` and `subServices`.
 
-- [ ] **Q5 — Flagship Design/Branding Upgrade & Strict FAQ Fatigue Elimination**
+- [x] **Q5 — Flagship Design/Branding Upgrade & Strict FAQ Fatigue Elimination**
   - Upgrade `/services/design` (`Design.tsx`), `/services/design/product-ui-ux`, and `/services/design/design-systems` (`DesignSubPages.tsx`) with 3-pillar `InteractiveFeatureCards` and domain-specific Relevant Stories bento grids.
   - Remove `FAQAccordionSection` (`closingModule: "faqs"`) from `AuraAISubPages.tsx`, `DatabaseSubPages.tsx`, and `SoftwareSubPages.tsx` -> switch to `"stories"`.
   - Rotate `"stories"` onto vertical solutions in `SolutionPages.tsx` and embed `RelevantStoriesSection` on `/use-cases` (`UseCases.tsx`).
   - Keep `FAQAccordionSection` strictly on commercial hubs: `Home`, `Contact`, `Support`, `/resources/faqs`, and flagship `/services/*` pages (except `/services/design` which leads with stories/highlights).
 
-- [ ] **Q6 — Homepage `VideoShowcase.tsx` Multi-Scene 60fps Motion & `OrbitalDock.tsx` Squircle Tactile Strip**
+- [x] **Q6 — Homepage `VideoShowcase.tsx` Multi-Scene 60fps Motion & `OrbitalDock.tsx` Squircle Tactile Strip**
   - Upgrade `VideoShowcase.tsx` & `VideoShowcase.css` with a 5-scene synchronized SVG architectural schematic layer + clickable scene indicator pills inside `.cinematic-stage`.
   - Upgrade `OrbitalDock.tsx` with Antigravity `rounded-[20px]` squircle chips, domain accent hover states, tactile spring wiggle (`whileHover`), floating label tooltip, and reduced-motion compliance.
 
-- [ ] **Q7 — Full Build, 82-Check Playwright QA & Visual Hover/Mobile Regression Check**
+- [x] **Q7 — Full Build, 82-Check Playwright QA & Visual Hover/Mobile Regression Check**
   - Pass `npm run build` (`0` errors) and `82/82` Playwright route checks (`ISSUES: 0 | DEAD LINKS: 0`) at `1440x900` and `390x844`.
   - Verify interactive pointer hover CSS vars (`--hover-alpha`) on `.arch-interactive-card` and reduced-motion gating, visually inspect screenshots (`/` , `/contact`, `/services/design`, `/use-cases`), update `LAUNCH_SUMMARY.md`, and commit cleanly.

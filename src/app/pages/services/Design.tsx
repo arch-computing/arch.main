@@ -1,3 +1,4 @@
+import { Layers, MonitorSmartphone, MousePointerClick } from "lucide-react";
 import { ServicePageTemplate, ServicePageConfig } from "../../components/shared/ServicePageTemplate";
 import { DesignSystemVisual } from "../../components/shared/CapabilityVisuals";
 import { DesignTokenInspector } from "../../components/interactive/DesignTokenInspector";
@@ -6,7 +7,54 @@ const DESIGN_CONFIG: ServicePageConfig = {
   themeKey: "design",
   showSectionNav: true,
   deliveryPreset: "design",
-  closingModule: "highlights",
+  closingModule: "stories",
+  featureShowcase: {
+    eyebrow: "RELEVANT CAPABILITIES FOR DESIGN & PRODUCT TEAMS",
+    title: "Tactile interfaces engineered from Figma tokens straight to production code.",
+    subtitle:
+      "Every design sprint pairs visual craft with browser reality — verified across 390px mobile viewports, accessible focus states, and interactive clickable flows.",
+    cards: [
+      {
+        eyebrow: "01 · RESPONSIVE ERGONOMICS",
+        title: "Viewport & Token Precision",
+        description:
+          "390px mobile flows, tablet grids, and 1440px desktops designed around real Uganda touch targets, clear hierarchy, and WCAG AA contrast.",
+        icon: MonitorSmartphone,
+        accentHex: "#F472B6",
+        spotlightRgba: "rgba(244, 114, 182, 0.28)",
+        bgStart: "#160A14",
+        bgEnd: "#291225",
+        pattern: "viewport-grid",
+        metaLabel: "390PX + 1440PX",
+      },
+      {
+        eyebrow: "02 · PROTOTYPE VALIDATION",
+        title: "Interactive Clickable Studios",
+        description:
+          "Walk stakeholders through realistic branched flows, empty states, and MoMo/Card checkout screens before investing a single sprint in application code.",
+        icon: MousePointerClick,
+        accentHex: "#A78BFA",
+        spotlightRgba: "rgba(167, 139, 250, 0.28)",
+        bgStart: "#0D0A1A",
+        bgEnd: "#1B1436",
+        pattern: "motion-wave",
+        metaLabel: "CLICK-TESTED",
+      },
+      {
+        eyebrow: "03 · DEVELOPER PARITY",
+        title: "Token-Locked Source Handover",
+        description:
+          "Named spacing scales, light/whisper/obsidian surface polarity, and complete editable Design Files handed over directly upon final payment.",
+        icon: Layers,
+        accentHex: "#CD5E33",
+        spotlightRgba: "rgba(205, 94, 51, 0.28)",
+        bgStart: "#140D0A",
+        bgEnd: "#261712",
+        pattern: "token-prism",
+        metaLabel: "100% FILES YOURS",
+      },
+    ],
+  },
   midPageCta: {
     headline: "Want stakeholders clicking realistic screens before writing application code?",
     subtext: "Run a focused 1–3 week UI/UX prototype sprint first and walk away with complete editable Design Files.",

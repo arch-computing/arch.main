@@ -1,0 +1,181 @@
+.arch-feature-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .arch-feature-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .arch-feature-cards-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+.arch-interactive-card {
+  --mouse-x: 50%;
+  --mouse-y: 32%;
+  --dx: 0;
+  --dy: 0;
+  --rx: 0deg;
+  --ry: 0deg;
+  --hover-alpha: 0;
+  box-sizing: border-box;
+  isolation: isolate;
+  min-height: 390px;
+  border-radius: 28px;
+  border: 1px solid var(--card-border-base, rgba(255, 255, 255, 0.14));
+  background: linear-gradient(160deg, var(--card-bg-start, #121317) 0%, var(--card-bg-end, #1b1d26) 100%);
+  box-shadow: 0 20px 44px -18px rgba(6, 10, 22, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .arch-interactive-card {
+    border-radius: 24px;
+    min-height: 330px;
+    padding: 26px;
+  }
+}
+
+.arch-interactive-card:hover {
+  --hover-alpha: 1;
+}
+
+.arch-interactive-card__spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    360px circle at var(--mouse-x) var(--mouse-y),
+    var(--card-spotlight-color, rgba(190, 24, 93, 0.28)),
+    transparent 70%
+  );
+  opacity: calc(0.45 + var(--hover-alpha) * 0.55);
+  transition: opacity 0.3s ease;
+}
+
+.arch-interactive-card__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    rgba(6, 9, 18, 0.04) 0%,
+    rgba(6, 9, 18, 0.32) 48%,
+    rgba(6, 9, 18, 0.86) 80%,
+    rgba(6, 9, 18, 0.95) 100%
+  );
+}
+
+.arch-interactive-card__border-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: radial-gradient(
+    280px circle at var(--mouse-x) var(--mouse-y),
+    var(--card-accent, #f472b6),
+    transparent 70%
+  );
+  opacity: calc(0.2 + var(--hover-alpha) * 0.8);
+  transition: opacity 0.3s ease;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+}
+
+.arch-interactive-card__icon-stage {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 132px;
+  pointer-events: none;
+}
+
+.arch-interactive-card__icon-badge {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: var(--card-badge-bg, rgba(30, 32, 42, 0.72));
+  border: 1px solid var(--card-badge-border, rgba(255, 255, 255, 0.25));
+  color: var(--card-icon-color, #ffffff);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transform: translate3d(calc(var(--dx) * 10px), calc(var(--dy) * 10px), 0);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.arch-interactive-card:hover .arch-interactive-card__icon-badge {
+  border-color: var(--card-accent, #ffffff);
+  box-shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.65),
+    0 0 24px -4px var(--card-spotlight-color, rgba(255, 255, 255, 0.22)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.arch-interactive-card__icon-ring {
+  position: absolute;
+  inset: -5px;
+  border-radius: 24px;
+  border: 1px dashed var(--card-badge-border, rgba(255, 255, 255, 0.28));
+  opacity: calc(0.28 + var(--hover-alpha) * 0.55);
+  transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arch-interactive-card:hover .arch-interactive-card__icon-ring {
+  transform: scale(1.05);
+}
+
+.arch-interactive-card__watermark {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  color: var(--card-icon-color, #ffffff);
+  opacity: 0.08;
+  transform: translate3d(calc(var(--dx) * -18px), calc(var(--dy) * -18px), 0)
+    rotate(calc(var(--dx) * 8deg));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.arch-interactive-card:hover .arch-interactive-card__watermark {
+  opacity: 0.16;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .arch-interactive-card {
+    transform: none !important;
+  }
+  .arch-interactive-card__icon-badge,
+  .arch-interactive-card__watermark,
+  .arch-interactive-card__icon-ring {
+    transform: none !important;
+  }
+}
