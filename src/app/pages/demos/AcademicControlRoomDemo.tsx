@@ -367,9 +367,9 @@ export function AcademicControlRoomDemo() {
           <button
             type="button"
             onClick={handleResetDemo}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-xs font-medium text-[#121317] w-fit shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] active:scale-[0.98] border border-[rgba(18,19,23,0.1)] text-xs font-medium text-[#121317] w-fit shrink-0 transition-all"
           >
-            <RotateCcw size={14} />
+            <RotateCcw size={14} className="shrink-0" />
             <span>Reset sandbox data</span>
           </button>
         </div>

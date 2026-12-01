@@ -318,13 +318,13 @@ export function ClinicPatientOpsDemo() {
                     role="tab"
                     aria-selected={role === "reception"}
                     onClick={() => setRole("reception")}
-                    className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-all ${
+                    className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium inline-flex items-center gap-2 active:scale-[0.98] transition-all ${
                       role === "reception"
                         ? "bg-[#CD5E33] text-white shadow-sm"
                         : "text-[#C7CBD6] hover:text-white"
                     }`}
                   >
-                    <ClipboardList size={15} />
+                    <ClipboardList size={15} className="shrink-0" />
                     <span>Front Desk Reception</span>
                   </button>
 
@@ -333,13 +333,13 @@ export function ClinicPatientOpsDemo() {
                     role="tab"
                     aria-selected={role === "clinician"}
                     onClick={() => setRole("clinician")}
-                    className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-all ${
+                    className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium inline-flex items-center gap-2 active:scale-[0.98] transition-all ${
                       role === "clinician"
                         ? "bg-[#CD5E33] text-white shadow-sm"
                         : "text-[#C7CBD6] hover:text-white"
                     }`}
                   >
-                    <Stethoscope size={15} />
+                    <Stethoscope size={15} className="shrink-0" />
                     <span>Duty Clinician</span>
                   </button>
                 </div>

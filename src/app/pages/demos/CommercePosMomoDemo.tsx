@@ -381,16 +381,16 @@ export function CommercePosMomoDemo() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setRole(r)}
-                    className={`px-4 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 border transition-colors ${
+                    className={`px-4 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 border active:scale-[0.98] transition-all ${
                       active
-                        ? "bg-[#CD5E33] border-[#CD5E33] text-white"
+                        ? "bg-[#CD5E33] border-[#CD5E33] text-white shadow-sm"
                         : "bg-white/10 hover:bg-white/15 border-white/15 text-[#F8F9FC]"
                     }`}
                   >
                     {r === "Cashier Counter" ? (
-                      <ShoppingCart size={13} />
+                      <ShoppingCart size={13} className="shrink-0" />
                     ) : (
-                      <Warehouse size={13} />
+                      <Warehouse size={13} className="shrink-0" />
                     )}
                     <span>{r}</span>
                   </button>

@@ -216,10 +216,10 @@ export function DemosHub() {
             </div>
             <Link
               to="/demos/academic-control-room"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-xs sm:text-sm font-medium w-fit"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] active:scale-[0.98] text-white text-xs sm:text-sm font-medium w-fit transition-all"
             >
               <span>Launch Academic Sandbox</span>
-              <ArrowRight size={15} />
+              <ArrowRight size={15} className="shrink-0" />
             </Link>
           </div>
 
@@ -263,9 +263,9 @@ export function DemosHub() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSelectedCategory(category)}
-                    className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors ${
+                    className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium border active:scale-[0.98] transition-all ${
                       active
-                        ? "bg-[#121317] text-white border-[#121317]"
+                        ? "bg-[#121317] text-white border-[#121317] shadow-[0_6px_16px_rgba(18,19,23,0.12)]"
                         : "bg-white hover:bg-[#EFF2F7] text-[#45474D] border-[rgba(18,19,23,0.1)]"
                     }`}
                   >
@@ -296,7 +296,7 @@ export function DemosHub() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={reduceMotion ? undefined : { opacity: 0, scale: 0.98 }}
                     transition={{ duration: 0.2 }}
-                    className="rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-6 md:p-8 flex flex-col justify-between shadow-[0_1px_2px_rgba(18,19,23,0.03)] hover:border-[rgba(18,19,23,0.18)] transition-colors"
+                    className="rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-6 md:p-8 flex flex-col justify-between shadow-[0_1px_2px_rgba(18,19,23,0.03)] hover:border-[rgba(18,19,23,0.18)] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(18,19,23,0.06)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   >
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">

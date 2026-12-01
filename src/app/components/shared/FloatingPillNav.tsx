@@ -100,7 +100,7 @@ export function FloatingPillNav({
                       }
                     : undefined
                 }
-                className={`px-3.5 sm:px-4 py-1.5 rounded-full text-[13px] sm:text-sm font-medium whitespace-nowrap transition-colors ${
+                className={`px-3.5 sm:px-4 py-1.5 rounded-full text-[13px] sm:text-sm font-medium whitespace-nowrap active:scale-[0.98] transition-all ${
                   isActive
                     ? "font-semibold"
                     : "text-[#45474D] hover:text-[#121317] hover:bg-[#F8F9FC]"
