@@ -145,13 +145,13 @@ export function TrustSection() {
                   key={screen.id}
                   type="button"
                   onClick={() => setActiveTab(idx)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all active:scale-[0.98] whitespace-nowrap cursor-pointer ${
+                  className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all active:scale-[0.98] whitespace-nowrap cursor-pointer ${
                     isActive
                       ? "bg-[#121317] text-white"
                       : "bg-transparent text-[#45474D] hover:bg-white hover:text-[#121317]"
                   }`}
                 >
-                  <Icon size={15} className={isActive ? "text-[#CD5E33]" : "text-[#6B7280]"} />
+                  <Icon size={15} className={`shrink-0 ${isActive ? "text-[#CD5E33]" : "text-[#6B7280]"}`} />
                   <span>{screen.title}</span>
                 </button>
               );
