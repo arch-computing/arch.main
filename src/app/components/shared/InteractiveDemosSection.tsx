@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -13,7 +13,15 @@ import {
   ShieldCheck,
   UserCheck,
   AlertTriangle,
+  Pause,
+  Play,
 } from "lucide-react";
+import {
+  AirtelMoneyIcon,
+  CardRailIcon,
+  MtnMomoIcon,
+  WhatsAppIcon,
+} from "./ChannelBrandIcons";
 
 type DemoTab = "academic" | "commerce" | "aura";
 
@@ -24,8 +32,16 @@ const TABS: { id: DemoTab; label: string; tag: string; Icon: typeof GraduationCa
 ];
 
 export function InteractiveDemosSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const isInView = useInView(sectionRef, { amount: 0.15 });
   const reduceMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState<DemoTab>("academic");
+  const activeTabRef = useRef<DemoTab>("academic");
+  const [autoDemo, setAutoDemo] = useState(true);
+  const [isHovered, setIsHovered] = useState(false);
+  const [direction, setDirection] = useState<1 | -1>(1);
+  const [demoPulseTarget, setDemoPulseTarget] = useState<string | null>(null);
+  const beatRef = useRef(0);
 
   // Academic tab state
   const [academicRole, setAcademicRole] = useState<"Principal" | "Teacher">("Teacher");
@@ -46,8 +62,102 @@ export function InteractiveDemosSection() {
     sampleScore >= 85 ? "D1" : sampleScore >= 75 ? "D2" : sampleScore >= 65 ? "C3" : "C4";
   const orderTotalUgx = qty * 45000;
 
+  const stopAutoDemo = () => {
+    setAutoDemo(false);
+    setDemoPulseTarget(null);
+  };
+
+  const switchTab = (nextTab: DemoTab, manual: boolean) => {
+    if (manual) stopAutoDemo();
+    const curIdx = TABS.findIndex((t) => t.id === activeTabRef.current);
+    const nextIdx = TABS.findIndex((t) => t.id === nextTab);
+    setDirection(nextIdx >= curIdx ? 1 : -1);
+    activeTabRef.current = nextTab;
+    setActiveTab(nextTab);
+  };
+
+  useEffect(() => {
+    if (!isInView || !autoDemo || isHovered || reduceMotion) return;
+
+    const timer = window.setInterval(() => {
+      const nextBeat = (beatRef.current + 1) % 11;
+      beatRef.current = nextBeat;
+
+      switch (nextBeat) {
+        case 0:
+          switchTab("academic", false);
+          setAcademicRole("Teacher");
+          setOfflineMode(false);
+          setQueuedRecords(2);
+          setSampleScore(84);
+          setDemoPulseTarget("academic-offline");
+          break;
+        case 1:
+          setOfflineMode(true);
+          setQueuedRecords(3);
+          setDemoPulseTarget("academic-offline");
+          break;
+        case 2:
+          setSampleScore(89);
+          setQueuedRecords(4);
+          setDemoPulseTarget("academic-score");
+          break;
+        case 3:
+          setAcademicRole("Principal");
+          setOfflineMode(false);
+          setQueuedRecords(0);
+          setDemoPulseTarget("academic-sync");
+          break;
+        case 4:
+          switchTab("commerce", false);
+          setQty(2);
+          setPayRail("MTN MoMo");
+          setPaymentSettled(false);
+          setDemoPulseTarget("commerce-qty");
+          break;
+        case 5:
+          setQty(3);
+          setPaymentSettled(false);
+          setDemoPulseTarget("commerce-qty");
+          break;
+        case 6:
+          setPayRail("Airtel Money");
+          setPaymentSettled(false);
+          setDemoPulseTarget("commerce-rail-Airtel Money");
+          break;
+        case 7:
+          setPaymentSettled(true);
+          setDemoPulseTarget("commerce-settle");
+          break;
+        case 8:
+          switchTab("aura", false);
+          setAiScenario("whatsapp");
+          setHumanStatus("pending");
+          setDemoPulseTarget("aura-whatsapp");
+          break;
+        case 9:
+          setAiScenario("momo");
+          setHumanStatus("pending");
+          setDemoPulseTarget("aura-momo");
+          break;
+        case 10:
+          setHumanStatus("approved");
+          setDemoPulseTarget("aura-approve");
+          break;
+      }
+    }, 1450);
+
+    return () => window.clearInterval(timer);
+  }, [isInView, autoDemo, isHovered, reduceMotion]);
+
+  const pulseClass = (id: string) =>
+    demoPulseTarget === id
+      ? "ring-2 ring-[#CD5E33]/65 shadow-[0_0_0_4px_rgba(205,94,51,0.12)]"
+      : "";
+
   return (
     <section
+      ref={sectionRef}
       id="interactive-demos"
       className="py-20 md:py-28 bg-white border-t border-[rgba(18,19,23,0.08)]"
     >
@@ -76,50 +186,84 @@ export function InteractiveDemosSection() {
         </div>
 
         {/* Role & Prototype Selector Bar */}
-        <div
-          className="flex items-center gap-2 sm:gap-2.5 mb-6 overflow-x-auto hide-scrollbar pb-1"
-          role="tablist"
-          aria-label="Interactive software previews"
-        >
-          {TABS.map(({ id, label, tag, Icon }) => {
-            const active = activeTab === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveTab(id)}
-                className={`px-4 py-2.5 rounded-full text-sm font-medium inline-flex items-center gap-2 transition-all active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer border ${
-                  active
-                    ? "bg-[#121317] text-white border-[#121317] shadow-xs"
-                    : "bg-[#F8F9FC] hover:bg-[#EFF2F7] text-[#121317] border-[rgba(18,19,23,0.08)]"
-                }`}
-              >
-                <Icon size={15} className={active ? "text-[#CD5E33]" : "text-[#45474D]"} />
-                <span>{label}</span>
-                <span
-                  className={`hidden sm:inline-block px-2 py-0.5 rounded-full font-['JetBrains_Mono'] text-[10px] ${
-                    active ? "bg-white/10 text-[#F4A282]" : "bg-white text-[#6B7280]"
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div
+            className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto hide-scrollbar pb-1"
+            role="tablist"
+            aria-label="Interactive software previews"
+          >
+            {TABS.map(({ id, label, tag, Icon }) => {
+              const active = activeTab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => switchTab(id, true)}
+                  className={`relative overflow-hidden px-4 py-2.5 rounded-full text-sm font-medium inline-flex items-center gap-2 transition-colors active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer border ${
+                    active
+                      ? "text-white border-[#121317] shadow-xs"
+                      : "bg-[#F8F9FC] hover:bg-[#EFF2F7] text-[#121317] border-[rgba(18,19,23,0.08)]"
                   }`}
                 >
-                  {tag}
-                </span>
-              </button>
-            );
-          })}
+                  {active && (
+                    <motion.span
+                      layoutId="interactiveDemoTabPill"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[#121317]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <Icon size={15} className={`relative z-10 ${active ? "text-[#CD5E33]" : "text-[#45474D]"}`} />
+                  <span className="relative z-10">{label}</span>
+                  <span
+                    className={`relative z-10 hidden sm:inline-block px-2 py-0.5 rounded-full font-['JetBrains_Mono'] text-[10px] ${
+                      active ? "bg-white/10 text-[#F4A282]" : "bg-white text-[#6B7280]"
+                    }`}
+                  >
+                    {tag}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (autoDemo) {
+                stopAutoDemo();
+              } else {
+                setAutoDemo(true);
+              }
+            }}
+            aria-label={autoDemo ? "Pause live demo playback" : "Resume live demo playback"}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-xs font-medium text-[#45474D] transition-colors cursor-pointer shrink-0"
+          >
+            {autoDemo ? <Pause size={12} className="text-[#CD5E33]" /> : <Play size={12} className="text-[#CD5E33]" />}
+            <span className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.08em]">
+              {autoDemo ? "Live Demo" : "Paused"}
+            </span>
+          </button>
         </div>
 
         {/* Interactive Workspace Card */}
-        <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 md:p-8 overflow-hidden">
+        <div
+          onPointerMove={(e) => {
+            if (e.pointerType === "mouse") setIsHovered(true);
+          }}
+          onMouseLeave={() => setIsHovered(false)}
+          className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 md:p-8 overflow-hidden"
+        >
           <AnimatePresence mode="wait">
             {activeTab === "academic" && (
               <motion.div
                 key="academic"
-                initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
+                initial={reduceMotion ? false : { opacity: 0, x: direction * 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 16 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
               >
                 {/* Controls Column */}
@@ -146,8 +290,11 @@ export function InteractiveDemosSection() {
                         <button
                           key={r}
                           type="button"
-                          onClick={() => setAcademicRole(r)}
-                          className={`py-2 px-3 rounded-xl text-xs font-medium border transition-colors ${
+                          onClick={() => {
+                            stopAutoDemo();
+                            setAcademicRole(r);
+                          }}
+                          className={`py-2 px-3 rounded-xl text-xs font-medium border transition-all ${
                             academicRole === r
                               ? "bg-[#121317] text-white border-[#121317]"
                               : "bg-[#F8F9FC] text-[#45474D] border-[rgba(18,19,23,0.08)]"
@@ -162,10 +309,11 @@ export function InteractiveDemosSection() {
                       <button
                         type="button"
                         onClick={() => {
+                          stopAutoDemo();
                           setOfflineMode((v) => !v);
                           if (!offlineMode) setQueuedRecords((q) => q + 1);
                         }}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border ${
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${pulseClass("academic-offline")} ${
                           offlineMode
                             ? "bg-[#FAF6F3] border-[rgba(205,94,51,0.35)] text-[#B54D25]"
                             : "bg-emerald-50 border-emerald-200 text-emerald-700"
@@ -178,10 +326,11 @@ export function InteractiveDemosSection() {
                       <button
                         type="button"
                         onClick={() => {
+                          stopAutoDemo();
                           setOfflineMode(false);
                           setQueuedRecords(0);
                         }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EFF2F7] hover:bg-[#E6EAF0] text-xs font-medium text-[#121317]"
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EFF2F7] hover:bg-[#E6EAF0] text-xs font-medium text-[#121317] transition-all ${pulseClass("academic-sync")}`}
                       >
                         <RefreshCw size={12} />
                         <span>Sync ({queuedRecords})</span>
@@ -250,6 +399,7 @@ export function InteractiveDemosSection() {
                           <button
                             type="button"
                             onClick={() => {
+                              stopAutoDemo();
                               setSampleScore((s) => Math.max(55, s - 5));
                               if (offlineMode) setQueuedRecords((q) => q + 1);
                             }}
@@ -258,12 +408,15 @@ export function InteractiveDemosSection() {
                           >
                             -
                           </button>
-                          <span className="px-3 py-1 rounded-full bg-[#121317] text-white font-['JetBrains_Mono'] text-xs">
+                          <span
+                            className={`px-3 py-1 rounded-full bg-[#121317] text-white font-['JetBrains_Mono'] text-xs transition-all ${pulseClass("academic-score")}`}
+                          >
                             {sampleScore}/100 · {computedGrade}
                           </span>
                           <button
                             type="button"
                             onClick={() => {
+                              stopAutoDemo();
                               setSampleScore((s) => Math.min(99, s + 5));
                               if (offlineMode) setQueuedRecords((q) => q + 1);
                             }}
@@ -283,10 +436,10 @@ export function InteractiveDemosSection() {
             {activeTab === "commerce" && (
               <motion.div
                 key="commerce"
-                initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
+                initial={reduceMotion ? false : { opacity: 0, x: direction * 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 16 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
               >
                 <div className="lg:col-span-5 space-y-5">
@@ -307,23 +460,33 @@ export function InteractiveDemosSection() {
                       SELECT PAYMENT RAIL
                     </div>
                     <div className="grid grid-cols-3 gap-2">
-                      {(["MTN MoMo", "Airtel Money", "Card"] as const).map((rail) => (
-                        <button
-                          key={rail}
-                          type="button"
-                          onClick={() => {
-                            setPayRail(rail);
-                            setPaymentSettled(false);
-                          }}
-                          className={`py-2 px-2 rounded-xl text-xs font-medium border transition-colors ${
-                            payRail === rail
-                              ? "bg-[#121317] text-white border-[#121317]"
-                              : "bg-[#F8F9FC] text-[#45474D] border-[rgba(18,19,23,0.08)]"
-                          }`}
-                        >
-                          {rail}
-                        </button>
-                      ))}
+                      {(["MTN MoMo", "Airtel Money", "Card"] as const).map((rail) => {
+                        const RailIcon =
+                          rail === "MTN MoMo"
+                            ? MtnMomoIcon
+                            : rail === "Airtel Money"
+                            ? AirtelMoneyIcon
+                            : CardRailIcon;
+                        return (
+                          <button
+                            key={rail}
+                            type="button"
+                            onClick={() => {
+                              stopAutoDemo();
+                              setPayRail(rail);
+                              setPaymentSettled(false);
+                            }}
+                            className={`py-2 px-2 rounded-xl text-xs font-medium border transition-all inline-flex flex-col sm:flex-row items-center justify-center gap-1.5 ${pulseClass(`commerce-rail-${rail}`)} ${
+                              payRail === rail
+                                ? "bg-[#121317] text-white border-[#121317]"
+                                : "bg-[#F8F9FC] text-[#45474D] border-[rgba(18,19,23,0.08)]"
+                            }`}
+                          >
+                            <RailIcon size={16} />
+                            <span className="truncate">{rail}</span>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
@@ -361,6 +524,7 @@ export function InteractiveDemosSection() {
                         <button
                           type="button"
                           onClick={() => {
+                            stopAutoDemo();
                             setQty((c) => Math.max(1, c - 1));
                             setPaymentSettled(false);
                           }}
@@ -368,10 +532,15 @@ export function InteractiveDemosSection() {
                         >
                           -
                         </button>
-                        <span className="text-xs font-['JetBrains_Mono'] px-2">Qty {qty}</span>
+                        <span
+                          className={`text-xs font-['JetBrains_Mono'] px-2.5 py-0.5 rounded-full transition-all ${pulseClass("commerce-qty")}`}
+                        >
+                          Qty {qty}
+                        </span>
                         <button
                           type="button"
                           onClick={() => {
+                            stopAutoDemo();
                             setQty((c) => c + 1);
                             setPaymentSettled(false);
                           }}
@@ -391,13 +560,23 @@ export function InteractiveDemosSection() {
                       </div>
                       <button
                         type="button"
-                        onClick={() => setPaymentSettled(true)}
-                        className={`px-5 py-2.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${
+                        onClick={() => {
+                          stopAutoDemo();
+                          setPaymentSettled(true);
+                        }}
+                        className={`px-5 py-2.5 rounded-full text-xs font-medium inline-flex items-center gap-2 transition-all ${pulseClass("commerce-settle")} ${
                           paymentSettled
                             ? "bg-emerald-600 text-white"
                             : "bg-[#CD5E33] hover:bg-[#B54D25] text-white"
                         }`}
                       >
+                        {payRail === "MTN MoMo" ? (
+                          <MtnMomoIcon size={15} />
+                        ) : payRail === "Airtel Money" ? (
+                          <AirtelMoneyIcon size={15} />
+                        ) : (
+                          <CardRailIcon size={15} />
+                        )}
                         <CheckCircle2 size={14} />
                         <span>{paymentSettled ? "Payment Verified & Logged" : `Simulate ${payRail} Push`}</span>
                       </button>
@@ -410,10 +589,10 @@ export function InteractiveDemosSection() {
             {activeTab === "aura" && (
               <motion.div
                 key="aura"
-                initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
+                initial={reduceMotion ? false : { opacity: 0, x: direction * 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 16 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
               >
                 <div className="lg:col-span-5 space-y-5">
@@ -444,16 +623,27 @@ export function InteractiveDemosSection() {
                         key={item.id}
                         type="button"
                         onClick={() => {
+                          stopAutoDemo();
                           setAiScenario(item.id);
                           setHumanStatus("pending");
                         }}
-                        className={`w-full text-left px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors ${
+                        className={`w-full text-left px-3.5 py-2 rounded-xl text-xs font-medium border transition-all inline-flex items-center gap-2 ${pulseClass(`aura-${item.id}`)} ${
                           aiScenario === item.id
                             ? "bg-[#121317] text-white border-[#121317]"
                             : "bg-[#F8F9FC] text-[#45474D] border-[rgba(18,19,23,0.08)]"
                         }`}
                       >
-                        {item.label}
+                        {item.id === "whatsapp" ? (
+                          <WhatsAppIcon size={15} />
+                        ) : item.id === "momo" ? (
+                          <MtnMomoIcon size={15} />
+                        ) : (
+                          <ShieldCheck
+                            size={15}
+                            className={aiScenario === "sql" ? "text-[#F4A282]" : "text-[#CD5E33]"}
+                          />
+                        )}
+                        <span>{item.label}</span>
                       </button>
                     ))}
                   </div>
@@ -524,15 +714,21 @@ export function InteractiveDemosSection() {
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
-                          onClick={() => setHumanStatus("approved")}
-                          className="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium inline-flex items-center gap-1"
+                          onClick={() => {
+                            stopAutoDemo();
+                            setHumanStatus("approved");
+                          }}
+                          className={`px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium inline-flex items-center gap-1 transition-all ${pulseClass("aura-approve")}`}
                         >
                           <UserCheck size={12} />
                           <span>Approve</span>
                         </button>
                         <button
                           type="button"
-                          onClick={() => setHumanStatus("escalated")}
+                          onClick={() => {
+                            stopAutoDemo();
+                            setHumanStatus("escalated");
+                          }}
                           className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-medium inline-flex items-center gap-1"
                         >
                           <AlertTriangle size={12} className="text-[#F4A282]" />

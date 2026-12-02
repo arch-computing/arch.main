@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Activity, CalendarCheck, Check, CheckCircle2, ShieldCheck } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { Activity, CalendarCheck, Check, CheckCircle2, Pause, Play, ShieldCheck } from "lucide-react";
 import { DomainThemeKey, getDomainTheme } from "../../data/domainThemes";
 
 interface PipelineStage {
@@ -256,42 +256,83 @@ export function DeliveryPipelineSection({
   preset?: DeliveryPresetKey;
   themeKey?: DomainThemeKey;
 }) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const isInView = useInView(sectionRef, { amount: 0.15 });
   const spec = DELIVERY_PRESETS[preset] ?? DELIVERY_PRESETS.software;
   const theme = getDomainTheme(themeKey);
   const reduceMotion = useReducedMotion();
-  const initialHighlightIdx = Math.max(
-    0,
-    spec.stages.findIndex((s) => s.highlight)
-  );
-  const [selectedIdx, setSelectedIdx] = useState<number>(initialHighlightIdx);
+  const [selectedIdx, setSelectedIdx] = useState<number>(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState<boolean>(true);
+  const [isHovered, setIsHovered] = useState<boolean>(false);
+  const [direction, setDirection] = useState<1 | -1>(1);
   const activeStage = spec.stages[selectedIdx] ?? spec.stages[0];
+
+  const handleSelectStage = (idx: number) => {
+    setIsAutoPlaying(false);
+    setDirection(idx >= selectedIdx ? 1 : -1);
+    setSelectedIdx(idx);
+  };
+
+  useEffect(() => {
+    if (!isInView || !isAutoPlaying || isHovered || reduceMotion) return;
+    const timer = window.setInterval(() => {
+      setDirection(1);
+      setSelectedIdx((prev) => (prev + 1) % spec.stages.length);
+    }, 3600);
+    return () => window.clearInterval(timer);
+  }, [isInView, isAutoPlaying, isHovered, reduceMotion, spec.stages.length]);
 
   return (
     <section
+      ref={sectionRef}
       id="delivery-process"
       className={`py-20 md:py-28 border-t border-[rgba(18,19,23,0.08)] ${
         surface === "whisper" ? "bg-[#F8F9FC]" : "bg-white"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        {/* Top Heading */}
-        <div className="max-w-3xl mb-10 md:mb-12">
-          <div className="inline-flex items-center gap-2.5 mb-4">
-            <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
-            <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
-              {spec.eyebrow}
-            </span>
+        {/* Top Heading + Live Tour Toggle */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 md:mb-12">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2.5 mb-4">
+              <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
+              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+                {spec.eyebrow}
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-[42px] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-4">
+              {spec.title}
+            </h2>
+            <p className="text-base md:text-[17px] text-[#45474D] leading-[1.6]">
+              {spec.subtitle}
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-[42px] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-4">
-            {spec.title}
-          </h2>
-          <p className="text-base md:text-[17px] text-[#45474D] leading-[1.6]">
-            {spec.subtitle}
-          </p>
+
+          <button
+            type="button"
+            onClick={() => setIsAutoPlaying((v) => !v)}
+            aria-label={isAutoPlaying ? "Pause stage tour" : "Resume stage tour"}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[rgba(18,19,23,0.1)] text-xs font-medium text-[#45474D] hover:bg-[#F8F9FC] transition-colors cursor-pointer shrink-0 self-start md:self-auto"
+          >
+            {isAutoPlaying ? (
+              <Pause size={12} style={{ color: theme.accentHex }} />
+            ) : (
+              <Play size={12} style={{ color: theme.accentHex }} />
+            )}
+            <span className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.08em]">
+              {isAutoPlaying ? "Auto-tour" : "Paused"}
+            </span>
+          </button>
         </div>
 
         {/* Interactive Stage Rail + Spotlight Blueprint */}
-        <div className="rounded-[28px] bg-white border border-[rgba(18,19,23,0.08)] p-5 sm:p-7 md:p-8 shadow-[0_1px_2px_rgba(18,19,23,0.03)] mb-12">
+        <div
+          onPointerMove={(e) => {
+            if (e.pointerType === "mouse") setIsHovered(true);
+          }}
+          onMouseLeave={() => setIsHovered(false)}
+          className="rounded-[28px] bg-white border border-[rgba(18,19,23,0.08)] p-5 sm:p-7 md:p-8 shadow-[0_1px_2px_rgba(18,19,23,0.03)] mb-12"
+        >
           {/* Interactive 7-Stage Selector Rail */}
           <div
             role="tablist"
@@ -307,16 +348,15 @@ export function DeliveryPipelineSection({
                   type="button"
                   role="tab"
                   aria-selected={selected}
-                  onClick={() => setSelectedIdx(idx)}
+                  onClick={() => handleSelectStage(idx)}
                   style={
                     selected
                       ? {
-                          backgroundColor: theme.softBgHex,
                           borderColor: theme.accentHex,
                         }
                       : undefined
                   }
-                  className={`text-left px-3.5 py-3 rounded-2xl border transition-all duration-200 active:scale-[0.98] ${
+                  className={`relative overflow-hidden text-left px-3.5 py-3 rounded-2xl border transition-colors duration-200 active:scale-[0.98] cursor-pointer ${
                     isLastMobileOdd ? "col-span-2 sm:col-span-1" : ""
                   } ${
                     selected
@@ -324,7 +364,16 @@ export function DeliveryPipelineSection({
                       : "bg-[#F8F9FC] border-[rgba(18,19,23,0.06)] hover:bg-white hover:border-[rgba(18,19,23,0.16)]"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-1.5 mb-1">
+                  {selected && (
+                    <motion.span
+                      layoutId={`pipeline-active-${preset}`}
+                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-2xl pointer-events-none"
+                      style={{ backgroundColor: theme.softBgHex }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <div className="relative z-10 flex items-center justify-between gap-1.5 mb-1">
                     <span
                       className="font-['JetBrains_Mono'] text-[11px] font-semibold"
                       style={{ color: selected ? theme.accentDarkHex : "#6B7280" }}
@@ -339,7 +388,7 @@ export function DeliveryPipelineSection({
                       />
                     )}
                   </div>
-                  <div className="text-[13px] font-medium text-[#121317] truncate">
+                  <div className="relative z-10 text-[13px] font-medium text-[#121317] truncate">
                     {stage.title}
                   </div>
                 </button>
@@ -348,15 +397,15 @@ export function DeliveryPipelineSection({
           </div>
 
           {/* Active Stage Spotlight Panel */}
-          <div className="pt-6 md:pt-7">
+          <div className="pt-6 md:pt-7 overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${preset}-${activeStage.num}`}
                 role="tabpanel"
-                initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                initial={reduceMotion ? false : { opacity: 0, x: direction * 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 14 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
               >
                 <div className="lg:col-span-5">
@@ -381,10 +430,13 @@ export function DeliveryPipelineSection({
                   </p>
                   {/* Step progress track */}
                   <div className="h-1.5 w-full rounded-full bg-[#EFF2F7] overflow-hidden">
-                    <div
-                      className="h-full rounded-full transition-all duration-300"
+                    <motion.div
+                      className="h-full rounded-full"
+                      initial={false}
+                      animate={{ scaleX: (selectedIdx + 1) / spec.stages.length }}
+                      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                       style={{
-                        width: `${((selectedIdx + 1) / spec.stages.length) * 100}%`,
+                        originX: 0,
                         backgroundColor: theme.accentHex,
                       }}
                     />
@@ -393,8 +445,15 @@ export function DeliveryPipelineSection({
 
                 <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {activeStage.bullets.map((bullet, bIdx) => (
-                    <div
+                    <motion.div
                       key={bullet}
+                      initial={reduceMotion ? false : { opacity: 0, x: direction * 10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        duration: 0.24,
+                        delay: reduceMotion ? 0 : bIdx * 0.045,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
                       className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.06)] px-4 py-3.5 flex items-start gap-3"
                     >
                       <CheckCircle2
@@ -411,7 +470,7 @@ export function DeliveryPipelineSection({
                           {bullet}
                         </span>
                       </div>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               </motion.div>

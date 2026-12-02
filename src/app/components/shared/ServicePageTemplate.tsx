@@ -13,6 +13,7 @@ import { DomainThemeKey, getDomainTheme } from "../../data/domainThemes";
 import { FloatingPillNav, FloatingNavItem } from "./FloatingPillNav";
 import { InlineCTABanner, InlineCTABannerProps } from "./InlineCTABanner";
 import { DeliveryPipelineSection, DeliveryPresetKey } from "./DeliveryPipelineSection";
+import { PaymentRailsStrip } from "./ChannelBrandIcons";
 import { CommercialTrustSection } from "./CommercialTrustSection";
 import { FAQAccordionSection, FAQItem } from "./FAQAccordionSection";
 import { RelatedInsightsSection } from "./RelatedInsightsSection";
@@ -699,14 +700,17 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
                 </div>
               ))}
             </div>
-            <button
-              type="button"
-              onClick={() => navigate("/contact")}
-              className="px-7 py-3.5 rounded-full bg-[#121317] hover:bg-[#2F3034] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center gap-2 transition-all"
-            >
-              <span>Request a tailored scope &amp; estimate</span>
-              <ArrowRight size={15} />
-            </button>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <button
+                type="button"
+                onClick={() => navigate("/contact")}
+                className="px-7 py-3.5 rounded-full bg-[#121317] hover:bg-[#2F3034] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center gap-2 transition-all"
+              >
+                <span>Request a tailored scope &amp; estimate</span>
+                <ArrowRight size={15} />
+              </button>
+              <PaymentRailsStrip compact />
+            </div>
           </ScrollReveal>
 
           {/* Engagement Models Comparison Grid */}

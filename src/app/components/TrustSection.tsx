@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react";
 import {
   BarChart3,
   FileText,
@@ -9,8 +9,18 @@ import {
   CheckCircle2,
   Layers,
   ArrowRight,
+  Pause,
+  Play,
 } from "lucide-react";
 import { ScrollReveal, ScrollStaggerGroup, ScrollStaggerItem } from "./shared/ScrollMotion";
+
+const LIVE_STATUS_TOASTS = [
+  "19 cohorts verified · Telemetry synced",
+  "Ctrl+S · 84/100 → D2 auto-graded",
+  "Bilingual A4 PDF · LTR + RTL aligned",
+  "IndexedDB synced · Zero conflicts",
+  "10 Present · Auto-synced to reports",
+];
 
 const SHOWCASE_SCREENS = [
   {
@@ -83,11 +93,39 @@ const VERIFIED_STATS = [
 ];
 
 export function TrustSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { amount: 0.15 });
+  const reduceMotion = useReducedMotion();
+
   const [activeTab, setActiveTab] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+
   const activeScreen = SHOWCASE_SCREENS[activeTab];
+  const isPlaying = isInView && !isPaused && !isHovered && !reduceMotion;
+
+  useEffect(() => {
+    if (!isPlaying) return;
+    const timer = window.setInterval(() => {
+      setDirection(1);
+      setActiveTab((prev) => (prev + 1) % SHOWCASE_SCREENS.length);
+    }, 4800);
+    return () => window.clearInterval(timer);
+  }, [isPlaying]);
+
+  const handleSelectTab = (idx: number) => {
+    setDirection(idx >= activeTab ? 1 : -1);
+    setActiveTab(idx);
+    setIsPaused(true);
+  };
 
   return (
-    <section id="proof" className="py-20 md:py-28 bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
+    <section
+      ref={sectionRef}
+      id="proof"
+      className="py-20 md:py-28 bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]"
+    >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Header */}
         <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -134,67 +172,136 @@ export function TrustSection() {
         </ScrollStaggerGroup>
 
         {/* Interactive Screenshot Frame */}
-        <div className="bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] shadow-[0_16px_44px_rgba(18,19,23,0.05)] overflow-hidden">
+        <div
+          className="bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] shadow-[0_16px_44px_rgba(18,19,23,0.05)] overflow-hidden"
+          onPointerMove={(e) => {
+            if (e.pointerType === "mouse") setIsHovered(true);
+          }}
+          onMouseLeave={() => setIsHovered(false)}
+        >
           {/* Tabs Bar */}
-          <div className="flex items-center gap-1.5 p-3 md:p-4 bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)] overflow-x-auto hide-scrollbar">
-            {SHOWCASE_SCREENS.map((screen, idx) => {
-              const Icon = screen.icon;
-              const isActive = activeTab === idx;
-              return (
-                <button
-                  key={screen.id}
-                  type="button"
-                  onClick={() => setActiveTab(idx)}
-                  className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all active:scale-[0.98] whitespace-nowrap cursor-pointer ${
-                    isActive
-                      ? "bg-[#121317] text-white"
-                      : "bg-transparent text-[#45474D] hover:bg-white hover:text-[#121317]"
-                  }`}
-                >
-                  <Icon size={15} className={`shrink-0 ${isActive ? "text-[#CD5E33]" : "text-[#6B7280]"}`} />
-                  <span>{screen.title}</span>
-                </button>
-              );
-            })}
+          <div className="flex items-center justify-between gap-3 p-3 md:p-4 bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)]">
+            <div className="flex items-center gap-1.5 overflow-x-auto hide-scrollbar min-w-0">
+              {SHOWCASE_SCREENS.map((screen, idx) => {
+                const Icon = screen.icon;
+                const isActive = activeTab === idx;
+                return (
+                  <button
+                    key={screen.id}
+                    type="button"
+                    onClick={() => handleSelectTab(idx)}
+                    className={`relative shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors active:scale-[0.98] whitespace-nowrap cursor-pointer ${
+                      isActive ? "text-white" : "text-[#45474D] hover:bg-white hover:text-[#121317]"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="trustTabPill"
+                        transition={
+                          reduceMotion
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 420, damping: 34 }
+                        }
+                        className="absolute inset-0 rounded-full bg-[#121317]"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <Icon
+                      size={15}
+                      className={`relative z-10 shrink-0 ${isActive ? "text-[#CD5E33]" : "text-[#6B7280]"}`}
+                    />
+                    <span className="relative z-10">{screen.title}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsPaused((p) => !p)}
+              aria-label={isPaused ? "Resume live module tour" : "Pause live module tour"}
+              className="hidden sm:inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.22)] font-['JetBrains_Mono'] text-[10.5px] font-medium text-[#121317] transition-all active:scale-[0.98]"
+            >
+              {isPaused ? (
+                <>
+                  <Play size={11} className="text-[#CD5E33] fill-current shrink-0" />
+                  <span>Paused</span>
+                </>
+              ) : (
+                <>
+                  <Pause size={11} className="text-emerald-600 shrink-0" />
+                  <span>Live Tour</span>
+                </>
+              )}
+            </button>
           </div>
 
           {/* Active Screen View */}
           <div className="p-5 md:p-9">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeScreen.id}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="rounded-2xl overflow-hidden border border-[rgba(18,19,23,0.1)] ring-1 ring-inset ring-black/10 bg-[#121317]"
-                  >
-                    <div className="bg-[#121317] px-4 py-2.5 flex items-center justify-between border-b border-white/10">
-                      <div className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#CD5E33]/80" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                        <span className="ml-2 text-xs text-[#A1A6B3] font-['JetBrains_Mono']">
-                          arch-engine // {activeScreen.id}
-                        </span>
-                      </div>
-                      <span className="text-[11px] text-emerald-400 font-['JetBrains_Mono']">
+                <div className="rounded-2xl overflow-hidden border border-[rgba(18,19,23,0.1)] ring-1 ring-inset ring-black/10 bg-[#121317]">
+                  <div className="relative bg-[#121317] px-4 py-2.5 flex items-center justify-between border-b border-white/10">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#CD5E33]/80 shrink-0" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/20 shrink-0" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/20 shrink-0" />
+                      <span className="ml-2 text-xs text-[#A1A6B3] font-['JetBrains_Mono'] truncate">
+                        arch-engine // {activeScreen.id}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 font-['JetBrains_Mono']">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                         LIVE PRODUCTION
                       </span>
                     </div>
 
-                    <div className="aspect-[16/9] w-full bg-[#F8F9FC] overflow-hidden">
-                      <img
+                    {/* GPU progress track under window top chrome */}
+                    {isPlaying && (
+                      <motion.div
+                        key={`prog-${activeTab}`}
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: 4.8, ease: "linear" }}
+                        className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#CD5E33]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </div>
+
+                  <div className="relative aspect-[16/9] w-full bg-[#F8F9FC] overflow-hidden">
+                    <AnimatePresence mode="wait" custom={direction}>
+                      <motion.img
+                        key={activeScreen.id}
+                        custom={direction}
                         src={activeScreen.image}
                         alt={activeScreen.headline}
+                        initial={reduceMotion ? false : { opacity: 0, x: direction * 28 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 24 }}
+                        transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
                         className="w-full h-full object-cover object-top"
                         decoding="async"
                       />
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
+                    </AnimatePresence>
+
+                    {/* Live module telemetry toast */}
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={`toast-${activeTab}`}
+                        initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+                        transition={{ duration: 0.28, delay: reduceMotion ? 0 : 0.12 }}
+                        className="hidden sm:inline-flex items-center gap-2 absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-[#121317]/92 backdrop-blur-md border border-white/15 font-['JetBrains_Mono'] text-[10.5px] text-white shadow-lg"
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                        <span>{LIVE_STATUS_TOASTS[activeTab]}</span>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+                </div>
 
                 <p className="text-xs text-[#6B7280] mt-2.5">
                   Client institution name withheld for operational privacy.
@@ -202,42 +309,53 @@ export function TrustSection() {
               </div>
 
               <div className="lg:col-span-4 flex flex-col justify-between h-full">
-                <div>
-                  <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-2">
-                    {activeScreen.label}
-                  </div>
-                  <h3 className="text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
-                    {activeScreen.headline}
-                  </h3>
-                  <p className="text-[15px] text-[#45474D] leading-relaxed mb-6">
-                    {activeScreen.description}
-                  </p>
-
-                  <div className="space-y-2.5 mb-7">
-                    {activeScreen.specs.map((spec) => (
-                      <div key={spec} className="flex items-start gap-2.5 text-sm text-[#121317]">
-                        <CheckCircle2 size={16} className="text-[#CD5E33] shrink-0 mt-0.5" />
-                        <span>{spec}</span>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={`meta-${activeScreen.id}`}
+                    initial={reduceMotion ? false : { opacity: 0, x: direction * 14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 12 }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    className="flex flex-col justify-between h-full"
+                  >
+                    <div>
+                      <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-2">
+                        {activeScreen.label}
                       </div>
-                    ))}
-                  </div>
-                </div>
+                      <h3 className="text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
+                        {activeScreen.headline}
+                      </h3>
+                      <p className="text-[15px] text-[#45474D] leading-relaxed mb-6">
+                        {activeScreen.description}
+                      </p>
 
-                <div className="pt-5 border-t border-[rgba(18,19,23,0.08)]">
-                  <div className="font-['JetBrains_Mono'] text-[10.5px] text-[#6B7280] uppercase tracking-[0.14em] mb-2.5">
-                    Architecture Stack
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {activeScreen.tech.map((t) => (
-                      <span
-                        key={t}
-                        className="font-['JetBrains_Mono'] text-xs px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] text-[#121317]"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                      <div className="space-y-2.5 mb-7">
+                        {activeScreen.specs.map((spec) => (
+                          <div key={spec} className="flex items-start gap-2.5 text-sm text-[#121317]">
+                            <CheckCircle2 size={16} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                            <span>{spec}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-5 border-t border-[rgba(18,19,23,0.08)]">
+                      <div className="font-['JetBrains_Mono'] text-[10.5px] text-[#6B7280] uppercase tracking-[0.14em] mb-2.5">
+                        Architecture Stack
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {activeScreen.tech.map((t) => (
+                          <span
+                            key={t}
+                            className="font-['JetBrains_Mono'] text-xs px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] text-[#121317]"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </div>
           </div>

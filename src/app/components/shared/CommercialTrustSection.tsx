@@ -1,5 +1,6 @@
-import { CreditCard, ShieldCheck, Layers, LifeBuoy, CheckCircle2 } from "lucide-react";
+import { CreditCard, ShieldCheck, Layers, LifeBuoy, CheckCircle2, Mail } from "lucide-react";
 import { DomainThemeKey, getDomainTheme } from "../../data/domainThemes";
+import { PaymentRailsStrip, WhatsAppIcon } from "./ChannelBrandIcons";
 
 const PILLARS = [
   {
@@ -103,7 +104,7 @@ export function CommercialTrustSection({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
-          {PILLARS.map((pillar) => {
+          {PILLARS.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
               <div
@@ -131,14 +132,33 @@ export function CommercialTrustSection({
                   </p>
                 </div>
 
-                <ul className="space-y-2.5 pt-5 border-t border-[rgba(18,19,23,0.07)]">
-                  {pillar.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-2.5 text-sm text-[#121317]">
-                      <CheckCircle2 size={16} style={{ color: theme.accentHex }} className="shrink-0 mt-0.5" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div>
+                  <ul className="space-y-2.5 pt-5 border-t border-[rgba(18,19,23,0.07)]">
+                    {pillar.points.map((pt) => (
+                      <li key={pt} className="flex items-start gap-2.5 text-sm text-[#121317]">
+                        <CheckCircle2 size={16} style={{ color: theme.accentHex }} className="shrink-0 mt-0.5" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {idx === 0 && (
+                    <div className="mt-4 pt-3.5 border-t border-[rgba(18,19,23,0.06)]">
+                      <PaymentRailsStrip compact />
+                    </div>
+                  )}
+                  {idx === 3 && (
+                    <div className="mt-4 pt-3.5 border-t border-[rgba(18,19,23,0.06)] flex flex-wrap items-center gap-2 text-xs font-medium text-[#45474D]">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white ring-1 ring-inset ring-[rgba(18,19,23,0.1)] text-[#121317]">
+                        <WhatsAppIcon size={14} />
+                        <span>Direct WhatsApp</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white ring-1 ring-inset ring-[rgba(18,19,23,0.1)] text-[#121317]">
+                        <Mail size={13} className="text-[#CD5E33]" aria-hidden="true" />
+                        <span>Engineering Email</span>
+                      </span>
+                    </div>
+                  )}
+                </div>
               </div>
             );
           })}

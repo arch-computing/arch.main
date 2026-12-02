@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -12,11 +12,21 @@ import {
   FileText,
   GraduationCap,
   Layers,
+  Pause,
+  Play,
   Shield,
   Sparkles,
   Store,
   WifiOff,
 } from "lucide-react";
+
+const WORK_STATUS_TOASTS = [
+  "19 cohorts verified · Telemetry synced",
+  "Ctrl+S · 84/100 → D2 auto-graded",
+  "Bilingual A4 PDF · LTR + RTL aligned",
+  "IndexedDB synced · Zero conflicts",
+  "10 Present · Auto-synced to reports",
+];
 
 interface ShowcaseScreen {
   id: string;
@@ -193,9 +203,33 @@ const LABS_INITIATIVES = [
 ];
 
 export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(galleryRef, { amount: 0.15 });
+  const reduceMotion = useReducedMotion();
+
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+
   const activeScreen = SCHOOL_SCREENS[activeIndex];
   const ActiveIcon = activeScreen.icon;
+  const isPlaying = isInView && !isPaused && !isHovered && !reduceMotion;
+
+  useEffect(() => {
+    if (!isPlaying) return;
+    const timer = window.setInterval(() => {
+      setDirection(1);
+      setActiveIndex((prev) => (prev + 1) % SCHOOL_SCREENS.length);
+    }, 4800);
+    return () => window.clearInterval(timer);
+  }, [isPlaying]);
+
+  const handleSelectScreen = (idx: number) => {
+    setDirection(idx >= activeIndex ? 1 : -1);
+    setActiveIndex(idx);
+    setIsPaused(true);
+  };
 
   return (
     <div className="bg-white">
@@ -265,91 +299,165 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
           </div>
 
           {/* Interactive 5-Screen Gallery */}
-          <div className="bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] shadow-[0_16px_44px_rgba(18,19,23,0.05)] overflow-hidden mb-10">
+          <div
+            ref={galleryRef}
+            onPointerMove={(e) => {
+              if (e.pointerType === "mouse") setIsHovered(true);
+            }}
+            onMouseLeave={() => setIsHovered(false)}
+            className="bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] shadow-[0_16px_44px_rgba(18,19,23,0.05)] overflow-hidden mb-10"
+          >
             {/* Screen Selector Tabs */}
-            <div className="flex items-center gap-1.5 p-3 md:p-4 bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)] overflow-x-auto hide-scrollbar">
-              {SCHOOL_SCREENS.map((screen, idx) => {
-                const Icon = screen.icon;
-                const isActive = activeIndex === idx;
-                return (
-                  <button
-                    key={screen.id}
-                    type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium active:scale-[0.98] transition-all whitespace-nowrap ${
-                      isActive
-                        ? "bg-[#121317] text-white shadow-xs"
-                        : "bg-transparent text-[#45474D] hover:bg-white hover:text-[#121317]"
-                    }`}
-                  >
-                    <Icon size={15} className={`shrink-0 ${isActive ? "text-[#CD5E33]" : "text-[#6B7280]"}`} />
-                    <span>{screen.tabLabel}</span>
-                  </button>
-                );
-              })}
+            <div className="flex items-center justify-between gap-3 p-3 md:p-4 bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)]">
+              <div className="flex items-center gap-1.5 overflow-x-auto hide-scrollbar min-w-0">
+                {SCHOOL_SCREENS.map((screen, idx) => {
+                  const Icon = screen.icon;
+                  const isActive = activeIndex === idx;
+                  return (
+                    <button
+                      key={screen.id}
+                      type="button"
+                      onClick={() => handleSelectScreen(idx)}
+                      className={`relative shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium active:scale-[0.98] transition-colors whitespace-nowrap ${
+                        isActive
+                          ? "text-white"
+                          : "bg-transparent text-[#45474D] hover:bg-white hover:text-[#121317]"
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="workShowcaseTabPill"
+                          transition={
+                            reduceMotion
+                              ? { duration: 0 }
+                              : { type: "spring", stiffness: 420, damping: 34 }
+                          }
+                          className="absolute inset-0 rounded-full bg-[#121317]"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <Icon
+                        size={15}
+                        className={`relative z-10 shrink-0 ${isActive ? "text-[#CD5E33]" : "text-[#6B7280]"}`}
+                      />
+                      <span className="relative z-10">{screen.tabLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setIsPaused((p) => !p)}
+                aria-label={isPaused ? "Resume live walkthrough" : "Pause live walkthrough"}
+                className="hidden sm:inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.22)] font-['JetBrains_Mono'] text-[10.5px] font-medium text-[#121317] transition-all active:scale-[0.98]"
+              >
+                {isPaused ? (
+                  <>
+                    <Play size={11} className="text-[#CD5E33] fill-current shrink-0" />
+                    <span>Paused</span>
+                  </>
+                ) : (
+                  <>
+                    <Pause size={11} className="text-emerald-600 shrink-0" />
+                    <span>Live Tour</span>
+                  </>
+                )}
+              </button>
             </div>
 
             {/* Active Screenshot + Detail */}
             <div className="p-5 md:p-8 lg:p-10">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-8">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeScreen.id}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="rounded-2xl overflow-hidden border border-[rgba(18,19,23,0.12)] bg-[#121317]"
-                    >
-                      <div className="bg-[#121317] px-4 py-2.5 flex items-center justify-between border-b border-white/10">
-                        <div className="flex items-center gap-2">
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#CD5E33]/85" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                          <span className="ml-2 text-xs text-[#A1A6B3] font-['JetBrains_Mono'] truncate">
-                            production // {activeScreen.id}
-                          </span>
-                        </div>
-                        <span className="text-[11px] text-emerald-400 font-['JetBrains_Mono'] shrink-0">
-                          LIVE SYSTEM
+                  <div className="rounded-2xl overflow-hidden border border-[rgba(18,19,23,0.12)] bg-[#121317]">
+                    <div className="relative bg-[#121317] px-4 py-2.5 flex items-center justify-between border-b border-white/10">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#CD5E33]/85 shrink-0" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-white/20 shrink-0" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-white/20 shrink-0" />
+                        <span className="ml-2 text-xs text-[#A1A6B3] font-['JetBrains_Mono'] truncate">
+                          production // {activeScreen.id}
                         </span>
                       </div>
+                      <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 font-['JetBrains_Mono'] shrink-0">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        LIVE SYSTEM
+                      </span>
+                      {isPlaying && (
+                        <motion.div
+                          key={`work-prog-${activeIndex}`}
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: 1 }}
+                          transition={{ duration: 4.8, ease: "linear" }}
+                          className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#CD5E33]"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </div>
 
-                      <div className="aspect-[16/9] w-full bg-[#F8F9FC] overflow-hidden">
-                        <img
+                    <div className="relative aspect-[16/9] w-full bg-[#F8F9FC] overflow-hidden">
+                      <AnimatePresence mode="wait" custom={direction}>
+                        <motion.img
+                          key={activeScreen.id}
+                          custom={direction}
                           src={activeScreen.image}
                           alt={activeScreen.title}
+                          initial={reduceMotion ? false : { opacity: 0, x: direction * 28 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 24 }}
+                          transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
                           className="w-full h-full object-cover object-top"
                           decoding="async"
                         />
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
+                      </AnimatePresence>
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={`work-toast-${activeIndex}`}
+                          initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+                          transition={{ duration: 0.28, delay: reduceMotion ? 0 : 0.12 }}
+                          className="hidden sm:inline-flex items-center gap-2 absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-[#121317]/92 backdrop-blur-md border border-white/15 font-['JetBrains_Mono'] text-[10.5px] text-white shadow-lg"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                          <span>{WORK_STATUS_TOASTS[activeIndex]}</span>
+                        </motion.div>
+                      </AnimatePresence>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="lg:col-span-4 flex flex-col justify-between">
-                  <div>
-                    <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-3">
-                      <ActiveIcon size={14} />
-                      <span>{activeScreen.eyebrow}</span>
-                    </div>
-                    <h3 className="text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
-                      {activeScreen.title}
-                    </h3>
-                    <p className="text-[15px] text-[#45474D] leading-relaxed mb-6">
-                      {activeScreen.caption}
-                    </p>
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={`work-meta-${activeScreen.id}`}
+                      initial={reduceMotion ? false : { opacity: 0, x: direction * 14 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 12 }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-3">
+                        <ActiveIcon size={14} />
+                        <span>{activeScreen.eyebrow}</span>
+                      </div>
+                      <h3 className="text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
+                        {activeScreen.title}
+                      </h3>
+                      <p className="text-[15px] text-[#45474D] leading-relaxed mb-6">
+                        {activeScreen.caption}
+                      </p>
 
-                    <div className="space-y-2.5 pt-5 border-t border-[rgba(18,19,23,0.08)]">
-                      {activeScreen.highlights.map((item) => (
-                        <div key={item} className="flex items-start gap-2.5 text-sm text-[#121317]">
-                          <CheckCircle2 size={16} className="text-[#CD5E33] shrink-0 mt-0.5" />
-                          <span>{item}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                      <div className="space-y-2.5 pt-5 border-t border-[rgba(18,19,23,0.08)]">
+                        {activeScreen.highlights.map((item) => (
+                          <div key={item} className="flex items-start gap-2.5 text-sm text-[#121317]">
+                            <CheckCircle2 size={16} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                            <span>{item}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
               </div>
 
@@ -370,7 +478,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                       <button
                         key={screen.id}
                         type="button"
-                        onClick={() => setActiveIndex(idx)}
+                        onClick={() => handleSelectScreen(idx)}
                         className={`group text-left rounded-2xl overflow-hidden border transition-all p-1.5 ${
                           isActive
                             ? "border-[#CD5E33] bg-[#FAF6F3]"

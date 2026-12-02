@@ -138,7 +138,8 @@ export function ParallaxMediaStage({
       <motion.img
         src={src}
         alt={alt}
-        loading="lazy"
+        loading="eager"
+        decoding="async"
         style={reduceMotion ? undefined : { y: innerY, scale: 1.04 }}
         className="w-full h-full object-cover object-center will-change-transform"
       />

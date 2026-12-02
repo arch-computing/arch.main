@@ -1,6 +1,7 @@
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { useNavigate } from "react-router";
 import { DomainThemeKey, getDomainTheme } from "../data/domainThemes";
+import { MtnMomoIcon, AirtelMoneyIcon, CardRailIcon } from "./shared/ChannelBrandIcons";
 
 export interface CTASectionProps {
   themeKey?: DomainThemeKey;
@@ -81,8 +82,12 @@ export function CTASection({
               <span>2–4 weeks standard · 1–2 weeks automation</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 size={15} style={{ color: theme.accentHex }} className="shrink-0" />
-              <span>Mobile Money (MTN / Airtel) &amp; Card accepted</span>
+              <span className="inline-flex items-center gap-1 shrink-0" aria-hidden="true">
+                <MtnMomoIcon size={15} />
+                <AirtelMoneyIcon size={15} />
+                <CardRailIcon size={15} dark />
+              </span>
+              <span>MTN MoMo, Airtel Money &amp; Card accepted</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 size={15} style={{ color: theme.accentHex }} className="shrink-0" />

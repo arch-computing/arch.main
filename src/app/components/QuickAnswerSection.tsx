@@ -1,5 +1,5 @@
-import { BRAND } from "../brand";
 import { ScrollReveal, ScrollStaggerGroup, ScrollStaggerItem } from "./shared/ScrollMotion";
+import { DirectChannelPills, PaymentRailsStrip } from "./shared/ChannelBrandIcons";
 
 const SNAPSHOT_STATS = [
   { value: "3 Years", label: "Engineering Experience", sub: "Building production web & data systems" },
@@ -15,8 +15,13 @@ export function QuickAnswerSection() {
         {/* Hurain-inspired Quick Answer Container rendered with Antigravity Calm */}
         <ScrollReveal>
           <div className="rounded-3xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] p-7 md:p-10">
-            <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#CD5E33] mb-3">
-              QUICK ANSWER · WHAT ARCH COMPUTING DOES
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#CD5E33]">
+                QUICK ANSWER · WHAT ARCH COMPUTING DOES
+              </div>
+              <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
+                UGANDA &amp; REMOTE WORLDWIDE
+              </span>
             </div>
             <p className="text-[16px] md:text-[18px] text-[#121317] leading-[1.68] max-w-5xl font-normal">
               Arch Computing is a Ugandan software engineering studio based in Kampala and Mukono, backed by{" "}
@@ -28,9 +33,19 @@ export function QuickAnswerSection() {
               <strong className="font-medium">Mobile Money and Card</strong> by milestone, and hand over 100% of your{" "}
               <strong className="font-medium">Source Code and Design Files</strong> upon full payment.
             </p>
-            <div className="mt-5 pt-4 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-3 text-xs text-[#45474D]">
-              <span>Direct engineering contact · {BRAND.contactEmail} · +256 762 336 559</span>
-              <span className="font-['JetBrains_Mono'] text-[#CD5E33]">UGANDA &amp; REMOTE WORLDWIDE</span>
+            <div className="mt-6 pt-5 border-t border-[rgba(18,19,23,0.08)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#6B7280] mr-1">
+                  DIRECT CHANNELS
+                </span>
+                <DirectChannelPills />
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#6B7280] mr-1">
+                  MILESTONE RAILS
+                </span>
+                <PaymentRailsStrip compact />
+              </div>
             </div>
           </div>
         </ScrollReveal>
