@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { BRAND } from "../brand";
 import { getMailtoHref, getPhoneHref, getWhatsAppHref } from "../utils/contactLinks";
+import { HeroAtmosphere } from "../components/shared/HeroAtmosphere";
 import { WhatsAppIcon } from "../components/shared/ChannelBrandIcons";
 import { WhatHappensNextSection } from "../components/shared/WhatHappensNextSection";
 import { FAQAccordionSection, FAQItem } from "../components/shared/FAQAccordionSection";
@@ -495,8 +496,9 @@ export function Contact() {
   return (
     <div className="min-h-screen bg-white text-[#121317]">
       {/* Hero Header */}
-      <section className="pt-24 md:pt-28 pb-10 md:pb-12 bg-white">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <section className="relative overflow-hidden pt-28 md:pt-34 pb-10 md:pb-12 bg-white">
+        <HeroAtmosphere variant="brand" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2.5 mb-5">
               <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />

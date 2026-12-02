@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from "react-router";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
+  ArrowRight,
   ChevronDown,
   ChevronRight,
   Globe,
@@ -287,9 +288,10 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => handleNavClick("/contact")}
-              className="navbar-desktop-contact hidden lg:inline-flex"
+              className="navbar-desktop-contact arch-cta-primary group hidden lg:inline-flex items-center gap-2"
             >
               <span>Talk to our team</span>
+              <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5" />
             </button>
           </div>
         </nav>

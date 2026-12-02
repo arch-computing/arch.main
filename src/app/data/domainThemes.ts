@@ -4,6 +4,7 @@ export type DomainThemeKey =
   | "data"
   | "web"
   | "design"
+  | "ads"
   | "education"
   | "healthcare"
   | "retail"
@@ -59,6 +60,14 @@ export const DOMAIN_THEMES: Record<DomainThemeKey, DomainTheme> = {
     accentDarkHex: "#992B56",
     softBgHex: "#FDF2F7",
     softBorderRgba: "rgba(190, 59, 110, 0.22)",
+  },
+  ads: {
+    key: "ads",
+    label: "Digital Ads, Motion & Content",
+    accentHex: "#D95B26",
+    accentDarkHex: "#A83F14",
+    softBgHex: "#FFF7F2",
+    softBorderRgba: "rgba(217, 91, 38, 0.24)",
   },
   education: {
     key: "education",

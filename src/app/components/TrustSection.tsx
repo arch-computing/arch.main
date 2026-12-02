@@ -108,8 +108,8 @@ export function TrustSection() {
     hoverHandlers,
   } = useAutoShowcase({
     containerRef: sectionRef,
-    firstDelayMs: 1200,
-    intervalMs: 3200,
+    firstDelayMs: 2000,
+    intervalMs: 5200,
     onTick: () => {
       setDirection(1);
       setActiveTab((prev) => (prev + 1) % SHOWCASE_SCREENS.length);
@@ -265,7 +265,7 @@ export function TrustSection() {
                         key={`prog-${activeTab}`}
                         initial={{ scaleX: 0 }}
                         animate={{ scaleX: 1 }}
-                        transition={{ duration: 3.2, ease: "linear" }}
+                        transition={{ duration: 5.2, ease: "linear" }}
                         className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#CD5E33]"
                         aria-hidden="true"
                       />
@@ -273,16 +273,16 @@ export function TrustSection() {
                   </div>
 
                   <div className="relative aspect-[16/9] w-full bg-[#F8F9FC] overflow-hidden">
-                    <AnimatePresence mode="wait" custom={direction}>
+                    <AnimatePresence mode="wait" custom={direction} initial={false}>
                       <motion.img
                         key={activeScreen.id}
                         custom={direction}
                         src={activeScreen.image}
                         alt={activeScreen.headline}
-                        initial={reduceMotion ? false : { opacity: 0, x: direction * 28 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 24 }}
-                        transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                        initial={reduceMotion ? false : { opacity: 0, x: direction * 30, scale: 0.985 }}
+                        animate={{ opacity: 1, x: 0, scale: 1 }}
+                        exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 22, scale: 0.99 }}
+                        transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
                         className="w-full h-full object-cover object-top"
                         decoding="async"
                       />

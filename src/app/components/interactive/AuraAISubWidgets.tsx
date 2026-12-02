@@ -164,8 +164,8 @@ export function AgenticWorkflowsWidget() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 900,
-    intervalMs: 2250,
+    firstDelayMs: 1700,
+    intervalMs: 4200,
     onTick: () => {
       const s = (tickRef.current + 1) % 4;
       tickRef.current = s;
@@ -443,8 +443,8 @@ export function RagKnowledgeWidget() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 950,
-    intervalMs: 2400,
+    firstDelayMs: 1750,
+    intervalMs: 4400,
     onTick: () => {
       const keys = Object.keys(RAG_CASES) as RagQuestionKey[];
       setSelectedKey((prev) => keys[(keys.indexOf(prev) + 1) % keys.length]);
@@ -648,8 +648,8 @@ export function WhatsappTriageWidget() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 950,
-    intervalMs: 2250,
+    firstDelayMs: 1750,
+    intervalMs: 4200,
     onTick: () => {
       const s = (beatRef.current + 1) % 4;
       beatRef.current = s;
@@ -883,8 +883,8 @@ export function AiGovernanceWidget() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 1100,
-    intervalMs: 2400,
+    firstDelayMs: 1850,
+    intervalMs: 4400,
     onTick: () => {
       const s = (beatRef.current + 1) % 3;
       beatRef.current = s;

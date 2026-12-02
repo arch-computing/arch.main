@@ -96,8 +96,8 @@ export function AuraAIControlTowerWidget() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 900,
-    intervalMs: 2200,
+    firstDelayMs: 1700,
+    intervalMs: 4200,
     onTick: () => {
       const s = (beatRef.current + 1) % 6;
       beatRef.current = s;

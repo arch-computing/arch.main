@@ -15,6 +15,7 @@ import {
   WifiOff,
 } from "lucide-react";
 import { WorkShowcase } from "../../components/WorkShowcase";
+import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
 import { DeliveryPipelineSection } from "../../components/shared/DeliveryPipelineSection";
 import { WhatHappensNextSection } from "../../components/shared/WhatHappensNextSection";
 import { CTASection } from "../../components/CTASection";
@@ -158,8 +159,9 @@ export function CaseStudies() {
   return (
     <div className="min-h-screen bg-white text-[#121317]">
       {/* Page Hero */}
-      <section className="pt-28 md:pt-36 pb-14 md:pb-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <section className="relative overflow-hidden pt-28 md:pt-36 pb-14 md:pb-20 bg-white">
+        <HeroAtmosphere variant="brand" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
           <ScrollReveal y={18} className="max-w-3xl">
             <div className="inline-flex items-center gap-2.5 mb-5">
               <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />

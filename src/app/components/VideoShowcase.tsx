@@ -23,7 +23,6 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { OrbitalDock } from "./video-showcase/OrbitalDock";
 import { useAutoShowcase } from "../hooks/useAutoShowcase";
 import {
   AirtelMoneyIcon,
@@ -42,6 +41,7 @@ interface StageScene {
   spec: string;
   routeHref: string;
   routeLabel: string;
+  backdropImage: string;
   modalImage: string;
   modalHeadline: string;
   modalMetric: string;
@@ -56,6 +56,7 @@ const SCENES: StageScene[] = [
     spec: "Role-scoped dashboards · Offline IndexedDB sync",
     routeHref: "/services/software-development",
     routeLabel: "Explore Software Systems",
+    backdropImage: "/assets/arch/media/software-stage.jpg",
     modalImage: "/images/showcase/control-room.jpg",
     modalHeadline: "Smart Report Engine & Academic Control Room",
     modalMetric: "207 learners · 19 staff · 20+ teachers · 1,600+ marks records",
@@ -68,7 +69,8 @@ const SCENES: StageScene[] = [
     spec: "390px mobile storefronts · MTN MoMo, Airtel Money & Card",
     routeHref: "/services/web",
     routeLabel: "Explore Web & Commerce",
-    modalImage: "/assets/arch/media/web-commerce-stage.png",
+    backdropImage: "/assets/arch/media/commerce-momo-editorial.png",
+    modalImage: "/assets/arch/media/commerce-momo-editorial.png",
     modalHeadline: "High-Speed Websites, Client Portals & MoMo Checkout",
     modalMetric: "Instant webhook settlement · Zero manual screenshot checks",
   },
@@ -80,6 +82,7 @@ const SCENES: StageScene[] = [
     spec: "WhatsApp intake · Read-only SQL · Human-gated (Beta)",
     routeHref: "/services/aura-ai",
     routeLabel: "Explore Aura AI (Beta)",
+    backdropImage: "/assets/arch/media/aura-ring-stage.jpg",
     modalImage: "/assets/arch/media/aura-ring-stage.jpg",
     modalHeadline: "Aura AI Orchestration with Human Sign-Off Guardrails",
     modalMetric: "1–2 week sprints · Zero autonomous destructive table writes",
@@ -92,7 +95,8 @@ const SCENES: StageScene[] = [
     spec: "Launch films · 9:16 Paid Social Reels · Managed Content",
     routeHref: "/services/design/ads-motion-content",
     routeLabel: "Explore Ads & Content Studio",
-    modalImage: "/assets/arch/media/ads-motion-stage.png",
+    backdropImage: "/assets/arch/media/ads-campaign-studio.png",
+    modalImage: "/assets/arch/media/ads-campaign-studio.png",
     modalHeadline: "Digital Ads, 60fps Launch Films & Brand Content Studio",
     modalMetric: "Script to 16:9 / 9:16 campaign variants · 100% raw media yours",
   },
@@ -104,7 +108,8 @@ const SCENES: StageScene[] = [
     spec: "Normalized PostgreSQL schemas · Row-Level Security",
     routeHref: "/services/database",
     routeLabel: "Explore Database Systems",
-    modalImage: "/assets/arch/media/database-stage.jpg",
+    backdropImage: "/assets/arch/media/database-stage.png",
+    modalImage: "/assets/arch/media/database-stage.png",
     modalHeadline: "PostgreSQL Schemas, Spreadsheet Migrations & Cloud Backups",
     modalMetric: "Sub-15ms indexed reads · Point-in-time recovery armed",
   },
@@ -116,7 +121,8 @@ const SCENES: StageScene[] = [
     spec: "Tokenized systems · 100% Editable Design Files",
     routeHref: "/services/design",
     routeLabel: "Explore Product Design",
-    modalImage: "/assets/arch/media/design-craft-stage.png",
+    backdropImage: "/assets/arch/media/brand-identity-editorial.png",
+    modalImage: "/assets/arch/media/brand-identity-editorial.png",
     modalHeadline: "Clarity-First UI/UX Prototypes & Tokenized Design Systems",
     modalMetric: "390px + 1440px parity · Complete Figma files handed over",
   },
@@ -141,26 +147,26 @@ function ShowreelVisualStage({
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={sceneIndex}
-        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 24 }}
-        animate={{ opacity: 1, x: 0 }}
-        exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -20 }}
-        transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full h-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center px-5 sm:px-9 md:px-12 pt-5 sm:pt-7 pb-3"
+        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 32, scale: 0.985 }}
+        animate={{ opacity: 1, x: 0, scale: 1 }}
+        exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -24, scale: 0.99 }}
+        transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full h-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center px-6 sm:px-12 md:px-16 pt-6 sm:pt-8 pb-4"
       >
         {/* Left Editorial Typography */}
-        <div className="lg:col-span-6 text-left space-y-3 sm:space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10">
+        <div className="lg:col-span-6 text-left space-y-4 sm:space-y-5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15">
             <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: accent }} />
-            <span className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.16em]" style={{ color: accent }}>
+            <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.16em]" style={{ color: accent }}>
               {SCENES[sceneIndex].code} · ARCH COMPUTING STUDIO
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-[48px] font-[450] tracking-[-0.03em] leading-[1.06] text-[#F8F9FC]">
+          <h2 className="text-3xl sm:text-5xl md:text-[56px] font-[450] tracking-[-0.03em] leading-[1.04] text-[#F8F9FC]">
             {SCENES[sceneIndex].label}
           </h2>
 
-          <p className="text-xs sm:text-sm md:text-[15px] text-[#A1A6B3] leading-relaxed max-w-md font-['JetBrains_Mono']">
+          <p className="text-xs sm:text-sm md:text-[15.5px] text-[#CBD5E1] leading-relaxed max-w-md font-['JetBrains_Mono']">
             {SCENES[sceneIndex].spec}
           </p>
         </div>
@@ -295,7 +301,7 @@ function ShowreelVisualStage({
               <div className="grid grid-cols-12 gap-2.5 items-stretch">
                 <div className="col-span-5 rounded-xl overflow-hidden border border-white/15 bg-black relative">
                   <img
-                    src="/assets/arch/media/ads-motion-stage.png"
+                    src="/assets/arch/media/ads-social-reels-mockup.png"
                     alt="Vertical 9:16 ad reel creative"
                     className="w-full h-full object-cover"
                   />
@@ -413,8 +419,8 @@ export const VideoShowcase = () => {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef: stageContainerRef,
-    firstDelayMs: 900,
-    intervalMs: 3400,
+    firstDelayMs: 2200,
+    intervalMs: 5600,
     enabled: !isModalOpen,
     onTick: () => {
       setCurrentServiceIndex((prev) => (prev + 1) % SCENES.length);
@@ -433,15 +439,15 @@ export const VideoShowcase = () => {
 
   const rawScale = useTransform(
     scrollYProgress,
-    [0, 0.35, 0.72, 1],
-    shouldReduceMotion ? [1, 1, 1, 1] : [0.91, 1, 1, 0.95]
+    [0, 0.28, 0.72, 1],
+    shouldReduceMotion ? [1, 1, 1, 1] : [0.84, 1, 1, 0.88]
   );
-  const scale = useSpring(rawScale, { stiffness: 90, damping: 24 });
+  const scale = useSpring(rawScale, { stiffness: 75, damping: 22, mass: 0.9 });
 
   const rawRadius = useTransform(
     scrollYProgress,
-    [0, 0.35, 1],
-    shouldReduceMotion ? [30, 30, 30] : [40, 28, 36]
+    [0, 0.28, 0.72, 1],
+    shouldReduceMotion ? [28, 28, 28, 28] : [46, 26, 26, 44]
   );
 
   const activeScene = SCENES[currentServiceIndex];
@@ -485,6 +491,35 @@ export const VideoShowcase = () => {
               background: `radial-gradient(circle at 68% 36%, ${activeScene.accent}33, transparent 58%), #121317`,
             }}
           >
+            {/* Full-bleed Art-Directed Scene Backdrop + Editorial Scrim */}
+            <AnimatePresence mode="sync" initial={false}>
+              <motion.div
+                key={`bg-${currentServiceIndex}`}
+                initial={{ opacity: 0, scale: 1.03 }}
+                animate={{ opacity: 0.44, scale: shouldReduceMotion ? 1.03 : 1.08 }}
+                exit={{ opacity: 0 }}
+                transition={{
+                  opacity: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: 5.6, ease: "linear" },
+                }}
+                className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
+                aria-hidden="true"
+              >
+                <img
+                  src={activeScene.backdropImage}
+                  alt=""
+                  className="w-full h-full object-cover object-center"
+                />
+              </motion.div>
+            </AnimatePresence>
+            <div
+              className="pointer-events-none absolute inset-0 z-[2]"
+              style={{
+                background:
+                  "linear-gradient(96deg, rgba(12,13,18,0.93) 0%, rgba(12,13,18,0.74) 50%, rgba(12,13,18,0.44) 100%)",
+              }}
+              aria-hidden="true"
+            />
             <div className="particle-starfield" aria-hidden="true" />
 
             {/* Main Animated Showreel Stage */}
@@ -529,7 +564,7 @@ export const VideoShowcase = () => {
                           key={`reel-prog-${sc.code}`}
                           initial={{ scaleX: 0 }}
                           animate={{ scaleX: 1 }}
-                          transition={{ duration: 3.4, ease: "linear" }}
+                          transition={{ duration: 5.6, ease: "linear" }}
                           className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#CD5E33]"
                           aria-hidden="true"
                         />
@@ -593,13 +628,6 @@ export const VideoShowcase = () => {
             )}
           </AnimatePresence>
         </motion.div>
-
-        <div className="w-full">
-          <OrbitalDock
-            activeSceneIndex={currentServiceIndex}
-            onSelectScene={handleSelectScene}
-          />
-        </div>
       </div>
 
       {/* Live Showreel Deep-Inspect Modal */}

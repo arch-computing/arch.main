@@ -21,6 +21,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { CTASection } from "../../components/CTASection";
+import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
 
 type TriggerId = "whatsapp_enquiry" | "momo_discrepancy" | "sql_cohort";
 
@@ -455,9 +456,11 @@ export function AuraAIControlTowerDemo() {
     policies.readOnlySqlGuard && policies.piiRedaction && policies.humanGateBeforeSend;
 
   return (
-    <div className="bg-white text-[#121317] pt-24 md:pt-28">
+    <div className="bg-white text-[#121317]">
       {/* Header & Breadcrumb */}
-      <section className="px-6 md:px-12 pb-10 md:pb-12 max-w-7xl mx-auto">
+      <section className="relative overflow-hidden pt-28 md:pt-32 pb-10 md:pb-12">
+        <HeroAtmosphere variant="ai" />
+        <div className="relative z-10 px-6 md:px-12 max-w-7xl mx-auto">
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-xs text-[#6B7280] mb-6"
@@ -505,6 +508,7 @@ export function AuraAIControlTowerDemo() {
               <ArrowRight size={14} />
             </Link>
           </div>
+        </div>
         </div>
       </section>
 

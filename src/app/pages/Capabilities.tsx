@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router";
 import { ArrowRight, ArrowUpRight, Code2, Globe, Database, Sparkles, Palette, Film } from "lucide-react";
 import { BRAND } from "../brand";
 import { DOMAIN_THEMES, DomainThemeKey } from "../data/domainThemes";
+import { HeroAtmosphere } from "../components/shared/HeroAtmosphere";
 import { QuickAnswerSection } from "../components/QuickAnswerSection";
 import { ServicesSection } from "../components/ServicesSection";
 import { DeliveryPipelineSection } from "../components/shared/DeliveryPipelineSection";
@@ -60,15 +61,15 @@ const CAPABILITY_PILLS: {
     href: "/services/design",
     themeKey: "design",
     Icon: Palette,
-    image: "/assets/arch/media/design-craft-stage.png",
+    image: "/assets/arch/media/brand-identity-editorial.png",
   },
   {
     label: "Ads, Motion & Content Studio",
     desc: "Product launch films, 9:16 social ad creatives & campaign management.",
     href: "/services/design/ads-motion-content",
-    themeKey: "design",
+    themeKey: "ads",
     Icon: Film,
-    image: "/assets/arch/media/ads-motion-stage.png",
+    image: "/assets/arch/media/ads-campaign-studio.png",
   },
 ];
 
@@ -76,10 +77,12 @@ export function Capabilities() {
   const navigate = useNavigate();
 
   return (
-    <div className="bg-white text-[#121317] pt-24 md:pt-28">
-      {/* 1. Editorial Hero on Pure White */}
-      <section className="py-12 md:py-20 px-6 md:px-12 max-w-7xl mx-auto">
-        <ScrollReveal y={18} className="max-w-4xl">
+    <div className="bg-white text-[#121317]">
+      {/* 1. Editorial Hero with Architectural Contour Atmosphere */}
+      <section className="relative overflow-hidden pt-28 md:pt-36 pb-12 md:pb-20">
+        <HeroAtmosphere variant="brand" />
+        <div className="relative z-10 px-6 md:px-12 max-w-7xl mx-auto">
+          <ScrollReveal y={18} className="max-w-4xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#45474D] mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-[#CD5E33]" />
             <span>CAPABILITIES · 3 YEARS OF ENGINEERING EXPERIENCE</span>
@@ -156,6 +159,7 @@ export function Capabilities() {
               );
             })}
           </ScrollStaggerGroup>
+        </div>
         </div>
       </section>
 

@@ -56,15 +56,15 @@ export function InlineCTABanner({
             <Link
               to={href}
               style={{ backgroundColor: theme.accentHex }}
-              className="px-6 py-3.5 rounded-full text-white text-sm font-medium inline-flex items-center gap-2 hover:opacity-90 transition-opacity whitespace-nowrap"
+              className="group arch-cta-accent px-6 py-3.5 rounded-full text-white text-sm font-medium inline-flex items-center gap-2 whitespace-nowrap"
             >
               <span>{buttonLabel}</span>
-              <ArrowRight size={15} />
+              <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
             {secondaryLabel && secondaryHref && (
               <Link
                 to={secondaryHref}
-                className="px-5 py-3.5 rounded-full bg-white hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-[#121317] text-sm font-medium whitespace-nowrap transition-colors"
+                className="arch-cta-secondary px-5 py-3.5 rounded-full text-[#121317] text-sm font-medium whitespace-nowrap"
               >
                 {secondaryLabel}
               </Link>

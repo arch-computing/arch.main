@@ -2,6 +2,7 @@ import { ArrowDown, ArrowRight, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
+import { HeroAtmosphere } from "./shared/HeroAtmosphere";
 import "./AntigravityHero.css";
 
 const serviceLinks = [
@@ -41,34 +42,7 @@ export const AntigravityHero = () => {
 
   return (
     <section className="antigravity-hero">
-      {/* Lightweight Architectural Backdrop (Pure CSS + Precision SVG, zero WebGL overhead) */}
-      <div className="hero-visual" aria-hidden="true">
-        <div className="hero-dot-grid" />
-        <div className="hero-glow" />
-        <svg className="hero-orbit-rings" viewBox="0 0 1000 1000" fill="none">
-          <circle cx="500" cy="500" r="240" stroke="rgba(18, 19, 23, 0.05)" strokeWidth="1" />
-          <circle
-            cx="500"
-            cy="500"
-            r="345"
-            stroke="rgba(205, 94, 51, 0.18)"
-            strokeWidth="1.2"
-            strokeDasharray="6 14"
-            className="hero-orbit-slow"
-          />
-          <circle
-            cx="500"
-            cy="500"
-            r="445"
-            stroke="rgba(18, 19, 23, 0.06)"
-            strokeWidth="1"
-            strokeDasharray="2 12"
-            className="hero-orbit-reverse"
-          />
-          <circle cx="845" cy="500" r="3.5" fill="rgba(205, 94, 51, 0.55)" className="hero-orbit-slow" />
-          <circle cx="155" cy="500" r="3" fill="rgba(37, 99, 235, 0.4)" className="hero-orbit-slow" />
-        </svg>
-      </div>
+      <HeroAtmosphere variant="home" />
 
       <div className="hero-content">
         {/* Announcement Pill */}
@@ -137,15 +111,15 @@ export const AntigravityHero = () => {
           <button
             type="button"
             onClick={() => navigate("/contact")}
-            className="hero-cta primary"
+            className="group hero-cta primary arch-cta-primary"
           >
             <span>Talk to our team</span>
-            <ArrowRight size={16} />
+            <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
           </button>
 
-          <a href="#proof" className="hero-cta secondary">
+          <a href="#proof" className="group hero-cta secondary arch-cta-secondary">
             <span>See Live Proof</span>
-            <ArrowDown size={15} />
+            <ArrowDown size={15} className="transition-transform duration-300 group-hover:translate-y-0.5" />
           </a>
         </motion.div>
 

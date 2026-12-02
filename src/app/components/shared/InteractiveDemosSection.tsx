@@ -75,8 +75,8 @@ export function InteractiveDemosSection() {
     hoverHandlers,
   } = useAutoShowcase({
     containerRef: sectionRef,
-    firstDelayMs: 850,
-    intervalMs: 1400,
+    firstDelayMs: 1600,
+    intervalMs: 3600,
     onTick: () => {
       const nextBeat = (beatRef.current + 1) % 11;
       beatRef.current = nextBeat;

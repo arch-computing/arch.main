@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   AlertCircle,
   Check,
@@ -67,8 +68,8 @@ export function ProductUiUxWidget() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 900,
-    intervalMs: 2100,
+    firstDelayMs: 1750,
+    intervalMs: 4100,
     onTick: () => {
       const s = (beatRef.current + 1) % 4;
       beatRef.current = s;
@@ -436,8 +437,8 @@ export function DesignSystemsWidget() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 900,
-    intervalMs: 2100,
+    firstDelayMs: 1750,
+    intervalMs: 4100,
     onTick: () => {
       setActiveState((prev) => {
         const nextIdx = (COMPONENT_STATES.indexOf(prev) + 1) % COMPONENT_STATES.length;
@@ -787,6 +788,7 @@ interface AdStudioSpec {
   fpsBadge: string;
   headline: string;
   hookCopy: string;
+  stageImage: string;
   deliverables: string[];
   timeline: string;
   durationProgress: number;
@@ -802,6 +804,7 @@ const AD_STUDIO_SPECS: AdStudioSpec[] = [
     headline: "Product reveal reels engineered straight from live UI scenes.",
     hookCopy:
       "Turn real product workflows into high-contrast commercial launch films without generic stock footage.",
+    stageImage: "/assets/arch/media/ads-campaign-studio.png",
     deliverables: [
       "Concept script & motion storyboard",
       "60fps UI & typography choreography",
@@ -822,6 +825,7 @@ const AD_STUDIO_SPECS: AdStudioSpec[] = [
     headline: "Scroll-stopping Reels & Meta ads tailored for buyer conversion.",
     hookCopy:
       "First-3-second visual hooks, punchy copy overlays, and direct WhatsApp CTA endings built to drive qualified leads.",
+    stageImage: "/assets/arch/media/ads-social-reels-mockup.png",
     deliverables: [
       "3 opening hook variants for A/B spend",
       "Native captions & Mobile Money / CTA end-cards",
@@ -842,6 +846,7 @@ const AD_STUDIO_SPECS: AdStudioSpec[] = [
     headline: "Recurring campaign creative, motion templates & channel management.",
     hookCopy:
       "Lock one coherent visual identity across campaign posters, short-form edits, and seasonal promotions — with raw files owned by you.",
+    stageImage: "/assets/arch/media/brand-identity-editorial.png",
     deliverables: [
       "Reusable Figma & motion templates",
       "Weekly ad batches & visual campaign refreshes",
@@ -862,8 +867,8 @@ export function AdsMotionContentWidget() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 900,
-    intervalMs: 2500,
+    firstDelayMs: 1850,
+    intervalMs: 4400,
     onTick: () => {
       setFormatIdx((prev) => (prev + 1) % AD_STUDIO_SPECS.length);
     },
@@ -915,9 +920,9 @@ export function AdsMotionContentWidget() {
       </div>
 
       <div className="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Left: Live Kinetic Stage Monitor */}
+        {/* Left: Live Kinetic Stage Monitor with Visual Production Preview */}
         <div className="lg:col-span-7 rounded-2xl bg-[#0B0D12] border border-white/10 p-5 md:p-6 flex flex-col justify-between relative overflow-hidden">
-          <div className="flex items-center justify-between gap-2 mb-6">
+          <div className="flex items-center justify-between gap-2 mb-4">
             <span className="px-2.5 py-1 rounded-full bg-[#CD5E33]/20 border border-[#CD5E33]/40 font-['JetBrains_Mono'] text-[10px] text-[#F4A282]">
               {activeSpec.aspectBadge}
             </span>
@@ -927,17 +932,36 @@ export function AdsMotionContentWidget() {
             </span>
           </div>
 
-          <div className="my-auto py-4">
-            <h4 className="text-2xl sm:text-3xl font-[450] tracking-[-0.025em] leading-[1.15] text-white mb-3">
-              {activeSpec.headline}
-            </h4>
-            <p className="text-sm text-[#A1A6B3] leading-relaxed max-w-xl">
-              {activeSpec.hookCopy}
-            </p>
-          </div>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activeSpec.id}
+              initial={{ opacity: 0, y: 12, scale: 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.99 }}
+              transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-4 my-auto"
+            >
+              <div className="aspect-[16/9] w-full rounded-xl overflow-hidden border border-white/12 bg-black">
+                <img
+                  src={activeSpec.stageImage}
+                  alt={activeSpec.label}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+
+              <div>
+                <h4 className="text-xl sm:text-2xl font-[450] tracking-[-0.025em] leading-[1.16] text-white mb-1.5">
+                  {activeSpec.headline}
+                </h4>
+                <p className="text-xs sm:text-sm text-[#A1A6B3] leading-relaxed max-w-xl">
+                  {activeSpec.hookCopy}
+                </p>
+              </div>
+            </motion.div>
+          </AnimatePresence>
 
           {/* Animated Scrubber Track */}
-          <div className="mt-6 pt-4 border-t border-white/10 space-y-2.5">
+          <div className="mt-5 pt-4 border-t border-white/10 space-y-2.5">
             <div className="flex items-center justify-between font-['JetBrains_Mono'] text-[10.5px] text-[#A1A6B3]">
               <span className="inline-flex items-center gap-1.5">
                 <Sliders size={12} className="text-[#CD5E33]" />
@@ -947,7 +971,7 @@ export function AdsMotionContentWidget() {
             </div>
             <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#CD5E33] to-[#F4A282] transition-all duration-500"
+                className="h-full rounded-full bg-gradient-to-r from-[#CD5E33] to-[#F4A282] transition-all duration-700 ease-out"
                 style={{ width: `${Math.round(activeSpec.durationProgress * 100)}%` }}
               />
             </div>

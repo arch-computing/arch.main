@@ -63,8 +63,8 @@ export function EcommerceStorefrontWidget() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 900,
-    intervalMs: 1950,
+    firstDelayMs: 1700,
+    intervalMs: 4000,
     onTick: () => {
       const s = (stepRef.current + 1) % 5;
       stepRef.current = s;
@@ -373,8 +373,8 @@ export function ClientPortalWidget() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 950,
-    intervalMs: 2200,
+    firstDelayMs: 1750,
+    intervalMs: 4200,
     onTick: () => {
       const combos: Array<[PortalRole, DocFilter]> = [
         ["Parent View", "All Documents"],
@@ -618,8 +618,8 @@ export function PerformanceSeoWidget() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 950,
-    intervalMs: 2300,
+    firstDelayMs: 1750,
+    intervalMs: 4300,
     onTick: () => {
       const profiles: BuildProfile[] = ["Marketing Site", "MoMo Store", "Web Portal"];
       setProfile((prev) => profiles[(profiles.indexOf(prev) + 1) % profiles.length]);

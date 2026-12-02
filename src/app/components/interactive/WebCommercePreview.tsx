@@ -15,8 +15,8 @@ export function WebCommercePreview() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 900,
-    intervalMs: 1850,
+    firstDelayMs: 1700,
+    intervalMs: 3900,
     onTick: () => {
       const s = (stepRef.current + 1) % 6;
       stepRef.current = s;

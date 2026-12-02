@@ -16,6 +16,7 @@ import {
   Stethoscope,
 } from "lucide-react";
 import { CTASection } from "../../components/CTASection";
+import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
 
 type DemoCategory =
   | "All"
@@ -152,9 +153,11 @@ export function DemosHub() {
       : PROTOTYPES.filter((item) => item.category === selectedCategory);
 
   return (
-    <div className="min-h-screen bg-white text-[#121317] pt-24 md:pt-28">
+    <div className="min-h-screen bg-white text-[#121317]">
       {/* Hero Section */}
-      <section className="py-10 md:py-16 px-6 md:px-12 max-w-7xl mx-auto">
+      <section className="relative overflow-hidden pt-28 md:pt-36 pb-10 md:pb-16">
+        <HeroAtmosphere variant="brand" />
+        <div className="relative z-10 px-6 md:px-12 max-w-7xl mx-auto">
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-xs text-[#6B7280] mb-6"
@@ -233,6 +236,7 @@ export function DemosHub() {
               </div>
             ))}
           </div>
+        </div>
         </div>
       </section>
 

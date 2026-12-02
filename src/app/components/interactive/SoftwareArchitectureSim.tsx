@@ -67,8 +67,8 @@ export function SoftwareArchitectureSim() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 900,
-    intervalMs: 2100,
+    firstDelayMs: 1700,
+    intervalMs: 4100,
     onTick: () => {
       const s = (beatRef.current + 1) % 5;
       beatRef.current = s;

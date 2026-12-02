@@ -1,4 +1,7 @@
+import { Link } from "react-router";
 import {
+  ArrowRight,
+  CheckCircle2,
   Component,
   Film,
   Layers,
@@ -12,6 +15,9 @@ import {
   Video,
 } from "lucide-react";
 import { ServicePageTemplate, ServicePageConfig } from "../../../components/shared/ServicePageTemplate";
+import { ScrollReveal } from "../../../components/shared/ScrollMotion";
+import { WhatsAppIcon } from "../../../components/shared/ChannelBrandIcons";
+import { getWhatsAppHref } from "../../../utils/contactLinks";
 import {
   ProductUiUxWidget,
   DesignSystemsWidget,
@@ -21,6 +27,11 @@ import {
 const PRODUCT_UI_UX_CONFIG: ServicePageConfig = {
   themeKey: "design",
   deliveryPreset: "design",
+  visualBanner: {
+    image: "/assets/arch/media/design-ui-craft-hero.png",
+    badge: "390PX + 1440PX PROTOTYPE STUDIO",
+    caption: "Multi-device UI flows, dark/light surface validation & editable Figma source handoff.",
+  },
   showCommercialTrust: false,
   showWhatHappensNext: false,
   closingModule: "stories",
@@ -528,7 +539,7 @@ export function DesignSystemsPage() {
 }
 
 const ADS_MOTION_CONTENT_CONFIG: ServicePageConfig = {
-  themeKey: "design",
+  themeKey: "ads",
   deliveryPreset: "design",
   showCommercialTrust: false,
   showWhatHappensNext: false,
@@ -640,21 +651,122 @@ const ADS_MOTION_CONTENT_CONFIG: ServicePageConfig = {
   primaryCtaLabel: "Book a Creative Sprint",
   deliveryWindow: "1–2 weeks",
   heroVisual: (
-    <div className="rounded-3xl bg-[#121317] border border-white/10 p-3 md:p-4 overflow-hidden shadow-xl">
+    <div className="rounded-3xl bg-[#121317] border border-white/12 p-3 md:p-4 overflow-hidden shadow-[0_28px_72px_rgba(18,19,23,0.28)]">
       <div className="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-black">
         <img
-          src="/assets/arch/media/ads-motion-stage.png"
-          alt="Arch Computing Digital Ads and Motion Studio showcase stage"
+          src="/assets/arch/media/ads-campaign-studio.png"
+          alt="Arch Computing 16:9 Commercial Master and 9:16 Paid Social Cutdown Studio"
           className="w-full h-full object-cover object-center"
         />
       </div>
       <div className="pt-3.5 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#A1A6B3]">
-        <span className="font-medium text-white">Launch Films, Paid Social Reels &amp; Content Systems</span>
+        <span className="font-medium text-white inline-flex items-center gap-1.5">
+          <Film size={13} className="text-[#F97316]" />
+          <span>16:9 Launch Films · 9:16 Paid Social Reels</span>
+        </span>
         <span className="font-['JetBrains_Mono'] text-[11px] text-[#F4A282]">
           100% RAW SOURCE MEDIA YOURS
         </span>
       </div>
     </div>
+  ),
+  editorialShowcase: (
+    <section className="py-16 md:py-24 bg-[#0D0F14] text-white border-t border-white/10 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <ScrollReveal className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-5 space-y-6">
+            <div className="inline-flex items-center gap-2.5">
+              <span className="w-5 h-px bg-[#F97316]" aria-hidden="true" />
+              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#F4A282]">
+                PAID SOCIAL &amp; LAUNCH FILM ARCHITECTURE
+              </span>
+            </div>
+
+            <h2 className="arch-display-lg text-3xl md:text-[42px] text-white">
+              Creatives engineered to sell before the viewer even scrolls past.
+            </h2>
+
+            <p className="text-[15.5px] md:text-[17px] text-[#A1A6B3] leading-[1.65]">
+              Great campaigns pair kinetic visual storytelling with real buyer plumbing. Every creative pack comes framed across vertical 9:16 Reels, square feeds, and hero 16:9 masters pointing directly to your storefront or prefilled WhatsApp inquiry flow.
+            </p>
+
+            <div className="space-y-3 pt-1">
+              {[
+                {
+                  code: "01",
+                  title: "3-Second Visual Hook Testing",
+                  detail: "Multiple opening motion hooks so your ad budget doubles down on the winner.",
+                },
+                {
+                  code: "02",
+                  title: "Live Software & Checkout Captures",
+                  detail: "Real product flows and MTN MoMo / Airtel Money receipts — zero generic templates.",
+                },
+                {
+                  code: "03",
+                  title: "Multi-Ratio Export + Raw Source Files",
+                  detail: "Delivered in 16:9, 9:16, 4:5 & 1:1 alongside every editable source asset.",
+                },
+              ].map((step) => (
+                <div
+                  key={step.code}
+                  className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 flex items-start gap-3.5"
+                >
+                  <span className="font-['JetBrains_Mono'] text-xs font-semibold text-[#F97316] mt-0.5 shrink-0">
+                    {step.code}
+                  </span>
+                  <div>
+                    <div className="text-sm font-medium text-white">{step.title}</div>
+                    <div className="text-xs text-[#A1A6B3] mt-0.5 leading-relaxed">{step.detail}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Link
+                to="/contact?service=Digital%20Ads%2C%20Motion%20%26%20Content"
+                className="group arch-cta-accent px-6 py-3.5 rounded-full text-white text-sm font-medium inline-flex items-center gap-2"
+                style={{ backgroundColor: "#D95B26" }}
+              >
+                <span>Start a 1–2 Week Creative Sprint</span>
+                <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+              <a
+                href={getWhatsAppHref("Digital Ads, Motion & Content Studio")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+              >
+                <WhatsAppIcon size={15} />
+                <span>Send Campaign Brief</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="rounded-3xl overflow-hidden border border-white/12 bg-[#12141B] shadow-[0_32px_84px_rgba(0,0,0,0.6)]">
+              <div className="aspect-[16/10] overflow-hidden bg-black">
+                <img
+                  src="/assets/arch/media/ads-social-reels-mockup.png"
+                  alt="Three-format 9:16 vertical paid social ad triptych by Arch Computing Studio"
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div className="px-6 py-4 bg-[#141720] border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#CBD5E1]">
+                <span className="inline-flex items-center gap-2 font-medium text-white">
+                  <CheckCircle2 size={14} className="text-emerald-400" />
+                  <span>Hook A · Hook B · Hook C Paid Social System</span>
+                </span>
+                <span className="font-['JetBrains_Mono'] text-[10.5px] text-[#F4A282]">
+                  9:16 REELS · 4:5 FEED · 16:9 LAUNCH
+                </span>
+              </div>
+            </div>
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
   ),
   quickAnswer:
     "Arch Computing’s Digital Ads, Motion & Content Studio produces high-converting product launch films, 60fps motion graphics, 9:16 paid social ad creatives, and ongoing campaign management in 1–2 week sprints. Backed by 3 years of product & design engineering experience, every creative asset aligns seamlessly with your website and WhatsApp sales funnel. Pay by milestone via MTN MoMo, Airtel Money, or Card and receive 100% of your raw project & media files.",

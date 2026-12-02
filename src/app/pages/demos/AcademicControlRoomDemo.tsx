@@ -22,6 +22,7 @@ import {
   WifiOff,
 } from "lucide-react";
 import { CTASection } from "../../components/CTASection";
+import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
 
 type RoleView = "Teacher" | "Principal" | "Bursar";
 type WorkspaceTab = "marks" | "report";
@@ -323,9 +324,11 @@ export function AcademicControlRoomDemo() {
   ) / 10;
 
   return (
-    <div className="min-h-screen bg-white text-[#121317] pt-24 md:pt-28">
+    <div className="min-h-screen bg-white text-[#121317]">
       {/* Header & Breadcrumb */}
-      <section className="py-8 md:py-12 px-6 md:px-12 max-w-7xl mx-auto">
+      <section className="relative overflow-hidden pt-28 md:pt-32 pb-8 md:pb-12">
+        <HeroAtmosphere variant="education" />
+        <div className="relative z-10 px-6 md:px-12 max-w-7xl mx-auto">
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-xs text-[#6B7280] mb-6"
@@ -392,6 +395,7 @@ export function AcademicControlRoomDemo() {
               <div className="text-[11px] text-[#6B7280]">{stat.label}</div>
             </div>
           ))}
+        </div>
         </div>
       </section>
 

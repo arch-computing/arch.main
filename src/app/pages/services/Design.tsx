@@ -1,7 +1,8 @@
-import { Layers, MonitorSmartphone, MousePointerClick } from "lucide-react";
+import { Link } from "react-router";
+import { ArrowRight, CheckCircle2, Layers, MonitorSmartphone, MousePointerClick, Sparkles } from "lucide-react";
 import { ServicePageTemplate, ServicePageConfig } from "../../components/shared/ServicePageTemplate";
-import { DesignSystemVisual } from "../../components/shared/CapabilityVisuals";
 import { DesignTokenInspector } from "../../components/interactive/DesignTokenInspector";
+import { ScrollReveal } from "../../components/shared/ScrollMotion";
 
 const DESIGN_CONFIG: ServicePageConfig = {
   themeKey: "design",
@@ -84,15 +85,116 @@ const DESIGN_CONFIG: ServicePageConfig = {
   primaryCtaLabel: "Start a design sprint",
   deliveryWindow: "1–3 weeks",
   heroVisual: (
-    <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-3 md:p-4">
-      <DesignSystemVisual />
+    <div className="rounded-3xl bg-[#FAF6F3] border border-[rgba(190,59,110,0.18)] p-3 md:p-4 shadow-[0_20px_52px_rgba(18,19,23,0.08)]">
+      <div className="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#F3EDE8]">
+        <img
+          src="/assets/arch/media/design-ui-craft-hero.png"
+          alt="Sculptural Arch Computing Product UI/UX & Design System showcase"
+          className="w-full h-full object-cover object-center"
+        />
+      </div>
       <div className="pt-3.5 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#45474D]">
-        <span className="font-medium text-[#121317]">Product UI/UX &amp; Design Systems</span>
-        <span className="font-['JetBrains_Mono'] text-[11px] text-[#CD5E33]">
-          COMPLETE DESIGN FILES HANDOVER
+        <span className="font-medium text-[#121317] inline-flex items-center gap-1.5">
+          <Sparkles size={13} className="text-[#BE3B6E]" />
+          <span>Product UI/UX &amp; Design Systems</span>
+        </span>
+        <span className="font-['JetBrains_Mono'] text-[11px] text-[#992B56]">
+          390PX + 1440PX · COMPLETE FILES YOURS
         </span>
       </div>
     </div>
+  ),
+  editorialShowcase: (
+    <section className="py-16 md:py-24 bg-[#FAF6F3] border-t border-[rgba(190,59,110,0.14)]">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <ScrollReveal className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-6">
+            <div className="rounded-3xl overflow-hidden border border-[rgba(18,19,23,0.1)] bg-white shadow-[0_24px_60px_rgba(18,19,23,0.09)]">
+              <div className="aspect-[16/10] overflow-hidden bg-[#F5F1EC]">
+                <img
+                  src="/assets/arch/media/brand-identity-editorial.png"
+                  alt="Editorial Brand Identity Monograph & Swatch Architecture"
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div className="px-6 py-4 bg-white border-t border-[rgba(18,19,23,0.07)] flex items-center justify-between text-xs">
+                <span className="font-medium text-[#121317]">Brand Identity Monograph &amp; Material Specs</span>
+                <span className="font-['JetBrains_Mono'] text-[10.5px] text-[#BE3B6E]">ARCH DESIGN SYSTEM</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 space-y-6">
+            <div className="inline-flex items-center gap-2.5">
+              <span className="w-5 h-px bg-[#BE3B6E]" aria-hidden="true" />
+              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+                CRAFT, TYPOGRAPHY &amp; BRAND COHESION
+              </span>
+            </div>
+
+            <h2 className="arch-display-lg text-3xl md:text-[42px] text-[#121317]">
+              Design that speaks with confidence before a single word is read.
+            </h2>
+
+            <p className="text-[15.5px] md:text-[17px] text-[#45474D] leading-[1.65]">
+              Disjointed templates ruin brand trust. We architect typography scales, warm stone and obsidian surface contrast, and custom visual systems so your website, product UI, PDFs, and social campaigns feel unmistakably carved from the same hand.
+            </p>
+
+            {/* Live Typography & Brand Token Specimen Card */}
+            <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.09)] p-5 shadow-xs space-y-4">
+              <div className="flex items-end justify-between border-b border-[rgba(18,19,23,0.07)] pb-3.5">
+                <div>
+                  <span className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.14em] text-[#BE3B6E]">
+                    DISPLAY SCALE · OPTICAL SIZING
+                  </span>
+                  <div className="text-4xl font-[450] tracking-[-0.035em] text-[#121317] mt-1">
+                    Aa Bb Cc
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  {["#FFFFFF", "#FAF6F3", "#121317", "#CD5E33", "#BE3B6E"].map((hex) => (
+                    <span
+                      key={hex}
+                      title={hex}
+                      className="w-6 h-6 rounded-full border border-[rgba(18,19,23,0.14)] shadow-2xs"
+                      style={{ backgroundColor: hex }}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-[#45474D]">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 size={14} className="text-[#BE3B6E] shrink-0" />
+                  <span>Tokenized color, spacing &amp; focus specs</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 size={14} className="text-[#BE3B6E] shrink-0" />
+                  <span>100% editable Figma &amp; source handover</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                to="/services/design/ads-motion-content"
+                className="group arch-cta-accent px-6 py-3 rounded-full text-white text-sm font-medium inline-flex items-center gap-2"
+                style={{ backgroundColor: "#BE3B6E" }}
+              >
+                <span>Pair with Ads &amp; Motion Studio</span>
+                <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+              <Link
+                to="/services/design/design-systems"
+                className="arch-cta-secondary px-5 py-3 rounded-full text-[#121317] text-sm font-medium"
+              >
+                Inspect Component Libraries
+              </Link>
+            </div>
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
   ),
   quickAnswer:
     "Arch Computing designs clean product interfaces, reusable component systems, and visual brand identities in 1–3 weeks. Backed by 3 years of engineering experience, our designs are built specifically to be coded cleanly without translation gaps. You pay by milestone via Mobile Money (MTN MoMo & Airtel Money) or Card, and receive 100% of your editable Design Files on completion.",

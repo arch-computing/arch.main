@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { ArrowRight, BookOpen, Calendar, CheckCircle2, Clock, X } from "lucide-react";
 import { CTASection } from "../../components/CTASection";
+import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
 import { StayInSyncSection } from "../../components/shared/StayInSyncSection";
 
 type InsightCategory = "All" | "Engineering" | "Architecture" | "Aura AI (Beta)";
@@ -230,8 +231,9 @@ export function Insights() {
   return (
     <div className="flex flex-col bg-white overflow-x-clip">
       {/* Header */}
-      <section className="pt-28 md:pt-36 pb-10 md:pb-14 bg-white">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <section className="relative overflow-hidden pt-28 md:pt-36 pb-10 md:pb-14 bg-white">
+        <HeroAtmosphere variant="brand" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2.5 mb-5">

@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { BRAND } from "../brand";
 import { getMailtoHref, getPhoneHref, getWhatsAppHref } from "../utils/contactLinks";
+import { HeroAtmosphere } from "../components/shared/HeroAtmosphere";
 import { WhatsAppIcon } from "../components/shared/ChannelBrandIcons";
 import { FAQAccordionSection, FAQItem } from "../components/shared/FAQAccordionSection";
 import { CTASection } from "../components/CTASection";
@@ -339,8 +340,9 @@ export function Support() {
   return (
     <div className="flex flex-col bg-white overflow-x-clip">
       {/* Hero */}
-      <section className="pt-28 md:pt-36 pb-16 md:pb-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <section className="relative overflow-hidden pt-28 md:pt-36 pb-16 md:pb-24 bg-white">
+        <HeroAtmosphere variant="data" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2.5 mb-5">
               <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />

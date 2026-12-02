@@ -22,8 +22,8 @@ interface UseAutoShowcaseOptions {
  */
 export function useAutoShowcase({
   containerRef,
-  intervalMs = 2600,
-  firstDelayMs = 950,
+  intervalMs = 4600,
+  firstDelayMs = 1600,
   enabled = true,
   onTick,
 }: UseAutoShowcaseOptions) {

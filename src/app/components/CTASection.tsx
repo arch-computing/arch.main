@@ -1,7 +1,9 @@
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Mail, Phone } from "lucide-react";
 import { useNavigate } from "react-router";
+import { BRAND } from "../brand";
 import { DomainThemeKey, getDomainTheme } from "../data/domainThemes";
-import { MtnMomoIcon, AirtelMoneyIcon, CardRailIcon } from "./shared/ChannelBrandIcons";
+import { MtnMomoIcon, AirtelMoneyIcon, CardRailIcon, WhatsAppIcon } from "./shared/ChannelBrandIcons";
+import { useContextualContactLinks } from "../utils/contactLinks";
 
 export interface CTASectionProps {
   themeKey?: DomainThemeKey;
@@ -26,17 +28,28 @@ export function CTASection({
 }: CTASectionProps) {
   const navigate = useNavigate();
   const theme = getDomainTheme(themeKey);
+  const { whatsappHref, mailtoHref, phoneHref } = useContextualContactLinks(title);
 
   return (
     <section className="py-16 md:py-24 bg-white border-t border-[rgba(18,19,23,0.08)]">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="relative rounded-[32px] bg-[#121317] text-white p-8 md:p-14 lg:p-16 overflow-hidden border border-white/10">
-          {/* Domain-Tinted Ambient Glow */}
+        <div className="relative rounded-[32px] bg-[#121317] text-white p-8 md:p-14 lg:p-16 overflow-hidden border border-white/10 shadow-[0_28px_72px_rgba(18,19,23,0.18)]">
+          {/* Domain-Tinted Ambient Glow + Subtle Contour Texture */}
           <div
-            className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full opacity-25 blur-[100px]"
+            className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full opacity-30 blur-[100px]"
             style={{ background: theme.accentHex }}
             aria-hidden="true"
           />
+          <svg
+            className="pointer-events-none absolute inset-0 w-full h-full opacity-[0.12]"
+            viewBox="0 0 1200 420"
+            preserveAspectRatio="none"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M-40 310 Q 320 210, 640 280 T 1260 220" stroke={theme.accentHex} strokeWidth="1.4" />
+            <path d="M-40 355 Q 360 265, 680 325 T 1260 270" stroke="#FFFFFF" strokeWidth="1" strokeDasharray="3 10" />
+          </svg>
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
             <div className="max-w-2xl">
@@ -49,9 +62,35 @@ export function CTASection({
                 {title}
               </h2>
 
-              <p className="text-base md:text-[17px] text-[#A1A6B3] leading-[1.6] max-w-xl">
+              <p className="text-base md:text-[17px] text-[#A1A6B3] leading-[1.6] max-w-xl mb-5">
                 {subtitle}
               </p>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-xs font-medium text-white transition-colors"
+                >
+                  <WhatsAppIcon size={14} />
+                  <span>WhatsApp Engineering</span>
+                </a>
+                <a
+                  href={phoneHref}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-xs font-medium text-[#E5E7EB] hover:text-white transition-colors"
+                >
+                  <Phone size={13} style={{ color: theme.accentHex }} />
+                  <span>{BRAND.phoneDisplay}</span>
+                </a>
+                <a
+                  href={mailtoHref}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-xs font-medium text-[#E5E7EB] hover:text-white transition-colors"
+                >
+                  <Mail size={13} style={{ color: theme.accentHex }} />
+                  <span>Email Brief</span>
+                </a>
+              </div>
             </div>
 
             <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3.5 shrink-0">
@@ -59,16 +98,16 @@ export function CTASection({
                 type="button"
                 onClick={() => navigate(primaryHref)}
                 style={{ backgroundColor: theme.accentHex }}
-                className="px-7 py-4 rounded-full hover:opacity-90 active:scale-[0.98] text-white text-[15px] font-medium inline-flex items-center justify-center gap-2 text-center sm:whitespace-nowrap transition-all"
+                className="group arch-cta-accent px-8 py-4 rounded-full text-white text-[15px] font-medium inline-flex items-center justify-center gap-2.5 text-center sm:whitespace-nowrap"
               >
                 <span>{primaryLabel}</span>
-                <ArrowRight size={16} className="shrink-0" />
+                <ArrowRight size={16} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
 
               <button
                 type="button"
                 onClick={() => navigate(secondaryHref)}
-                className="px-7 py-4 rounded-full bg-white/10 hover:bg-white/15 active:scale-[0.98] border border-white/15 text-white text-[15px] font-medium inline-flex items-center justify-center text-center sm:whitespace-nowrap transition-all"
+                className="px-7 py-4 rounded-full bg-white/10 hover:bg-white/16 hover:-translate-y-0.5 active:scale-[0.98] border border-white/15 text-white text-[15px] font-medium inline-flex items-center justify-center text-center sm:whitespace-nowrap transition-all duration-300"
               >
                 <span>{secondaryLabel}</span>
               </button>

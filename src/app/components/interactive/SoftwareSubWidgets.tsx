@@ -125,8 +125,8 @@ export function CustomSaaSWidget() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 900,
-    intervalMs: 2200,
+    firstDelayMs: 1700,
+    intervalMs: 4200,
     onTick: () => {
       const combos: Array<[WorkspaceId, TenantRole]> = [
         ["kampala-academy", "Org Owner"],
@@ -412,8 +412,8 @@ export function InternalToolsWidget() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 950,
-    intervalMs: 2200,
+    firstDelayMs: 1750,
+    intervalMs: 4200,
     onTick: () => {
       const filters: QueueFilter[] = ["All", "Pending Approval", "Approved"];
       setFilter((prev) => filters[(filters.indexOf(prev) + 1) % filters.length]);
@@ -668,8 +668,8 @@ export function PosInventoryWidget() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 950,
-    intervalMs: 2200,
+    firstDelayMs: 1750,
+    intervalMs: 4200,
     onTick: () => {
       setBranch((prev) => (prev === "Kampala Flagship" ? "Mukono Depot" : "Kampala Flagship"));
     },
@@ -894,8 +894,8 @@ export function ApiPaymentsWidget() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 950,
-    intervalMs: 2200,
+    firstDelayMs: 1750,
+    intervalMs: 4200,
     onTick: () => {
       const rails: PaymentRail[] = ["MTN MoMo", "Airtel Money", "Card"];
       beatRef.current = (beatRef.current + 1) % (rails.length * 2);

@@ -136,8 +136,8 @@ export function InteractiveFeatureCards({
 
   const { hoverHandlers } = useAutoShowcase({
     containerRef: sectionRef,
-    firstDelayMs: 900,
-    intervalMs: 2600,
+    firstDelayMs: 1800,
+    intervalMs: 4400,
     enabled: cards.length > 1,
     onTick: () => {
       setAutoActiveIdx((prev) => (prev + 1) % cards.length);

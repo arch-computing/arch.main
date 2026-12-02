@@ -267,8 +267,8 @@ export function DeliveryPipelineSection({
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef: sectionRef,
-    firstDelayMs: 1100,
-    intervalMs: 2600,
+    firstDelayMs: 1800,
+    intervalMs: 4600,
     onTick: () => {
       setDirection(1);
       setSelectedIdx((prev) => (prev + 1) % spec.stages.length);
@@ -394,14 +394,14 @@ export function DeliveryPipelineSection({
 
           {/* Active Stage Spotlight Panel */}
           <div className="pt-6 md:pt-7 overflow-hidden">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={`${preset}-${activeStage.num}`}
                 role="tabpanel"
-                initial={reduceMotion ? false : { opacity: 0, x: direction * 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 14 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                initial={reduceMotion ? false : { opacity: 0, x: direction * 24, scale: 0.99 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 18, scale: 0.99 }}
+                transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
               >
                 <div className="lg:col-span-5">

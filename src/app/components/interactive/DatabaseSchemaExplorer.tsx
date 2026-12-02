@@ -108,8 +108,8 @@ export function DatabaseSchemaExplorer() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 950,
-    intervalMs: 2100,
+    firstDelayMs: 1750,
+    intervalMs: 4100,
     onTick: () => {
       const combos: Array<[TableKey, DbRole]> = [
         ["marks_entries", "teacher"],

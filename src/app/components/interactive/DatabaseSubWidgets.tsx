@@ -139,8 +139,8 @@ export function PostgresArchitectureWidget() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 950,
-    intervalMs: 2200,
+    firstDelayMs: 1750,
+    intervalMs: 4200,
     onTick: () => {
       const queries = Object.keys(QUERY_SPECS) as QueryKey[];
       beatRef.current = (beatRef.current + 1) % queries.length;
@@ -429,8 +429,8 @@ export function LegacyMigrationWidget() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 1000,
-    intervalMs: 2200,
+    firstDelayMs: 1800,
+    intervalMs: 4200,
     onTick: () => {
       const s = (beatRef.current + 1) % 4;
       beatRef.current = s;
@@ -837,8 +837,8 @@ export function CloudDevopsWidget() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 950,
-    intervalMs: 2300,
+    firstDelayMs: 1750,
+    intervalMs: 4300,
     onTick: () => {
       const stages = Object.keys(CUTOVER_STAGES) as CutoverStage[];
       beatRef.current = (beatRef.current + 1) % stages.length;

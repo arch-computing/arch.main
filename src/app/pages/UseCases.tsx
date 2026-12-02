@@ -16,6 +16,7 @@ import {
 import { FloatingPillNav } from "../components/shared/FloatingPillNav";
 import { RelevantStoriesSection } from "../components/shared/RelevantStoriesSection";
 import { getDomainTheme, DomainThemeKey } from "../data/domainThemes";
+import { HeroAtmosphere } from "../components/shared/HeroAtmosphere";
 import { WhatHappensNextSection } from "../components/shared/WhatHappensNextSection";
 import { CTASection } from "../components/CTASection";
 import { ScrollReveal } from "../components/shared/ScrollMotion";
@@ -351,9 +352,10 @@ function getUseCaseMedia(item: UseCaseCard): string {
 
   return (
     <div className="min-h-screen bg-white text-[#121317]">
-      {/* Calm Hero */}
-      <section className="pt-28 md:pt-36 pb-8 md:pb-12 bg-white">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      {/* Architectural Hero */}
+      <section className="relative overflow-hidden pt-28 md:pt-36 pb-8 md:pb-12 bg-white">
+        <HeroAtmosphere variant="brand" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
           <ScrollReveal y={18} className="max-w-3xl">
             <div className="inline-flex items-center gap-2.5 mb-5">
               <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />

@@ -10,10 +10,12 @@ import {
 } from "lucide-react";
 import { BRAND } from "../../brand";
 import { DomainThemeKey, getDomainTheme } from "../../data/domainThemes";
+import { HeroAtmosphere } from "./HeroAtmosphere";
 import { FloatingPillNav, FloatingNavItem } from "./FloatingPillNav";
 import { InlineCTABanner, InlineCTABannerProps } from "./InlineCTABanner";
 import { DeliveryPipelineSection, DeliveryPresetKey } from "./DeliveryPipelineSection";
-import { PaymentRailsStrip } from "./ChannelBrandIcons";
+import { PaymentRailsStrip, WhatsAppIcon } from "./ChannelBrandIcons";
+import { useContextualContactLinks } from "../../utils/contactLinks";
 import { CommercialTrustSection } from "./CommercialTrustSection";
 import { FAQAccordionSection, FAQItem } from "./FAQAccordionSection";
 import { RelatedInsightsSection } from "./RelatedInsightsSection";
@@ -55,9 +57,14 @@ const DOMAIN_STAGE_MEDIA: Record<
     caption: "Human-governed WhatsApp triage, read-only SQL Q&A & bounded execution.",
   },
   design: {
-    src: "/assets/arch/media/design-craft-stage.png",
+    src: "/assets/arch/media/brand-identity-editorial.png",
     badge: "BRAND & DESIGN SYSTEMS",
-    caption: "Typography scales, clickable Figma prototypes & editable design tokens.",
+    caption: "Editorial identities, typography scales & 100% editable Figma tokens.",
+  },
+  ads: {
+    src: "/assets/arch/media/ads-campaign-studio.png",
+    badge: "DIGITAL ADS, MOTION & CONTENT STUDIO",
+    caption: "60fps launch films, 9:16 paid social Reels & raw editable project masters.",
   },
   education: {
     src: "/assets/arch/media/sector-education.png",
@@ -152,6 +159,7 @@ export interface ServicePageConfig {
   subtitle: string;
   primaryCtaLabel?: string;
   heroVisual?: ReactNode;
+  editorialShowcase?: ReactNode;
   quickAnswer: string;
   deliveryWindow: string;
   interactiveProof?: {
@@ -233,6 +241,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
   const navigate = useNavigate();
   const themeKey: DomainThemeKey = config.themeKey ?? "brand";
   const theme = getDomainTheme(themeKey);
+  const { whatsappHref } = useContextualContactLinks(config.title);
   const engagementModels = config.engagementModels ?? DEFAULT_ENGAGEMENT_MODELS;
   const showDelivery = config.showDeliveryPipeline ?? true;
   const showCommercial = config.showCommercialTrust ?? true;
@@ -258,9 +267,11 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
   const showAtmosphereStage = !config.heroVisual || Boolean(config.visualBanner);
 
   return (
-    <div className="bg-white text-[#121317] pt-24 md:pt-28">
-      {/* 1. Hero Section */}
-      <section id="overview" className="py-10 md:py-16 px-6 md:px-12 max-w-7xl mx-auto">
+    <div className="bg-white text-[#121317]">
+      {/* 1. Architectural Hero Section */}
+      <section id="overview" className="relative overflow-hidden pt-28 md:pt-36 pb-12 md:pb-16">
+        <HeroAtmosphere variant={themeKey} />
+        <div className="relative z-10 px-6 md:px-12 max-w-7xl mx-auto">
         {config.breadcrumbs && config.breadcrumbs.length > 0 && (
           <nav
             aria-label="Breadcrumb"
@@ -317,19 +328,20 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
               <button
                 type="button"
                 onClick={() => navigate("/contact")}
-                className="px-7 py-3.5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-[15px] font-medium inline-flex items-center gap-2"
+                className="group arch-cta-primary px-7 py-3.5 rounded-full text-white text-[15px] font-medium inline-flex items-center gap-2.5"
               >
                 <span>{config.primaryCtaLabel || "Discuss Your Project"}</span>
-                <ArrowRight size={16} />
+                <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
               </button>
               <a
-                href={BRAND.whatsappUrl}
+                href={whatsappHref || BRAND.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3.5 rounded-full bg-[#EFF2F7] hover:bg-[#E6EAF0] text-[#121317] text-[15px] font-medium inline-flex items-center gap-2"
+                className="group arch-cta-secondary px-6 py-3.5 rounded-full text-[#121317] text-[15px] font-medium inline-flex items-center gap-2"
               >
+                <WhatsAppIcon size={16} />
                 <span>Chat on WhatsApp</span>
-                <ArrowUpRight size={16} />
+                <ArrowUpRight size={15} className="text-[#45474D] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
           </ScrollReveal>
@@ -369,7 +381,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
               src={stageMedia.src}
               alt={`${config.title} — ${stageMedia.badge}`}
               aspectClass="aspect-[16/9] sm:aspect-[16/7]"
-              dark={themeKey === "ai" || themeKey === "retail"}
+              dark={themeKey === "ai" || themeKey === "retail" || themeKey === "ads"}
             />
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
               <span className="w-fit inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#121317] shadow-2xs">
@@ -385,6 +397,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
             </div>
           </div>
         )}
+        </div>
       </section>
 
       {/* Optional Aristek-Inspired Floating Section Anchor Nav */}
@@ -431,6 +444,9 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
           </div>
         </section>
       )}
+
+      {/* Optional Bespoke Domain Editorial Showcase (Design Monograph / Ads Reel Gallery) */}
+      {config.editorialShowcase && config.editorialShowcase}
 
       {/* 2. Who It Is For + Problems We Eliminate */}
       <section

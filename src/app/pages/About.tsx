@@ -20,6 +20,7 @@ import {
 import { BRAND } from "../brand";
 import { CommercialTrustSection } from "../components/shared/CommercialTrustSection";
 import { DeliveryPipelineSection } from "../components/shared/DeliveryPipelineSection";
+import { HeroAtmosphere } from "../components/shared/HeroAtmosphere";
 import { DirectChannelPills } from "../components/shared/ChannelBrandIcons";
 import { CTASection } from "../components/CTASection";
 import {
@@ -222,8 +223,9 @@ export function About() {
   return (
     <div className="min-h-screen bg-white text-[#121317]">
       {/* 1. Hero Section */}
-      <section className="pt-28 md:pt-36 pb-16 md:pb-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <section className="relative overflow-hidden pt-28 md:pt-36 pb-16 md:pb-24 bg-white">
+        <HeroAtmosphere variant="brand" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
           <ScrollReveal y={18} className="max-w-4xl mb-12 md:mb-14">
             <div className="inline-flex items-center gap-2.5 mb-5">
               <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />

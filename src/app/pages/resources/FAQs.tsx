@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { BRAND } from "../../brand";
 import { getMailtoHref, getPhoneHref, getWhatsAppHref } from "../../utils/contactLinks";
+import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
 import { WhatsAppIcon } from "../../components/shared/ChannelBrandIcons";
 import { WhatHappensNextSection } from "../../components/shared/WhatHappensNextSection";
 import { CTASection } from "../../components/CTASection";
@@ -230,8 +231,9 @@ export function FAQs() {
   return (
     <div className="flex flex-col bg-white overflow-x-clip">
       {/* Header + Search & Category Filters */}
-      <section className="pt-28 md:pt-36 pb-12 md:pb-16 bg-white">
-        <div className="max-w-4xl mx-auto px-6 md:px-12">
+      <section className="relative overflow-hidden pt-28 md:pt-36 pb-12 md:pb-16 bg-white">
+        <HeroAtmosphere variant="brand" />
+        <div className="relative z-10 max-w-4xl mx-auto px-6 md:px-12">
           <div className="inline-flex items-center gap-2.5 mb-5">
             <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
             <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">

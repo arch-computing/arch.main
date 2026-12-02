@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { BRAND } from "../../brand";
 import { getPhoneHref, getWhatsAppHref } from "../../utils/contactLinks";
+import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
 import { WhatsAppIcon } from "../../components/shared/ChannelBrandIcons";
 import { CTASection } from "../../components/CTASection";
 import { StayInSyncSection } from "../../components/shared/StayInSyncSection";
@@ -181,8 +182,9 @@ export function Guides() {
   return (
     <div className="flex flex-col bg-white overflow-x-clip">
       {/* Header */}
-      <section className="pt-28 md:pt-36 pb-14 md:pb-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <section className="relative overflow-hidden pt-28 md:pt-36 pb-14 md:pb-20 bg-white">
+        <HeroAtmosphere variant="design" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2.5 mb-5">

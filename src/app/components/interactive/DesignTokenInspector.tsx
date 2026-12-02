@@ -13,8 +13,8 @@ export function DesignTokenInspector() {
 
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
-    firstDelayMs: 950,
-    intervalMs: 2100,
+    firstDelayMs: 1750,
+    intervalMs: 4100,
     onTick: () => {
       const next = (tickRef.current + 1) % 4;
       tickRef.current = next;
