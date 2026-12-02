@@ -20,6 +20,7 @@ import {
 import { BRAND } from "../brand";
 import { CommercialTrustSection } from "../components/shared/CommercialTrustSection";
 import { DeliveryPipelineSection } from "../components/shared/DeliveryPipelineSection";
+import { DirectChannelPills } from "../components/shared/ChannelBrandIcons";
 import { CTASection } from "../components/CTASection";
 import {
   ParallaxMediaStage,
@@ -331,21 +332,8 @@ export function About() {
                   Serving Ugandan businesses, East African organizations, and remote teams worldwide.
                 </p>
 
-                <div className="pt-4 border-t border-white/10 flex flex-col gap-2 text-xs font-['JetBrains_Mono'] text-[#F8F9FC]">
-                  <a
-                    href={`mailto:${BRAND.contactEmail}`}
-                    className="hover:text-[#CD5E33] transition-colors w-fit"
-                  >
-                    {BRAND.contactEmail}
-                  </a>
-                  <a
-                    href={BRAND.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[#CD5E33] transition-colors w-fit"
-                  >
-                    +256 762 336 559 (WhatsApp &amp; Phone)
-                  </a>
+                <div className="pt-4 border-t border-white/10">
+                  <DirectChannelPills dark topicOverride="Arch Computing Architecture & Partnership" />
                 </div>
               </div>
             </ScrollReveal>

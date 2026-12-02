@@ -20,6 +20,11 @@ import {
   Warehouse,
 } from "lucide-react";
 import { CTASection } from "../../components/CTASection";
+import {
+  AirtelMoneyIcon,
+  CardRailIcon,
+  MtnMomoIcon,
+} from "../../components/shared/ChannelBrandIcons";
 
 type PosRole = "Cashier Counter" | "Branch Manager";
 type PaymentRail = "MTN MoMo" | "Airtel Money" | "Card";
@@ -556,18 +561,25 @@ export function CommercePosMomoDemo() {
                       <div className="grid grid-cols-3 gap-2">
                         {(["MTN MoMo", "Airtel Money", "Card"] as PaymentRail[]).map((rail) => {
                           const active = payRail === rail;
+                          const RailIcon =
+                            rail === "MTN MoMo"
+                              ? MtnMomoIcon
+                              : rail === "Airtel Money"
+                              ? AirtelMoneyIcon
+                              : CardRailIcon;
                           return (
                             <button
                               key={rail}
                               type="button"
                               onClick={() => handleSelectRail(rail)}
-                              className={`py-2 px-2.5 rounded-xl text-xs font-medium border transition-colors ${
+                              className={`py-2 px-2.5 rounded-xl text-xs font-medium border transition-all inline-flex items-center justify-center gap-1.5 ${
                                 active
                                   ? "bg-[#121317] text-white border-[#121317]"
                                   : "bg-[#F8F9FC] hover:bg-[#EFF2F7] text-[#45474D] border-[rgba(18,19,23,0.09)]"
                               }`}
                             >
-                              {rail}
+                              <RailIcon size={16} />
+                              <span className="truncate">{rail}</span>
                             </button>
                           );
                         })}

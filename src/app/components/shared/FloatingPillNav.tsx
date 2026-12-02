@@ -67,7 +67,7 @@ export function FloatingPillNav({
     setObservedId(item.id);
     const el = document.getElementById(item.id);
     if (el) {
-      const y = el.getBoundingClientRect().top + window.scrollY - 128;
+      const y = el.getBoundingClientRect().top + window.scrollY - 148;
       window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
     }
   };
@@ -76,7 +76,7 @@ export function FloatingPillNav({
     <div className="sticky top-[80px] z-30 pointer-events-none px-4 sm:px-6 my-2 flex justify-center">
       <nav
         aria-label={mode === "filter" ? "Category filter navigation" : "Section navigation"}
-        className="pointer-events-auto max-w-full inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-2 rounded-full bg-white/95 backdrop-blur-md border border-[rgba(18,19,23,0.08)] shadow-[0_10px_32px_rgba(18,19,23,0.09)] overflow-x-auto hide-scrollbar"
+        className="pointer-events-auto max-w-full inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-2 rounded-full bg-white/68 backdrop-blur-xl backdrop-saturate-150 border border-black/[0.07] shadow-[0_8px_30px_rgba(18,19,23,0.06),inset_0_1px_0_rgba(255,255,255,0.85)] overflow-x-auto hide-scrollbar"
       >
         <div
           role={mode === "filter" ? "tablist" : undefined}
@@ -103,7 +103,7 @@ export function FloatingPillNav({
                 className={`px-3.5 sm:px-4 py-1.5 rounded-full text-[13px] sm:text-sm font-medium whitespace-nowrap active:scale-[0.98] transition-all ${
                   isActive
                     ? "font-semibold"
-                    : "text-[#45474D] hover:text-[#121317] hover:bg-[#F8F9FC]"
+                    : "text-[#45474D] hover:text-[#121317] hover:bg-black/[0.04]"
                 }`}
               >
                 {item.label}

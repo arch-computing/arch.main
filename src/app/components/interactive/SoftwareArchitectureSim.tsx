@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Wifi, WifiOff, RefreshCw, Shield, Lock, Unlock, Terminal } from "lucide-react";
+import { Wifi, WifiOff, RefreshCw, Shield, Lock, Unlock, Terminal, Pause, Play } from "lucide-react";
+import { useAutoShowcase } from "../../hooks/useAutoShowcase";
 
 type RoleKey = "Admin" | "Teacher" | "Finance";
 
@@ -56,27 +57,67 @@ const ROLE_DATA: Record<
 };
 
 export function SoftwareArchitectureSim() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const [role, setRole] = useState<RoleKey>("Teacher");
   const [offline, setOffline] = useState(false);
   const [queueCount, setQueueCount] = useState(3);
   const [syncedNotice, setSyncedNotice] = useState(false);
+  const beatRef = useRef(0);
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 900,
+    intervalMs: 2100,
+    onTick: () => {
+      const s = (beatRef.current + 1) % 5;
+      beatRef.current = s;
+      if (s === 0) {
+        setRole("Teacher");
+        setOffline(false);
+        setQueueCount(3);
+        setSyncedNotice(false);
+      } else if (s === 1) {
+        setOffline(true);
+        setQueueCount(4);
+        setSyncedNotice(false);
+      } else if (s === 2) {
+        setRole("Finance");
+        setOffline(false);
+        setSyncedNotice(false);
+      } else if (s === 3) {
+        setRole("Admin");
+        setQueueCount(2);
+        setSyncedNotice(false);
+      } else {
+        setOffline(false);
+        setQueueCount(0);
+        setSyncedNotice(true);
+      }
+    },
+  });
 
   const info = ROLE_DATA[role];
 
   const handleQueueEdit = () => {
+    pause();
     setQueueCount((c) => c + 1);
     setSyncedNotice(false);
   };
 
   const handleSync = () => {
+    pause();
     setOffline(false);
     setQueueCount(0);
     setSyncedNotice(true);
   };
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] ring-1 ring-inset ring-black/[0.04] shadow-[0_14px_38px_rgba(18,19,23,0.06)] overflow-hidden">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] ring-1 ring-inset ring-black/[0.04] shadow-[0_14px_38px_rgba(18,19,23,0.06)] overflow-hidden"
+    >
       {/* Top Window Chrome */}
       <div className="px-5 py-3.5 bg-[#121317] text-white flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 text-xs font-medium">
@@ -87,6 +128,7 @@ export function SoftwareArchitectureSim() {
           <button
             type="button"
             onClick={() => {
+              pause();
               setOffline((v) => !v);
               setSyncedNotice(false);
             }}
@@ -98,6 +140,15 @@ export function SoftwareArchitectureSim() {
           >
             {offline ? <WifiOff size={12} /> : <Wifi size={12} />}
             <span>{offline ? "OFFLINE (INDEXEDDB)" : "ONLINE SYNC"}</span>
+          </button>
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause architecture simulator" : "Resume architecture simulator"}
+            className="px-2.5 py-1 rounded-full text-[10px] font-['JetBrains_Mono'] uppercase inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 border border-white/15 text-white"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
           </button>
         </div>
       </div>
@@ -115,6 +166,7 @@ export function SoftwareArchitectureSim() {
                   key={key}
                   type="button"
                   onClick={() => {
+                    pause();
                     setRole(key);
                     setSyncedNotice(false);
                   }}

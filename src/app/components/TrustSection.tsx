@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router";
-import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import {
   BarChart3,
   FileText,
@@ -13,6 +13,7 @@ import {
   Play,
 } from "lucide-react";
 import { ScrollReveal, ScrollStaggerGroup, ScrollStaggerItem } from "./shared/ScrollMotion";
+import { useAutoShowcase } from "../hooks/useAutoShowcase";
 
 const LIVE_STATUS_TOASTS = [
   "19 cohorts verified · Telemetry synced",
@@ -94,30 +95,34 @@ const VERIFIED_STATS = [
 
 export function TrustSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { amount: 0.15 });
   const reduceMotion = useReducedMotion();
 
   const [activeTab, setActiveTab] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
-  const [isPaused, setIsPaused] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
 
-  const activeScreen = SHOWCASE_SCREENS[activeTab];
-  const isPlaying = isInView && !isPaused && !isHovered && !reduceMotion;
-
-  useEffect(() => {
-    if (!isPlaying) return;
-    const timer = window.setInterval(() => {
+  const {
+    isInView,
+    isAutoPlaying,
+    pause,
+    toggleAutoPlay,
+    hoverHandlers,
+  } = useAutoShowcase({
+    containerRef: sectionRef,
+    firstDelayMs: 1200,
+    intervalMs: 3200,
+    onTick: () => {
       setDirection(1);
       setActiveTab((prev) => (prev + 1) % SHOWCASE_SCREENS.length);
-    }, 4800);
-    return () => window.clearInterval(timer);
-  }, [isPlaying]);
+    },
+  });
+
+  const activeScreen = SHOWCASE_SCREENS[activeTab];
+  const isPlaying = isInView && isAutoPlaying;
 
   const handleSelectTab = (idx: number) => {
     setDirection(idx >= activeTab ? 1 : -1);
     setActiveTab(idx);
-    setIsPaused(true);
+    pause();
   };
 
   return (
@@ -174,10 +179,7 @@ export function TrustSection() {
         {/* Interactive Screenshot Frame */}
         <div
           className="bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] shadow-[0_16px_44px_rgba(18,19,23,0.05)] overflow-hidden"
-          onPointerMove={(e) => {
-            if (e.pointerType === "mouse") setIsHovered(true);
-          }}
-          onMouseLeave={() => setIsHovered(false)}
+          {...hoverHandlers}
         >
           {/* Tabs Bar */}
           <div className="flex items-center justify-between gap-3 p-3 md:p-4 bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)]">
@@ -199,7 +201,7 @@ export function TrustSection() {
                         layoutId="trustTabPill"
                         transition={
                           reduceMotion
-                            ? { duration: 0 }
+                            ? { duration: 0.16 }
                             : { type: "spring", stiffness: 420, damping: 34 }
                         }
                         className="absolute inset-0 rounded-full bg-[#121317]"
@@ -218,19 +220,19 @@ export function TrustSection() {
 
             <button
               type="button"
-              onClick={() => setIsPaused((p) => !p)}
-              aria-label={isPaused ? "Resume live module tour" : "Pause live module tour"}
+              onClick={toggleAutoPlay}
+              aria-label={isAutoPlaying ? "Pause live module tour" : "Resume live module tour"}
               className="hidden sm:inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.22)] font-['JetBrains_Mono'] text-[10.5px] font-medium text-[#121317] transition-all active:scale-[0.98]"
             >
-              {isPaused ? (
-                <>
-                  <Play size={11} className="text-[#CD5E33] fill-current shrink-0" />
-                  <span>Paused</span>
-                </>
-              ) : (
+              {isAutoPlaying ? (
                 <>
                   <Pause size={11} className="text-emerald-600 shrink-0" />
                   <span>Live Tour</span>
+                </>
+              ) : (
+                <>
+                  <Play size={11} className="text-[#CD5E33] fill-current shrink-0" />
+                  <span>Paused</span>
                 </>
               )}
             </button>
@@ -263,7 +265,7 @@ export function TrustSection() {
                         key={`prog-${activeTab}`}
                         initial={{ scaleX: 0 }}
                         animate={{ scaleX: 1 }}
-                        transition={{ duration: 4.8, ease: "linear" }}
+                        transition={{ duration: 3.2, ease: "linear" }}
                         className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#CD5E33]"
                         aria-hidden="true"
                       />

@@ -19,6 +19,7 @@ import {
   Mail,
   MapPin,
   MessageSquare,
+  Phone,
   RefreshCw,
   ShieldCheck,
   Sparkles,
@@ -26,6 +27,8 @@ import {
   Wrench,
 } from "lucide-react";
 import { BRAND } from "../brand";
+import { getMailtoHref, getPhoneHref, getWhatsAppHref } from "../utils/contactLinks";
+import { WhatsAppIcon } from "../components/shared/ChannelBrandIcons";
 import { FAQAccordionSection, FAQItem } from "../components/shared/FAQAccordionSection";
 import { CTASection } from "../components/CTASection";
 import "./Support.css";
@@ -34,12 +37,22 @@ const SUPPORT_CHANNELS = [
   {
     icon: MessageSquare,
     eyebrow: "DIRECT WHATSAPP",
-    title: "+256 762 336 559",
+    title: BRAND.phoneDisplay,
     desc: "Fastest channel for urgent operational questions, bug reports, or quick walkthrough requests with our engineering team.",
     actionLabel: "Message on WhatsApp",
-    href: BRAND.whatsappUrl,
+    href: getWhatsAppHref("/support"),
     external: true,
     accent: true,
+  },
+  {
+    icon: Phone,
+    eyebrow: "DIRECT PHONE DIALER",
+    title: BRAND.phoneDisplay,
+    desc: "Need immediate voice coordination during launch day or shift handover? Call our Kampala & Mukono engineering desk directly.",
+    actionLabel: "Call engineering desk",
+    href: getPhoneHref(),
+    external: false,
+    accent: false,
   },
   {
     icon: Mail,
@@ -47,7 +60,7 @@ const SUPPORT_CHANNELS = [
     title: BRAND.contactEmail,
     desc: "Best for sharing spreadsheets, scope change notes, screenshots, or scheduling formal handover and maintenance sprints.",
     actionLabel: "Send an email",
-    href: `mailto:${BRAND.contactEmail}`,
+    href: getMailtoHref("/support"),
     external: false,
     accent: false,
   },
@@ -344,23 +357,31 @@ export function Support() {
               Direct engineering continuity without call-center layers. Reach the team in Kampala &amp; Mukono who designed and shipped your software—for staff onboarding, troubleshooting, or your next sprint.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5">
+            <div className="flex flex-wrap items-center gap-3">
               <a
-                href={BRAND.whatsappUrl}
+                href={getWhatsAppHref("/support")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3.5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-sm font-medium inline-flex items-center gap-2"
+                className="px-6 py-3.5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
               >
-                <MessageSquare size={16} className="text-[#CD5E33]" />
-                <span>WhatsApp +256 762 336 559</span>
+                <WhatsAppIcon size={16} />
+                <span>WhatsApp {BRAND.phoneDisplay}</span>
                 <ArrowUpRight size={15} />
               </a>
 
               <a
-                href={`mailto:${BRAND.contactEmail}`}
-                className="px-6 py-3.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-[#121317] text-sm font-medium inline-flex items-center gap-2"
+                href={getPhoneHref()}
+                className="px-5 py-3.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-[#121317] text-sm font-medium inline-flex items-center gap-2 transition-colors"
               >
-                <Mail size={16} className="text-[#45474D]" />
+                <Phone size={15} className="text-[#CD5E33]" />
+                <span>Call {BRAND.phoneDisplay}</span>
+              </a>
+
+              <a
+                href={getMailtoHref("/support")}
+                className="px-5 py-3.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-[#121317] text-sm font-medium inline-flex items-center gap-2 transition-colors"
+              >
+                <Mail size={15} className="text-[#45474D]" />
                 <span>{BRAND.contactEmail}</span>
               </a>
             </div>

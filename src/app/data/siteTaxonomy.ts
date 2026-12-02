@@ -320,6 +320,12 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
             href: "/services/design/design-systems",
             themeKey: "design",
           },
+          {
+            label: "Digital Ads, Motion & Content Studio",
+            href: "/services/design/ads-motion-content",
+            badge: "New",
+            themeKey: "design",
+          },
         ],
       },
     ],
@@ -524,6 +530,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "MoMo & API Integrations", href: "/services/software-development/api-payment-integrations" },
       { label: "Spreadsheet Migrations", href: "/services/database/legacy-data-migration" },
       { label: "WhatsApp & AI Governance", href: "/services/aura-ai/ai-governance-security" },
+      { label: "Digital Ads & Motion Studio", href: "/services/design/ads-motion-content" },
     ],
   },
   {

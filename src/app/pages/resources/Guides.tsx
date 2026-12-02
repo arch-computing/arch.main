@@ -14,7 +14,10 @@ import {
   X,
 } from "lucide-react";
 import { BRAND } from "../../brand";
+import { getPhoneHref, getWhatsAppHref } from "../../utils/contactLinks";
+import { WhatsAppIcon } from "../../components/shared/ChannelBrandIcons";
 import { CTASection } from "../../components/CTASection";
+import { StayInSyncSection } from "../../components/shared/StayInSyncSection";
 
 interface GuideItem {
   id: string;
@@ -290,13 +293,23 @@ export function Guides() {
                   <ArrowRight size={15} />
                 </Link>
                 <a
-                  href={BRAND.whatsappUrl}
+                  href={getWhatsAppHref("/resources/guides")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-3 px-5 rounded-full bg-white/10 hover:bg-white/15 text-white text-sm font-medium inline-flex items-center justify-between"
                 >
-                  <span>WhatsApp +256 762 336 559</span>
+                  <span className="inline-flex items-center gap-2">
+                    <WhatsAppIcon size={16} />
+                    <span>WhatsApp {BRAND.phoneDisplay}</span>
+                  </span>
                   <ArrowRight size={15} />
+                </a>
+                <a
+                  href={getPhoneHref()}
+                  className="w-full py-2.5 px-5 rounded-full bg-white/5 hover:bg-white/12 text-[#A1A6B3] hover:text-white text-xs font-medium inline-flex items-center justify-between transition-colors"
+                >
+                  <span>Call {BRAND.phoneDisplay} directly</span>
+                  <ArrowRight size={14} />
                 </a>
               </div>
             </div>
@@ -318,7 +331,7 @@ export function Guides() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-6 sm:px-8 py-5 border-b border-[rgba(18,19,23,0.08)] flex items-start justify-between gap-4">
+            <div className="sticky top-0 z-10 bg-white/70 backdrop-blur-xl backdrop-saturate-150 px-6 sm:px-8 py-5 border-b border-black/[0.06] flex items-start justify-between gap-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33] mb-1.5">
                   <span>Guide {selectedGuide.num}</span>
@@ -447,6 +460,7 @@ export function Guides() {
         </div>
       )}
 
+      <StayInSyncSection surface="whisper" />
       <CTASection />
     </div>
   );

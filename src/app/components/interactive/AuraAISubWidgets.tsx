@@ -8,6 +8,8 @@ import {
   FileSearch,
   Lock,
   MessageSquare,
+  Pause,
+  Play,
   RotateCcw,
   Send,
   ShieldAlert,
@@ -16,6 +18,7 @@ import {
   Terminal,
   UserCheck,
 } from "lucide-react";
+import { useAutoShowcase } from "../../hooks/useAutoShowcase";
 
 /* ============================================================================
  * 1. AgenticWorkflowsWidget
@@ -125,11 +128,13 @@ const WORKFLOW_SCENARIOS: Record<WorkflowScenarioKey, WorkflowScenario> = {
 };
 
 export function AgenticWorkflowsWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const [scenario, setScenario] = useState<WorkflowScenarioKey>("fee_reminder");
   const [activeStep, setActiveStep] = useState<number>(4);
   const [handoffState, setHandoffState] = useState<"awaiting" | "approved" | "held">("awaiting");
   const timersRef = useRef<number[]>([]);
+  const tickRef = useRef(0);
 
   const clearTimers = () => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
@@ -142,8 +147,9 @@ export function AgenticWorkflowsWidget() {
 
   const current = WORKFLOW_SCENARIOS[scenario];
 
-  const handleReplay = (targetScenario: WorkflowScenarioKey = scenario) => {
+  const triggerStepTrace = (targetScenario: WorkflowScenarioKey) => {
     clearTimers();
+    setScenario(targetScenario);
     setHandoffState("awaiting");
     if (reduceMotion) {
       setActiveStep(4);
@@ -154,18 +160,38 @@ export function AgenticWorkflowsWidget() {
     const t2 = window.setTimeout(() => setActiveStep(3), 480);
     const t3 = window.setTimeout(() => setActiveStep(4), 720);
     timersRef.current = [t1, t2, t3];
-    if (targetScenario !== scenario) {
-      setScenario(targetScenario);
-    }
+  };
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 900,
+    intervalMs: 2250,
+    onTick: () => {
+      const s = (tickRef.current + 1) % 4;
+      tickRef.current = s;
+      if (s === 0) triggerStepTrace("fee_reminder");
+      else if (s === 1) setHandoffState("approved");
+      else if (s === 2) triggerStepTrace("lead_intake");
+      else setHandoffState("approved");
+    },
+  });
+
+  const handleReplay = (targetScenario: WorkflowScenarioKey = scenario) => {
+    pause();
+    triggerStepTrace(targetScenario);
   };
 
   const handleScenarioSwitch = (next: WorkflowScenarioKey) => {
-    setScenario(next);
-    handleReplay(next);
+    pause();
+    triggerStepTrace(next);
   };
 
   return (
-    <div className="rounded-3xl bg-[#121317] text-white border border-white/10 overflow-hidden shadow-xl">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-[#121317] text-white border border-white/10 overflow-hidden shadow-xl"
+    >
       {/* Header Bar */}
       <div className="px-5 md:px-7 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
@@ -175,6 +201,15 @@ export function AgenticWorkflowsWidget() {
           </span>
         </div>
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause workflow auto-play" : "Resume workflow auto-play"}
+            className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
+          </button>
           <span className="px-2.5 py-0.5 rounded-full bg-[rgba(205,94,51,0.2)] border border-[rgba(205,94,51,0.45)] font-['JetBrains_Mono'] text-[10px] font-semibold text-[#F4A282]">
             BETA RUNTIME
           </span>
@@ -402,12 +437,28 @@ LIMIT 5;`,
 };
 
 export function RagKnowledgeWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const [selectedKey, setSelectedKey] = useState<RagQuestionKey>("learners_s3a");
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 950,
+    intervalMs: 2400,
+    onTick: () => {
+      const keys = Object.keys(RAG_CASES) as RagQuestionKey[];
+      setSelectedKey((prev) => keys[(keys.indexOf(prev) + 1) % keys.length]);
+    },
+  });
+
   const current = RAG_CASES[selectedKey];
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden"
+    >
       {/* Top Window Chrome */}
       <div className="px-5 md:px-7 py-3.5 bg-[#121317] text-white flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 text-xs font-medium">
@@ -421,6 +472,15 @@ export function RagKnowledgeWidget() {
             <Lock size={11} />
             <span>READ_ONLY_VIEW</span>
           </span>
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause RAG grounding tour" : "Resume RAG grounding tour"}
+            className="px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
+          </button>
         </div>
       </div>
 
@@ -439,7 +499,10 @@ export function RagKnowledgeWidget() {
                 <button
                   key={key}
                   type="button"
-                  onClick={() => setSelectedKey(key)}
+                  onClick={() => {
+                    pause();
+                    setSelectedKey(key);
+                  }}
                   className={`w-full text-left p-4 rounded-2xl border transition-colors ${
                     active
                       ? "bg-[#FAF6F3] border-[#CD5E33] text-[#121317]"
@@ -577,19 +640,47 @@ const WHATSAPP_SCENARIOS: Record<WhatsappPromptKey, WhatsappScenario> = {
 };
 
 export function WhatsappTriageWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const [selectedPrompt, setSelectedPrompt] = useState<WhatsappPromptKey>("school_portal");
   const [replyApproved, setReplyApproved] = useState(false);
+  const beatRef = useRef(0);
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 950,
+    intervalMs: 2250,
+    onTick: () => {
+      const s = (beatRef.current + 1) % 4;
+      beatRef.current = s;
+      if (s === 0) {
+        setSelectedPrompt("school_portal");
+        setReplyApproved(false);
+      } else if (s === 1) {
+        setReplyApproved(true);
+      } else if (s === 2) {
+        setSelectedPrompt("mtn_momo");
+        setReplyApproved(false);
+      } else {
+        setReplyApproved(true);
+      }
+    },
+  });
 
   const current = WHATSAPP_SCENARIOS[selectedPrompt];
 
   const handleSelectPrompt = (key: WhatsappPromptKey) => {
+    pause();
     setSelectedPrompt(key);
     setReplyApproved(false);
   };
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden"
+    >
       {/* Top Bar */}
       <div className="px-5 md:px-7 py-3.5 bg-[#121317] text-white flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 text-xs font-medium">
@@ -598,9 +689,20 @@ export function WhatsappTriageWidget() {
             WHATSAPP BUSINESS TRIAGE &amp; LEAD CAPTURE PREVIEW
           </span>
         </div>
-        <span className="px-2.5 py-0.5 rounded-full bg-[rgba(205,94,51,0.2)] border border-[rgba(205,94,51,0.45)] font-['JetBrains_Mono'] text-[10px] font-semibold text-[#F4A282]">
-          GROUNDED DRAFT + JSON CAPTURE
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="px-2.5 py-0.5 rounded-full bg-[rgba(205,94,51,0.2)] border border-[rgba(205,94,51,0.45)] font-['JetBrains_Mono'] text-[10px] font-semibold text-[#F4A282]">
+            GROUNDED DRAFT + JSON CAPTURE
+          </span>
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause WhatsApp triage tour" : "Resume WhatsApp triage tour"}
+            className="px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
+          </button>
+        </div>
       </div>
 
       <div className="p-5 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -770,11 +872,30 @@ const CONTROL_ITEMS: {
 ];
 
 export function AiGovernanceWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [controls, setControls] = useState<GovernanceControls>({
     piiRedaction: true,
     readOnlySql: true,
     humanGateOver200k: true,
     monthlyTokenCeiling: true,
+  });
+  const beatRef = useRef(0);
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 1100,
+    intervalMs: 2400,
+    onTick: () => {
+      const s = (beatRef.current + 1) % 3;
+      beatRef.current = s;
+      if (s === 0) {
+        setControls({ piiRedaction: true, readOnlySql: true, humanGateOver200k: true, monthlyTokenCeiling: true });
+      } else if (s === 1) {
+        setControls({ piiRedaction: true, readOnlySql: true, humanGateOver200k: false, monthlyTokenCeiling: true });
+      } else {
+        setControls({ piiRedaction: false, readOnlySql: true, humanGateOver200k: true, monthlyTokenCeiling: true });
+      }
+    },
   });
 
   const enabledCount = Object.values(controls).filter(Boolean).length;
@@ -799,6 +920,7 @@ export function AiGovernanceWidget() {
         };
 
   const toggleControl = (key: keyof GovernanceControls) => {
+    pause();
     setControls((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
@@ -842,7 +964,11 @@ export function AiGovernanceWidget() {
   ];
 
   return (
-    <div className="rounded-3xl bg-[#121317] text-white border border-white/10 overflow-hidden shadow-xl">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-[#121317] text-white border border-white/10 overflow-hidden shadow-xl"
+    >
       {/* Header */}
       <div className="px-5 md:px-7 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
@@ -851,9 +977,20 @@ export function AiGovernanceWidget() {
             AI CONTROL TOWER · POLICY &amp; AUDIT MATRIX
           </span>
         </div>
-        <span className={`px-3 py-1 rounded-full border font-['JetBrains_Mono'] text-[10px] font-semibold ${readiness.tone}`}>
-          {readiness.label}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className={`px-3 py-1 rounded-full border font-['JetBrains_Mono'] text-[10px] font-semibold ${readiness.tone}`}>
+            {readiness.label}
+          </span>
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause policy matrix tour" : "Resume policy matrix tour"}
+            className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
+          </button>
+        </div>
       </div>
 
       <div className="p-5 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">

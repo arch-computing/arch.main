@@ -1,182 +1,407 @@
-import React, { useRef, useState, useEffect } from "react";
-import { motion, useMotionValue, useSpring, AnimatePresence, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { Play, ArrowDown, X } from "lucide-react";
+import React, { useRef, useState } from "react";
+import { Link } from "react-router";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
+import {
+  ArrowDown,
+  ArrowRight,
+  Bot,
+  CheckCircle2,
+  Database,
+  Film,
+  Layers,
+  Pause,
+  Play,
+  ShieldCheck,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { OrbitalDock } from "./video-showcase/OrbitalDock";
+import { useAutoShowcase } from "../hooks/useAutoShowcase";
+import {
+  AirtelMoneyIcon,
+  MtnMomoIcon,
+  WhatsAppIcon,
+} from "./shared/ChannelBrandIcons";
+import { getWhatsAppHref } from "../utils/contactLinks";
 // @ts-ignore - allow side-effect CSS import in TS
 import "./VideoShowcase.css";
 
 interface StageScene {
   label: string;
+  shortLabel: string;
   code: string;
   accent: string;
   spec: string;
+  routeHref: string;
+  routeLabel: string;
+  modalImage: string;
+  modalHeadline: string;
+  modalMetric: string;
 }
 
 const SCENES: StageScene[] = [
   {
     label: "Software Systems",
+    shortLabel: "Software",
     code: "01",
     accent: "#CD5E33",
     spec: "Role-scoped dashboards · Offline IndexedDB sync",
+    routeHref: "/services/software-development",
+    routeLabel: "Explore Software Systems",
+    modalImage: "/images/showcase/control-room.jpg",
+    modalHeadline: "Smart Report Engine & Academic Control Room",
+    modalMetric: "207 learners · 19 staff · 20+ teachers · 1,600+ marks records",
   },
   {
-    label: "Database Architecture",
+    label: "Web & MoMo Commerce",
+    shortLabel: "Commerce",
     code: "02",
-    accent: "#3B82F6",
-    spec: "Normalized PostgreSQL schemas · Row-Level Security",
-  },
-  {
-    label: "Web & E-Commerce",
-    code: "03",
     accent: "#14B8A6",
-    spec: "390px mobile-first storefronts · MTN MoMo & Card",
+    spec: "390px mobile storefronts · MTN MoMo, Airtel Money & Card",
+    routeHref: "/services/web",
+    routeLabel: "Explore Web & Commerce",
+    modalImage: "/assets/arch/media/web-commerce-stage.png",
+    modalHeadline: "High-Speed Websites, Client Portals & MoMo Checkout",
+    modalMetric: "Instant webhook settlement · Zero manual screenshot checks",
   },
   {
     label: "Aura AI Automation",
-    code: "04",
+    shortLabel: "Aura AI",
+    code: "03",
     accent: "#8B5CF6",
-    spec: "Read-only SQL views · Human-in-the-loop gate (Beta)",
+    spec: "WhatsApp intake · Read-only SQL · Human-gated (Beta)",
+    routeHref: "/services/aura-ai",
+    routeLabel: "Explore Aura AI (Beta)",
+    modalImage: "/assets/arch/media/aura-ring-stage.jpg",
+    modalHeadline: "Aura AI Orchestration with Human Sign-Off Guardrails",
+    modalMetric: "1–2 week sprints · Zero autonomous destructive table writes",
   },
   {
-    label: "Product & UI Design",
+    label: "Ads & Motion Studio",
+    shortLabel: "Ads & Reels",
+    code: "04",
+    accent: "#F97316",
+    spec: "Launch films · 9:16 Paid Social Reels · Managed Content",
+    routeHref: "/services/design/ads-motion-content",
+    routeLabel: "Explore Ads & Content Studio",
+    modalImage: "/assets/arch/media/ads-motion-stage.png",
+    modalHeadline: "Digital Ads, 60fps Launch Films & Brand Content Studio",
+    modalMetric: "Script to 16:9 / 9:16 campaign variants · 100% raw media yours",
+  },
+  {
+    label: "Database Architecture",
+    shortLabel: "Databases",
     code: "05",
+    accent: "#3B82F6",
+    spec: "Normalized PostgreSQL schemas · Row-Level Security",
+    routeHref: "/services/database",
+    routeLabel: "Explore Database Systems",
+    modalImage: "/assets/arch/media/database-stage.jpg",
+    modalHeadline: "PostgreSQL Schemas, Spreadsheet Migrations & Cloud Backups",
+    modalMetric: "Sub-15ms indexed reads · Point-in-time recovery armed",
+  },
+  {
+    label: "Product & Brand Design",
+    shortLabel: "Design",
+    code: "06",
     accent: "#EC4899",
     spec: "Tokenized systems · 100% Editable Design Files",
+    routeHref: "/services/design",
+    routeLabel: "Explore Product Design",
+    modalImage: "/assets/arch/media/design-craft-stage.png",
+    modalHeadline: "Clarity-First UI/UX Prototypes & Tokenized Design Systems",
+    modalMetric: "390px + 1440px parity · Complete Figma files handed over",
   },
 ];
 
-const SERVICE_INTERVAL_MS = 2800;
+const AD_REEL_VARIANTS = ["Launch Film", "Paid Social", "Brand Reel"] as const;
 
-function ArchitecturalSceneSvg({
+function ShowreelVisualStage({
   sceneIndex,
   accent,
   reduceMotion,
+  adVariantIdx,
+  onSelectAdVariant,
 }: {
   sceneIndex: number;
   accent: string;
   reduceMotion: boolean | null;
+  adVariantIdx: number;
+  onSelectAdVariant: (idx: number) => void;
 }) {
   return (
-    <AnimatePresence mode="wait">
-      <motion.svg
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
         key={sceneIndex}
-        viewBox="0 0 960 440"
-        className="hidden sm:block absolute inset-0 w-full h-full pointer-events-none opacity-65"
-        fill="none"
-        aria-hidden="true"
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.985 }}
-        animate={{ opacity: 0.65, scale: 1 }}
-        exit={reduceMotion ? undefined : { opacity: 0 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 24 }}
+        animate={{ opacity: 1, x: 0 }}
+        exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -20 }}
+        transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full h-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center px-5 sm:px-9 md:px-12 pt-5 sm:pt-7 pb-3"
       >
-        {/* Subtle structural coordinate ring */}
-        <circle cx="480" cy="220" r="168" stroke="#ffffff" strokeOpacity="0.08" strokeDasharray="6 8" />
-        <circle cx="480" cy="220" r="244" stroke={accent} strokeOpacity="0.2" strokeDasharray="3 9" />
+        {/* Left Editorial Typography */}
+        <div className="lg:col-span-6 text-left space-y-3 sm:space-y-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10">
+            <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: accent }} />
+            <span className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.16em]" style={{ color: accent }}>
+              {SCENES[sceneIndex].code} · ARCH COMPUTING STUDIO
+            </span>
+          </div>
 
-        {sceneIndex === 0 && (
-          <>
-            <rect x="76" y="132" width="164" height="84" rx="14" stroke="#ffffff" strokeOpacity="0.22" fill="rgba(255,255,255,0.02)" />
-            <text x="96" y="168" fill="rgba(255,255,255,0.55)" fontSize="11" fontFamily="monospace">PORTAL CLIENT</text>
-            <text x="96" y="190" fill={accent} fontSize="10" fontFamily="monospace">IndexedDB Cache</text>
-            <rect x="720" y="132" width="164" height="84" rx="14" stroke={accent} strokeOpacity="0.52" fill="rgba(205,94,51,0.06)" />
-            <text x="740" y="168" fill="#ffffff" fontSize="11" fontFamily="monospace">API CLUSTER</text>
-            <text x="740" y="190" fill="rgba(255,255,255,0.65)" fontSize="10" fontFamily="monospace">Role-Scoped Sync</text>
-            <motion.path
-              d="M240 174 H378 M582 174 H720"
-              stroke={accent}
-              strokeOpacity="0.6"
-              strokeWidth="1.6"
-              strokeDasharray="6 6"
-              initial={reduceMotion ? false : { pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            />
-            <circle cx="240" cy="174" r="4" fill="#ffffff" fillOpacity="0.7" />
-            <circle cx="720" cy="174" r="5" fill={accent} />
-          </>
-        )}
+          <h2 className="text-3xl sm:text-4xl md:text-[48px] font-[450] tracking-[-0.03em] leading-[1.06] text-[#F8F9FC]">
+            {SCENES[sceneIndex].label}
+          </h2>
 
-        {sceneIndex === 1 && (
-          <>
-            <rect x="76" y="106" width="168" height="68" rx="12" stroke="#ffffff" strokeOpacity="0.22" fill="rgba(255,255,255,0.02)" />
-            <text x="96" y="136" fill="#ffffff" fontSize="11" fontFamily="monospace">learners (PK uuid)</text>
-            <text x="96" y="156" fill={accent} fontSize="10" fontFamily="monospace">RLS Enabled</text>
-            <rect x="76" y="254" width="168" height="68" rx="12" stroke="#ffffff" strokeOpacity="0.22" fill="rgba(255,255,255,0.02)" />
-            <text x="96" y="284" fill="#ffffff" fontSize="11" fontFamily="monospace">marks_ledger (FK)</text>
-            <text x="96" y="304" fill="#34D399" fontSize="10" fontFamily="monospace">0 Duplicates</text>
-            <rect x="716" y="180" width="168" height="72" rx="12" stroke={accent} strokeOpacity="0.58" fill="rgba(59,130,246,0.08)" />
-            <text x="736" y="210" fill="#ffffff" fontSize="11" fontFamily="monospace">PostgreSQL 16</text>
-            <text x="736" y="232" fill="rgba(255,255,255,0.65)" fontSize="10" fontFamily="monospace">BTREE + Snapshot</text>
-            <motion.path
-              d="M244 140 C 330 140, 330 216, 400 216 M244 288 C 330 288, 330 216, 400 216 M560 216 H716"
-              stroke={accent}
-              strokeOpacity="0.55"
-              strokeWidth="1.6"
-              initial={reduceMotion ? false : { pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            />
-          </>
-        )}
+          <p className="text-xs sm:text-sm md:text-[15px] text-[#A1A6B3] leading-relaxed max-w-md font-['JetBrains_Mono']">
+            {SCENES[sceneIndex].spec}
+          </p>
+        </div>
 
-        {sceneIndex === 2 && (
-          <>
-            <rect x="84" y="114" width="136" height="206" rx="18" stroke="#ffffff" strokeOpacity="0.24" fill="rgba(255,255,255,0.02)" />
-            <text x="108" y="152" fill={accent} fontSize="10" fontFamily="monospace">390px MOBILE</text>
-            <rect x="108" y="264" width="88" height="24" rx="12" fill={accent} fillOpacity="0.3" />
-            <rect x="716" y="132" width="168" height="106" rx="14" stroke={accent} strokeOpacity="0.55" fill="rgba(20,184,166,0.07)" />
-            <text x="736" y="172" fill="#ffffff" fontSize="11" fontFamily="monospace">MoMo → Verified</text>
-            <text x="736" y="196" fill={accent} fontSize="10" fontFamily="monospace">MTN · Airtel · Card</text>
-            <line x1="108" y1="184" x2="188" y2="184" stroke="#ffffff" strokeOpacity="0.18" strokeWidth="1.5" />
-          </>
-        )}
+        {/* Right Live Product / Campaign Creative Visual */}
+        <div className="lg:col-span-6 flex items-center justify-center">
+          {sceneIndex === 0 && (
+            <div className="w-full max-w-md rounded-2xl bg-[#1A1C24]/95 border border-white/12 p-4 shadow-2xl space-y-3">
+              <div className="flex items-center justify-between text-[11px] font-['JetBrains_Mono'] text-[#A1A6B3]">
+                <span>ACADEMIC CONTROL ROOM</span>
+                <span className="text-emerald-400 inline-flex items-center gap-1">
+                  <CheckCircle2 size={11} /> INDEXEDDB SYNCED
+                </span>
+              </div>
+              <div className="rounded-xl overflow-hidden border border-white/10 aspect-[16/9] bg-black">
+                <img
+                  src="/images/showcase/marks-entry.jpg"
+                  alt="Marks entry matrix live preview"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="grid grid-cols-3 gap-2 text-center">
+                <div className="rounded-lg bg-white/5 py-1.5 px-2">
+                  <div className="text-sm font-semibold text-white">207</div>
+                  <div className="text-[10px] text-[#A1A6B3]">Learners</div>
+                </div>
+                <div className="rounded-lg bg-white/5 py-1.5 px-2">
+                  <div className="text-sm font-semibold text-white">19</div>
+                  <div className="text-[10px] text-[#A1A6B3]">Cohorts</div>
+                </div>
+                <div className="rounded-lg bg-[#CD5E33]/20 border border-[#CD5E33]/35 py-1.5 px-2">
+                  <div className="text-sm font-semibold text-[#F4A282]">1,600+</div>
+                  <div className="text-[10px] text-[#F4A282]">Records</div>
+                </div>
+              </div>
+            </div>
+          )}
 
-        {sceneIndex === 3 && (
-          <>
-            <path
-              d="M480 56 L552 88 V144 C552 188 520 214 480 228 C440 214 408 188 408 144 V88 L480 56 Z"
-              stroke={accent}
-              strokeOpacity="0.42"
-              strokeWidth="1.5"
-              fill="rgba(139,92,246,0.06)"
-            />
-            <text x="443" y="106" fill={accent} fontSize="10" fontFamily="monospace">HUMAN GATE</text>
-            <rect x="78" y="186" width="144" height="60" rx="12" stroke="#ffffff" strokeOpacity="0.22" />
-            <text x="98" y="220" fill="rgba(255,255,255,0.65)" fontSize="11" fontFamily="monospace">WhatsApp Trigger</text>
-            <rect x="738" y="186" width="144" height="60" rx="12" stroke={accent} strokeOpacity="0.52" />
-            <text x="758" y="220" fill="#ffffff" fontSize="11" fontFamily="monospace">Read-Only SQL</text>
-            <line x1="222" y1="216" x2="408" y2="216" stroke="#ffffff" strokeOpacity="0.2" strokeDasharray="4 6" />
-            <line x1="552" y1="216" x2="738" y2="216" stroke={accent} strokeOpacity="0.55" strokeDasharray="4 6" />
-          </>
-        )}
+          {sceneIndex === 1 && (
+            <div className="w-full max-w-md rounded-2xl bg-[#1A1C24]/95 border border-white/12 p-4 sm:p-5 shadow-2xl space-y-3.5">
+              <div className="flex items-center justify-between text-[11px] font-['JetBrains_Mono'] text-[#A1A6B3]">
+                <span>LIVE CHECKOUT RAILS</span>
+                <span className="text-[#14B8A6]">HMAC VERIFIED</span>
+              </div>
+              <div className="rounded-xl bg-[#111318] border border-white/10 p-3.5 flex items-center justify-between">
+                <div>
+                  <div className="text-xs text-[#A1A6B3]">Instant Storefront Settlement</div>
+                  <div className="text-xl font-semibold text-white mt-0.5">UGX 135,000</div>
+                </div>
+                <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-['JetBrains_Mono'] text-[10px]">
+                  WEBHOOK 200 OK
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="rounded-xl bg-white/5 border border-white/10 p-2.5 flex items-center gap-2.5">
+                  <MtnMomoIcon size={24} />
+                  <div>
+                    <div className="text-xs font-medium text-white">MTN MoMo</div>
+                    <div className="text-[10px] text-emerald-400">Auto-reconciled</div>
+                  </div>
+                </div>
+                <div className="rounded-xl bg-white/5 border border-white/10 p-2.5 flex items-center gap-2.5">
+                  <AirtelMoneyIcon size={24} />
+                  <div>
+                    <div className="text-xs font-medium text-white">Airtel Money</div>
+                    <div className="text-[10px] text-emerald-400">Instant push</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
 
-        {sceneIndex === 4 && (
-          <>
-            <rect x="84" y="112" width="152" height="106" rx="16" stroke={accent} strokeOpacity="0.52" fill="rgba(236,72,153,0.06)" />
-            <text x="108" y="168" fill="#ffffff" fontSize="28" fontWeight="600" fontFamily="sans-serif">Aa</text>
-            <rect x="136" y="166" width="152" height="106" rx="16" stroke="#ffffff" strokeOpacity="0.2" strokeDasharray="4 4" />
-            <path
-              d="M668 256 C 724 146, 796 292, 868 158"
-              stroke={accent}
-              strokeOpacity="0.6"
-              strokeWidth="1.8"
-            />
-            <circle cx="724" cy="186" r="4.5" fill={accent} />
-            <circle cx="796" cy="242" r="4.5" fill="#ffffff" fillOpacity="0.7" />
-          </>
-        )}
-      </motion.svg>
+          {sceneIndex === 2 && (
+            <div className="w-full max-w-md rounded-2xl bg-[#1A1C24]/95 border border-white/12 p-4 sm:p-5 shadow-2xl space-y-3">
+              <div className="flex items-center justify-between text-[11px] font-['JetBrains_Mono'] text-[#A1A6B3]">
+                <span className="inline-flex items-center gap-1.5 text-[#A78BFA]">
+                  <Bot size={13} /> AURA AI ORCHESTRATION (BETA)
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-white/10 text-white text-[9.5px]">HUMAN GATED</span>
+              </div>
+              <div className="space-y-2">
+                <div className="rounded-xl bg-[#111318] border border-white/10 p-3 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-2 text-xs text-white">
+                    <WhatsAppIcon size={16} /> Inbound Enquiry Extracted
+                  </span>
+                  <span className="font-['JetBrains_Mono'] text-[10px] text-emerald-400">PASS</span>
+                </div>
+                <div className="rounded-xl bg-[#111318] border border-white/10 p-3 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-2 text-xs text-white">
+                    <ShieldCheck size={15} className="text-[#8B5CF6]" /> Read-Only SQL Grounding
+                  </span>
+                  <span className="font-['JetBrains_Mono'] text-[10px] text-[#A78BFA]">RO_VIEW</span>
+                </div>
+                <div className="rounded-xl bg-emerald-500/15 border border-emerald-400/30 p-3 flex items-center justify-between">
+                  <span className="text-xs font-medium text-emerald-200">Operator Sign-Off Ready</span>
+                  <span className="font-['JetBrains_Mono'] text-[10px] text-emerald-300">APPROVED</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {sceneIndex === 3 && (
+            <div
+              className="w-full max-w-md rounded-2xl bg-[#1A1C24]/95 border border-white/12 p-4 shadow-2xl space-y-3"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 font-['JetBrains_Mono'] text-[10.5px] text-[#F97316]">
+                  <Film size={13} /> ADS &amp; CONTENT REEL STUDIO
+                </span>
+                <div className="flex items-center gap-1">
+                  {AD_REEL_VARIANTS.map((v, idx) => (
+                    <button
+                      key={v}
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectAdVariant(idx);
+                      }}
+                      className={`px-2 py-0.5 rounded-full font-['JetBrains_Mono'] text-[9.5px] transition-colors cursor-pointer ${
+                        adVariantIdx === idx
+                          ? "bg-[#F97316] text-white"
+                          : "bg-white/10 text-[#A1A6B3] hover:text-white"
+                      }`}
+                    >
+                      {v}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-12 gap-2.5 items-stretch">
+                <div className="col-span-5 rounded-xl overflow-hidden border border-white/15 bg-black relative">
+                  <img
+                    src="/assets/arch/media/ads-motion-stage.png"
+                    alt="Vertical 9:16 ad reel creative"
+                    className="w-full h-full object-cover"
+                  />
+                  <span className="absolute bottom-2 left-2 px-1.5 py-0.5 rounded bg-black/75 font-['JetBrains_Mono'] text-[9px] text-white">
+                    9:16 REEL
+                  </span>
+                </div>
+                <div className="col-span-7 rounded-xl bg-[#111318] border border-white/10 p-3 flex flex-col justify-between space-y-2">
+                  <div>
+                    <div className="font-['JetBrains_Mono'] text-[9.5px] text-[#F97316]">
+                      {AD_REEL_VARIANTS[adVariantIdx].toUpperCase()} MASTER
+                    </div>
+                    <div className="text-xs font-medium text-white mt-0.5 leading-snug">
+                      Hook-first edits built to convert buyers to WhatsApp.
+                    </div>
+                  </div>
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between font-['JetBrains_Mono'] text-[9.5px] text-[#A1A6B3]">
+                      <span>00:04:18</span>
+                      <span>60FPS KEYFRAMES</span>
+                    </div>
+                    <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                      <motion.div
+                        key={`adbar-${adVariantIdx}`}
+                        initial={{ scaleX: 0.25 }}
+                        animate={{ scaleX: 0.4 + adVariantIdx * 0.25 }}
+                        transition={{ duration: 0.45 }}
+                        className="h-full origin-left rounded-full bg-gradient-to-r from-[#CD5E33] to-[#F97316]"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {sceneIndex === 4 && (
+            <div className="w-full max-w-md rounded-2xl bg-[#1A1C24]/95 border border-white/12 p-4 sm:p-5 shadow-2xl space-y-3">
+              <div className="flex items-center justify-between text-[11px] font-['JetBrains_Mono'] text-[#A1A6B3]">
+                <span className="inline-flex items-center gap-1.5 text-[#60A5FA]">
+                  <Database size={13} /> POSTGRESQL RELATIONAL CLUSTER
+                </span>
+                <span className="text-emerald-400">14MS INDEXED</span>
+              </div>
+              <div className="space-y-2 font-['JetBrains_Mono'] text-[11px]">
+                <div className="rounded-lg bg-[#111318] border border-white/10 px-3 py-2 flex justify-between">
+                  <span className="text-white">public.learners (PK uuid)</span>
+                  <span className="text-[#60A5FA]">RLS ACTIVE</span>
+                </div>
+                <div className="rounded-lg bg-[#111318] border border-white/10 px-3 py-2 flex justify-between">
+                  <span className="text-white">public.marks_ledger (FK)</span>
+                  <span className="text-emerald-400">0 DUPLICATES</span>
+                </div>
+                <div className="rounded-lg bg-[#111318] border border-white/10 px-3 py-2 flex justify-between">
+                  <span className="text-white">daily_backups · PITR</span>
+                  <span className="text-[#F4A282]">ARMED</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {sceneIndex === 5 && (
+            <div className="w-full max-w-md rounded-2xl bg-[#1A1C24]/95 border border-white/12 p-4 sm:p-5 shadow-2xl space-y-3">
+              <div className="flex items-center justify-between text-[11px] font-['JetBrains_Mono'] text-[#A1A6B3]">
+                <span className="inline-flex items-center gap-1.5 text-[#F472B6]">
+                  <Layers size={13} /> DESIGN TOKENS &amp; SYSTEM
+                </span>
+                <span className="text-white">100% EDITABLE FILES</span>
+              </div>
+              <div className="grid grid-cols-12 gap-2.5 items-stretch">
+                <div className="col-span-5 rounded-xl bg-white text-[#121317] p-3 flex flex-col justify-between">
+                  <div className="text-3xl font-semibold tracking-tight">Aa</div>
+                  <div className="font-['JetBrains_Mono'] text-[9.5px] text-[#45474D]">
+                    450 WEIGHT SCALE
+                  </div>
+                </div>
+                <div className="col-span-7 rounded-xl bg-[#111318] border border-white/10 p-3 flex flex-col justify-between">
+                  <div className="flex gap-1.5">
+                    {["#FFFFFF", "#F8F9FC", "#121317", "#CD5E33", "#EC4899"].map((hex) => (
+                      <span
+                        key={hex}
+                        className="w-6 h-6 rounded-md border border-white/15"
+                        style={{ backgroundColor: hex }}
+                      />
+                    ))}
+                  </div>
+                  <div className="font-['JetBrains_Mono'] text-[10px] text-[#F472B6] mt-3">
+                    --radius-pill: 9999px; · 390px + 1440px
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </motion.div>
     </AnimatePresence>
   );
 }
 
 export const VideoShowcase = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [isHovering, setIsHovering] = useState(false);
-  const [isInView, setIsInView] = useState(false);
+  const stageContainerRef = useRef<HTMLDivElement>(null);
+  const [isHoveringStage, setIsHoveringStage] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentServiceIndex, setCurrentServiceIndex] = useState(0);
+  const [adVariantIdx, setAdVariantIdx] = useState(0);
 
   const motionMouseX = useMotionValue(0);
   const motionMouseY = useMotionValue(0);
@@ -184,23 +409,17 @@ export const VideoShowcase = () => {
   const cursorX = useSpring(motionMouseX, springConfig);
   const cursorY = useSpring(motionMouseY, springConfig);
 
-  useEffect(() => {
-    const node = containerRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), {
-      threshold: 0.25,
-    });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+  const shouldReduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    if (!isInView || isModalOpen) return;
-    const interval = window.setInterval(() => {
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef: stageContainerRef,
+    firstDelayMs: 900,
+    intervalMs: 3400,
+    enabled: !isModalOpen,
+    onTick: () => {
       setCurrentServiceIndex((prev) => (prev + 1) % SCENES.length);
-    }, SERVICE_INTERVAL_MS);
-    return () => window.clearInterval(interval);
-  }, [isInView, isModalOpen]);
+    },
+  });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     motionMouseX.set(e.clientX);
@@ -209,30 +428,50 @@ export const VideoShowcase = () => {
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start end", "end end"],
+    offset: ["start end", "end start"],
   });
 
-  const shouldReduceMotion = useReducedMotion();
-  const rawScale = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [1, 1] : [0.93, 1]);
-  const scale = useSpring(rawScale, { stiffness: 80, damping: 24 });
+  const rawScale = useTransform(
+    scrollYProgress,
+    [0, 0.35, 0.72, 1],
+    shouldReduceMotion ? [1, 1, 1, 1] : [0.91, 1, 1, 0.95]
+  );
+  const scale = useSpring(rawScale, { stiffness: 90, damping: 24 });
+
+  const rawRadius = useTransform(
+    scrollYProgress,
+    [0, 0.35, 1],
+    shouldReduceMotion ? [30, 30, 30] : [40, 28, 36]
+  );
 
   const activeScene = SCENES[currentServiceIndex];
-  const showPlayCursor = isHovering && !isModalOpen;
+  const showPlayCursor = isHoveringStage && !isModalOpen;
+
+  const handleSelectScene = (idx: number) => {
+    pause();
+    setCurrentServiceIndex(idx);
+  };
 
   return (
     <section className="video-showcase-section" ref={sectionRef}>
       <div className="video-showcase-inner">
         <motion.div
-          ref={containerRef}
+          ref={stageContainerRef}
           className="video-player-outer"
-          style={{ scale }}
+          style={{ scale, borderRadius: rawRadius }}
           onMouseMove={handleMouseMove}
-          onMouseEnter={() => setIsHovering(true)}
-          onMouseLeave={() => setIsHovering(false)}
+          onMouseEnter={() => {
+            setIsHoveringStage(true);
+            hoverHandlers.onMouseEnter();
+          }}
+          onMouseLeave={() => {
+            setIsHoveringStage(false);
+            hoverHandlers.onMouseLeave();
+          }}
           onClick={() => setIsModalOpen(true)}
           role="button"
           tabIndex={0}
-          aria-label="Inspect live production architecture"
+          aria-label="Inspect live production showreel"
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
@@ -243,43 +482,28 @@ export const VideoShowcase = () => {
           <div
             className="cinematic-stage"
             style={{
-              background: `radial-gradient(circle at 50% 34%, ${activeScene.accent}24, transparent 58%), #121317`,
+              background: `radial-gradient(circle at 68% 36%, ${activeScene.accent}33, transparent 58%), #121317`,
             }}
           >
             <div className="particle-starfield" aria-hidden="true" />
-            <ArchitecturalSceneSvg
-              sceneIndex={currentServiceIndex}
-              accent={activeScene.accent}
-              reduceMotion={shouldReduceMotion}
-            />
 
-            <div className="services-loop-container">
-              <span
-                className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.18em] mb-4 transition-colors duration-300"
-                style={{ color: activeScene.accent }}
-              >
-                {activeScene.code} · WHAT WE ENGINEER
-              </span>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentServiceIndex}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -14 }}
-                  transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex flex-col items-center"
-                >
-                  <p className="services-text">{activeScene.label}</p>
-                  <p className="mt-3 text-xs sm:text-sm font-['JetBrains_Mono'] text-[#A1A6B3] tracking-wide">
-                    {activeScene.spec}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
+            {/* Main Animated Showreel Stage */}
+            <div className="relative z-10 flex-1 flex items-center min-h-0">
+              <ShowreelVisualStage
+                sceneIndex={currentServiceIndex}
+                accent={activeScene.accent}
+                reduceMotion={shouldReduceMotion}
+                adVariantIdx={adVariantIdx}
+                onSelectAdVariant={(idx) => {
+                  pause();
+                  setAdVariantIdx(idx);
+                }}
+              />
             </div>
 
-            {/* Bottom bar: interactive scene selector pills + staging CTA */}
-            <div className="stage-branding pointer-events-auto">
-              <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+            {/* Bottom Glassmorphic Scene Controls Chrome */}
+            <div className="stage-branding px-5 sm:px-8 pb-4 pt-2 border-t border-white/[0.08] bg-black/25 backdrop-blur-md">
+              <div className="flex items-center gap-1.5 overflow-x-auto hide-scrollbar" onClick={(e) => e.stopPropagation()}>
                 {SCENES.map((sc, idx) => {
                   const active = idx === currentServiceIndex;
                   return (
@@ -288,38 +512,68 @@ export const VideoShowcase = () => {
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
-                        setCurrentServiceIndex(idx);
+                        handleSelectScene(idx);
                       }}
                       aria-label={`Preview scene ${sc.label}`}
                       aria-pressed={active}
-                      className={`h-7 px-2.5 rounded-full font-['JetBrains_Mono'] text-[10.5px] border transition-all cursor-pointer ${
+                      className={`relative overflow-hidden h-7 px-2.5 sm:px-3 rounded-full font-['JetBrains_Mono'] text-[10.5px] border transition-colors cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
                         active
                           ? "bg-white text-[#121317] border-white font-semibold"
                           : "bg-white/5 text-[#A1A6B3] border-white/10 hover:bg-white/15 hover:text-white"
                       }`}
                     >
-                      {sc.code}
+                      <span>{sc.code}</span>
+                      <span className="hidden md:inline">{sc.shortLabel}</span>
+                      {active && isAutoPlaying && (
+                        <motion.span
+                          key={`reel-prog-${sc.code}`}
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: 1 }}
+                          transition={{ duration: 3.4, ease: "linear" }}
+                          className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#CD5E33]"
+                          aria-hidden="true"
+                        />
+                      )}
                     </button>
                   );
                 })}
               </div>
-              <span className="hidden sm:inline stage-subtitle" style={{ color: activeScene.accent }}>
-                CLICK STAGE TO INSPECT LIVE SYSTEM
-              </span>
-            </div>
 
-            <div className="absolute bottom-5 right-5 md:bottom-6 md:right-6 z-40">
-              <button
-                type="button"
-                className="play-circle cursor-pointer"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIsModalOpen(true);
-                }}
-                aria-label="Inspect live production system"
-              >
-                <Play size={18} fill="currentColor" />
-              </button>
+              <div className="flex items-center gap-2 shrink-0" onClick={(e) => e.stopPropagation()}>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleAutoPlay();
+                  }}
+                  aria-label={isAutoPlaying ? "Pause showreel" : "Play showreel"}
+                  className="h-8 px-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-[10.5px] font-['JetBrains_Mono'] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  {isAutoPlaying ? (
+                    <>
+                      <Pause size={11} className="text-emerald-400" />
+                      <span className="hidden sm:inline">REEL LIVE</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play size={11} className="text-[#F4A282]" />
+                      <span className="hidden sm:inline">PAUSED</span>
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsModalOpen(true);
+                  }}
+                  aria-label="Inspect live production system"
+                  className="h-8 px-3.5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-[11px] font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <Sparkles size={12} />
+                  <span>Inspect</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -334,18 +588,21 @@ export const VideoShowcase = () => {
                 transition={{ duration: 0.16 }}
               >
                 <Play size={12} fill="currentColor" aria-hidden="true" />
-                <span>Inspect Live System</span>
+                <span>Inspect {activeScene.shortLabel}</span>
               </motion.div>
             )}
           </AnimatePresence>
         </motion.div>
 
         <div className="w-full">
-          <OrbitalDock />
+          <OrbitalDock
+            activeSceneIndex={currentServiceIndex}
+            onSelectScene={handleSelectScene}
+          />
         </div>
       </div>
 
-      {/* Live System Modal */}
+      {/* Live Showreel Deep-Inspect Modal */}
       <AnimatePresence>
         {isModalOpen && (
           <motion.div
@@ -356,6 +613,9 @@ export const VideoShowcase = () => {
             onClick={() => setIsModalOpen(false)}
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={activeScene.modalHeadline}
               className="relative w-full max-w-4xl bg-[#121317] rounded-3xl overflow-hidden shadow-2xl border border-white/10"
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -365,7 +625,7 @@ export const VideoShowcase = () => {
             >
               <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
                 <span className="font-['JetBrains_Mono'] text-xs text-[#A1A6B3]">
-                  ARCH // VERIFIED PRODUCTION DEPLOYMENT
+                  ARCH // SCENE {activeScene.code} · {activeScene.label.toUpperCase()}
                 </span>
                 <button
                   type="button"
@@ -380,31 +640,50 @@ export const VideoShowcase = () => {
               <div className="p-6 md:p-8 text-white">
                 <div className="rounded-2xl overflow-hidden border border-white/10 mb-6 aspect-video bg-black">
                   <img
-                    src="/images/showcase/control-room.jpg"
-                    alt="Smart Report Engine Control Room"
-                    className="w-full h-full object-cover object-top"
+                    src={activeScene.modalImage}
+                    alt={activeScene.modalHeadline}
+                    className="w-full h-full object-cover object-center"
                   />
                 </div>
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
                     <h3 className="text-xl font-medium text-white">
-                      Smart Report Engine &amp; Academic Control Room
+                      {activeScene.modalHeadline}
                     </h3>
                     <p className="text-sm text-[#A1A6B3] mt-1">
-                      207 enrolled learners · 19 active staff · 20+ teachers · 1,600+ live marks records
+                      {activeScene.modalMetric}
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsModalOpen(false);
-                      document.getElementById("proof")?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className="px-6 py-3 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-sm font-medium inline-flex items-center justify-center gap-2 shrink-0"
-                  >
-                    <span>Explore all 5 screens</span>
-                    <ArrowDown size={15} />
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <Link
+                      to={activeScene.routeHref}
+                      onClick={() => setIsModalOpen(false)}
+                      className="px-5 py-2.5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-sm font-medium inline-flex items-center gap-2"
+                    >
+                      <span>{activeScene.routeLabel}</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                    <a
+                      href={getWhatsAppHref(activeScene.label)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-medium inline-flex items-center gap-2"
+                    >
+                      <WhatsAppIcon size={15} />
+                      <span>Ask Team</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsModalOpen(false);
+                        document.getElementById("proof")?.scrollIntoView({ behavior: "smooth" });
+                      }}
+                      className="px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/15 text-[#A1A6B3] hover:text-white text-xs font-medium inline-flex items-center gap-1.5"
+                    >
+                      <span>Screen tour</span>
+                      <ArrowDown size={13} />
+                    </button>
+                  </div>
                 </div>
               </div>
             </motion.div>

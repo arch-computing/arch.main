@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { Database, KeyRound, ShieldCheck, CheckCircle2, Lock } from "lucide-react";
+import { useRef, useState } from "react";
+import { Database, KeyRound, ShieldCheck, CheckCircle2, Lock, Pause, Play } from "lucide-react";
+import { useAutoShowcase } from "../../hooks/useAutoShowcase";
 
 type TableKey = "learners" | "cohorts" | "marks_entries" | "payments";
 type DbRole = "teacher" | "bursar" | "admin";
@@ -100,13 +101,39 @@ const TABLES: Record<
 };
 
 export function DatabaseSchemaExplorer() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [table, setTable] = useState<TableKey>("marks_entries");
   const [role, setRole] = useState<DbRole>("teacher");
+  const stepRef = useRef(0);
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 950,
+    intervalMs: 2100,
+    onTick: () => {
+      const combos: Array<[TableKey, DbRole]> = [
+        ["marks_entries", "teacher"],
+        ["marks_entries", "bursar"],
+        ["payments", "bursar"],
+        ["learners", "admin"],
+        ["cohorts", "teacher"],
+      ];
+      stepRef.current = (stepRef.current + 1) % combos.length;
+      const [nextTable, nextRole] = combos[stepRef.current];
+      setTable(nextTable);
+      setRole(nextRole);
+    },
+  });
+
   const current = TABLES[table];
   const policy = current.rls[role];
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] ring-1 ring-inset ring-black/[0.04] shadow-[0_14px_38px_rgba(18,19,23,0.06)] overflow-hidden">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] ring-1 ring-inset ring-black/[0.04] shadow-[0_14px_38px_rgba(18,19,23,0.06)] overflow-hidden"
+    >
       <div className="px-5 md:px-7 py-4 bg-[#121317] text-white flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs font-medium">
           <Database size={15} className="text-[#CD5E33]" />
@@ -117,7 +144,10 @@ export function DatabaseSchemaExplorer() {
             <button
               key={r}
               type="button"
-              onClick={() => setRole(r)}
+              onClick={() => {
+                pause();
+                setRole(r);
+              }}
               className={`px-3 py-1 rounded-full text-[11px] font-['JetBrains_Mono'] capitalize transition-all active:scale-[0.97] cursor-pointer ${
                 role === r ? "bg-[#CD5E33] text-white" : "bg-white/10 text-[#D1D5DB] hover:bg-white/20"
               }`}
@@ -125,6 +155,15 @@ export function DatabaseSchemaExplorer() {
               role: {r}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause schema explorer tour" : "Resume schema explorer tour"}
+            className="ml-1 px-2.5 py-1 rounded-full text-[10px] font-['JetBrains_Mono'] uppercase inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 text-white"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
+          </button>
         </div>
       </div>
 
@@ -141,7 +180,10 @@ export function DatabaseSchemaExplorer() {
               <button
                 key={key}
                 type="button"
-                onClick={() => setTable(key)}
+                onClick={() => {
+                  pause();
+                  setTable(key);
+                }}
                 className={`w-full p-3.5 rounded-xl border text-left flex items-center justify-between gap-2 transition-all active:scale-[0.98] cursor-pointer ${
                   active
                     ? "bg-[#121317] text-white border-[#121317] shadow-xs"

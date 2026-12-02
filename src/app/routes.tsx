@@ -99,6 +99,10 @@ export const router = createBrowserRouter([
         path: "services/design/design-systems",
         lazy: async () => ({ Component: (await import("./pages/services/subservices/DesignSubPages")).DesignSystemsPage }),
       },
+      {
+        path: "services/design/ads-motion-content",
+        lazy: async () => ({ Component: (await import("./pages/services/subservices/DesignSubPages")).AdsMotionContentPage }),
+      },
 
       // Live Interactive Product Sandboxes
       {

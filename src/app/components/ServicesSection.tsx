@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ArrowRight, Code2, Globe, Database, Sparkles, Palette, Check } from "lucide-react";
+import { ArrowRight, Code2, Globe, Database, Sparkles, Palette, Check, Film } from "lucide-react";
 import { DomainThemeKey, getDomainTheme } from "../data/domainThemes";
 import { ParallaxMediaStage, ScrollReveal } from "./shared/ScrollMotion";
 
@@ -76,6 +76,19 @@ const CAPABILITIES: {
     stageTag: "FIGMA & CSS TOKENS",
     href: "/services/design",
     Icon: Palette,
+  },
+  {
+    num: "06",
+    themeKey: "design",
+    title: "Digital Ads, Motion & Content Studio",
+    tags: ["Product launch films", "Paid social 9:16 ads", "Content management"],
+    desc: "Convert attention into inbound inquiries with crisp 60fps product launch reels, scroll-stopping Meta/TikTok ad creatives, and ongoing campaign management — built around real brand equity.",
+    image: "/assets/arch/media/ads-motion-stage.png",
+    imageAlt: "Arch Computing Digital Ads, Motion & Content Studio obsidian stage frames",
+    stageTag: "LAUNCH FILMS · PAID SOCIAL · REELS",
+    dark: true,
+    href: "/services/design/ads-motion-content",
+    Icon: Film,
   },
 ];
 

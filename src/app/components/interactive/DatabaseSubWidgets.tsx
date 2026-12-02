@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Database,
   GitBranch,
   Zap,
   CheckCircle2,
   AlertTriangle,
+  Pause,
   Play,
   RotateCcw,
   FileSpreadsheet,
@@ -17,6 +18,7 @@ import {
   Clock,
   RefreshCw,
 } from "lucide-react";
+import { useAutoShowcase } from "../../hooks/useAutoShowcase";
 
 /* ============================================================================
  * 1. PostgresArchitectureWidget
@@ -129,9 +131,23 @@ GROUP BY c.label;`,
 };
 
 export function PostgresArchitectureWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [selectedQuery, setSelectedQuery] = useState<QueryKey>("Cohort Marks Join");
   const [btreeEnabled, setBtreeEnabled] = useState(true);
   const [simRunCount, setSimRunCount] = useState(1);
+  const beatRef = useRef(0);
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 950,
+    intervalMs: 2200,
+    onTick: () => {
+      const queries = Object.keys(QUERY_SPECS) as QueryKey[];
+      beatRef.current = (beatRef.current + 1) % queries.length;
+      setSelectedQuery(queries[beatRef.current]);
+      setSimRunCount((c) => c + 1);
+    },
+  });
 
   const spec = QUERY_SPECS[selectedQuery];
   // Slight deterministic variance per simulation click so re-runs visibly update the benchmark readout
@@ -144,7 +160,11 @@ export function PostgresArchitectureWidget() {
     : 100;
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden"
+    >
       {/* Header Chrome */}
       <div className="px-5 md:px-7 py-4 bg-[#121317] text-white flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 text-xs font-medium">
@@ -156,6 +176,15 @@ export function PostgresArchitectureWidget() {
             <Zap size={12} className="text-[#CD5E33]" />
             {spec.indexBadge}
           </span>
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause SQL latency tour" : "Resume SQL latency tour"}
+            className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
+          </button>
         </div>
       </div>
 
@@ -168,7 +197,10 @@ export function PostgresArchitectureWidget() {
               <button
                 key={key}
                 type="button"
-                onClick={() => setSelectedQuery(key)}
+                onClick={() => {
+                  pause();
+                  setSelectedQuery(key);
+                }}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
                   active
                     ? "bg-[#121317] text-white"
@@ -385,6 +417,7 @@ const ANOMALY_INFO: Record<
 };
 
 export function LegacyMigrationWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [anomalies, setAnomalies] = useState<Record<AnomalyKey, boolean>>({
     "Duplicate Phone": true,
     "Mixed Date Formats": true,
@@ -392,18 +425,45 @@ export function LegacyMigrationWidget() {
   });
   const [validated, setValidated] = useState(true);
   const [passCount, setPassCount] = useState(1);
+  const beatRef = useRef(0);
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 1000,
+    intervalMs: 2200,
+    onTick: () => {
+      const s = (beatRef.current + 1) % 4;
+      beatRef.current = s;
+      if (s === 0) {
+        setAnomalies({ "Duplicate Phone": true, "Mixed Date Formats": true, "Empty ID": true });
+        setValidated(false);
+      } else if (s === 1) {
+        setAnomalies({ "Duplicate Phone": false, "Mixed Date Formats": true, "Empty ID": true });
+        setValidated(false);
+      } else if (s === 2) {
+        setAnomalies({ "Duplicate Phone": false, "Mixed Date Formats": false, "Empty ID": false });
+        setValidated(false);
+      } else {
+        setValidated(true);
+        setPassCount((c) => c + 1);
+      }
+    },
+  });
 
   const toggleAnomaly = (key: AnomalyKey) => {
+    pause();
     setAnomalies((prev) => ({ ...prev, [key]: !prev[key] }));
     setValidated(false);
   };
 
   const handleRunValidation = () => {
+    pause();
     setValidated(true);
     setPassCount((c) => c + 1);
   };
 
   const handleResetAll = () => {
+    pause();
     setAnomalies({
       "Duplicate Phone": true,
       "Mixed Date Formats": true,
@@ -473,16 +533,31 @@ export function LegacyMigrationWidget() {
   ];
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden"
+    >
       {/* Header Chrome */}
       <div className="px-5 md:px-7 py-4 bg-[#121317] text-white flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 text-xs font-medium">
           <FileSpreadsheet size={15} className="text-[#CD5E33]" />
           <span>Legacy Excel &rarr; Normalized PostgreSQL Diff Cleaner</span>
         </div>
-        <span className="font-['JetBrains_Mono'] text-[11px] text-[#A1A6B3]">
-          Validation Pass #{passCount} · Checksum Safe
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="font-['JetBrains_Mono'] text-[11px] text-[#A1A6B3]">
+            Validation Pass #{passCount} · Checksum Safe
+          </span>
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause migration tour" : "Resume migration tour"}
+            className="px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
+          </button>
+        </div>
       </div>
 
       {/* Anomaly Toggles + Action */}
@@ -753,15 +828,30 @@ const CUTOVER_STAGES: Record<
 };
 
 export function CloudDevopsWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [selectedSnapId, setSelectedSnapId] = useState<string>("snap-02");
   const [sslCheckedAt, setSslCheckedAt] = useState<string>("Verified · TLS 1.3 Active");
   const [sslVerifying, setSslVerifying] = useState<boolean>(false);
   const [cutoverStage, setCutoverStage] = useState<CutoverStage>("Health Check");
+  const beatRef = useRef(0);
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 950,
+    intervalMs: 2300,
+    onTick: () => {
+      const stages = Object.keys(CUTOVER_STAGES) as CutoverStage[];
+      beatRef.current = (beatRef.current + 1) % stages.length;
+      setCutoverStage(stages[beatRef.current]);
+      setSelectedSnapId(SNAPSHOTS[beatRef.current % SNAPSHOTS.length].id);
+    },
+  });
 
   const activeSnap = SNAPSHOTS.find((s) => s.id === selectedSnapId) ?? SNAPSHOTS[0];
   const stageData = CUTOVER_STAGES[cutoverStage];
 
   const handleSslRecheck = () => {
+    pause();
     setSslVerifying(true);
     setTimeout(() => {
       setSslVerifying(false);
@@ -770,17 +860,32 @@ export function CloudDevopsWidget() {
   };
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden"
+    >
       {/* Header Chrome */}
       <div className="px-5 md:px-7 py-4 bg-[#121317] text-white flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 text-xs font-medium">
           <Server size={15} className="text-[#CD5E33]" />
           <span>Cloud Resilience, Automated Backups &amp; Cutover Control</span>
         </div>
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 font-['JetBrains_Mono'] text-[11px] text-emerald-300">
-          <Activity size={12} />
-          SSL &amp; PITR Backups Armed
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 font-['JetBrains_Mono'] text-[11px] text-emerald-300">
+            <Activity size={12} />
+            SSL &amp; PITR Backups Armed
+          </span>
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause cloud resilience tour" : "Resume cloud resilience tour"}
+            className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
+          </button>
+        </div>
       </div>
 
       <div className="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">

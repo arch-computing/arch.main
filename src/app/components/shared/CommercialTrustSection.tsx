@@ -1,5 +1,6 @@
-import { CreditCard, ShieldCheck, Layers, LifeBuoy, CheckCircle2, Mail } from "lucide-react";
+import { CreditCard, ShieldCheck, Layers, LifeBuoy, CheckCircle2, Mail, Phone } from "lucide-react";
 import { DomainThemeKey, getDomainTheme } from "../../data/domainThemes";
+import { useContextualContactLinks } from "../../utils/contactLinks";
 import { PaymentRailsStrip, WhatsAppIcon } from "./ChannelBrandIcons";
 
 const PILLARS = [
@@ -80,6 +81,8 @@ export function CommercialTrustSection({
   themeKey?: DomainThemeKey;
 }) {
   const theme = getDomainTheme(themeKey);
+  const { whatsappHref, mailtoHref, phoneHref, phoneDisplay, contextTopic } =
+    useContextualContactLinks();
 
   return (
     <section
@@ -148,14 +151,32 @@ export function CommercialTrustSection({
                   )}
                   {idx === 3 && (
                     <div className="mt-4 pt-3.5 border-t border-[rgba(18,19,23,0.06)] flex flex-wrap items-center gap-2 text-xs font-medium text-[#45474D]">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white ring-1 ring-inset ring-[rgba(18,19,23,0.1)] text-[#121317]">
+                      <a
+                        href={whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Message Arch Computing on WhatsApp about ${contextTopic}`}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white hover:bg-[#FAF6F3] ring-1 ring-inset ring-[rgba(18,19,23,0.1)] hover:ring-[rgba(205,94,51,0.38)] text-[#121317] transition-all"
+                      >
                         <WhatsAppIcon size={14} />
-                        <span>Direct WhatsApp</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white ring-1 ring-inset ring-[rgba(18,19,23,0.1)] text-[#121317]">
+                        <span>WhatsApp</span>
+                      </a>
+                      <a
+                        href={phoneHref}
+                        aria-label={`Call Arch Computing at ${phoneDisplay}`}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white hover:bg-[#FAF6F3] ring-1 ring-inset ring-[rgba(18,19,23,0.1)] hover:ring-[rgba(205,94,51,0.38)] text-[#121317] transition-all"
+                      >
+                        <Phone size={12.5} className="text-[#121317]" aria-hidden="true" />
+                        <span>Call</span>
+                      </a>
+                      <a
+                        href={mailtoHref}
+                        aria-label={`Email Arch Computing about ${contextTopic}`}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white hover:bg-[#FAF6F3] ring-1 ring-inset ring-[rgba(18,19,23,0.1)] hover:ring-[rgba(205,94,51,0.38)] text-[#121317] transition-all"
+                      >
                         <Mail size={13} className="text-[#CD5E33]" aria-hidden="true" />
-                        <span>Engineering Email</span>
-                      </span>
+                        <span>Email</span>
+                      </a>
                     </div>
                   )}
                 </div>

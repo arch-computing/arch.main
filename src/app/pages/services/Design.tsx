@@ -169,6 +169,13 @@ const DESIGN_CONFIG: ServicePageConfig = {
       delivery: "1–2 weeks",
       badge: "DESIGN TOKENS",
     },
+    {
+      title: "Digital Ads, Motion & Content Studio",
+      desc: "Commercial launch films, 9:16 paid social Reels, and ongoing campaign creative direction.",
+      href: "/services/design/ads-motion-content",
+      delivery: "1–2 weeks",
+      badge: "ADS & MOTION",
+    },
   ],
   techStack: [
     { category: "UI Prototyping", items: ["Figma Components", "Auto-Layout", "Clickable Flows", "390px Mobile Spec"] },

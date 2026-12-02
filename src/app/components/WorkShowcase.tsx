@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router";
-import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { useAutoShowcase } from "../hooks/useAutoShowcase";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -204,31 +205,35 @@ const LABS_INITIATIVES = [
 
 export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
   const galleryRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(galleryRef, { amount: 0.15 });
   const reduceMotion = useReducedMotion();
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
-  const [isPaused, setIsPaused] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
+
+  const {
+    isInView,
+    isAutoPlaying,
+    pause,
+    toggleAutoPlay,
+    hoverHandlers,
+  } = useAutoShowcase({
+    containerRef: galleryRef,
+    firstDelayMs: 1200,
+    intervalMs: 3200,
+    onTick: () => {
+      setDirection(1);
+      setActiveIndex((prev) => (prev + 1) % SCHOOL_SCREENS.length);
+    },
+  });
 
   const activeScreen = SCHOOL_SCREENS[activeIndex];
   const ActiveIcon = activeScreen.icon;
-  const isPlaying = isInView && !isPaused && !isHovered && !reduceMotion;
-
-  useEffect(() => {
-    if (!isPlaying) return;
-    const timer = window.setInterval(() => {
-      setDirection(1);
-      setActiveIndex((prev) => (prev + 1) % SCHOOL_SCREENS.length);
-    }, 4800);
-    return () => window.clearInterval(timer);
-  }, [isPlaying]);
+  const isPlaying = isInView && isAutoPlaying;
 
   const handleSelectScreen = (idx: number) => {
     setDirection(idx >= activeIndex ? 1 : -1);
     setActiveIndex(idx);
-    setIsPaused(true);
+    pause();
   };
 
   return (
@@ -301,10 +306,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
           {/* Interactive 5-Screen Gallery */}
           <div
             ref={galleryRef}
-            onPointerMove={(e) => {
-              if (e.pointerType === "mouse") setIsHovered(true);
-            }}
-            onMouseLeave={() => setIsHovered(false)}
+            {...hoverHandlers}
             className="bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] shadow-[0_16px_44px_rgba(18,19,23,0.05)] overflow-hidden mb-10"
           >
             {/* Screen Selector Tabs */}
@@ -329,7 +331,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                           layoutId="workShowcaseTabPill"
                           transition={
                             reduceMotion
-                              ? { duration: 0 }
+                              ? { duration: 0.16 }
                               : { type: "spring", stiffness: 420, damping: 34 }
                           }
                           className="absolute inset-0 rounded-full bg-[#121317]"
@@ -348,19 +350,19 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
 
               <button
                 type="button"
-                onClick={() => setIsPaused((p) => !p)}
-                aria-label={isPaused ? "Resume live walkthrough" : "Pause live walkthrough"}
+                onClick={toggleAutoPlay}
+                aria-label={isAutoPlaying ? "Pause live walkthrough" : "Resume live walkthrough"}
                 className="hidden sm:inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.22)] font-['JetBrains_Mono'] text-[10.5px] font-medium text-[#121317] transition-all active:scale-[0.98]"
               >
-                {isPaused ? (
-                  <>
-                    <Play size={11} className="text-[#CD5E33] fill-current shrink-0" />
-                    <span>Paused</span>
-                  </>
-                ) : (
+                {isAutoPlaying ? (
                   <>
                     <Pause size={11} className="text-emerald-600 shrink-0" />
                     <span>Live Tour</span>
+                  </>
+                ) : (
+                  <>
+                    <Play size={11} className="text-[#CD5E33] fill-current shrink-0" />
+                    <span>Paused</span>
                   </>
                 )}
               </button>
@@ -389,7 +391,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                           key={`work-prog-${activeIndex}`}
                           initial={{ scaleX: 0 }}
                           animate={{ scaleX: 1 }}
-                          transition={{ duration: 4.8, ease: "linear" }}
+                          transition={{ duration: 3.2, ease: "linear" }}
                           className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#CD5E33]"
                           aria-hidden="true"
                         />

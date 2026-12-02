@@ -1,6 +1,8 @@
+import { useRef, useState } from "react";
 import type { CSSProperties, MouseEvent } from "react";
 import type { LucideIcon } from "lucide-react";
 import { useReducedMotion } from "motion/react";
+import { useAutoShowcase } from "../../hooks/useAutoShowcase";
 import "./InteractiveFeatureCards.css";
 
 export type FeatureArtworkPattern =
@@ -127,7 +129,20 @@ export function InteractiveFeatureCards({
   cards: InteractiveFeatureCardItem[];
   surface?: "white" | "whisper";
 }) {
+  const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
+  const [autoActiveIdx, setAutoActiveIdx] = useState(0);
+  const [pointerInside, setPointerInside] = useState(false);
+
+  const { hoverHandlers } = useAutoShowcase({
+    containerRef: sectionRef,
+    firstDelayMs: 900,
+    intervalMs: 2600,
+    enabled: cards.length > 1,
+    onTick: () => {
+      setAutoActiveIdx((prev) => (prev + 1) % cards.length);
+    },
+  });
 
   const handlePointerMove = (e: MouseEvent<HTMLElement>) => {
     if (reduceMotion) return;
@@ -161,6 +176,7 @@ export function InteractiveFeatureCards({
 
   return (
     <section
+      ref={sectionRef}
       className={`py-20 md:py-24 border-t border-[rgba(18,19,23,0.08)] ${
         surface === "whisper" ? "bg-[#F8F9FC]" : "bg-white"
       }`}
@@ -181,9 +197,20 @@ export function InteractiveFeatureCards({
           )}
         </div>
 
-        <div className="arch-feature-cards-grid">
-          {cards.map((card) => {
+        <div
+          className="arch-feature-cards-grid"
+          onMouseEnter={() => {
+            setPointerInside(true);
+            hoverHandlers.onMouseEnter();
+          }}
+          onMouseLeave={() => {
+            setPointerInside(false);
+            hoverHandlers.onMouseLeave();
+          }}
+        >
+          {cards.map((card, idx) => {
             const Icon = card.icon;
+            const isAutoActive = !pointerInside && autoActiveIdx === idx;
             const customVars = {
               "--card-accent": card.accentHex,
               "--card-spotlight-color": card.spotlightRgba ?? `${card.accentHex}38`,
@@ -198,6 +225,7 @@ export function InteractiveFeatureCards({
             return (
               <article
                 key={card.title}
+                data-auto-active={isAutoActive ? "true" : undefined}
                 style={customVars}
                 onMouseMove={handlePointerMove}
                 onMouseLeave={handlePointerLeave}

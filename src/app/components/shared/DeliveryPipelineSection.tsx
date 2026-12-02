@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Activity, CalendarCheck, Check, CheckCircle2, Pause, Play, ShieldCheck } from "lucide-react";
 import { DomainThemeKey, getDomainTheme } from "../../data/domainThemes";
+import { useAutoShowcase } from "../../hooks/useAutoShowcase";
 
 interface PipelineStage {
   num: string;
@@ -257,30 +258,28 @@ export function DeliveryPipelineSection({
   themeKey?: DomainThemeKey;
 }) {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const isInView = useInView(sectionRef, { amount: 0.15 });
   const spec = DELIVERY_PRESETS[preset] ?? DELIVERY_PRESETS.software;
   const theme = getDomainTheme(themeKey);
   const reduceMotion = useReducedMotion();
   const [selectedIdx, setSelectedIdx] = useState<number>(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState<boolean>(true);
-  const [isHovered, setIsHovered] = useState<boolean>(false);
   const [direction, setDirection] = useState<1 | -1>(1);
   const activeStage = spec.stages[selectedIdx] ?? spec.stages[0];
 
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef: sectionRef,
+    firstDelayMs: 1100,
+    intervalMs: 2600,
+    onTick: () => {
+      setDirection(1);
+      setSelectedIdx((prev) => (prev + 1) % spec.stages.length);
+    },
+  });
+
   const handleSelectStage = (idx: number) => {
-    setIsAutoPlaying(false);
+    pause();
     setDirection(idx >= selectedIdx ? 1 : -1);
     setSelectedIdx(idx);
   };
-
-  useEffect(() => {
-    if (!isInView || !isAutoPlaying || isHovered || reduceMotion) return;
-    const timer = window.setInterval(() => {
-      setDirection(1);
-      setSelectedIdx((prev) => (prev + 1) % spec.stages.length);
-    }, 3600);
-    return () => window.clearInterval(timer);
-  }, [isInView, isAutoPlaying, isHovered, reduceMotion, spec.stages.length]);
 
   return (
     <section
@@ -310,7 +309,7 @@ export function DeliveryPipelineSection({
 
           <button
             type="button"
-            onClick={() => setIsAutoPlaying((v) => !v)}
+            onClick={toggleAutoPlay}
             aria-label={isAutoPlaying ? "Pause stage tour" : "Resume stage tour"}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[rgba(18,19,23,0.1)] text-xs font-medium text-[#45474D] hover:bg-[#F8F9FC] transition-colors cursor-pointer shrink-0 self-start md:self-auto"
           >
@@ -327,10 +326,7 @@ export function DeliveryPipelineSection({
 
         {/* Interactive Stage Rail + Spotlight Blueprint */}
         <div
-          onPointerMove={(e) => {
-            if (e.pointerType === "mouse") setIsHovered(true);
-          }}
-          onMouseLeave={() => setIsHovered(false)}
+          {...hoverHandlers}
           className="rounded-[28px] bg-white border border-[rgba(18,19,23,0.08)] p-5 sm:p-7 md:p-8 shadow-[0_1px_2px_rgba(18,19,23,0.03)] mb-12"
         >
           {/* Interactive 7-Stage Selector Rail */}

@@ -11,6 +11,7 @@ import {
   Compass,
   Copy,
   Database,
+  Film,
   Globe,
   Layers,
   Mail,
@@ -22,6 +23,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { BRAND } from "../brand";
+import { getMailtoHref, getPhoneHref, getWhatsAppHref } from "../utils/contactLinks";
+import { WhatsAppIcon } from "../components/shared/ChannelBrandIcons";
 import { WhatHappensNextSection } from "../components/shared/WhatHappensNextSection";
 import { FAQAccordionSection, FAQItem } from "../components/shared/FAQAccordionSection";
 
@@ -78,6 +81,14 @@ const CAPABILITY_OPTIONS: CapabilityOption[] = [
     icon: Palette,
   },
   {
+    label: "Digital Ads, Motion & Content",
+    summary: "Launch films, 9:16 paid social creatives & ongoing content management.",
+    accentHex: "#CD5E33",
+    softBgHex: "#FAF6F3",
+    borderRgba: "rgba(205, 94, 51, 0.35)",
+    icon: Film,
+  },
+  {
     label: "Not sure yet — need advice",
     summary: "Bring the workflow bottleneck and we’ll map the cleanest architecture.",
     accentHex: "#334155",
@@ -98,6 +109,7 @@ const SPECIALTY_CHIPS = [
   "WhatsApp Triage (Aura AI Beta)",
   "Read-Only SQL Assistant",
   "UI/UX Prototype Sprint",
+  "Launch Film & Paid Social",
 ] as const;
 
 const INTEGRATION_OPTIONS = [
@@ -525,19 +537,26 @@ export function Contact() {
                     We prepared your structured brief for{" "}
                     <span className="font-medium text-[#121317]">{service}</span> ({timeline}). If the window didn’t open automatically, copy the brief below or reach us directly at{" "}
                     <a
-                      href={`mailto:${BRAND.contactEmail}`}
+                      href={getMailtoHref(service, `Project Brief — ${service}`)}
                       className="font-medium text-[#121317] underline decoration-[#CD5E33]/50"
                     >
                       {BRAND.contactEmail}
                     </a>{" "}
                     or{" "}
                     <a
-                      href={BRAND.whatsappUrl}
+                      href={getWhatsAppHref(service)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-medium text-[#121317] underline decoration-[#CD5E33]/50"
                     >
-                      +256 762 336 559
+                      WhatsApp {BRAND.phoneDisplay}
+                    </a>{" "}
+                    or call{" "}
+                    <a
+                      href={getPhoneHref()}
+                      className="font-medium text-[#121317] underline decoration-[#CD5E33]/50"
+                    >
+                      {BRAND.phoneDisplay}
                     </a>
                     .
                   </p>
@@ -1161,32 +1180,53 @@ export function Contact() {
 
                 <div className="space-y-4">
                   {/* Phone / WhatsApp */}
-                  <div className="rounded-2xl bg-[#1B1C22] border border-white/10 p-4 flex items-center justify-between gap-3">
-                    <div className="flex items-start gap-3.5 min-w-0">
-                      <Phone size={20} strokeWidth={1.75} className="text-[#CD5E33] shrink-0 mt-0.5" />
-                      <div className="min-w-0">
-                        <div className="text-xs text-[#A1A6B3] mb-0.5">
-                          WhatsApp &amp; Phone
+                  {/* Direct Phone Dialer + WhatsApp Inbox */}
+                  <div className="rounded-2xl bg-[#1B1C22] border border-white/10 p-4 space-y-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-start gap-3.5 min-w-0">
+                        <Phone size={20} strokeWidth={1.75} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                        <div className="min-w-0">
+                          <div className="text-xs text-[#A1A6B3] mb-0.5">
+                            Direct Phone Dialer
+                          </div>
+                          <a
+                            href={getPhoneHref()}
+                            aria-label={`Call Arch Computing at ${BRAND.phoneDisplay}`}
+                            className="text-[15px] font-medium text-white hover:text-[#CD5E33] transition-colors block truncate"
+                          >
+                            {BRAND.phoneDisplay}
+                          </a>
                         </div>
-                        <a
-                          href={BRAND.whatsappUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-[15px] font-medium text-white hover:text-[#CD5E33] transition-colors block truncate"
-                        >
-                          +256 762 336 559
-                        </a>
                       </div>
+
+                      <button
+                        type="button"
+                        onClick={() => copyToClipboard(BRAND.phoneDisplay, "phone")}
+                        aria-label="Copy phone number"
+                        className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 flex items-center justify-center text-white shrink-0"
+                      >
+                        {copiedField === "phone" ? <Check size={14} /> : <Copy size={14} />}
+                      </button>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => copyToClipboard("+256 762 336 559", "phone")}
-                      aria-label="Copy phone number"
-                      className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 flex items-center justify-center text-white shrink-0"
-                    >
-                      {copiedField === "phone" ? <Check size={14} /> : <Copy size={14} />}
-                    </button>
+                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/10">
+                      <a
+                        href={getPhoneHref()}
+                        className="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white inline-flex items-center justify-center gap-1.5 transition-colors"
+                      >
+                        <Phone size={13} className="text-[#CD5E33]" />
+                        <span>Call Dialer</span>
+                      </a>
+                      <a
+                        href={getWhatsAppHref(service || "/contact")}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="py-2 px-3 rounded-xl bg-white/10 hover:bg-emerald-500/20 text-xs font-medium text-white inline-flex items-center justify-center gap-1.5 transition-colors"
+                      >
+                        <WhatsAppIcon size={14} />
+                        <span>WhatsApp</span>
+                      </a>
+                    </div>
                   </div>
 
                   {/* Email */}
@@ -1194,9 +1234,9 @@ export function Contact() {
                     <div className="flex items-start gap-3.5 min-w-0">
                       <Mail size={20} strokeWidth={1.75} className="text-[#CD5E33] shrink-0 mt-0.5" />
                       <div className="min-w-0">
-                        <div className="text-xs text-[#A1A6B3] mb-0.5">Email</div>
+                        <div className="text-xs text-[#A1A6B3] mb-0.5">Email App (Prefilled)</div>
                         <a
-                          href={`mailto:${BRAND.contactEmail}`}
+                          href={getMailtoHref(service || "/contact")}
                           className="text-[15px] font-medium text-white hover:text-[#CD5E33] transition-colors block truncate"
                         >
                           {BRAND.contactEmail}

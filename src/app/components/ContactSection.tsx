@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { X, MessageCircle, Mail, CheckCircle2, ArrowRight } from "lucide-react";
 import { BRAND } from "../brand";
+import { getMailtoHref, getPhoneHref, getWhatsAppHref } from "../utils/contactLinks";
 import { openPolicyModal } from "./policies";
 
 const SERVICES = [
@@ -117,8 +118,26 @@ export function ContactSection({ onClose }: Props) {
               </h3>
               <p className="text-sm text-[#45474D] max-w-md mx-auto leading-relaxed mb-7">
                 Your structured project summary has been prepared. You can also reach Arch Computing directly on{" "}
-                <span className="font-medium text-[#121317]">+256 762 336 559</span> or{" "}
-                <span className="font-medium text-[#121317]">{BRAND.contactEmail}</span>.
+                <a href={getPhoneHref()} className="font-medium text-[#121317] underline decoration-[#CD5E33]/50">
+                  {BRAND.phoneDisplay}
+                </a>
+                ,{" "}
+                <a
+                  href={getWhatsAppHref(service)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[#121317] underline decoration-[#CD5E33]/50"
+                >
+                  WhatsApp
+                </a>
+                , or{" "}
+                <a
+                  href={getMailtoHref(service)}
+                  className="font-medium text-[#121317] underline decoration-[#CD5E33]/50"
+                >
+                  {BRAND.contactEmail}
+                </a>
+                .
               </p>
               <button
                 type="button"

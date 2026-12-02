@@ -1,12 +1,38 @@
-import { useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { useRef, useState } from "react";
+import { Check, Copy, Pause, Play } from "lucide-react";
+import { useAutoShowcase } from "../../hooks/useAutoShowcase";
 
 type SurfaceMode = "light" | "whisper" | "obsidian";
 
 export function DesignTokenInspector() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [surface, setSurface] = useState<SurfaceMode>("light");
   const [pillRadius, setPillRadius] = useState(true);
   const [copied, setCopied] = useState(false);
+  const tickRef = useRef(0);
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 950,
+    intervalMs: 2100,
+    onTick: () => {
+      const next = (tickRef.current + 1) % 4;
+      tickRef.current = next;
+      if (next === 0) {
+        setSurface("light");
+        setPillRadius(true);
+      } else if (next === 1) {
+        setSurface("whisper");
+        setPillRadius(true);
+      } else if (next === 2) {
+        setSurface("obsidian");
+        setPillRadius(true);
+      } else {
+        setSurface("obsidian");
+        setPillRadius(false);
+      }
+    },
+  });
 
   const surfaceStyles: Record<SurfaceMode, { bg: string; card: string; text: string; sub: string; hex: string }> = {
     light: { bg: "bg-white", card: "bg-[#F8F9FC]", text: "text-[#121317]", sub: "text-[#45474D]", hex: "#FFFFFF" },
@@ -18,13 +44,18 @@ export function DesignTokenInspector() {
   const cssSnippet = `--arch-surface: ${s.hex};\n--arch-accent: #CD5E33;\n--arch-radius-cta: ${pillRadius ? "9999px" : "12px"};\n--arch-display-weight: 450;`;
 
   const copyTokens = () => {
+    pause();
     navigator.clipboard?.writeText(cssSnippet).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] ring-1 ring-inset ring-black/[0.04] shadow-[0_14px_38px_rgba(18,19,23,0.06)] overflow-hidden">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] ring-1 ring-inset ring-black/[0.04] shadow-[0_14px_38px_rgba(18,19,23,0.06)] overflow-hidden"
+    >
       <div className="px-5 md:px-7 py-4 bg-[#FAF6F3] border-b border-[rgba(205,94,51,0.18)] flex flex-wrap items-center justify-between gap-3">
         <span className="font-['JetBrains_Mono'] text-xs font-medium text-[#121317]">
           LIVE DESIGN TOKEN &amp; SURFACE INSPECTOR
@@ -34,7 +65,10 @@ export function DesignTokenInspector() {
             <button
               key={mode}
               type="button"
-              onClick={() => setSurface(mode)}
+              onClick={() => {
+                pause();
+                setSurface(mode);
+              }}
               className={`px-3 py-1 rounded-full font-['JetBrains_Mono'] text-[11px] capitalize border ${
                 surface === mode
                   ? "bg-[#121317] text-white border-[#121317]"
@@ -46,10 +80,22 @@ export function DesignTokenInspector() {
           ))}
           <button
             type="button"
-            onClick={() => setPillRadius((v) => !v)}
+            onClick={() => {
+              pause();
+              setPillRadius((v) => !v);
+            }}
             className="px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.12)] font-['JetBrains_Mono'] text-[11px] text-[#CD5E33]"
           >
             radius: {pillRadius ? "9999px" : "12px"}
+          </button>
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause token tour" : "Resume token tour"}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.12)] font-['JetBrains_Mono'] text-[10px] uppercase text-[#45474D]"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-600" /> : <Play size={10} className="text-[#CD5E33]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
           </button>
         </div>
       </div>

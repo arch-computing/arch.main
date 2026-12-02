@@ -1,17 +1,22 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   AlertCircle,
   Check,
   CheckCircle2,
   Clock,
   Copy,
+  Film,
   Info,
   Layers,
   Monitor,
   MousePointerClick,
+  Pause,
+  Play,
+  Sliders,
   Smartphone,
   Sparkles,
 } from "lucide-react";
+import { useAutoShowcase } from "../../hooks/useAutoShowcase";
 
 type FidelityMode = "wireframe" | "production";
 type ViewportMode = "mobile" | "desktop";
@@ -53,10 +58,39 @@ const INITIAL_QUEUE: QueueRow[] = [
 ];
 
 export function ProductUiUxWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [fidelity, setFidelity] = useState<FidelityMode>("production");
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
   const [rows, setRows] = useState<QueueRow[]>(INITIAL_QUEUE);
   const [selectedId, setSelectedId] = useState<string>("OP-408");
+  const beatRef = useRef(0);
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 900,
+    intervalMs: 2100,
+    onTick: () => {
+      const s = (beatRef.current + 1) % 4;
+      beatRef.current = s;
+      if (s === 0) {
+        setFidelity("wireframe");
+        setViewport("desktop");
+        setSelectedId("OP-408");
+      } else if (s === 1) {
+        setFidelity("production");
+        setViewport("desktop");
+        setSelectedId("OP-409");
+      } else if (s === 2) {
+        setFidelity("production");
+        setViewport("mobile");
+        setSelectedId("OP-410");
+      } else {
+        setFidelity("production");
+        setViewport("desktop");
+        setSelectedId("OP-408");
+      }
+    },
+  });
 
   const isWireframe = fidelity === "wireframe";
   const isMobile = viewport === "mobile";
@@ -65,6 +99,7 @@ export function ProductUiUxWidget() {
   const pendingCount = rows.filter((r) => r.status === "Pending Review").length;
 
   const toggleRowStatus = (id: string) => {
+    pause();
     setRows((prev) =>
       prev.map((row) =>
         row.id === id
@@ -78,13 +113,20 @@ export function ProductUiUxWidget() {
   };
 
   return (
-    <div className="rounded-3xl bg-[#FFFFFF] border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-[#FFFFFF] border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden"
+    >
       {/* Control Bar */}
       <div className="px-5 md:px-7 py-4 bg-[#FAF6F3] border-b border-[rgba(205,94,51,0.18)] flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() => setFidelity("wireframe")}
+            onClick={() => {
+              pause();
+              setFidelity("wireframe");
+            }}
             className={`px-3.5 py-1.5 rounded-full font-['JetBrains_Mono'] text-[11px] font-medium border transition-colors ${
               isWireframe
                 ? "bg-[#121317] text-[#FFFFFF] border-[#121317]"
@@ -95,7 +137,10 @@ export function ProductUiUxWidget() {
           </button>
           <button
             type="button"
-            onClick={() => setFidelity("production")}
+            onClick={() => {
+              pause();
+              setFidelity("production");
+            }}
             className={`px-3.5 py-1.5 rounded-full font-['JetBrains_Mono'] text-[11px] font-medium border transition-colors ${
               !isWireframe
                 ? "bg-[#CD5E33] text-[#FFFFFF] border-[#CD5E33]"
@@ -106,30 +151,47 @@ export function ProductUiUxWidget() {
           </button>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-[#FFFFFF] p-1 rounded-full border border-[rgba(18,19,23,0.1)]">
-          <button
-            type="button"
-            onClick={() => setViewport("mobile")}
-            className={`px-3 py-1 rounded-full font-['JetBrains_Mono'] text-[11px] inline-flex items-center gap-1.5 transition-colors ${
-              isMobile
-                ? "bg-[#121317] text-[#FFFFFF]"
-                : "text-[#45474D] hover:text-[#121317]"
-            }`}
-          >
-            <Smartphone size={12} />
-            <span>390px Mobile</span>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 bg-[#FFFFFF] p-1 rounded-full border border-[rgba(18,19,23,0.1)]">
+            <button
+              type="button"
+              onClick={() => {
+                pause();
+                setViewport("mobile");
+              }}
+              className={`px-3 py-1 rounded-full font-['JetBrains_Mono'] text-[11px] inline-flex items-center gap-1.5 transition-colors ${
+                isMobile
+                  ? "bg-[#121317] text-[#FFFFFF]"
+                  : "text-[#45474D] hover:text-[#121317]"
+              }`}
+            >
+              <Smartphone size={12} />
+              <span>390px Mobile</span>
           </button>
+            <button
+              type="button"
+              onClick={() => {
+                pause();
+                setViewport("desktop");
+              }}
+              className={`px-3 py-1 rounded-full font-['JetBrains_Mono'] text-[11px] inline-flex items-center gap-1.5 transition-colors ${
+                !isMobile
+                  ? "bg-[#121317] text-[#FFFFFF]"
+                  : "text-[#45474D] hover:text-[#121317]"
+              }`}
+            >
+              <Monitor size={12} />
+              <span>1440px Desktop</span>
+            </button>
+          </div>
           <button
             type="button"
-            onClick={() => setViewport("desktop")}
-            className={`px-3 py-1 rounded-full font-['JetBrains_Mono'] text-[11px] inline-flex items-center gap-1.5 transition-colors ${
-              !isMobile
-                ? "bg-[#121317] text-[#FFFFFF]"
-                : "text-[#45474D] hover:text-[#121317]"
-            }`}
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause prototype tour" : "Resume prototype tour"}
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[rgba(18,19,23,0.1)] font-['JetBrains_Mono'] text-[10px] uppercase text-[#45474D]"
           >
-            <Monitor size={12} />
-            <span>1440px Desktop</span>
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-600" /> : <Play size={10} className="text-[#CD5E33]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
           </button>
         </div>
       </div>
@@ -367,9 +429,25 @@ type TokenTab = "spacing" | "typography";
 const COMPONENT_STATES: ComponentState[] = ["Default", "Hover", "Focus Ring", "Disabled"];
 
 export function DesignSystemsWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [activeState, setActiveState] = useState<ComponentState>("Default");
   const [tokenTab, setTokenTab] = useState<TokenTab>("spacing");
   const [copied, setCopied] = useState(false);
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 900,
+    intervalMs: 2100,
+    onTick: () => {
+      setActiveState((prev) => {
+        const nextIdx = (COMPONENT_STATES.indexOf(prev) + 1) % COMPONENT_STATES.length;
+        if (nextIdx === 1 || nextIdx === 3) {
+          setTokenTab((t) => (t === "spacing" ? "typography" : "spacing"));
+        }
+        return COMPONENT_STATES[nextIdx];
+      });
+    },
+  });
 
   const isHover = activeState === "Hover";
   const isFocus = activeState === "Focus Ring";
@@ -382,6 +460,7 @@ export function DesignSystemsWidget() {
   const activeSnippet = tokenTab === "spacing" ? spacingTokens : typographyTokens;
 
   const copyTokens = () => {
+    pause();
     navigator.clipboard?.writeText(activeSnippet).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
@@ -395,7 +474,11 @@ export function DesignSystemsWidget() {
   };
 
   return (
-    <div className="rounded-3xl bg-[#FFFFFF] border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-[#FFFFFF] border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden"
+    >
       {/* State Playground Header */}
       <div className="px-5 md:px-7 py-4 bg-[#FAF6F3] border-b border-[rgba(205,94,51,0.18)] flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-medium text-[#121317]">
@@ -408,7 +491,10 @@ export function DesignSystemsWidget() {
             <button
               key={state}
               type="button"
-              onClick={() => setActiveState(state)}
+              onClick={() => {
+                pause();
+                setActiveState(state);
+              }}
               className={`px-3.5 py-1.5 rounded-full font-['JetBrains_Mono'] text-[11px] font-medium border transition-colors ${
                 activeState === state
                   ? "bg-[#121317] text-[#FFFFFF] border-[#121317]"
@@ -418,6 +504,15 @@ export function DesignSystemsWidget() {
               {state}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause component state tour" : "Resume component state tour"}
+            className="ml-1 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[rgba(18,19,23,0.12)] font-['JetBrains_Mono'] text-[10px] uppercase text-[#45474D]"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-600" /> : <Play size={10} className="text-[#CD5E33]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
+          </button>
         </div>
       </div>
 
@@ -676,6 +771,218 @@ export function DesignSystemsWidget() {
 
           <div className="mt-6 pt-4 border-t border-white/10 font-['JetBrains_Mono'] text-[11px] text-[#FAF6F3]">
             100% EDITABLE DESIGN FILES &amp; TOKEN SPECS ON FULL PAYMENT
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type AdStudioFormat = "launch-film" | "paid-social" | "content-engine";
+
+interface AdStudioSpec {
+  id: AdStudioFormat;
+  label: string;
+  aspectBadge: string;
+  fpsBadge: string;
+  headline: string;
+  hookCopy: string;
+  deliverables: string[];
+  timeline: string;
+  durationProgress: number;
+  metrics: { label: string; val: string }[];
+}
+
+const AD_STUDIO_SPECS: AdStudioSpec[] = [
+  {
+    id: "launch-film",
+    label: "Launch Film (16:9)",
+    aspectBadge: "16:9 WIDESCREEN",
+    fpsBadge: "60FPS · KINETIC UI",
+    headline: "Product reveal reels engineered straight from live UI scenes.",
+    hookCopy:
+      "Turn real product workflows into high-contrast commercial launch films without generic stock footage.",
+    deliverables: [
+      "Concept script & motion storyboard",
+      "60fps UI & typography choreography",
+      "Sound-sync rhythm cut & master export",
+    ],
+    timeline: "00:08 / 00:30",
+    durationProgress: 0.34,
+    metrics: [
+      { label: "Master Ratio", val: "16:9 + 9:16 Cutdowns" },
+      { label: "Turnaround", val: "1–2 weeks" },
+    ],
+  },
+  {
+    id: "paid-social",
+    label: "Paid Social Ads (9:16)",
+    aspectBadge: "9:16 VERTICAL AD",
+    fpsBadge: "HOOK-FIRST · TEST VARIANTS",
+    headline: "Scroll-stopping Reels & Meta ads tailored for buyer conversion.",
+    hookCopy:
+      "First-3-second visual hooks, punchy copy overlays, and direct WhatsApp CTA endings built to drive qualified leads.",
+    deliverables: [
+      "3 opening hook variants for A/B spend",
+      "Native captions & Mobile Money / CTA end-cards",
+      "Meta, TikTok & YouTube Shorts ready masters",
+    ],
+    timeline: "00:15 / 00:30",
+    durationProgress: 0.62,
+    metrics: [
+      { label: "Formats", val: "9:16, 4:5 & 1:1" },
+      { label: "Goal", val: "Direct WhatsApp Leads" },
+    ],
+  },
+  {
+    id: "content-engine",
+    label: "Managed Content Engine",
+    aspectBadge: "MONTHLY STUDIO",
+    fpsBadge: "CONSISTENT BRAND SYSTEM",
+    headline: "Recurring campaign creative, motion templates & channel management.",
+    hookCopy:
+      "Lock one coherent visual identity across campaign posters, short-form edits, and seasonal promotions — with raw files owned by you.",
+    deliverables: [
+      "Reusable Figma & motion templates",
+      "Weekly ad batches & visual campaign refreshes",
+      "100% raw editable project & asset files",
+    ],
+    timeline: "00:24 / 00:30",
+    durationProgress: 0.9,
+    metrics: [
+      { label: "Handover", val: "100% Source Media" },
+      { label: "Billing", val: "MoMo & Card Milestones" },
+    ],
+  },
+];
+
+export function AdsMotionContentWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [formatIdx, setFormatIdx] = useState(0);
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 900,
+    intervalMs: 2500,
+    onTick: () => {
+      setFormatIdx((prev) => (prev + 1) % AD_STUDIO_SPECS.length);
+    },
+  });
+
+  const activeSpec = AD_STUDIO_SPECS[formatIdx] ?? AD_STUDIO_SPECS[0];
+
+  return (
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-[#121317] text-white border border-white/10 shadow-xl overflow-hidden"
+    >
+      {/* Studio Top Bar */}
+      <div className="px-5 md:px-7 py-4 bg-[#181A20] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-medium text-white">
+          <Film size={15} className="text-[#CD5E33]" />
+          <span>ARCH MOTION &amp; AD CREATIVE STUDIO · REEL SEQUENCER</span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          {AD_STUDIO_SPECS.map((spec, idx) => (
+            <button
+              key={spec.id}
+              type="button"
+              onClick={() => {
+                pause();
+                setFormatIdx(idx);
+              }}
+              className={`px-3 py-1.5 rounded-full font-['JetBrains_Mono'] text-[11px] font-medium border transition-colors ${
+                formatIdx === idx
+                  ? "bg-[#CD5E33] text-white border-[#CD5E33]"
+                  : "bg-white/5 text-[#D1D5DB] border-white/10 hover:bg-white/15"
+              }`}
+            >
+              {spec.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause ad studio reel" : "Resume ad studio reel"}
+            className="ml-1 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase text-white"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        {/* Left: Live Kinetic Stage Monitor */}
+        <div className="lg:col-span-7 rounded-2xl bg-[#0B0D12] border border-white/10 p-5 md:p-6 flex flex-col justify-between relative overflow-hidden">
+          <div className="flex items-center justify-between gap-2 mb-6">
+            <span className="px-2.5 py-1 rounded-full bg-[#CD5E33]/20 border border-[#CD5E33]/40 font-['JetBrains_Mono'] text-[10px] text-[#F4A282]">
+              {activeSpec.aspectBadge}
+            </span>
+            <span className="font-['JetBrains_Mono'] text-[10.5px] text-emerald-400 inline-flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              {activeSpec.fpsBadge}
+            </span>
+          </div>
+
+          <div className="my-auto py-4">
+            <h4 className="text-2xl sm:text-3xl font-[450] tracking-[-0.025em] leading-[1.15] text-white mb-3">
+              {activeSpec.headline}
+            </h4>
+            <p className="text-sm text-[#A1A6B3] leading-relaxed max-w-xl">
+              {activeSpec.hookCopy}
+            </p>
+          </div>
+
+          {/* Animated Scrubber Track */}
+          <div className="mt-6 pt-4 border-t border-white/10 space-y-2.5">
+            <div className="flex items-center justify-between font-['JetBrains_Mono'] text-[10.5px] text-[#A1A6B3]">
+              <span className="inline-flex items-center gap-1.5">
+                <Sliders size={12} className="text-[#CD5E33]" />
+                <span>TIMELINE PLAYHEAD</span>
+              </span>
+              <span>{activeSpec.timeline}</span>
+            </div>
+            <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#CD5E33] to-[#F4A282] transition-all duration-500"
+                style={{ width: `${Math.round(activeSpec.durationProgress * 100)}%` }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Deliverables & Conversion Spec */}
+        <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+          <div className="rounded-2xl bg-[#1B1C22] border border-white/10 p-5 space-y-3">
+            <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#CD5E33]">
+              INCLUDED CREATIVE DELIVERABLES
+            </div>
+            <ul className="space-y-2.5">
+              {activeSpec.deliverables.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#E5E7EB]">
+                  <CheckCircle2 size={15} className="text-emerald-400 shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            {activeSpec.metrics.map((m) => (
+              <div key={m.label} className="rounded-xl bg-[#1B1C22] border border-white/10 p-4">
+                <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#A1A6B3]">
+                  {m.label}
+                </div>
+                <div className="text-xs sm:text-sm font-medium text-white mt-1">{m.val}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-xl bg-[#1B1C22] border border-white/10 px-4 py-3 font-['JetBrains_Mono'] text-[10.5px] text-[#F4A282]">
+            100% EDITABLE SOURCE PROJECT &amp; MEDIA FILES HANDOVER
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   Bot,
@@ -7,9 +7,11 @@ import {
   UserCheck,
   AlertTriangle,
   Play,
+  Pause,
   MessageSquare,
   FileCheck,
 } from "lucide-react";
+import { useAutoShowcase } from "../../hooks/useAutoShowcase";
 
 type WorkflowId = "whatsapp" | "receipts" | "sql";
 
@@ -85,14 +87,47 @@ const WORKFLOWS: Record<WorkflowId, WorkflowSpec> = {
 };
 
 export function AuraAIControlTowerWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const [activeId, setActiveId] = useState<WorkflowId>("whatsapp");
   const [stepCursor, setStepCursor] = useState(4);
   const [gateStatus, setGateStatus] = useState<"pending" | "approved" | "escalated">("pending");
+  const beatRef = useRef(0);
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 900,
+    intervalMs: 2200,
+    onTick: () => {
+      const s = (beatRef.current + 1) % 6;
+      beatRef.current = s;
+      if (s === 0) {
+        setActiveId("whatsapp");
+        setStepCursor(4);
+        setGateStatus("pending");
+      } else if (s === 1) {
+        setGateStatus("approved");
+      } else if (s === 2) {
+        setActiveId("receipts");
+        setStepCursor(3);
+        setGateStatus("pending");
+      } else if (s === 3) {
+        setStepCursor(4);
+        setGateStatus("approved");
+      } else if (s === 4) {
+        setActiveId("sql");
+        setStepCursor(4);
+        setGateStatus("pending");
+      } else {
+        setGateStatus("approved");
+      }
+    },
+  });
 
   const wf = WORKFLOWS[activeId];
 
   const handleRunTrace = () => {
+    pause();
     setGateStatus("pending");
     if (reduceMotion) {
       setStepCursor(4);
@@ -105,7 +140,11 @@ export function AuraAIControlTowerWidget() {
   };
 
   return (
-    <div className="rounded-3xl bg-[#121317] text-white border border-white/10 overflow-hidden shadow-xl">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-[#121317] text-white border border-white/10 overflow-hidden shadow-xl"
+    >
       {/* Header Bar */}
       <div className="px-5 md:px-7 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
@@ -114,9 +153,20 @@ export function AuraAIControlTowerWidget() {
             AURA AI CONTROL TOWER · ORCHESTRATION &amp; GOVERNANCE
           </span>
         </div>
-        <span className="px-2.5 py-0.5 rounded-full bg-[rgba(205,94,51,0.2)] border border-[rgba(205,94,51,0.45)] font-['JetBrains_Mono'] text-[10px] font-semibold text-[#F4A282]">
-          BETA GOVERNANCE ACTIVE
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="px-2.5 py-0.5 rounded-full bg-[rgba(205,94,51,0.2)] border border-[rgba(205,94,51,0.45)] font-['JetBrains_Mono'] text-[10px] font-semibold text-[#F4A282]">
+            BETA GOVERNANCE ACTIVE
+          </span>
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause Aura AI workflow playback" : "Resume Aura AI workflow playback"}
+            className="px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
+          </button>
+        </div>
       </div>
 
       <div className="p-5 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -140,6 +190,7 @@ export function AuraAIControlTowerWidget() {
                   key={id}
                   type="button"
                   onClick={() => {
+                    pause();
                     setActiveId(id);
                     setStepCursor(4);
                     setGateStatus("pending");

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ShoppingBag,
   Plus,
@@ -14,8 +14,12 @@ import {
   Code2,
   Copy,
   Check,
+  Pause,
+  Play,
   X,
 } from "lucide-react";
+import { useAutoShowcase } from "../../hooks/useAutoShowcase";
+import { AirtelMoneyIcon, CardRailIcon, MtnMomoIcon } from "../shared/ChannelBrandIcons";
 
 type PaymentRail = "MTN MoMo" | "Airtel Money" | "Card";
 
@@ -48,19 +52,49 @@ const CATALOG_PRODUCTS: CatalogProduct[] = [
 ];
 
 export function EcommerceStorefrontWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [bag, setBag] = useState<Record<string, number>>({
     "coffee-reserve": 1,
     "shea-bundle": 0,
   });
   const [rail, setRail] = useState<PaymentRail>("MTN MoMo");
   const [checkoutConfirmed, setCheckoutConfirmed] = useState(false);
+  const stepRef = useRef(0);
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 900,
+    intervalMs: 1950,
+    onTick: () => {
+      const s = (stepRef.current + 1) % 5;
+      stepRef.current = s;
+      if (s === 0) {
+        setBag({ "coffee-reserve": 1, "shea-bundle": 0 });
+        setRail("MTN MoMo");
+        setCheckoutConfirmed(false);
+      } else if (s === 1) {
+        setBag({ "coffee-reserve": 1, "shea-bundle": 1 });
+        setCheckoutConfirmed(false);
+      } else if (s === 2) {
+        setRail("Airtel Money");
+        setCheckoutConfirmed(false);
+      } else if (s === 3) {
+        setCheckoutConfirmed(true);
+      } else {
+        setRail("Card");
+        setCheckoutConfirmed(false);
+      }
+    },
+  });
 
   const addToBag = (productId: string) => {
+    pause();
     setBag((prev) => ({ ...prev, [productId]: (prev[productId] ?? 0) + 1 }));
     setCheckoutConfirmed(false);
   };
 
   const adjustQty = (productId: string, delta: number) => {
+    pause();
     setBag((prev) => ({
       ...prev,
       [productId]: Math.max(0, (prev[productId] ?? 0) + delta),
@@ -75,7 +109,11 @@ export function EcommerceStorefrontWidget() {
   );
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden"
+    >
       <div className="px-5 md:px-7 py-3.5 bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[11px] text-[#45474D]">
           <ShoppingBag size={12} className="text-[#CD5E33]" />
@@ -89,6 +127,15 @@ export function EcommerceStorefrontWidget() {
           <span className="px-2.5 py-1 rounded-full bg-[#121317] text-white font-['JetBrains_Mono'] text-[11px]">
             Bag: {itemCount} {itemCount === 1 ? "item" : "items"}
           </span>
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause storefront preview" : "Resume storefront preview"}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.1)] font-['JetBrains_Mono'] text-[10px] uppercase text-[#45474D]"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-600" /> : <Play size={10} className="text-[#CD5E33]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
+          </button>
         </div>
       </div>
 
@@ -206,30 +253,43 @@ export function EcommerceStorefrontWidget() {
               PAYMENT METHOD
             </div>
             <div className="grid grid-cols-3 gap-2">
-              {(["MTN MoMo", "Airtel Money", "Card"] as PaymentRail[]).map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => {
-                    setRail(option);
-                    setCheckoutConfirmed(false);
-                  }}
-                  className={`py-2 px-2 rounded-xl text-[11.5px] font-medium border transition-colors ${
-                    rail === option
-                      ? "bg-[#CD5E33] text-white border-[#CD5E33]"
-                      : "bg-[#1B1C22] text-[#D1D5DB] border-white/10 hover:border-white/25"
-                  }`}
-                >
-                  {option}
-                </button>
-              ))}
+              {(["MTN MoMo", "Airtel Money", "Card"] as PaymentRail[]).map((option) => {
+                const RailIcon =
+                  option === "MTN MoMo"
+                    ? MtnMomoIcon
+                    : option === "Airtel Money"
+                    ? AirtelMoneyIcon
+                    : CardRailIcon;
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => {
+                      pause();
+                      setRail(option);
+                      setCheckoutConfirmed(false);
+                    }}
+                    className={`py-2 px-2 rounded-xl text-[11.5px] font-medium border inline-flex items-center justify-center gap-1.5 transition-colors ${
+                      rail === option
+                        ? "bg-[#CD5E33] text-white border-[#CD5E33]"
+                        : "bg-[#1B1C22] text-[#D1D5DB] border-white/10 hover:border-white/25"
+                    }`}
+                  >
+                    <RailIcon size={15} dark={true} />
+                    <span className="truncate">{option}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
           <button
             type="button"
             disabled={itemCount === 0}
-            onClick={() => setCheckoutConfirmed(true)}
+            onClick={() => {
+              pause();
+              setCheckoutConfirmed(true);
+            }}
             className={`w-full py-3 rounded-full text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-40 ${
               checkoutConfirmed
                 ? "bg-emerald-600 text-white"
@@ -305,9 +365,28 @@ const PORTAL_DOCUMENTS: PortalDocument[] = [
 ];
 
 export function ClientPortalWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [role, setRole] = useState<PortalRole>("Parent View");
   const [filter, setFilter] = useState<DocFilter>("All Documents");
   const [toastDoc, setToastDoc] = useState<string | null>(null);
+  const stepRef = useRef(0);
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 950,
+    intervalMs: 2200,
+    onTick: () => {
+      const combos: Array<[PortalRole, DocFilter]> = [
+        ["Parent View", "All Documents"],
+        ["Parent View", "Fee Receipts"],
+        ["Partner Admin", "Signed PDFs"],
+        ["Partner Admin", "All Documents"],
+      ];
+      stepRef.current = (stepRef.current + 1) % combos.length;
+      setRole(combos[stepRef.current][0]);
+      setFilter(combos[stepRef.current][1]);
+    },
+  });
 
   useEffect(() => {
     if (!toastDoc) return;
@@ -322,7 +401,11 @@ export function ClientPortalWidget() {
   );
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden"
+    >
       <div className="px-5 md:px-7 py-4 bg-[#121317] text-white flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs font-medium">
           <Lock size={14} className="text-[#CD5E33]" />
@@ -334,7 +417,10 @@ export function ClientPortalWidget() {
             <button
               key={r}
               type="button"
-              onClick={() => setRole(r)}
+              onClick={() => {
+                pause();
+                setRole(r);
+              }}
               className={`px-3.5 py-1.5 rounded-full font-['JetBrains_Mono'] text-[11px] font-medium transition-colors ${
                 role === r
                   ? "bg-[#CD5E33] text-white"
@@ -344,6 +430,15 @@ export function ClientPortalWidget() {
               {r}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause portal preview" : "Resume portal preview"}
+            className="ml-1 px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
+          </button>
         </div>
       </div>
 
@@ -517,8 +612,19 @@ const PROFILE_SPECS: Record<BuildProfile, ProfileSpec> = {
 };
 
 export function PerformanceSeoWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [profile, setProfile] = useState<BuildProfile>("Marketing Site");
   const [copied, setCopied] = useState(false);
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 950,
+    intervalMs: 2300,
+    onTick: () => {
+      const profiles: BuildProfile[] = ["Marketing Site", "MoMo Store", "Web Portal"];
+      setProfile((prev) => profiles[(profiles.indexOf(prev) + 1) % profiles.length]);
+    },
+  });
 
   const spec = PROFILE_SPECS[profile];
   const jsonLdString = JSON.stringify(spec.schema, null, 2);
@@ -530,6 +636,7 @@ export function PerformanceSeoWidget() {
   }, [copied]);
 
   const handleCopy = () => {
+    pause();
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText(jsonLdString).catch(() => {});
     }
@@ -537,7 +644,11 @@ export function PerformanceSeoWidget() {
   };
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden"
+    >
       <div className="px-5 md:px-7 py-4 bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex items-center gap-2 text-xs font-medium text-[#121317]">
           <Gauge size={15} className="text-[#CD5E33]" />
@@ -550,6 +661,7 @@ export function PerformanceSeoWidget() {
               key={item}
               type="button"
               onClick={() => {
+                pause();
                 setProfile(item);
                 setCopied(false);
               }}
@@ -562,6 +674,15 @@ export function PerformanceSeoWidget() {
               {item}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause telemetry tour" : "Resume telemetry tour"}
+            className="ml-1 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white border border-[rgba(18,19,23,0.1)] font-['JetBrains_Mono'] text-[10px] uppercase text-[#45474D]"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-600" /> : <Play size={10} className="text-[#CD5E33]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
+          </button>
         </div>
       </div>
 

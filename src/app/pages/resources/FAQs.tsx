@@ -15,6 +15,8 @@ import {
   X,
 } from "lucide-react";
 import { BRAND } from "../../brand";
+import { getMailtoHref, getPhoneHref, getWhatsAppHref } from "../../utils/contactLinks";
+import { WhatsAppIcon } from "../../components/shared/ChannelBrandIcons";
 import { WhatHappensNextSection } from "../../components/shared/WhatHappensNextSection";
 import { CTASection } from "../../components/CTASection";
 
@@ -451,16 +453,22 @@ export function FAQs() {
 
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <a
-                  href={BRAND.whatsappUrl}
+                  href={getWhatsAppHref("/resources/faqs")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-2.5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-2"
                 >
-                  <MessageSquare size={14} className="text-[#CD5E33]" />
+                  <WhatsAppIcon size={15} />
                   <span>WhatsApp</span>
                 </a>
                 <a
-                  href={`mailto:${BRAND.contactEmail}`}
+                  href={getPhoneHref()}
+                  className="px-5 py-2.5 rounded-full bg-white hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-[#121317] text-xs sm:text-sm font-medium inline-flex items-center gap-2"
+                >
+                  <span>Call</span>
+                </a>
+                <a
+                  href={getMailtoHref("/resources/faqs")}
                   className="px-5 py-2.5 rounded-full bg-white hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-[#121317] text-xs sm:text-sm font-medium inline-flex items-center gap-2"
                 >
                   <Mail size={14} className="text-[#45474D]" />

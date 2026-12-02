@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router";
-import { ArrowRight, ArrowUpRight, Code2, Globe, Database, Sparkles, Palette } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, Globe, Database, Sparkles, Palette, Film } from "lucide-react";
 import { BRAND } from "../brand";
 import { DOMAIN_THEMES, DomainThemeKey } from "../data/domainThemes";
 import { QuickAnswerSection } from "../components/QuickAnswerSection";
@@ -62,6 +62,14 @@ const CAPABILITY_PILLS: {
     Icon: Palette,
     image: "/assets/arch/media/design-craft-stage.png",
   },
+  {
+    label: "Ads, Motion & Content Studio",
+    desc: "Product launch films, 9:16 social ad creatives & campaign management.",
+    href: "/services/design/ads-motion-content",
+    themeKey: "design",
+    Icon: Film,
+    image: "/assets/arch/media/ads-motion-stage.png",
+  },
 ];
 
 export function Capabilities() {
@@ -111,7 +119,7 @@ export function Capabilities() {
           <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#6B7280] mb-4">
             JUMP TO A CAPABILITY
           </div>
-          <ScrollStaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+          <ScrollStaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
             {CAPABILITY_PILLS.map((pill) => {
               const Icon = pill.Icon;
               const t = DOMAIN_THEMES[pill.themeKey];

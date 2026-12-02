@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { ArrowRight, BookOpen, Calendar, CheckCircle2, Clock, X } from "lucide-react";
 import { CTASection } from "../../components/CTASection";
+import { StayInSyncSection } from "../../components/shared/StayInSyncSection";
 
 type InsightCategory = "All" | "Engineering" | "Architecture" | "Aura AI (Beta)";
 
@@ -422,7 +423,7 @@ export function Insights() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Bar */}
-            <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-6 sm:px-8 py-4 border-b border-[rgba(18,19,23,0.08)] flex items-center justify-between gap-4">
+            <div className="sticky top-0 z-10 bg-white/70 backdrop-blur-xl backdrop-saturate-150 px-6 sm:px-8 py-4 border-b border-black/[0.06] flex items-center justify-between gap-4">
               <div className="flex items-center gap-2.5 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.12em] text-[#CD5E33]">
                 <span>{selectedArticle.category}</span>
                 <span className="text-[#6B7280]">·</span>
@@ -531,6 +532,7 @@ export function Insights() {
         </div>
       )}
 
+      <StayInSyncSection surface="whisper" />
       <CTASection />
     </div>
   );

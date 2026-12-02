@@ -1,0 +1,236 @@
+import { useLocation } from "react-router";
+import { BRAND } from "../brand";
+
+export interface PageContactContext {
+  topic: string;
+  subject: string;
+  whatsappText: string;
+  emailBody: string;
+}
+
+const ROUTE_CONTEXTS: Array<{ match: (path: string) => boolean; ctx: PageContactContext }> = [
+  {
+    match: (p) => p.startsWith("/services/design/ads-motion-content"),
+    ctx: {
+      topic: "Digital Ads, Motion & Content Studio",
+      subject: "Project Inquiry — Digital Ads, Motion & Content Studio",
+      whatsappText:
+        "Hello Arch Computing! I'm interested in your Digital Ads, Motion & Content Studio services (launch reels, ad creatives & managed content). Could we discuss scope and availability?",
+      emailBody:
+        "Hello Arch Computing team,\n\nI was exploring your Digital Ads, Motion & Content Studio capability and would like to discuss campaign creatives / motion reels for my business.\n\nOrganization / Brand:\nGoal & Campaign Channels:\nTarget Timeline:\n",
+    },
+  },
+  {
+    match: (p) => p.startsWith("/services/design"),
+    ctx: {
+      topic: "Brand & Product Design",
+      subject: "Project Inquiry — Brand & Product Design",
+      whatsappText:
+        "Hello Arch Computing! I'm interested in Brand & Product Design (UI/UX prototypes or design systems). Can we discuss a focused sprint?",
+      emailBody:
+        "Hello Arch Computing team,\n\nI'm reaching out regarding Brand & Product Design.\n\nProduct / Brand Name:\nWhat we need (UI/UX, Design System, Brand Identity):\nTimeline:\n",
+    },
+  },
+  {
+    match: (p) => p.startsWith("/services/aura-ai"),
+    ctx: {
+      topic: "Aura AI Automation (Beta)",
+      subject: "Pilot Inquiry — Aura AI Automation Workflows",
+      whatsappText:
+        "Hello Arch Computing! I'd like to explore an Aura AI (Beta) workflow automation pilot (WhatsApp intake, receipt reconciliation, or read-only SQL assistant).",
+      emailBody:
+        "Hello Arch Computing team,\n\nI'm exploring Aura AI (Beta) automation for our workflows.\n\nOrganization:\nWorkflow to automate (WhatsApp routing / MoMo reconciliation / Read-only DB queries):\n",
+    },
+  },
+  {
+    match: (p) => p.startsWith("/services/software-development"),
+    ctx: {
+      topic: "Custom Software Development",
+      subject: "Project Inquiry — Custom Software & Operational Systems",
+      whatsappText:
+        "Hello Arch Computing! I'd like to discuss building a custom operational software system (dashboards, portals, POS, or API integration).",
+      emailBody:
+        "Hello Arch Computing team,\n\nI'd like to scope a Custom Software Development build with Arch Computing.\n\nOrganization:\nCore workflows & users:\nPreferred timeline:\n",
+    },
+  },
+  {
+    match: (p) => p.startsWith("/services/database"),
+    ctx: {
+      topic: "Database & Cloud Architecture",
+      subject: "Project Inquiry — PostgreSQL, Data Migration & Cloud",
+      whatsappText:
+        "Hello Arch Computing! I'd like to discuss database architecture, spreadsheet migration to PostgreSQL/Supabase, or cloud security.",
+      emailBody:
+        "Hello Arch Computing team,\n\nI'm contacting you regarding Database Architecture / Legacy Data Migration.\n\nCurrent data setup:\nRequirements:\n",
+    },
+  },
+  {
+    match: (p) => p.startsWith("/services/web"),
+    ctx: {
+      topic: "Web & E-Commerce Platforms",
+      subject: "Project Inquiry — High-Speed Website or MoMo Storefront",
+      whatsappText:
+        "Hello Arch Computing! I'm looking to launch a high-speed website, client portal, or e-commerce store with MTN MoMo & Airtel Money checkout.",
+      emailBody:
+        "Hello Arch Computing team,\n\nI'd like to discuss a Web & E-Commerce project.\n\nBusiness / Store Name:\nMobile Money / Card requirements:\nTimeline:\n",
+    },
+  },
+  {
+    match: (p) => p.startsWith("/demos/commerce-pos-momo"),
+    ctx: {
+      topic: "Retail POS & Mobile Money Sandbox",
+      subject: "Inquiry from Retail POS & MoMo Sandbox",
+      whatsappText:
+        "Hello Arch Computing! I just tested your Retail POS & MoMo sandbox and would like a similar system with MTN MoMo & Airtel Money reconciliation for our business.",
+      emailBody:
+        "Hello Arch Computing team,\n\nI tried the interactive Retail POS & MoMo sandbox and want to explore a tailored build for our retail branches.\n\nNumber of branches / stock items:\n",
+    },
+  },
+  {
+    match: (p) => p.startsWith("/demos/academic-control-room"),
+    ctx: {
+      topic: "Academic Control Room Sandbox",
+      subject: "Inquiry from Academic Control Room Sandbox",
+      whatsappText:
+        "Hello Arch Computing! I just tested the Academic Control Room sandbox and want to explore a school management & report engine for our institution.",
+      emailBody:
+        "Hello Arch Computing team,\n\nI explored your Academic Control Room demo and would like a walkthrough for our school.\n\nSchool Name & Learner Count:\n",
+    },
+  },
+  {
+    match: (p) => p.startsWith("/demos/aura-ai-control-tower"),
+    ctx: {
+      topic: "Aura AI Control Tower Sandbox",
+      subject: "Inquiry from Aura AI Control Tower Demo",
+      whatsappText:
+        "Hello Arch Computing! I just tested the Aura AI Control Tower sandbox and want to discuss human-gated automation workflows.",
+      emailBody:
+        "Hello Arch Computing team,\n\nI explored the Aura AI Control Tower demo and want to scope a governed automation pilot.\n\nWorkflow goals:\n",
+    },
+  },
+  {
+    match: (p) => p.startsWith("/demos/clinic-patient-ops"),
+    ctx: {
+      topic: "Clinic Patient Ops Sandbox",
+      subject: "Inquiry from Clinic Patient Ops Sandbox",
+      whatsappText:
+        "Hello Arch Computing! I just tested your Clinic Patient Ops demo and want to discuss a clinic intake & queue platform.",
+      emailBody:
+        "Hello Arch Computing team,\n\nI explored your Clinic Patient Ops sandbox and want to discuss a clinical operations build.\n\nClinic Name & Daily Volume:\n",
+    },
+  },
+  {
+    match: (p) => p.startsWith("/demos"),
+    ctx: {
+      topic: "Interactive Product Sandboxes",
+      subject: "Walkthrough Request — Arch Computing Interactive Demos",
+      whatsappText:
+        "Hello Arch Computing! I'm exploring your interactive demos hub and would love a quick founder walkthrough for our team.",
+      emailBody:
+        "Hello Arch Computing team,\n\nI reviewed your live interactive demos and want to schedule a walkthrough for our organization.\n",
+    },
+  },
+  {
+    match: (p) => p.startsWith("/solutions/"),
+    ctx: {
+      topic: "Sector Software Solutions",
+      subject: "Sector Solution Inquiry — Arch Computing",
+      whatsappText:
+        "Hello Arch Computing! I'm looking at your sector software solutions and would like to tailor a system to our organization.",
+      emailBody:
+        "Hello Arch Computing team,\n\nI'm exploring your sector-specific architecture modules and would like to discuss our operational setup.\n",
+    },
+  },
+  {
+    match: (p) => p.startsWith("/support"),
+    ctx: {
+      topic: "Engineering Support Desk",
+      subject: "Support / Post-Launch Assistance Request",
+      whatsappText:
+        "Hello Arch Computing Support! I'm reaching out from the Client Support page for engineering assistance or handover help.",
+      emailBody:
+        "Hello Arch Computing Support,\n\nProject / Organization:\nPriority (Routine / Urgent):\nDetails:\n",
+    },
+  },
+  {
+    match: (p) => p.startsWith("/contact"),
+    ctx: {
+      topic: "Direct Project Scoping",
+      subject: "New Project Consultation — Arch Computing",
+      whatsappText:
+        "Hello Arch Computing! I'm on your Contact page ready to scope a project and review milestones.",
+      emailBody:
+        "Hello Arch Computing team,\n\nI'd like to start a conversation regarding a new build.\n\nService Needed:\nTimeline:\nSummary:\n",
+    },
+  },
+  {
+    match: (p) => p.startsWith("/resources") || p.startsWith("/use-cases") || p.startsWith("/about"),
+    ctx: {
+      topic: "Architecture & Proof Consultation",
+      subject: "Project Discussion — Arch Computing",
+      whatsappText:
+        "Hello Arch Computing! I've been reading through your engineering work and case studies — I'd love to discuss how we can work together.",
+      emailBody:
+        "Hello Arch Computing team,\n\nAfter reviewing your engineering work, I'd like to discuss a potential project with your team.\n",
+    },
+  },
+];
+
+const DEFAULT_CONTEXT: PageContactContext = {
+  topic: "Arch Computing Engineering",
+  subject: "Project Inquiry — Arch Computing",
+  whatsappText:
+    "Hello Arch Computing! I'd like to discuss building a software platform, website, MoMo store, or digital campaign with your engineering team.",
+  emailBody:
+    "Hello Arch Computing team,\n\nI'm reaching out from archcomputing.com to discuss a project.\n\nOrganization:\nWhat we're looking to build:\nPreferred Timeline:\n",
+};
+
+export function getPageContactContext(pathnameOrTopic?: string): PageContactContext {
+  const input = (pathnameOrTopic || "/").trim();
+  if (input.startsWith("/")) {
+    const found = ROUTE_CONTEXTS.find((entry) => entry.match(input));
+    return found ? found.ctx : DEFAULT_CONTEXT;
+  }
+  return {
+    topic: input,
+    subject: `Project Inquiry — ${input} | Arch Computing`,
+    whatsappText: `Hello Arch Computing! I'd like to discuss a project around ${input}.`,
+    emailBody: `Hello Arch Computing team,\n\nI'm interested in discussing ${input}.\n\nOrganization:\nGoals & Timeline:\n`,
+  };
+}
+
+export function getPhoneHref(): string {
+  return BRAND.phoneHref;
+}
+
+export function getWhatsAppHref(pathnameOrTopic?: string, customText?: string): string {
+  const ctx = getPageContactContext(pathnameOrTopic);
+  const message = customText || ctx.whatsappText;
+  return `${BRAND.whatsappUrl}?text=${encodeURIComponent(message)}`;
+}
+
+export function getMailtoHref(
+  pathnameOrTopic?: string,
+  customSubject?: string,
+  customBody?: string
+): string {
+  const ctx = getPageContactContext(pathnameOrTopic);
+  const subject = encodeURIComponent(customSubject || ctx.subject);
+  const body = encodeURIComponent(customBody || ctx.emailBody);
+  return `mailto:${BRAND.contactEmail}?subject=${subject}&body=${body}`;
+}
+
+export function useContextualContactLinks(overrideTopic?: string) {
+  const { pathname } = useLocation();
+  const target = overrideTopic || pathname;
+  const ctx = getPageContactContext(target);
+
+  return {
+    contextTopic: ctx.topic,
+    whatsappHref: getWhatsAppHref(target),
+    mailtoHref: getMailtoHref(target),
+    phoneHref: BRAND.phoneHref,
+    phoneDisplay: BRAND.phoneDisplay,
+    email: BRAND.contactEmail,
+  };
+}

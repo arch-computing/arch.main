@@ -1,5 +1,6 @@
 import {
   Component,
+  Film,
   Layers,
   LayoutGrid,
   MonitorSmartphone,
@@ -8,11 +9,13 @@ import {
   Sliders,
   Smartphone,
   Sparkles,
+  Video,
 } from "lucide-react";
 import { ServicePageTemplate, ServicePageConfig } from "../../../components/shared/ServicePageTemplate";
 import {
   ProductUiUxWidget,
   DesignSystemsWidget,
+  AdsMotionContentWidget,
 } from "../../../components/interactive/DesignSubWidgets";
 
 const PRODUCT_UI_UX_CONFIG: ServicePageConfig = {
@@ -522,4 +525,241 @@ export function ProductUiUxPage() {
 
 export function DesignSystemsPage() {
   return <ServicePageTemplate config={DESIGN_SYSTEMS_CONFIG} />;
+}
+
+const ADS_MOTION_CONTENT_CONFIG: ServicePageConfig = {
+  themeKey: "design",
+  deliveryPreset: "design",
+  showCommercialTrust: false,
+  showWhatHappensNext: false,
+  closingModule: "stories",
+  relevantStories: [
+    {
+      eyebrow: "KINETIC PRODUCT LAUNCHES",
+      title: "Replacing dry feature lists with 60fps product reveal reels that sell on sight",
+      body: "Instead of talking abstractly about what your software or product does, we animate your real interface flows, MoMo checkout moments, and proof points into crisp 16:9 launch films and 9:16 social cutdowns.",
+      role: "Founders & Growth Leads",
+      discipline: "Launch Film Production",
+      metricTag: "1–2 week creative turnaround",
+      href: "/services/design",
+      linkLabel: "Explore Product Design",
+    },
+    {
+      eyebrow: "PAID SOCIAL CONVERSION",
+      title: "Multi-hook vertical ad creatives driving direct WhatsApp inquiries",
+      body: "Every ad campaign ships with 3 attention-grabbing opening hooks, punchy captions, and clear CTA end-cards sending high-intent prospects straight to your WhatsApp or storefront checkout.",
+      role: "Marketing & Sales Teams",
+      discipline: "Paid Social Ads (9:16)",
+      metricTag: "3 hook variants included",
+      href: "/services/web/ecommerce-storefronts",
+      linkLabel: "Pair with MoMo Storefronts",
+    },
+    {
+      eyebrow: "OWNED MEDIA EQUITY",
+      title: "Recurring campaign management with 100% raw editable project files handed over",
+      body: "No agency captivity: every source project, motion template, cutdown reel, and poster master belongs cleanly to your organization so campaigns scale smoothly term after term.",
+      role: "Brand Directors",
+      discipline: "Content Systems",
+      metricTag: "100% source media yours",
+      href: "/contact?service=Digital%20Ads%2C%20Motion%20%26%20Content",
+      linkLabel: "Scope a creative sprint",
+    },
+  ],
+  featureShowcase: {
+    eyebrow: "COMMERCIAL CREATIVE ARCHITECTURE",
+    title: "Built like software: high-retention visuals with direct conversion attribution.",
+    subtitle:
+      "Every ad reel and campaign calendar combines film-grade motion pacing with clear buyer CTAs.",
+    cards: [
+      {
+        eyebrow: "01 · LAUNCH FILMS",
+        title: "60fps Kinetic Product Showreels",
+        description:
+          "Animated app previews, typography choreography, and razor-sharp product walkthrough films ready for websites, pitch decks, and hero stages.",
+        icon: Film,
+        accentHex: "#F472B6",
+        bgStart: "#140A14",
+        bgEnd: "#251123",
+        pattern: "motion-wave",
+        metaLabel: "16:9 + 60FPS",
+      },
+      {
+        eyebrow: "02 · PAID SOCIAL",
+        title: "9:16 Vertical Ad Creatives",
+        description:
+          "Scroll-stopping Instagram Reels, TikTok, and Meta Ads crafted around 3-second visual hooks and WhatsApp/checkout conversion prompts.",
+        icon: Video,
+        accentHex: "#CD5E33",
+        bgStart: "#150D09",
+        bgEnd: "#261710",
+        pattern: "viewport-grid",
+        metaLabel: "9:16 + 4:5",
+      },
+      {
+        eyebrow: "03 · MANAGED CONTENT",
+        title: "Campaign Calendar & Templates",
+        description:
+          "Consistent monthly creative batches, reusable motion templates, and 100% raw source media files handed directly to your team.",
+        icon: Layers,
+        accentHex: "#A78BFA",
+        bgStart: "#0D0A1A",
+        bgEnd: "#1B1436",
+        pattern: "token-prism",
+        metaLabel: "SOURCE OWNED",
+      },
+    ],
+  },
+  midPageCta: {
+    headline: "Launching a new product, term intake, or e-commerce campaign this month?",
+    subtext: "Ship a high-converting 16:9 launch film plus 3 vertical social ad variants in 1–2 weeks.",
+    buttonLabel: "Book a Creative Sprint",
+    href: "/contact?service=Digital%20Ads%2C%20Motion%20%26%20Content",
+    secondaryLabel: "View Product UI/UX",
+    secondaryHref: "/services/design/product-ui-ux",
+  },
+  ctaConfig: {
+    eyebrow: "DIGITAL ADS, MOTION & CONTENT STUDIO",
+    title: "Ready to ship campaign visuals that convert attention into revenue?",
+    subtitle: "Launch films, 9:16 social ad suites, and managed creative calendars with milestone billing and full raw file ownership.",
+    primaryLabel: "Start a creative sprint",
+    primaryHref: "/contact?service=Digital%20Ads%2C%20Motion%20%26%20Content",
+    secondaryLabel: "Back to Brand & Product Design",
+    secondaryHref: "/services/design",
+  },
+  breadcrumbs: [
+    { label: "Home", href: "/" },
+    { label: "Capabilities", href: "/capabilities" },
+    { label: "Brand & Product Design", href: "/services/design" },
+    { label: "Digital Ads, Motion & Content Studio" },
+  ],
+  eyebrow: "DIGITAL ADS, MOTION & CONTENT STUDIO",
+  badge: "CREATIVE & GROWTH",
+  title: "Commercial motion ads and campaign content engineered to convert buyers.",
+  subtitle:
+    "Launch films, 60fps product demos, vertical paid social ad creatives, and managed brand content systems — produced in Kampala & Mukono for ambitious brands worldwide.",
+  primaryCtaLabel: "Book a Creative Sprint",
+  deliveryWindow: "1–2 weeks",
+  heroVisual: (
+    <div className="rounded-3xl bg-[#121317] border border-white/10 p-3 md:p-4 overflow-hidden shadow-xl">
+      <div className="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-black">
+        <img
+          src="/assets/arch/media/ads-motion-stage.png"
+          alt="Arch Computing Digital Ads and Motion Studio showcase stage"
+          className="w-full h-full object-cover object-center"
+        />
+      </div>
+      <div className="pt-3.5 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#A1A6B3]">
+        <span className="font-medium text-white">Launch Films, Paid Social Reels &amp; Content Systems</span>
+        <span className="font-['JetBrains_Mono'] text-[11px] text-[#F4A282]">
+          100% RAW SOURCE MEDIA YOURS
+        </span>
+      </div>
+    </div>
+  ),
+  quickAnswer:
+    "Arch Computing’s Digital Ads, Motion & Content Studio produces high-converting product launch films, 60fps motion graphics, 9:16 paid social ad creatives, and ongoing campaign management in 1–2 week sprints. Backed by 3 years of product & design engineering experience, every creative asset aligns seamlessly with your website and WhatsApp sales funnel. Pay by milestone via MTN MoMo, Airtel Money, or Card and receive 100% of your raw project & media files.",
+  interactiveProof: {
+    eyebrow: "INTERACTIVE STUDIO SEQUENCER",
+    title: "Switch between 16:9 Launch Films, 9:16 Paid Social Ads, and Managed Content.",
+    subtitle:
+      "Inspect deliverable scope, timeline formats, and conversion structure across each production track.",
+    widget: <AdsMotionContentWidget />,
+  },
+  whoItIsFor: [
+    "Founders launching software, mobile apps, or online stores who need crisp motion explainers instead of static flyers.",
+    "Retail brands, schools, and service businesses running Meta, Instagram, TikTok, or YouTube campaigns seeking direct WhatsApp leads.",
+    "Organisations tired of disjointed freelancers producing visuals that clash with their website and product UI.",
+    "Teams wanting monthly campaign creative batches with full ownership of raw templates and video exports.",
+  ],
+  problemsSolved: [
+    {
+      before: "Static flyers and slow talking-head clips scrolled past in under a second on Meta and TikTok.",
+      after: "Kinetic hook-first reels paced at 60fps with crisp captions and high-contrast product frames.",
+    },
+    {
+      before: "Video agencies delivering only compressed MP4s while hoarding project files for endless retainers.",
+      after: "100% editable project files, motion templates, and multi-aspect exports handed over cleanly.",
+    },
+    {
+      before: "Ad traffic clicking through to broken landing pages or unanswered inbox threads.",
+      after: "Unified creative campaigns tied directly to prefilled WhatsApp CTAs and fast MoMo checkout pages.",
+    },
+  ],
+  deliverables: [
+    {
+      title: "Concept Script & Creative Direction",
+      desc: "Conversion-focused messaging structure, hook variants, and frame-by-frame motion storyboard.",
+    },
+    {
+      title: "60fps Product & Brand Launch Films",
+      desc: "High-clarity 16:9 hero videos blending UI recordings, kinetic typography, and sound-sync cuts.",
+    },
+    {
+      title: "9:16 Paid Social & Reels Suites",
+      desc: "Vertical Meta, Instagram, TikTok, and YouTube Shorts creatives with tested opening hooks.",
+    },
+    {
+      title: "Ad Poster & Carousel Design Sets",
+      desc: "Print-sharp 1:1 and 4:5 static & animated ad graphics harmonized with your design system.",
+    },
+    {
+      title: "Ongoing Content Calendar & Management",
+      desc: "Structured monthly campaign cadence covering scheduling, creative refreshes, and funnel tweaks.",
+    },
+    {
+      title: "100% Editable Source & Media Handover",
+      desc: "Full raw project files, multi-aspect renders, and reusable brand templates delivered on completion.",
+    },
+  ],
+  techStack: [
+    {
+      category: "Motion & Film",
+      items: ["60fps UI Choreography", "Kinetic Typography", "16:9 Launch Masters", "Sound-Sync Pacing"],
+    },
+    {
+      category: "Paid Social Ads",
+      items: ["9:16 Reels / Shorts", "4:5 Feed Carousels", "3-Hook A/B Sets", "Direct WhatsApp CTAs"],
+    },
+    {
+      category: "Content Systems",
+      items: ["Monthly Calendars", "Figma Ad Templates", "Campaign Consistency", "Funnel Pairing"],
+    },
+    {
+      category: "Commercial Terms",
+      items: ["1–2 Week Sprints", "MTN MoMo & Airtel Money", "Card Milestones", "Raw Source Ownership"],
+    },
+  ],
+  pricingNote: {
+    headline: "1–2 week creative sprints or recurring monthly campaign retainers.",
+    detail:
+      "Run a standalone launch film and ad pack in 1–2 weeks or book ongoing monthly creative production alongside your web/software platform. Milestones settle via Mobile Money (MTN MoMo & Airtel Money) and Card, with full raw source ownership.",
+    factors: [
+      "Format mix: 16:9 launch film, vertical 9:16 Reels packs, or static ad sets",
+      "Number of opening hook variants and aspect ratio adaptations",
+      "Monthly content calendar & ongoing ad creative management cadence",
+      "100% raw editable source files and media exports included",
+    ],
+  },
+  faqs: [
+    {
+      q: "Can we bundle ad creatives directly with a new website or storefront?",
+      a: "Yes — many clients pair a 2–4 week Web & MoMo Commerce build with a 1–2 week launch film and 9:16 ad creative pack so traffic lands immediately on a fast storefront with prefilled WhatsApp and Mobile Money checkout.",
+    },
+    {
+      q: "How do you shoot/produce product videos if we don't have studio footage?",
+      a: "For software, platforms, and digital businesses, we craft crisp UI motion capture, interactive screen choreography, kinetic typography, and bespoke studio artwork — zero awkward smartphone clips required.",
+    },
+    {
+      q: "Do we keep the editable project files and templates?",
+      a: "Yes. Upon full payment, all source motion files, Figma templates, and final high-bitrate exports in 16:9, 9:16, 4:5, and 1:1 are handed over directly.",
+    },
+    {
+      q: "How fast can we launch an ad creative sprint?",
+      a: "Focused launch film and social ad creative packs typically turn around in 1–2 weeks once product screens, offers, and messaging goals are confirmed.",
+    },
+  ],
+};
+
+export function AdsMotionContentPage() {
+  return <ServicePageTemplate config={ADS_MOTION_CONTENT_CONFIG} />;
 }

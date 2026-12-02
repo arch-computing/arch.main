@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router";
-import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -16,6 +16,7 @@ import {
   Pause,
   Play,
 } from "lucide-react";
+import { useAutoShowcase } from "../../hooks/useAutoShowcase";
 import {
   AirtelMoneyIcon,
   CardRailIcon,
@@ -33,12 +34,9 @@ const TABS: { id: DemoTab; label: string; tag: string; Icon: typeof GraduationCa
 
 export function InteractiveDemosSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const isInView = useInView(sectionRef, { amount: 0.15 });
   const reduceMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState<DemoTab>("academic");
   const activeTabRef = useRef<DemoTab>("academic");
-  const [autoDemo, setAutoDemo] = useState(true);
-  const [isHovered, setIsHovered] = useState(false);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [demoPulseTarget, setDemoPulseTarget] = useState<string | null>(null);
   const beatRef = useRef(0);
@@ -62,13 +60,7 @@ export function InteractiveDemosSection() {
     sampleScore >= 85 ? "D1" : sampleScore >= 75 ? "D2" : sampleScore >= 65 ? "C3" : "C4";
   const orderTotalUgx = qty * 45000;
 
-  const stopAutoDemo = () => {
-    setAutoDemo(false);
-    setDemoPulseTarget(null);
-  };
-
-  const switchTab = (nextTab: DemoTab, manual: boolean) => {
-    if (manual) stopAutoDemo();
+  const advanceTabInternal = (nextTab: DemoTab) => {
     const curIdx = TABS.findIndex((t) => t.id === activeTabRef.current);
     const nextIdx = TABS.findIndex((t) => t.id === nextTab);
     setDirection(nextIdx >= curIdx ? 1 : -1);
@@ -76,16 +68,22 @@ export function InteractiveDemosSection() {
     setActiveTab(nextTab);
   };
 
-  useEffect(() => {
-    if (!isInView || !autoDemo || isHovered || reduceMotion) return;
-
-    const timer = window.setInterval(() => {
+  const {
+    isAutoPlaying: autoDemo,
+    pause: pauseAutoShowcase,
+    toggleAutoPlay,
+    hoverHandlers,
+  } = useAutoShowcase({
+    containerRef: sectionRef,
+    firstDelayMs: 850,
+    intervalMs: 1400,
+    onTick: () => {
       const nextBeat = (beatRef.current + 1) % 11;
       beatRef.current = nextBeat;
 
       switch (nextBeat) {
         case 0:
-          switchTab("academic", false);
+          advanceTabInternal("academic");
           setAcademicRole("Teacher");
           setOfflineMode(false);
           setQueuedRecords(2);
@@ -109,7 +107,7 @@ export function InteractiveDemosSection() {
           setDemoPulseTarget("academic-sync");
           break;
         case 4:
-          switchTab("commerce", false);
+          advanceTabInternal("commerce");
           setQty(2);
           setPayRail("MTN MoMo");
           setPaymentSettled(false);
@@ -130,7 +128,7 @@ export function InteractiveDemosSection() {
           setDemoPulseTarget("commerce-settle");
           break;
         case 8:
-          switchTab("aura", false);
+          advanceTabInternal("aura");
           setAiScenario("whatsapp");
           setHumanStatus("pending");
           setDemoPulseTarget("aura-whatsapp");
@@ -145,10 +143,18 @@ export function InteractiveDemosSection() {
           setDemoPulseTarget("aura-approve");
           break;
       }
-    }, 1450);
+    },
+  });
 
-    return () => window.clearInterval(timer);
-  }, [isInView, autoDemo, isHovered, reduceMotion]);
+  const stopAutoDemo = () => {
+    pauseAutoShowcase();
+    setDemoPulseTarget(null);
+  };
+
+  const switchTab = (nextTab: DemoTab, manual: boolean) => {
+    if (manual) stopAutoDemo();
+    advanceTabInternal(nextTab);
+  };
 
   const pulseClass = (id: string) =>
     demoPulseTarget === id
@@ -235,7 +241,7 @@ export function InteractiveDemosSection() {
               if (autoDemo) {
                 stopAutoDemo();
               } else {
-                setAutoDemo(true);
+                toggleAutoPlay();
               }
             }}
             aria-label={autoDemo ? "Pause live demo playback" : "Resume live demo playback"}
@@ -250,10 +256,7 @@ export function InteractiveDemosSection() {
 
         {/* Interactive Workspace Card */}
         <div
-          onPointerMove={(e) => {
-            if (e.pointerType === "mouse") setIsHovered(true);
-          }}
-          onMouseLeave={() => setIsHovered(false)}
+          {...hoverHandlers}
           className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 md:p-8 overflow-hidden"
         >
           <AnimatePresence mode="wait">

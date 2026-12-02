@@ -1,56 +1,84 @@
+import { useId } from "react";
 import { Mail, Phone } from "lucide-react";
 import { BRAND } from "../../brand";
+import { useContextualContactLinks } from "../../utils/contactLinks";
 
-export function MtnMomoIcon({ size = 18 }: { size?: number }) {
+/**
+ * Authentic MTN MoMo vector mark:
+ * Deep MTN Navy rounded tile (#004F71) with golden-yellow (#FFCB05) bottom accent strip,
+ * signature angular golden pointer triangle with circular core cutout, and sweeping golden arc.
+ */
+export function MtnMomoIcon({ size = 20 }: { size?: number; dark?: boolean }) {
+  const clipId = useId();
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 24 24"
+      viewBox="0 0 32 32"
       fill="none"
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect width="24" height="24" rx="6" fill="#FFCC00" />
-      <ellipse cx="12" cy="12" rx="8.5" ry="5.5" stroke="#121317" strokeWidth="1.6" />
-      <text
-        x="12"
-        y="14.5"
-        textAnchor="middle"
-        fill="#121317"
-        fontSize="7.5"
-        fontWeight="800"
-        fontFamily="Inter, system-ui, sans-serif"
-        letterSpacing="-0.4"
-      >
-        Mo
-      </text>
+      <defs>
+        <clipPath id={clipId}>
+          <rect width="32" height="32" rx="7.5" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${clipId})`}>
+        <rect width="32" height="32" fill="#004F71" />
+        {/* Bottom golden yellow ribbon */}
+        <rect x="0" y="28.2" width="32" height="3.8" fill="#FFCB05" />
+        {/* Inner crescent sweep on the right */}
+        <path
+          d="M16.9 6.6C20.2 9.4 22.3 13.7 22.4 18.6C22.4 20.6 21.8 22.9 20.9 24.4C20.3 21.8 19.6 18.2 18.3 14.3C17.4 11.7 16.4 9.5 15.6 8.1L16.9 6.6Z"
+          fill="#FFCB05"
+        />
+        {/* Iconic angular golden pointer shape */}
+        <path
+          d="M7.2 17.1L14.5 9.6C16.2 12.8 17.6 17.3 17.9 22.8C13.7 20.4 10.1 18.5 7.2 17.1Z"
+          fill="#FFCB05"
+        />
+        {/* Deep navy circular pupil inside the golden wing */}
+        <circle cx="13.5" cy="16.2" r="2.15" fill="#004F71" />
+      </g>
     </svg>
   );
 }
 
-export function AirtelMoneyIcon({ size = 18 }: { size?: number }) {
+/**
+ * Authentic Airtel Money vector mark:
+ * Vibrant Airtel crimson red (#E40000) rounded badge featuring the signature
+ * sweeping crisp white Airtel ribbon wave.
+ */
+export function AirtelMoneyIcon({ size = 20 }: { size?: number; dark?: boolean }) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 24 24"
+      viewBox="0 0 32 32"
       fill="none"
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect width="24" height="24" rx="6" fill="#E40000" />
+      <rect width="32" height="32" rx="7.5" fill="#E40000" />
+      {/* Iconic Airtel dynamic looping white wave */}
       <path
-        d="M6.5 16.5C8.2 10.2 13.6 6.2 17.6 8.2C19.2 9 19 11.7 16.8 13.4C14.8 15 11.4 14.9 10.6 13.4C10 12.2 11.2 10.8 12.7 10.9C13.8 11 14.2 11.8 13.9 12.5"
-        stroke="#FFFFFF"
-        strokeWidth="2"
+        d="M18.9 7.8C13.2 7.8 8.3 12.2 7.5 17.7C7 21.1 9.1 24.1 12.6 24.3C16.2 24.5 21 21.4 23.6 17.3C25.5 14.3 25 10.6 22.5 8.8C21.4 8.1 20.1 7.8 18.9 7.8ZM16.8 19.3C14.7 20.3 12.4 19.5 12.1 17.6C11.8 15.3 14.3 12.7 17.2 12.3C19.3 12 20.6 13.4 20 15.5C19.5 17.1 18.4 18.5 16.8 19.3Z"
+        fill="#FFFFFF"
+      />
+      {/* Characteristic soft inner hook tail accent */}
+      <path
+        d="M10.4 22.8C8.3 21.5 7.6 18.9 8.7 16.3"
+        stroke="#E40000"
+        strokeWidth="1.2"
         strokeLinecap="round"
+        opacity="0.22"
       />
     </svg>
   );
 }
 
-export function CardRailIcon({ size = 18, dark = false }: { size?: number; dark?: boolean }) {
+export function CardRailIcon({ size = 20, dark = false }: { size?: number; dark?: boolean }) {
   return (
     <svg
       width={size}
@@ -111,7 +139,7 @@ export function PaymentRailsStrip({
           : "bg-white ring-[rgba(18,19,23,0.1)] text-[#121317] shadow-2xs"
       }`;
 
-  const iconSize = compact ? 15 : 17;
+  const iconSize = compact ? 16 : 19;
 
   return (
     <div className="flex flex-wrap items-center gap-2" aria-label="Accepted payment methods">
@@ -133,41 +161,51 @@ export function PaymentRailsStrip({
 
 export function DirectChannelPills({
   dark = false,
+  topicOverride,
 }: {
   dark?: boolean;
+  topicOverride?: string;
 }) {
+  const { whatsappHref, mailtoHref, phoneHref, phoneDisplay, contextTopic } =
+    useContextualContactLinks(topicOverride);
+
   const baseCls = `inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium ring-1 ring-inset transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
     dark
-      ? "bg-white/[0.06] hover:bg-white/[0.12] ring-white/15 text-[#F8F9FC]"
-      : "bg-white hover:bg-[#FAF6F3] ring-[rgba(18,19,23,0.1)] hover:ring-[rgba(205,94,51,0.35)] text-[#121317] shadow-2xs"
+      ? "bg-white/[0.07] hover:bg-white/[0.14] ring-white/15 text-[#F8F9FC]"
+      : "bg-white hover:bg-[#FAF6F3] ring-[rgba(18,19,23,0.1)] hover:ring-[rgba(205,94,51,0.38)] text-[#121317] shadow-2xs"
   }`;
-
-  const formattedPhone = "+256 762 336 559";
 
   return (
     <div className="flex flex-wrap items-center gap-2">
       <a
-        href={`mailto:${BRAND.contactEmail}`}
+        href={mailtoHref}
         className={baseCls}
-        aria-label={`Email Arch Computing at ${BRAND.contactEmail}`}
+        aria-label={`Email Arch Computing about ${contextTopic} (${BRAND.contactEmail})`}
+        title={`Open email app with ${contextTopic} template`}
       >
         <Mail size={14} className="text-[#CD5E33] shrink-0" aria-hidden="true" />
         <span>{BRAND.contactEmail}</span>
       </a>
       <a
-        href={BRAND.phoneHref}
+        href={phoneHref}
         className={baseCls}
-        aria-label={`Call Arch Computing at ${formattedPhone}`}
+        aria-label={`Call Arch Computing directly at ${phoneDisplay}`}
+        title={`Call ${phoneDisplay}`}
       >
-        <Phone size={14} className="text-[#121317] dark:text-white shrink-0" aria-hidden="true" />
-        <span>{formattedPhone}</span>
+        <Phone
+          size={14}
+          className={dark ? "text-[#F8F9FC] shrink-0" : "text-[#121317] shrink-0"}
+          aria-hidden="true"
+        />
+        <span>{phoneDisplay}</span>
       </a>
       <a
-        href={BRAND.whatsappUrl}
+        href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
         className={baseCls}
-        aria-label="Chat with Arch Computing on WhatsApp"
+        aria-label={`Message Arch Computing on WhatsApp about ${contextTopic}`}
+        title="Open WhatsApp chat with prefilled project context"
       >
         <WhatsAppIcon size={15} />
         <span>WhatsApp</span>

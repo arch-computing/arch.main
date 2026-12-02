@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { Mail, Phone } from "lucide-react";
 import { BRAND, BRAND_MARK_ON_DARK } from "../brand";
 import { FOOTER_COLUMNS } from "../data/siteTaxonomy";
+import { useContextualContactLinks } from "../utils/contactLinks";
+import { WhatsAppIcon } from "./shared/ChannelBrandIcons";
 import PolicyModal from "./PolicyModal";
 import {
   OPEN_POLICY_MODAL_EVENT,
@@ -13,6 +16,8 @@ import {
 
 export function Footer() {
   const [activeModal, setActiveModal] = useState<PolicyType | null>(null);
+  const { mailtoHref, phoneHref, whatsappHref, phoneDisplay, contextTopic } =
+    useContextualContactLinks();
 
   useEffect(() => {
     const handleOpenPolicyModal = (event: Event) => {
@@ -55,17 +60,35 @@ export function Footer() {
                 Software engineering practice based in Uganda (Mukono &amp; Kampala) with 3 years of engineering experience. We build reliable systems, databases, web platforms, and Aura AI workflows — with 100% Source Code &amp; Design ownership upon completion.
               </p>
 
-              <div className="space-y-1 text-xs text-[#A1A6B3]">
+              <div className="space-y-1.5 text-xs text-[#A1A6B3]">
                 <div>
-                  Email:{" "}
-                  <a href={`mailto:${BRAND.contactEmail}`} className="text-white hover:text-[#CD5E33]">
-                    {BRAND.contactEmail}
+                  <a
+                    href={mailtoHref}
+                    aria-label={`Email Arch Computing about ${contextTopic}`}
+                    className="inline-flex items-center gap-2 text-white hover:text-[#CD5E33] transition-colors"
+                  >
+                    <Mail size={13} className="text-[#CD5E33] shrink-0" />
+                    <span>{BRAND.contactEmail}</span>
                   </a>
                 </div>
-                <div>
-                  Phone / WhatsApp:{" "}
-                  <a href={BRAND.whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-white hover:text-[#CD5E33]">
-                    +256 762 336 559
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                  <a
+                    href={phoneHref}
+                    aria-label={`Call Arch Computing at ${phoneDisplay}`}
+                    className="inline-flex items-center gap-2 text-white hover:text-[#CD5E33] transition-colors"
+                  >
+                    <Phone size={13} className="text-[#CD5E33] shrink-0" />
+                    <span>Call {phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`WhatsApp Arch Computing about ${contextTopic}`}
+                    className="inline-flex items-center gap-1.5 text-white hover:text-emerald-400 transition-colors"
+                  >
+                    <WhatsAppIcon size={14} />
+                    <span>WhatsApp Inbox</span>
                   </a>
                 </div>
               </div>

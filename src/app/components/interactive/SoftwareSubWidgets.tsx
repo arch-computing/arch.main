@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   AlertTriangle,
@@ -9,6 +9,8 @@ import {
   Lock,
   Minus,
   Package,
+  Pause,
+  Play,
   Plus,
   RefreshCw,
   Send,
@@ -17,6 +19,8 @@ import {
   Terminal,
   UserCheck,
 } from "lucide-react";
+import { useAutoShowcase } from "../../hooks/useAutoShowcase";
+import { AirtelMoneyIcon, CardRailIcon, MtnMomoIcon } from "../shared/ChannelBrandIcons";
 
 /* -------------------------------------------------------------------------- */
 /* 1. CustomSaaSWidget                                                        */
@@ -111,32 +115,68 @@ const TENANT_ROLE_PERMS: Record<
 };
 
 export function CustomSaaSWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const [selectedId, setSelectedId] = useState<WorkspaceId>("kampala-academy");
   const [role, setRole] = useState<TenantRole>("Org Owner");
   const [isolationChecked, setIsolationChecked] = useState(true);
   const [crossTenantBlockedCount, setCrossTenantBlockedCount] = useState(1);
+  const beatRef = useRef(0);
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 900,
+    intervalMs: 2200,
+    onTick: () => {
+      const combos: Array<[WorkspaceId, TenantRole]> = [
+        ["kampala-academy", "Org Owner"],
+        ["nkubu-pharmacy", "Operations Staff"],
+        ["mukono-wholesale", "Billing Admin"],
+      ];
+      beatRef.current = (beatRef.current + 1) % combos.length;
+      const [wsId, nextRole] = combos[beatRef.current];
+      setSelectedId(wsId);
+      setRole(nextRole);
+      setCrossTenantBlockedCount((c) => c + 1);
+    },
+  });
 
   const activeWorkspace =
     WORKSPACES.find((w) => w.id === selectedId) ?? WORKSPACES[0];
   const roleData = TENANT_ROLE_PERMS[role];
 
   const handleRunIsolationCheck = () => {
+    pause();
     setIsolationChecked(true);
     setCrossTenantBlockedCount((prev) => prev + 1);
   };
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden"
+    >
       {/* Top Bar */}
       <div className="px-5 py-3.5 bg-[#121317] text-white flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 text-xs font-medium">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
           <span>Multi-Tenant Workspace Sandbox · PostgreSQL Row-Level Isolation</span>
         </div>
-        <span className="px-3 py-1 rounded-full bg-[rgba(205,94,51,0.2)] border border-[rgba(205,94,51,0.45)] font-['JetBrains_Mono'] text-[11px] text-[#F4A282]">
-          {activeWorkspace.tier} · {activeWorkspace.seatsUsed}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="px-3 py-1 rounded-full bg-[rgba(205,94,51,0.2)] border border-[rgba(205,94,51,0.45)] font-['JetBrains_Mono'] text-[11px] text-[#F4A282]">
+            {activeWorkspace.tier} · {activeWorkspace.seatsUsed}
+          </span>
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause SaaS workspace demo" : "Resume SaaS workspace demo"}
+            className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
+          </button>
+        </div>
       </div>
 
       <div className="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -153,7 +193,10 @@ export function CustomSaaSWidget() {
                   <button
                     key={ws.id}
                     type="button"
-                    onClick={() => setSelectedId(ws.id)}
+                    onClick={() => {
+                      pause();
+                      setSelectedId(ws.id);
+                    }}
                     className={`p-3 rounded-xl border text-left transition-colors ${
                       isSelected
                         ? "bg-[#121317] text-white border-[#121317]"
@@ -362,9 +405,20 @@ const INITIAL_APPROVALS: ApprovalItem[] = [
 ];
 
 export function InternalToolsWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const [filter, setFilter] = useState<QueueFilter>("All");
   const [items, setItems] = useState<ApprovalItem[]>(INITIAL_APPROVALS);
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 950,
+    intervalMs: 2200,
+    onTick: () => {
+      const filters: QueueFilter[] = ["All", "Pending Approval", "Approved"];
+      setFilter((prev) => filters[(filters.indexOf(prev) + 1) % filters.length]);
+    },
+  });
 
   const pendingCount = items.filter((i) => i.status === "Pending Approval").length;
   const approvedCount = items.filter((i) => i.status === "Approved").length;
@@ -377,6 +431,7 @@ export function InternalToolsWidget() {
   );
 
   const handleApprove = (id: string) => {
+    pause();
     setItems((prev) =>
       prev.map((item) =>
         item.id === id ? { ...item, status: "Approved" } : item
@@ -385,26 +440,42 @@ export function InternalToolsWidget() {
   };
 
   const handleReset = () => {
+    pause();
     setItems(INITIAL_APPROVALS);
     setFilter("All");
   };
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden"
+    >
       {/* Header */}
       <div className="px-5 py-3.5 bg-[#121317] text-white flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 text-xs font-medium">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
           <span>Internal ERP Control Room · Department Approval Queue</span>
         </div>
-        <button
-          type="button"
-          onClick={handleReset}
-          className="px-3 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 font-['JetBrains_Mono'] text-[11px] text-[#F8F9FC] inline-flex items-center gap-1.5 transition-colors"
-        >
-          <RefreshCw size={11} />
-          <span>Reset Demo Queue</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleReset}
+            className="px-3 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 font-['JetBrains_Mono'] text-[11px] text-[#F8F9FC] inline-flex items-center gap-1.5 transition-colors"
+          >
+            <RefreshCw size={11} />
+            <span>Reset Demo Queue</span>
+          </button>
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause ERP queue tour" : "Resume ERP queue tour"}
+            className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
+          </button>
+        </div>
       </div>
 
       <div className="p-6 md:p-8 space-y-6">
@@ -591,10 +662,21 @@ const INITIAL_SKUS: SkuStockItem[] = [
 ];
 
 export function PosInventoryWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [branch, setBranch] = useState<BranchName>("Kampala Flagship");
   const [skus, setSkus] = useState<SkuStockItem[]>(INITIAL_SKUS);
 
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 950,
+    intervalMs: 2200,
+    onTick: () => {
+      setBranch((prev) => (prev === "Kampala Flagship" ? "Mukono Depot" : "Kampala Flagship"));
+    },
+  });
+
   const adjustStock = (skuCode: string, delta: number) => {
+    pause();
     setSkus((prev) =>
       prev.map((item) => {
         if (item.sku !== skuCode) return item;
@@ -620,16 +702,31 @@ export function PosInventoryWidget() {
   );
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden"
+    >
       {/* Header */}
       <div className="px-5 py-3.5 bg-[#121317] text-white flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 text-xs font-medium">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
           <span>Multi-Branch POS &amp; Stock Ledger · Live Threshold Monitor</span>
         </div>
-        <span className="font-['JetBrains_Mono'] text-[11px] text-[#A1A6B3]">
-          TOTAL IN BRANCH: {totalBranchUnits} UNITS
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="font-['JetBrains_Mono'] text-[11px] text-[#A1A6B3]">
+            TOTAL IN BRANCH: {totalBranchUnits} UNITS
+          </span>
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause POS branch tour" : "Resume POS branch tour"}
+            className="px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
+          </button>
+        </div>
       </div>
 
       <div className="p-6 md:p-8 space-y-6">
@@ -788,19 +885,41 @@ const RAIL_CONFIGS: Record<PaymentRail, RailConfig> = {
 };
 
 export function ApiPaymentsWidget() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const [rail, setRail] = useState<PaymentRail>("MTN MoMo");
   const [triggerCount, setTriggerCount] = useState(1);
   const [verified, setVerified] = useState(true);
+  const beatRef = useRef(0);
+
+  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+    containerRef,
+    firstDelayMs: 950,
+    intervalMs: 2200,
+    onTick: () => {
+      const rails: PaymentRail[] = ["MTN MoMo", "Airtel Money", "Card"];
+      beatRef.current = (beatRef.current + 1) % (rails.length * 2);
+      const railIdx = Math.floor(beatRef.current / 2);
+      setRail(rails[railIdx]);
+      if (beatRef.current % 2 === 0) {
+        setVerified(false);
+      } else {
+        setTriggerCount((c) => c + 1);
+        setVerified(true);
+      }
+    },
+  });
 
   const cfg = RAIL_CONFIGS[rail];
 
   const handleSelectRail = (nextRail: PaymentRail) => {
+    pause();
     setRail(nextRail);
     setVerified(false);
   };
 
   const handleTriggerWebhook = () => {
+    pause();
     setTriggerCount((c) => c + 1);
     setVerified(true);
   };
@@ -817,22 +936,37 @@ export function ApiPaymentsWidget() {
   };
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden">
+    <div
+      ref={containerRef}
+      {...hoverHandlers}
+      className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-sm overflow-hidden"
+    >
       {/* Header */}
       <div className="px-5 py-3.5 bg-[#121317] text-white flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 text-xs font-medium">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
           <span>REST &amp; Webhook Verifier · HMAC SHA-256 Signature Check</span>
         </div>
-        <span
-          className={`px-3 py-1 rounded-full font-['JetBrains_Mono'] text-[11px] border ${
-            verified
-              ? "bg-emerald-500/15 border-emerald-400/35 text-emerald-300"
-              : "bg-white/10 border-white/15 text-[#A1A6B3]"
-          }`}
-        >
-          {verified ? "HMAC SHA-256 VERIFIED ✓" : "READY TO TRIGGER"}
-        </span>
+        <div className="flex items-center gap-2">
+          <span
+            className={`px-3 py-1 rounded-full font-['JetBrains_Mono'] text-[11px] border ${
+              verified
+                ? "bg-emerald-500/15 border-emerald-400/35 text-emerald-300"
+                : "bg-white/10 border-white/15 text-[#A1A6B3]"
+            }`}
+          >
+            {verified ? "HMAC SHA-256 VERIFIED ✓" : "READY TO TRIGGER"}
+          </span>
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            aria-label={isAutoPlaying ? "Pause webhook tour" : "Resume webhook tour"}
+            className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
+          >
+            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
+            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
+          </button>
+        </div>
       </div>
 
       <div className="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -846,6 +980,12 @@ export function ApiPaymentsWidget() {
               {(["MTN MoMo", "Airtel Money", "Card"] as PaymentRail[]).map(
                 (r) => {
                   const active = rail === r;
+                  const RailIcon =
+                    r === "MTN MoMo"
+                      ? MtnMomoIcon
+                      : r === "Airtel Money"
+                      ? AirtelMoneyIcon
+                      : CardRailIcon;
                   return (
                     <button
                       key={r}
@@ -857,17 +997,7 @@ export function ApiPaymentsWidget() {
                           : "bg-[#F8F9FC] text-[#45474D] border-[rgba(18,19,23,0.08)] hover:bg-[#EFF2F7]"
                       }`}
                     >
-                      {r === "Card" ? (
-                        <CreditCard
-                          size={14}
-                          className={active ? "text-[#CD5E33]" : "text-[#6B7280]"}
-                        />
-                      ) : (
-                        <Smartphone
-                          size={14}
-                          className={active ? "text-[#CD5E33]" : "text-[#6B7280]"}
-                        />
-                      )}
+                      <RailIcon size={18} />
                       <span>{r}</span>
                     </button>
                   );
