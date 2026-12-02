@@ -103,8 +103,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  z-index: 14;
+  z-index: 35;
   pointer-events: none;
+}
+
+.stage-branding > div {
+  pointer-events: auto;
 }
 
 .stage-title {

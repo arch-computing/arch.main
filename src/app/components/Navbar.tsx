@@ -182,7 +182,7 @@ export function Navbar() {
   };
 
   return (
-    <Dialog.Root open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+    <Dialog.Root open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen} modal={false}>
       <header className={`navbar ${navHidden ? "hidden" : ""} ${scrolled ? "scrolled" : ""}`}>
         <nav className="max-w-7xl mx-auto px-5 md:px-10 flex items-center justify-between h-full">
           {/* Left: Mobile Trigger + Brand */}
