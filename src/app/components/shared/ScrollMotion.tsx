@@ -122,8 +122,8 @@ export function ParallaxMediaStage({
     offset: ["start end", "end start"],
   });
 
-  const outerScale = useTransform(scrollYProgress, [0, 0.4, 1], [0.96, 1, 0.99]);
-  const innerY = useTransform(scrollYProgress, [0, 1], [-18, 18]);
+  const outerScale = useTransform(scrollYProgress, [0, 0.4, 1], [0.97, 1, 0.99]);
+  const innerY = useTransform(scrollYProgress, [0, 1], [-10, 10]);
 
   return (
     <motion.div
@@ -139,7 +139,7 @@ export function ParallaxMediaStage({
         src={src}
         alt={alt}
         loading="lazy"
-        style={reduceMotion ? undefined : { y: innerY, scale: 1.08 }}
+        style={reduceMotion ? undefined : { y: innerY, scale: 1.04 }}
         className="w-full h-full object-cover object-center will-change-transform"
       />
       {children}

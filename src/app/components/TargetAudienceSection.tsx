@@ -45,7 +45,7 @@ const SECTORS: {
     title: "Clinics & Health Practices",
     desc: "Patient intake queues, appointment scheduling, role-scoped clinical records, and automated WhatsApp appointment reminders.",
     badge: "Structured permissions",
-    image: "/assets/arch/media/sector-healthcare.jpg",
+    image: "/assets/arch/media/sector-healthcare.png",
     href: "/solutions/healthcare",
   },
   {
@@ -56,7 +56,7 @@ const SECTORS: {
     title: "Non-Profits & Field Programmes",
     desc: "Field data collection synced cleanly into central dashboards, beneficiary tracking, and automated donor reporting workflows.",
     badge: "Offline-capable forms",
-    image: "/assets/arch/media/database-stage.png",
+    image: "/assets/arch/media/sector-ngo.png",
     href: "/solutions/ngos-field-ops",
   },
   {
@@ -67,7 +67,7 @@ const SECTORS: {
     title: "Consultancies, Law & Agencies",
     desc: "Client portals, automated document intake, invoice/receipt matching, and authoritative company websites designed for trust.",
     badge: "Full source ownership",
-    image: "/assets/arch/media/design-craft-stage.png",
+    image: "/assets/arch/media/sector-professional.png",
     href: "/solutions/professional-services",
   },
 ];

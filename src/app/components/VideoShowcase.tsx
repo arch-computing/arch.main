@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
 import { motion, useMotionValue, useSpring, AnimatePresence, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { Play, ArrowDown } from "lucide-react";
+import { Play, ArrowDown, X } from "lucide-react";
 import { OrbitalDock } from "./video-showcase/OrbitalDock";
 // @ts-ignore - allow side-effect CSS import in TS
 import "./VideoShowcase.css";
@@ -371,9 +371,9 @@ export const VideoShowcase = () => {
                   type="button"
                   onClick={() => setIsModalOpen(false)}
                   aria-label="Close modal"
-                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm flex items-center justify-center"
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33]"
                 >
-                  ✕
+                  <X size={15} />
                 </button>
               </div>
 

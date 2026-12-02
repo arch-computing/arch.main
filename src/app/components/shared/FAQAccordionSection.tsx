@@ -56,7 +56,7 @@ export function FAQAccordionSection({
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="w-full flex items-start justify-between gap-6 text-left group focus:outline-none"
+                  className="w-full flex items-start justify-between gap-6 text-left group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] focus-visible:ring-offset-4 cursor-pointer"
                 >
                   <span className="text-[17px] md:text-[19px] font-[450] tracking-[-0.015em] text-[#121317] group-hover:text-[#CD5E33] transition-colors leading-snug">
                     {item.q}

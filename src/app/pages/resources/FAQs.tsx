@@ -341,7 +341,7 @@ export function FAQs() {
                       onClick={() => setOpenId(isOpen ? null : item.id)}
                       aria-expanded={isOpen}
                       aria-controls={`faq-panel-${item.id}`}
-                      className="w-full flex items-start justify-between gap-6 text-left group focus:outline-none cursor-pointer"
+                      className="w-full flex items-start justify-between gap-6 text-left group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] focus-visible:ring-offset-4 cursor-pointer"
                     >
                       <div>
                         <span className="block font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33] mb-1.5">

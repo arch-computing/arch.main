@@ -64,7 +64,7 @@ const DOMAIN_STAGE_MEDIA: Record<
     caption: "Smart Report Engine & Academic Control Room verified across 207+ learners.",
   },
   healthcare: {
-    src: "/assets/arch/media/sector-healthcare.jpg",
+    src: "/assets/arch/media/sector-healthcare.png",
     badge: "CLINIC & DIAGNOSTICS SYSTEMS",
     caption: "Clean patient triage, queue tracking & permission-separated clinical records.",
   },
@@ -74,12 +74,12 @@ const DOMAIN_STAGE_MEDIA: Record<
     caption: "Branch stock reconciliation, till closes & UGX MoMo settlement visibility.",
   },
   ngo: {
-    src: "/assets/arch/media/database-stage.png",
+    src: "/assets/arch/media/sector-ngo.png",
     badge: "NGOs & FIELD REPORTING",
     caption: "Offline-resilient field intake synced cleanly to grant & compliance exports.",
   },
   professional: {
-    src: "/assets/arch/media/design-craft-stage.png",
+    src: "/assets/arch/media/sector-professional.png",
     badge: "CLIENT PORTALS & WORKFLOWS",
     caption: "Structured client onboarding, retainer billing & branded document vaults.",
   },

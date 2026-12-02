@@ -334,9 +334,9 @@ const SECTOR_SOLUTION_HREF: Record<Exclude<SectorId, "all">, string> = {
 const SECTOR_MEDIA_MAP: Record<Exclude<SectorId, "all">, string> = {
   education: "/assets/arch/media/sector-education.png",
   smes: "/assets/arch/media/sector-commerce.png",
-  healthcare: "/assets/arch/media/sector-healthcare.jpg",
-  ngos: "/assets/arch/media/database-stage.png",
-  professional: "/assets/arch/media/design-craft-stage.png",
+  healthcare: "/assets/arch/media/sector-healthcare.png",
+  ngos: "/assets/arch/media/sector-ngo.png",
+  professional: "/assets/arch/media/sector-professional.png",
 };
 
 function getUseCaseMedia(item: UseCaseCard): string {

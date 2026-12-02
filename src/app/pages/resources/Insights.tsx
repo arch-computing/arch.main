@@ -166,7 +166,7 @@ const ARTICLES: InsightArticle[] = [
     title: "Guardrails for Aura AI (Beta): Keeping operators in control of customer threads",
     summary:
       "Practical patterns for validation, confidence thresholds, and audit trails in automated WhatsApp workflows.",
-    image: "/images/bakery_landing.png",
+    image: "/assets/arch/media/web-commerce-stage.png",
     sections: [
       {
         heading: "Deterministic steps around probabilistic models",
