@@ -180,18 +180,18 @@ export function CaseStudies() {
 
             <div className="flex flex-wrap items-center gap-3.5">
               <Link
-                to="/demos/academic-control-room"
+                to="/products/smart-report-engine"
                 className="px-6 py-3.5 rounded-full bg-[#CD5E33] hover:bg-[#121317] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
               >
                 <Play size={14} className="fill-current" />
-                <span>Launch Interactive Academic Sandbox</span>
+                <span>Explore Smart Report Engine</span>
                 <ArrowUpRight size={15} />
               </Link>
               <Link
-                to="/contact"
+                to="/demos/academic-control-room"
                 className="px-6 py-3.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
               >
-                <span>Discuss a similar system</span>
+                <span>Launch Interactive Sandbox</span>
                 <ArrowRight size={15} />
               </Link>
               <div className="inline-flex items-center gap-2 text-xs text-[#45474D] pt-1 sm:pt-0">

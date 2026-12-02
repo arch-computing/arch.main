@@ -1,18 +1,23 @@
+import { Link } from "react-router";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
+
+const MotionLink = motion.create(Link);
 
 const insights = [
   {
     category: "Engineering",
     title: "The Future of Headless Commerce in Africa",
     readTime: "5 min read",
+    href: "/resources/insights",
     image: "/images/web_bg.png",
   },
   {
     category: "Design",
     title: "Why Minimalist UI Converts Better in 2026",
     readTime: "4 min read",
+    href: "/resources/case-studies",
     image: "/images/team_artifact_1782480085547.png",
   }
 ];
@@ -35,21 +40,21 @@ export function InsightsSection() {
             </p>
           </motion.div>
           
-          <motion.a
-            href="#"
+          <MotionLink
+            to="/resources/insights"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             className="inline-flex items-center gap-2 text-slate-900 hover:text-slate-500 transition-colors uppercase tracking-widest text-sm font-semibold"
           >
             View All <ArrowUpRight className="w-4 h-4" />
-          </motion.a>
+          </MotionLink>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {insights.map((insight, idx) => (
-            <motion.a
-              href="#"
+            <MotionLink
+              to={insight.href}
               key={idx}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -72,7 +77,7 @@ export function InsightsSection() {
               <h3 className="font-['Inter'] text-2xl md:text-3xl font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
                 {insight.title}
               </h3>
-            </motion.a>
+            </MotionLink>
           ))}
         </div>
       </div>

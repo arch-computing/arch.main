@@ -386,6 +386,15 @@ export function DemosHub() {
                         <ArrowRight size={15} />
                       </Link>
 
+                      {proto.id === "academic-control-room" && (
+                        <Link
+                          to="/products/smart-report-engine"
+                          className="px-4 py-2.5 rounded-full bg-[#FAF7F2] hover:bg-[#F0ECE4] border border-[rgba(18,19,23,0.1)] text-[#121317] text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+                        >
+                          <span>Product Page</span>
+                          <ArrowUpRight size={14} className="text-[#0F4D25]" />
+                        </Link>
+                      )}
                       <Link
                         to={proto.scopeHref}
                         className="px-4 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.08)] text-[#121317] text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-colors"

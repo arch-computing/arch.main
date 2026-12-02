@@ -25,6 +25,7 @@ export const router = createBrowserRouter([
       { path: "services/database", lazy: async () => ({ Component: (await import("./pages/services/Database")).Database }) },
       { path: "services/web", lazy: async () => ({ Component: (await import("./pages/services/Web")).Web }) },
       { path: "services/design", lazy: async () => ({ Component: (await import("./pages/services/Design")).Design }) },
+      { path: "products/smart-report-engine", lazy: async () => ({ Component: (await import("./pages/products/SmartReportEngine")).SmartReportEngine }) },
 
       // Software Development Unbundled Sub-Services
       {
@@ -146,6 +147,29 @@ export const router = createBrowserRouter([
       {
         path: "solutions/professional-services",
         lazy: async () => ({ Component: (await import("./pages/solutions/SolutionPages")).ProfessionalServicesSolutionPage }),
+      },
+
+      // Standalone Legal Routes & Legacy Short Redirects
+      {
+        path: "legal/privacy",
+        lazy: async () => ({ Component: (await import("./pages/legal/LegalPages")).PrivacyPolicyPage }),
+      },
+      {
+        path: "legal/terms",
+        lazy: async () => ({ Component: (await import("./pages/legal/LegalPages")).TermsOfServicePage }),
+      },
+      {
+        path: "legal/cookies",
+        lazy: async () => ({ Component: (await import("./pages/legal/LegalPages")).CookiePolicyPage }),
+      },
+      { path: "privacy", element: <Navigate to="/legal/privacy" replace /> },
+      { path: "terms", element: <Navigate to="/legal/terms" replace /> },
+      { path: "cookies", element: <Navigate to="/legal/cookies" replace /> },
+
+      // Catch-all Branded 404
+      {
+        path: "*",
+        lazy: async () => ({ Component: (await import("./pages/NotFound")).NotFound }),
       },
     ],
   },

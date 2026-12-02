@@ -1,7 +1,8 @@
 import { Link, useNavigate } from "react-router";
 import { ArrowRight, ArrowUpRight, Code2, Globe, Database, Sparkles, Palette, Film } from "lucide-react";
-import { BRAND } from "../brand";
 import { DOMAIN_THEMES, DomainThemeKey } from "../data/domainThemes";
+import { WhatsAppIcon } from "../components/shared/ChannelBrandIcons";
+import { getWhatsAppHref } from "../utils/contactLinks";
 import { HeroAtmosphere } from "../components/shared/HeroAtmosphere";
 import { QuickAnswerSection } from "../components/QuickAnswerSection";
 import { ServicesSection } from "../components/ServicesSection";
@@ -106,11 +107,12 @@ export function Capabilities() {
               <ArrowRight size={16} />
             </button>
             <a
-              href={BRAND.whatsappUrl}
+              href={getWhatsAppHref("/capabilities")}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3.5 rounded-full bg-[#EFF2F7] hover:bg-[#E6EAF0] text-[#121317] text-[15px] font-medium inline-flex items-center gap-2"
+              className="px-6 py-3.5 rounded-full bg-[#EFF2F7] hover:bg-[#E6EAF0] text-[#121317] text-[15px] font-medium inline-flex items-center gap-2 transition-colors"
             >
+              <WhatsAppIcon size={17} />
               <span>Chat on WhatsApp</span>
               <ArrowUpRight size={16} />
             </a>

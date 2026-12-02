@@ -1,79 +1,99 @@
-'use client';
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from "motion/react";
-import './PolicyModal.css';
+import React, { useEffect } from "react";
+import { Link } from "react-router";
+import { ArrowUpRight, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import "./PolicyModal.css";
 
 interface PolicyModalProps {
   isOpen: boolean;
   onClose: () => void;
   title: string;
   content: React.ReactNode;
+  standaloneHref?: string;
 }
 
-export default function PolicyModal({ isOpen, onClose, title, content }: PolicyModalProps) {
-  // Lock body scroll when open
+export default function PolicyModal({
+  isOpen,
+  onClose,
+  title,
+  content,
+  standaloneHref,
+}: PolicyModalProps) {
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "";
     }
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "";
     };
   }, [isOpen]);
 
-  // Handle Escape key
   useEffect(() => {
+    if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === "Escape") onClose();
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
 
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="policy-modal-title"
           className="policy-overlay"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: 0.2 }}
         >
           <div className="policy-backdrop" onClick={onClose} />
 
-          {/* Modal Container */}
           <motion.div
             className="policy-panel custom-scrollbar"
-            initial={{ y: 30, opacity: 0, scale: 0.98 }}
+            initial={{ y: 20, opacity: 0, scale: 0.985 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: 30, opacity: 0, scale: 0.98 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+            exit={{ y: 16, opacity: 0, scale: 0.985 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* Close Button */}
-            <button
-              onClick={onClose}
-              className="policy-close-button"
-              aria-label="Close modal"
-            >
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M18 6L6 18M6 6l12 12" />
-              </svg>
-            </button>
+            {/* Header Bar */}
+            <div className="flex items-start justify-between gap-4 mb-6">
+              <div>
+                <h2
+                  id="policy-modal-title"
+                  className="arch-display-md text-[#121317]"
+                >
+                  {title}
+                </h2>
+                {standaloneHref && (
+                  <Link
+                    to={standaloneHref}
+                    onClick={onClose}
+                    className="inline-flex items-center gap-1 mt-1.5 text-xs font-medium text-[#CD5E33] hover:text-[#A94922] transition-colors"
+                  >
+                    <span>Open standalone legal page</span>
+                    <ArrowUpRight size={13} />
+                  </Link>
+                )}
+              </div>
 
-            {/* Header */}
-            <div className="mb-6 sm:mb-8">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black font-['Google_Sans_Flex','Inter'] tracking-tight">
-                {title}
-              </h1>
+              <button
+                type="button"
+                onClick={onClose}
+                className="policy-close-button shrink-0"
+                aria-label="Close modal"
+              >
+                <X size={18} />
+              </button>
             </div>
 
-            {/* Content */}
-            <div className="prose prose-invert max-w-none">
-              {content}
-            </div>
+            {/* Readable Light-Mode Content */}
+            <div className="max-w-none">{content}</div>
           </motion.div>
         </motion.div>
       )}

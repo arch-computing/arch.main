@@ -1,11 +1,13 @@
-import React from 'react';
-import { Link } from 'react-router';
+import React from "react";
+import { BRAND } from "../brand";
 
-export type PolicyType = 'privacy' | 'cookies' | 'terms';
-export const OPEN_POLICY_MODAL_EVENT = 'arch:open-policy-modal';
+export type PolicyType = "privacy" | "cookies" | "terms";
+
+export const OPEN_POLICY_MODAL_EVENT = "arch:open-policy-modal";
+export const OPEN_COOKIE_SETTINGS_EVENT = "arch:open-cookie-settings";
 
 export const openPolicyModal = (type: PolicyType) => {
-  if (typeof window !== 'undefined') {
+  if (typeof window !== "undefined") {
     window.dispatchEvent(
       new CustomEvent(OPEN_POLICY_MODAL_EVENT, {
         detail: { type },
@@ -14,153 +16,243 @@ export const openPolicyModal = (type: PolicyType) => {
   }
 };
 
-export const PrivacyPolicyContent = () => (
-  <div className="space-y-6 text-[#E0E0E0] text-sm md:text-base leading-relaxed">
-    <p className="text-xs text-gray-400 font-semibold uppercase tracking-wider mb-8">Updated by arch 24/09/2024</p>
-    
-    <p>If you are interested in becoming an <strong>arch</strong> partner, you can submit an application on this website.</p>
-    <p>All personal data you provide to us is completely secure. From this document you will learn what personal data we collect, how we use and protect it.</p>
+export const openCookieSettings = () => {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(OPEN_COOKIE_SETTINGS_EVENT));
+  }
+};
 
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">What does arch use your data for?</h2>
-    <p>We need to pass your personal data to our sales managers for them to contact you. You can choose not to provide your personal data, but in this case we could not process your partnership request.</p>
-    <p>We add your personal data to our customer management system. Once this is done, we will contact you about our potential partnership.</p>
+export interface PolicySection {
+  id: string;
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
 
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">What data is collected by arch?</h2>
-    <p>We collect all the information you provide when booking on a travel supplier's website (or equivalent service inquiries):</p>
-    <ul className="list-disc pl-5 space-y-2 my-4">
-      <li>your name</li>
-      <li>email and phone number</li>
-      <li>your comment on the application</li>
-    </ul>
-    <p>We do not validate your personal data that you provide to us.</p>
+export interface LegalDocumentData {
+  type: PolicyType;
+  slug: string;
+  routePath: string;
+  title: string;
+  eyebrow: string;
+  updatedLabel: string;
+  summary: string;
+  sections: PolicySection[];
+}
 
-    <p className="mt-4">There are data that are sent to us automatically without your participation:</p>
-    <ul className="list-disc pl-5 space-y-2 my-4">
-      <li>your IP address</li>
-      <li>time zone</li>
-      <li>pages and links you have visited on our website</li>
-      <li>policy, name and version of your web browser and operating system</li>
-    </ul>
-    <p>We collect and use the personal data of children under the age of 16 only with the consent of their parents or guardians. If we are found to be processing information about children without the consent of their parents or guardians, we have the right to delete that information.</p>
+export const LEGAL_DOCUMENTS: Record<PolicyType, LegalDocumentData> = {
+  privacy: {
+    type: "privacy",
+    slug: "privacy",
+    routePath: "/legal/privacy",
+    title: "Privacy Policy",
+    eyebrow: "DATA GOVERNANCE · UGANDA PDPO 2019 & GDPR-ALIGNED",
+    updatedLabel: "Effective December 2026",
+    summary:
+      "How Arch Computing collects, handles, and safeguards enquiry information, client project workspaces, and institutional records entrusted to systems we build.",
+    sections: [
+      {
+        id: "who-we-are",
+        heading: "1. Who we are & regulatory framework",
+        paragraphs: [
+          "Arch Computing is a founder-led software engineering, data systems, digital product design, and campaign studio operating from Mukono and Kampala, Uganda. We build bespoke web platforms, operational tools, databases, and controlled automation systems for organisations across East Africa and internationally.",
+          "We handle personal data in accordance with the Uganda Data Protection and Privacy Act, 2019 (supervised by the Personal Data Protection Office — PDPO Uganda) alongside recognized international data protection principles including purpose limitation, data minimization, and role-based access control.",
+        ],
+      },
+      {
+        id: "information-collected",
+        heading: "2. Information you share when contacting or scoping with us",
+        paragraphs: [
+          "When you fill out our project scoping tool, request a demo, subscribe to engineering updates, or contact us directly via WhatsApp, email, or telephone, we collect only the details reasonably needed to respond to your inquiry:",
+        ],
+        bullets: [
+          "Your name, organization or institution name, and role (where provided)",
+          "Contact coordinates such as your email address, telephone number, or WhatsApp number",
+          "Project brief details including desired capability, target timeline, and workflow goals",
+          "Browser-stored interface preferences (covered separately in our Cookie & Local Storage Policy)",
+        ],
+      },
+      {
+        id: "how-we-use",
+        heading: "3. How we use inquiry & project data",
+        paragraphs: [
+          "We use inquiry data strictly to evaluate your technical scope, prepare architectural proposals and milestone schedules, coordinate engineering sprints, deliver client deliverables, and provide ongoing technical support. We never sell, rent, or trade contact lists to third-party brokers or advertising networks.",
+        ],
+      },
+      {
+        id: "client-systems",
+        heading: "4. Client systems, schools & third-party end-user data boundaries",
+        paragraphs: [
+          "For production platforms Arch Computing builds or maintains on behalf of client organizations — such as school academic control rooms (e.g., Smart Report Engine deployments), retail POS ledgers, or clinic workflows — the client institution remains the sole Data Controller and owner of all operational records.",
+          "Arch Computing acts strictly as a technical engineering partner under explicit client authorization. We enforce PostgreSQL Row-Level Security (RLS) policies, TLS encryption in transit, role-scoped credentials, and confidentiality guarantees — meaning real school, student, patient, or commercial names are withheld from our public showcase unless authorized in writing.",
+        ],
+      },
+      {
+        id: "security-retention",
+        heading: "5. Security safeguards & retention",
+        paragraphs: [
+          "We protect project communications and hosted repositories through least-privilege access controls, encrypted transport (HTTPS/TLS), isolated environment secrets, and scoped database permissions. We do not misrepresent formal regulatory certifications we do not hold.",
+          "Enquiry correspondence is retained only for as long as needed to support active consultations, statutory accounting obligations under Ugandan law, or written deletion requests.",
+        ],
+      },
+      {
+        id: "your-rights",
+        heading: "6. Your privacy rights & contact",
+        paragraphs: [
+          `You may request access to, correction of, export of, or deletion of personal contact information you have shared with Arch Computing at any time by writing to ${BRAND.contactEmail} or messaging our team directly via ${BRAND.phoneDisplay}.`,
+        ],
+      },
+    ],
+  },
+  terms: {
+    type: "terms",
+    slug: "terms",
+    routePath: "/legal/terms",
+    title: "Terms of Service",
+    eyebrow: "COMMERCIAL TERMS · MILESTONE ENGINEERING AGREEMENTS",
+    updatedLabel: "Effective December 2026",
+    summary:
+      "Clear commercial terms governing scoped builds, Mobile Money and Card milestones, 100% Source Code & Design File handover, and responsible Aura AI (Beta) deployment.",
+    sections: [
+      {
+        id: "scope-delivery",
+        heading: "1. Scoped engagements & realistic delivery timelines",
+        paragraphs: [
+          "Every client build is governed by a written technical scope statement specifying deliverables, architectural boundaries, acceptance checks, and milestone dates prior to commencement.",
+          "Typical focused systems, dashboards, or web builds deliver in 2–4 weeks; rapid Aura AI (Beta) workflow automation sprints typically deliver in 1–2 weeks. Larger multi-module engagements follow phased delivery milestones agreed upfront.",
+        ],
+      },
+      {
+        id: "milestones-payment",
+        heading: "2. Transparent milestones & accepted payment rails",
+        paragraphs: [
+          "Projects are structured into clear, verifiable milestones with zero surprise retainers or hidden licensing traps. Milestone invoices may be settled via verified MTN MoMo, Airtel Money, Card payments, or formal institutional bank transfer as specified in your proposal.",
+        ],
+      },
+      {
+        id: "ip-handover",
+        heading: "3. 100% Source Code & Design File ownership on completion",
+        paragraphs: [
+          "We do not lock clients into proprietary agencies or perpetual licensing ransom. Upon settlement of the final milestone invoice for custom client engagements, 100% of custom application source code, database schemas/migrations, and editable UI/brand design files transfer cleanly to the client's repositories.",
+          "Turnkey product deployments such as Smart Report Engine follow transparent per-institution licensing or custom ownership terms stated explicitly in the institution's onboarding agreement.",
+        ],
+      },
+      {
+        id: "aura-ai-beta",
+        heading: "4. Aura AI (Beta) human-in-the-loop operational boundary",
+        paragraphs: [
+          "Aura AI modules are clearly designated as Beta orchestration workflows. Every production automation deployed by Arch Computing enforces read-only SQL grounding where configured, audit logging, and human approval gates before irreversible external messages or financial actions execute. Final operational review remains with designated staff.",
+        ],
+      },
+      {
+        id: "interactive-sandboxes",
+        heading: "5. Public website sandboxes & synthetic demonstrations",
+        paragraphs: [
+          "Interactive product sandboxes hosted under /demos and showcase visuals on this website use synthetic demonstration data (for example, illustrative learner names and synthetic payment references) to let prospective clients evaluate live behavior without exposing confidential client data.",
+        ],
+      },
+      {
+        id: "governing-law",
+        heading: "6. Confidentiality & governing law",
+        paragraphs: [
+          "Both parties maintain strict confidentiality around proprietary business rules, customer ledgers, and operational metrics shared during scoping or engineering. These Terms are governed by the laws of the Republic of Uganda.",
+        ],
+      },
+    ],
+  },
+  cookies: {
+    type: "cookies",
+    slug: "cookies",
+    routePath: "/legal/cookies",
+    title: "Cookie & Local Storage Policy",
+    eyebrow: "ZERO AD TRACKERS · TRANSPARENT STORAGE DISCLOSURE",
+    updatedLabel: "Effective December 2026",
+    summary:
+      "Arch Computing uses zero third-party advertising cookies or behavioral surveillance trackers — only essential browser storage needed for your preferences and interactive sandboxes.",
+    sections: [
+      {
+        id: "our-stance",
+        heading: "1. Zero third-party advertising trackers",
+        paragraphs: [
+          "We respect visitors navigating from Uganda, East Africa, and globally on both fiber and metered mobile connections. This website contains zero third-party ad-tech pixels, cross-site retargeting beacons, or foreign telemetry scripts.",
+        ],
+      },
+      {
+        id: "essential-storage",
+        heading: "2. Essential local storage keys we use",
+        paragraphs: [
+          "To keep interactive demos and preference controls responsive without unnecessary network round-trips, your browser stores lightweight local preferences under standard DOM storage:",
+        ],
+        bullets: [
+          "arch_cookie_consent_v1 — Remembers your consent choice (essential-only vs. full UX preferences) so the consent prompt stays out of your way.",
+          "Session UI state — Temporary client-side state inside interactive sandboxes (such as the Smart Report Engine offline SQLite queue simulation or Retail POS cart tester) that never tracks your identity across websites.",
+        ],
+      },
+      {
+        id: "optional-preferences",
+        heading: "3. Optional UX & sandbox enhancement preferences",
+        paragraphs: [
+          "When you click Accept All or enable UX Preferences in the Cookie Settings drawer, the site can persist non-identifying convenience preferences (such as selected showcase tabs or scoping form drafts across page reloads).",
+        ],
+      },
+      {
+        id: "managing-cookies",
+        heading: "4. Managing or clearing your storage anytime",
+        paragraphs: [
+          `You can adjust your preferences at any time via the Cookie Settings link in the website footer, clear site storage in your browser settings, or contact ${BRAND.contactEmail} with any technical privacy questions.`,
+        ],
+      },
+    ],
+  },
+};
 
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">How do we share the personal data we collect?</h2>
-    <p>We only send your personal data to our sales department. If requested, we may share your data with law enforcement.</p>
+export function renderPolicyDocumentBody(type: PolicyType): React.ReactNode {
+  const doc = LEGAL_DOCUMENTS[type];
+  return (
+    <div className="space-y-6 text-[#45474D] text-[15px] leading-[1.7]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[rgba(18,19,23,0.08)]">
+        <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33]">
+          {doc.eyebrow}
+        </span>
+        <span className="font-['JetBrains_Mono'] text-[11px] text-[#6B7280]">
+          {doc.updatedLabel}
+        </span>
+      </div>
 
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">How does arch store and protect your data?</h2>
-    <p>We use modern IT security tools and limit unauthorized access to our resources to protect your personal data. We are ISO-27001 certified, we use database encryption and we apply Secure Sockets Layer (SSL) encryption when transferring personal data. We monitor and promptly resolve security issues that may arise due to external factors. If necessary, we will inform you of potential problems and tell you how to avoid them. arch and some of our partners are located in countries with the status of countries that do not ensure an appropriate level of data protection in accordance with the GDPR. However, we do our best to protect your personal data.</p>
+      <p className="text-[#121317] font-medium leading-relaxed">{doc.summary}</p>
 
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">How can you manage your data?</h2>
-    <p>We understand that you may want to manage your personal data provided to us. In any case, you wish to manage your data, do not hesitate to contact us via <strong>archcomputing3@gmail.com</strong></p>
+      {doc.sections.map((section) => (
+        <section key={section.id} className="space-y-2.5 pt-2">
+          <h2 className="text-lg font-semibold text-[#121317] tracking-[-0.015em]">
+            {section.heading}
+          </h2>
+          {section.paragraphs.map((p, idx) => (
+            <p key={idx}>{p}</p>
+          ))}
+          {section.bullets && (
+            <ul className="list-disc pl-5 space-y-1.5 text-[#45474D]">
+              {section.bullets.map((b, idx) => (
+                <li key={idx}>{b}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
 
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">How arch changes the privacy policy</h2>
-    <p>We reserve the right to make changes to the Privacy Policy and include the date of the last update. A new version of the document takes effect after its publication, unless otherwise specified.</p>
+      <div className="pt-5 border-t border-[rgba(18,19,23,0.08)] text-xs text-[#6B7280] flex flex-wrap items-center justify-between gap-3">
+        <span>
+          Questions? Contact{" "}
+          <a href={BRAND.emailHref} className="policy-email-accent">
+            {BRAND.contactEmail}
+          </a>{" "}
+          · {BRAND.phoneDisplay}
+        </span>
+        <span>Mukono &amp; Kampala, Republic of Uganda</span>
+      </div>
+    </div>
+  );
+}
 
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">Contact Details</h2>
-    <p>arch is the Personal Data Processor as defined by the Federal Law on Personal Data No. 152-FZ of July 27, 2006 and the Personal Data Processor as defined by the GDPR of May 25, 2018.</p>
-    <p>arch processes personal data in accordance with this Privacy Policy.</p>
-    <p>If you have any suggestions or questions regarding our privacy policy, please email us at <strong className="policy-email-accent">archcomputing3@gmail.com</strong></p>
-    <p>Or just go to our <Link to="/contact" className="policy-link-accent">contacts page</Link>.</p>
-  </div>
-);
-
-export const CookiePolicyContent = () => (
-  <div className="space-y-6 text-[#E0E0E0] text-sm md:text-base leading-relaxed">
-    <p className="text-xs text-gray-400 font-semibold uppercase tracking-wider mb-8">Updated by arch Legal 24/09/2024</p>
-    
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">What are cookies</h2>
-    <p>Cookies are small text files that are sent to your computer when you are on a website. They help us determine which pages of the website are effective and which need improvement.</p>
-    
-    <p className="mt-4">We use cookies for marketing purposes:</p>
-    <ul className="list-disc pl-5 space-y-2 my-4">
-      <li>to ensure that the website is working properly</li>
-      <li>to improve the website based on how you arrived at the website and the devices you use</li>
-    </ul>
-
-    <p>The "How to Manage Cookies" section below describes how you can change your cookie preferences. Please note that if you completely disable cookies and similar technologies, it may affect your user experience on the Website, and some features may not work as expected.</p>
-
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">What types of cookies we use</h2>
-    <p>Below is a list of the different types of cookies that may be used on this website. This cookie policy describes how we use all kinds of information that may be collected from cookies.</p>
-    <p>We provide an expiry period for each of these types of cookies based on the information we have. However, the expiration dates for third-party cookies are set by these companies and may be changed by them at any time.</p>
-
-    <h3 className="text-lg font-bold text-black mt-6 mb-2">Basic cookie files</h3>
-    <p>Basic cookies allow you to navigate our site and use our services and functions. Without these files, our website will not be able to function effectively.</p>
-
-    <h3 className="text-lg font-bold text-black mt-6 mb-2">Analytical cookies</h3>
-    <p>Analytical cookies collect information about your use of the site and help us improve its functionality. For example, analytical cookies show us the most frequently visited pages on the site and analyze site traffic. We use analytics cookies to look at general trends in how people use the site, not how a user interacts with the website.</p>
-    <p>We use two analytics platforms: Google Analytics and Yandex.Metrics.</p>
-    <p>As cookie standards are continually evolving, we recommend that you check this policy from time to time to see if there have been any changes. The following parties place cookies and/or other technologies on our website:</p>
-    <ul className="list-disc pl-5 space-y-2 my-4">
-      <li>Google</li>
-      <li>Yandex</li>
-    </ul>
-
-    <h3 className="text-lg font-bold text-black mt-6 mb-2">Google Analytics services.</h3>
-    <p>The Google Analytics service uses cookie technology. Google Analytics provides us with anonymous statistics. The service works with IP addresses, as well as information about the cookies that are used on our websites, so we learn how many people visit our site, how many of them browse certain pages, what browsers they use (which gives us improves the compatibility of our services for more people) and sometimes in which countries and regions users live. Sometimes IP addresses and cookie information are processed outside of the European Economic Area, and in that case we ensure that they are processed in accordance with the requirements of the Privacy Act.</p>
-    <p>You can disable the use of cookies by selecting the appropriate settings in the browser.</p>
-
-    <h3 className="text-lg font-bold text-black mt-6 mb-2">Yandex. Metrics service.</h3>
-    <p>We use the Yandex.Metrics web analysis service provided by Yandex LLC.</p>
-    <p>Yandex. The Metrics Service uses cookie technology. The information collected by the cookie does not identify you, but it can help us improve our site. Information about your use of this site, collected using a cookie, will be transferred to Yandex and stored on the Yandex server in the EU and the Russian Federation. Yandex will process this information to evaluate the use of your site, compile reports on our site activities and provide other services. Yandex processes this information in the order established in the Yandex.Metrics Service Terms of Service.</p>
-    <p>You can disable the use of cookies by selecting the appropriate settings in the browser.</p>
-    <p>However, this may affect the operation of some site functions. By using this site, you agree to the processing of data about you by Yandex in the manner and for the purposes indicated above.</p>
-
-    <h3 className="text-lg font-bold text-black mt-6 mb-2">Marketing cookies</h3>
-    <p>Ad networks and media agencies act as intermediaries for websites and advertisers. The marketing cookies of these parties enable:</p>
-    <ul className="list-disc pl-5 space-y-2 my-4">
-      <li>We may show you third-party advertisements</li>
-      <li>Our advertising partners may combine your preferences on arch with information they collect when you visit other websites</li>
-    </ul>
-    <p>For the cookies that these parties place for marketing purposes, we refer to the statements on the websites of these parties.</p>
-
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">How to manage cookies</h2>
-    <p>You can disable cookies — basic, analytical and marketing — in your browser settings. Here you will find information about frequently used browsers.</p>
-    <p>To delete cookies placed by our site and other sites, you can follow the instructions on the help pages of your browser or your sites. You can also block the installation of cookies in the future by our site and other sites. If you want to clear all cookies installed by the websites you have visited, here is the link to the program to clear cookie tracking files.</p>
-
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">How to block cookies</h2>
-    <p>Many browsers allow you to refuse the use of cookies. The links below will help you learn more about how you can control cookies in your web browser. However, remember that disabling cookies extends not only to this, but to all other websites.</p>
-    <ul className="list-disc pl-5 space-y-2 my-4">
-      <li>Internet Explorer</li>
-      <li>Chrome</li>
-      <li>Safari</li>
-      <li>Firefox</li>
-      <li>Opera</li>
-    </ul>
-    <p>Blocking cookies can have a negative impact on the performance of many websites.</p>
-
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">How to delete cookies</h2>
-    <p>You also have the option of deleting cookies that are stored on your computer. Just follow the browser instructions. Again, deleting cookies can have a negative impact on the performance of many websites.</p>
-
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">Policy Updates and Comments</h2>
-    <p>This is a brief description of how we use cookies today. If we change our use of cookies, we may also change this cookie policy. The "Last Revised Date" statement at the top of this page indicates when it was last modified. If you have any questions or suggestions regarding this policy, please let us know by contacting: <strong className="policy-email-accent">archcomputing3@gmail.com</strong></p>
-
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">Contact Details</h2>
-    <p>arch is the Personal Data Processor as defined by the Federal Law on Personal Data No. 152-FZ of July 27, 2006 and the Personal Data Processor as defined by the GDPR of May 25, 2018</p>
-    <p>arch processes personal data in accordance with this Privacy Policy</p>
-    <p>If you have any suggestions or questions regarding our privacy policy, please email us at <strong className="policy-email-accent">archcomputing3@gmail.com</strong></p>
-    <p>Or simply go to our <Link to="/contact" className="policy-link-accent">contacts page</Link>.</p>
-  </div>
-);
-
-export const TermsContent = () => (
-  <div className="space-y-6 text-[#E0E0E0] text-sm md:text-base leading-relaxed">
-    <p className="text-xs text-gray-400 font-semibold uppercase tracking-wider mb-8">Last Updated: June 2026</p>
-    
-    <p>Please read these Terms and Conditions carefully before using the arch website.</p>
-
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">1. Acceptance of Terms</h2>
-    <p>By accessing or using our services, you agree to be bound by these Terms. If you disagree with any part of the terms, you may not access the service.</p>
-
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">2. Intellectual Property</h2>
-    <p>The Service and its original content, features and functionality are and will remain the exclusive property of arch and its licensors. Our brand names, trademarks, and trade dress may not be used in connection with any product or service without the prior written consent of arch.</p>
-
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">3. Links To Other Web Sites</h2>
-    <p>Our Service may contain links to third-party web sites or services that are not owned or controlled by arch. We have no control over, and assume no responsibility for, the content, privacy policies, or practices of any third party web sites or services.</p>
-
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">4. Termination</h2>
-    <p>We may terminate or suspend access to our Service immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.</p>
-
-    <h2 className="text-xl font-bold text-black mt-8 mb-4">5. Governing Law</h2>
-    <p>These Terms shall be governed and construed in accordance with the laws of the jurisdiction in which arch operates, without regard to its conflict of law provisions.</p>
-  </div>
-);
-
+export const PrivacyPolicyContent = () => renderPolicyDocumentBody("privacy");
+export const CookiePolicyContent = () => renderPolicyDocumentBody("cookies");
+export const TermsContent = () => renderPolicyDocumentBody("terms");

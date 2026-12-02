@@ -185,7 +185,7 @@ export function CommercialTrustSection({
           })}
         </div>
 
-        {/* Example Milestone Schedule (Hurain-inspired payment clarity) */}
+        {/* Transparent Milestone Schedule */}
         <div
           className={`mt-8 rounded-3xl border border-[rgba(18,19,23,0.08)] overflow-hidden ${
             surface === "whisper" ? "bg-white" : "bg-[#F8F9FC]"

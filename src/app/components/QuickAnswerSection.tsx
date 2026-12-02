@@ -12,7 +12,7 @@ export function QuickAnswerSection() {
   return (
     <section className="py-16 md:py-20 bg-white border-t border-[rgba(18,19,23,0.06)]">
       <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-8">
-        {/* Hurain-inspired Quick Answer Container rendered with Antigravity Calm */}
+        {/* Architectural Quick Answer Container */}
         <ScrollReveal>
           <div className="rounded-3xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] p-7 md:p-10">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-3">

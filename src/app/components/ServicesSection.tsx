@@ -209,7 +209,7 @@ export function ServicesSection() {
                       alt={cap.imageAlt}
                       dark={cap.dark}
                       aspectClass="aspect-[4/3] sm:aspect-[16/10]"
-                      className="rounded-none border-0 shadow-none"
+                      framed
                     >
                       <div
                         className={`pointer-events-none absolute inset-0 ring-1 ring-inset ${

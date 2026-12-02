@@ -116,17 +116,22 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
         id: "smart-report-engine",
         label: "Smart Report Engine",
         themeKey: "education",
-        overviewHref: "/resources/case-studies",
+        overviewHref: "/products/smart-report-engine",
         items: [
           {
-            label: "Production Case Study & Proof",
-            href: "/resources/case-studies",
+            label: "Smart Report Engine Product Overview",
+            href: "/products/smart-report-engine",
             badge: "Live",
             themeKey: "education",
           },
           {
             label: "Academic Control Room Sandbox",
             href: "/demos/academic-control-room",
+            themeKey: "education",
+          },
+          {
+            label: "Production Case Study & Proof",
+            href: "/resources/case-studies",
             themeKey: "education",
           },
           {
@@ -515,7 +520,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: "Platform & Core",
     links: [
       { label: "Aura AI Platform (Beta)", href: "/services/aura-ai" },
-      { label: "Smart Report Engine", href: "/resources/case-studies" },
+      { label: "Smart Report Engine", href: "/products/smart-report-engine" },
       { label: "Software Development", href: "/services/software-development" },
       { label: "Web & E-Commerce", href: "/services/web" },
       { label: "Database Architecture", href: "/services/database" },

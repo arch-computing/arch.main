@@ -16,73 +16,73 @@ import { ScrollReveal, ScrollStaggerGroup, ScrollStaggerItem } from "./shared/Sc
 import { useAutoShowcase } from "../hooks/useAutoShowcase";
 
 const LIVE_STATUS_TOASTS = [
-  "19 cohorts verified · Telemetry synced",
-  "Ctrl+S · 84/100 → D2 auto-graded",
-  "Bilingual A4 PDF · LTR + RTL aligned",
-  "IndexedDB synced · Zero conflicts",
-  "10 Present · Auto-synced to reports",
+  "19 cohorts verified · Reporting cycle live",
+  "Ctrl+S · Saved to PowerSync WA-SQLite",
+  "6 Print-Locked A4 Templates · LTR + RTL",
+  "Supabase PostgreSQL RLS · Zero conflicts",
+  "Daily Roll Call synced to Term Reports",
 ];
 
 const SHOWCASE_SCREENS = [
   {
     id: "control-room",
     title: "Control Room",
-    label: "Operations & Telemetry",
+    label: "Reporting-Cycle Pipeline",
     icon: BarChart3,
     image: "/images/showcase/control-room.jpg",
     headline: "Academic & Reporting Control Room",
     description:
-      "Real-time cohort telemetry, mark pipeline verification, and automated deadline tracking across secular and theology departments.",
-    specs: ["Live sync pipeline", "Cohort mean progression", "Deadline outlier audits"],
-    tech: ["React", "Supabase", "Telemetry Engine"],
+      "Real-time cohort telemetry tracking every stream from Marks Entered through Verified, Remarks & Stamp, Head Approval, and Batch A4 Print.",
+    specs: ["5-stage reporting pipeline", "Anomaly flags for missing remarks", "PowerSync WA-SQLite health"],
+    tech: ["PowerSync SQLite", "Supabase RLS", "Reporting Engine"],
   },
   {
     id: "marks-entry",
     title: "Marks Entry",
-    label: "Dual-Curriculum Grid",
+    label: "Dual-Curriculum Matrix",
     icon: Layers,
     image: "/images/showcase/marks-entry.jpg",
     headline: "High-Throughput Assessment Matrix",
     description:
-      "Keyboard-navigable marks entry used by over 20 teachers, handling letter grades and percentage scales across dual streams.",
-    specs: ["Keyboard shortcuts (Ctrl+S)", "Real-time mean calculation", "Audit-ready validation"],
-    tech: ["Optimistic UI", "PostgreSQL", "Audit Trail"],
+      "Keyboard-navigable marks entry used by 20+ teachers simultaneously across BOT, MOT & EOT assessments with live UNEB D1–F9 and Arabic IPLE grading.",
+    specs: ["Keyboard shortcuts (Ctrl+S)", "Instant UNEB aggregate calc", "0–100 validation guardrails"],
+    tech: ["TanStack Matrix", "UNEB D1–F9", "Optimistic UI"],
   },
   {
     id: "report-cards",
     title: "Report Studio",
-    label: "Bilingual PDF Engine",
+    label: "Bilingual A4 Print Engine",
     icon: FileText,
     image: "/images/showcase/report-cards.jpg",
-    headline: "Dual-Curriculum Bilingual Report Cards",
+    headline: "6 Print-Locked Bilingual Report Cards",
     description:
-      "Automated generation of composite English and Arabic academic dossiers with grading keys, signatures, and print-ready formatting.",
-    specs: ["Batch PDF generation", "RTL Arabic & English layout", "One-click cohort printing"],
-    tech: ["Client-Side PDF", "RTL Typography", "Print Engine"],
+      "Automated batch generation of English LTR and Arabic Theology RTL dossiers featuring Arabic-Indic numerals, dynamic dated stamps, and clean signatures.",
+    specs: ["Pre-Print QA overflow guard", "RTL Arabic-Indic numerals", "StampGenerator & Ink cleanup"],
+    tech: ["CSS @page A4 Lock", "RTL Arabic Script", "Pre-Print QA"],
   },
   {
     id: "classes-cohorts",
     title: "Class Cohorts",
-    label: "Enrollment & Streams",
+    label: "White-Label & RLS",
     icon: GraduationCap,
     image: "/images/showcase/classes-cohorts.jpg",
-    headline: "Cohort & Stream Architecture",
+    headline: "19 Cohorts & White-Label Identity",
     description:
-      "Structured management across 19 active class cohorts covering Nursery, Lower Primary, Upper Primary, and Theology.",
-    specs: ["19 active cohorts", "Multi-stream organization", "Offline IndexedDB sync"],
-    tech: ["IndexedDB Sync", "Role-Based Access", "Supabase"],
+      "Structured enrollment across Nursery, Lower/Upper Primary, and Theology tracks with custom school accents checked by automated WCAG AA contrast guards.",
+    specs: ["19 active cohorts", "WCAG AA brand accent guard", "Server-side PostgreSQL RLS"],
+    tech: ["PostgreSQL RLS", "WCAG Contrast Guard", "White-Label"],
   },
   {
     id: "attendance-roster",
     title: "Daily Roll Call",
-    label: "Real-Time Attendance",
+    label: "Offline-First Attendance",
     icon: CalendarCheck,
     image: "/images/showcase/attendance-roster.png",
     headline: "Class Attendance & Daily Roll Call",
     description:
-      "Daily attendance tracking synchronized directly into end-of-term student report card metrics.",
-    specs: ["Auto-syncs to reports", "Quick cohort status markers", "Printable roll-call sheets"],
-    tech: ["Offline Queue", "Live Sync", "Touch Ready"],
+      "Touch-ready classroom roll call resilient to campus Wi-Fi drops, rolling cumulative term attendance automatically onto printed report cards.",
+    specs: ["Auto-syncs to EOT reports", "Local WA-SQLite offline queue", "Serwist PWA offline shell"],
+    tech: ["Serwist PWA", "Offline Queue", "Touch Ready"],
   },
 ];
 
@@ -151,13 +151,21 @@ export function TrustSection() {
             </p>
           </div>
 
-          <Link
-            to="/resources/case-studies"
-            className="w-fit px-5 py-2.5 rounded-full bg-white hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-sm font-medium text-[#121317] inline-flex items-center gap-2 shrink-0"
-          >
-            <span>Read architecture case study</span>
-            <ArrowRight size={14} className="text-[#CD5E33]" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <Link
+              to="/products/smart-report-engine"
+              className="w-fit px-5 py-2.5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-sm font-medium text-white inline-flex items-center gap-2 transition-colors"
+            >
+              <span>Explore Smart Report Engine</span>
+              <ArrowRight size={14} className="text-[#CD5E33]" />
+            </Link>
+            <Link
+              to="/demos/academic-control-room"
+              className="w-fit px-5 py-2.5 rounded-full bg-white hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-sm font-medium text-[#121317] inline-flex items-center gap-2 transition-colors"
+            >
+              <span>Launch Live Sandbox</span>
+            </Link>
+          </div>
         </ScrollReveal>
 
         {/* Verified Stats Strip */}

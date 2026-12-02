@@ -462,13 +462,21 @@ function EducationSolutionWidget() {
               <span>1,600+ marks records &amp; automated report cards</span>
             </li>
           </ul>
-          <Link
-            to="/demos/academic-control-room"
-            className="w-full px-4 py-3 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors"
-          >
-            <span>Open Academic Control Room Demo</span>
-            <ArrowRight size={14} />
-          </Link>
+          <div className="space-y-2.5">
+            <Link
+              to="/demos/academic-control-room"
+              className="w-full px-4 py-3 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <span>Open Academic Control Room Demo</span>
+              <ArrowRight size={14} />
+            </Link>
+            <Link
+              to="/products/smart-report-engine"
+              className="w-full px-4 py-2.5 rounded-full bg-white border border-[rgba(18,19,23,0.12)] hover:border-[#121317] text-[#121317] text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <span>Explore Smart Report Engine Overview</span>
+            </Link>
+          </div>
         </div>
       </div>
     </div>

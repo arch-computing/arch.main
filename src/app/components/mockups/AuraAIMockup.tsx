@@ -138,8 +138,8 @@ export function AuraAIMockup() {
                     <span className="text-black/90 text-xs font-semibold tracking-wide">Analysis Complete</span>
                   </div>
                   <p className="text-black/70 text-[11px] leading-relaxed">
-                    Processed 1.2M events. Shift <span className="text-[#F7A521] font-bold">20% budget</span> to Display Ads. 
-                    Projected ROI increase: <span className="text-green-400 font-bold">+18.4%</span>.
+                    Drafted <span className="text-[#F7A521] font-bold">4 grounded WhatsApp replies</span> from read-only SQL views ·{" "}
+                    <span className="text-green-400 font-bold">Pending staff sign-off</span>.
                   </p>
                   <div className="w-full h-1 bg-white/10 rounded-full mt-1 overflow-hidden">
                     <motion.div 

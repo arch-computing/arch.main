@@ -208,6 +208,11 @@ function formatUgx(amount: number): string {
   return `UGX ${amount.toLocaleString("en-US")}`;
 }
 
+function toArabicIndic(num: number): string {
+  const digits = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+  return String(Math.round(num)).replace(/\d/g, (d) => digits[Number(d)] ?? d);
+}
+
 export function AcademicControlRoomDemo() {
   const reduceMotion = useReducedMotion();
 
@@ -339,6 +344,10 @@ export function AcademicControlRoomDemo() {
           <ChevronRight size={12} className="opacity-50" />
           <Link to="/demos" className="hover:text-[#121317] transition-colors">
             Live Demos
+          </Link>
+          <ChevronRight size={12} className="opacity-50" />
+          <Link to="/products/smart-report-engine" className="hover:text-[#121317] transition-colors">
+            Smart Report Engine
           </Link>
           <ChevronRight size={12} className="opacity-50" />
           <span className="text-[#121317] font-medium">Academic Control Room</span>
@@ -523,8 +532,33 @@ export function AcademicControlRoomDemo() {
             </div>
           </div>
 
+          {/* Reporting-Cycle Stage Pipeline */}
+          <div className="px-5 md:px-7 pt-4">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              {[
+                { label: "01 Marks In", pct: "100%", active: true },
+                { label: "02 DOS Verified", pct: "96%", active: true },
+                { label: "03 Remarks Done", pct: "94%", active: true },
+                { label: "04 Head Approved", pct: cohortApproved ? "100%" : "Pending", active: cohortApproved },
+                { label: "05 A4 Print-Locked", pct: cohortApproved ? "Ready" : "Draft", active: cohortApproved },
+              ].map((st) => (
+                <div
+                  key={st.label}
+                  className={`rounded-xl px-3 py-2 border text-xs flex items-center justify-between gap-2 ${
+                    st.active
+                      ? "bg-[#F0FDF4] border-[#BBF7D0] text-[#065F46]"
+                      : "bg-white border-[rgba(18,19,23,0.08)] text-[#57534E]"
+                  }`}
+                >
+                  <span className="font-medium truncate">{st.label}</span>
+                  <span className="font-['JetBrains_Mono'] text-[10.5px] font-semibold shrink-0">{st.pct}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Status & Permission Banner */}
-          <div className="px-5 md:px-7 pt-5">
+          <div className="px-5 md:px-7 pt-4">
             <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div className="flex items-start gap-3">
                 <div className="w-8 h-8 rounded-xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] flex items-center justify-center text-[#CD5E33] shrink-0 mt-0.5">
@@ -925,7 +959,7 @@ export function AcademicControlRoomDemo() {
                                 <span className="font-medium text-[#121317]">{subj.label}</span>
                                 <div className="flex items-center gap-2.5">
                                   <span className="font-['JetBrains_Mono'] text-xs text-[#45474D]">
-                                    {subj.score}%
+                                    {toArabicIndic(subj.score)}٪
                                   </span>
                                   <span className="text-xs font-medium text-[#121317]">
                                     {g.remarkAr}
@@ -938,7 +972,7 @@ export function AcademicControlRoomDemo() {
                       </div>
                     </div>
 
-                    {/* Report Footer */}
+                    {/* Report Footer + Verified Signature & Dated Institutional Seal */}
                     <div className="pt-5 border-t border-[rgba(18,19,23,0.1)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#45474D]">
                       <div className="flex flex-wrap items-center gap-3">
                         <span>
@@ -953,8 +987,19 @@ export function AcademicControlRoomDemo() {
                           </strong>
                         </span>
                       </div>
-                      <div className="font-['JetBrains_Mono'] text-[11px] text-[#6B7280]">
-                        Batch Status: {cohortApproved ? "PRINCIPAL SIGNED" : "DRAFT PREVIEW"}
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FAF7F2] border border-[rgba(18,19,23,0.1)] font-['JetBrains_Mono'] text-[10.5px] text-[#121317]">
+                          Ink Signature · Clean Alpha
+                        </span>
+                        <span
+                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-['JetBrains_Mono'] text-[10.5px] font-semibold ${
+                            cohortApproved
+                              ? "bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46]"
+                              : "bg-[#F8F9FC] border-[rgba(18,19,23,0.1)] text-[#6B7280]"
+                          }`}
+                        >
+                          {cohortApproved ? "★ STAMPED · PRINCIPAL SIGNED" : "A4 PRINT-LOCKED DRAFT"}
+                        </span>
                       </div>
                     </div>
                   </div>

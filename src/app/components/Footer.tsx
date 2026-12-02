@@ -8,6 +8,7 @@ import { WhatsAppIcon } from "./shared/ChannelBrandIcons";
 import PolicyModal from "./PolicyModal";
 import {
   OPEN_POLICY_MODAL_EVENT,
+  openCookieSettings,
   PrivacyPolicyContent,
   CookiePolicyContent,
   TermsContent,
@@ -32,13 +33,13 @@ export function Footer() {
   const getModalContent = () => {
     switch (activeModal) {
       case "privacy":
-        return { title: "Privacy Policy", content: <PrivacyPolicyContent /> };
+        return { title: "Privacy Policy", standaloneHref: "/legal/privacy", content: <PrivacyPolicyContent /> };
       case "cookies":
-        return { title: "Cookie Policy", content: <CookiePolicyContent /> };
+        return { title: "Cookie Policy", standaloneHref: "/legal/cookies", content: <CookiePolicyContent /> };
       case "terms":
-        return { title: "Terms & Conditions", content: <TermsContent /> };
+        return { title: "Terms of Service", standaloneHref: "/legal/terms", content: <TermsContent /> };
       default:
-        return { title: "", content: null };
+        return { title: "", standaloneHref: undefined, content: null };
     }
   };
 
@@ -130,14 +131,17 @@ export function Footer() {
           <div className="pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-[#6B7280] lg:pr-36">
             <span>&copy; 2026 Arch Computing. Built in Uganda. All rights reserved.</span>
             <div className="flex flex-wrap gap-5">
-              <button type="button" onClick={() => setActiveModal("privacy")} className="hover:text-white transition-colors">
+              <button type="button" onClick={() => setActiveModal("privacy")} className="hover:text-white transition-colors cursor-pointer">
                 Privacy Policy
               </button>
-              <button type="button" onClick={() => setActiveModal("terms")} className="hover:text-white transition-colors">
+              <button type="button" onClick={() => setActiveModal("terms")} className="hover:text-white transition-colors cursor-pointer">
                 Terms of Service
               </button>
-              <button type="button" onClick={() => setActiveModal("cookies")} className="hover:text-white transition-colors">
+              <button type="button" onClick={() => setActiveModal("cookies")} className="hover:text-white transition-colors cursor-pointer">
                 Cookie Policy
+              </button>
+              <button type="button" onClick={openCookieSettings} className="hover:text-white transition-colors cursor-pointer">
+                Cookie Settings
               </button>
             </div>
           </div>
@@ -148,6 +152,7 @@ export function Footer() {
         isOpen={activeModal !== null}
         onClose={() => setActiveModal(null)}
         title={currentModal.title}
+        standaloneHref={currentModal.standaloneHref}
         content={currentModal.content}
       />
     </>

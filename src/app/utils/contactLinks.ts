@@ -10,6 +10,17 @@ export interface PageContactContext {
 
 const ROUTE_CONTEXTS: Array<{ match: (path: string) => boolean; ctx: PageContactContext }> = [
   {
+    match: (p) => p.startsWith("/products/smart-report-engine") || p.startsWith("/demos/academic-control-room"),
+    ctx: {
+      topic: "Smart Report Engine",
+      subject: "School Demo Inquiry — Smart Report Engine",
+      whatsappText:
+        "Hello Arch Computing! I'd like to book a Smart Report Engine demo and onboarding timeline for our school.",
+      emailBody:
+        "Hello Arch Computing team,\n\nWe are interested in adopting the Smart Report Engine for our school.\n\nSchool Name:\nApproximate Learners & Staff:\nTarget Term / Timeline:\n",
+    },
+  },
+  {
     match: (p) => p.startsWith("/services/design/ads-motion-content"),
     ctx: {
       topic: "Digital Ads, Motion & Content Studio",

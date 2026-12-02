@@ -34,6 +34,8 @@ import {
 import { BRAND, BRAND_LOGO } from "../brand";
 import { MEGA_MENUS, MegaMenuConfig, TaxonomyIconName } from "../data/siteTaxonomy";
 import { getDomainTheme } from "../data/domainThemes";
+import { getWhatsAppHref } from "../utils/contactLinks";
+import { WhatsAppIcon } from "./shared/ChannelBrandIcons";
 // @ts-ignore - allow side-effect CSS import in TS
 import "./Navbar.css";
 
@@ -634,11 +636,12 @@ export function Navbar() {
                       <ArrowUpRight size={16} />
                     </button>
                     <a
-                      href={BRAND.whatsappUrl}
+                      href={getWhatsAppHref(location.pathname)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full py-3.5 rounded-full bg-[#EFF2F7] text-[#121317] font-medium text-sm flex items-center justify-center gap-2"
+                      className="w-full py-3.5 rounded-full bg-[#EFF2F7] hover:bg-[#E5E9F0] text-[#121317] font-medium text-sm flex items-center justify-center gap-2 transition-colors"
                     >
+                      <WhatsAppIcon size={16} />
                       <span>Message on WhatsApp</span>
                     </a>
                   </div>
