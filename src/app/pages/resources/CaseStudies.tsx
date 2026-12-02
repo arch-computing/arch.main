@@ -224,10 +224,10 @@ export function CaseStudies() {
 
             <Link
               to="/demos/academic-control-room"
-              className="w-fit px-5 py-3 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors shrink-0"
+              className="w-fit px-5 py-3 min-h-[44px] rounded-full bg-[#121317] hover:bg-[#CD5E33] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center gap-2 transition-all shrink-0"
             >
               <span>Test Offline Sync in Live Sandbox</span>
-              <ArrowUpRight size={15} />
+              <ArrowUpRight size={15} className="shrink-0" />
             </Link>
           </ScrollReveal>
 

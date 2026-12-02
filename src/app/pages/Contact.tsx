@@ -682,7 +682,7 @@ export function Contact() {
                                         }
                                       : undefined
                                   }
-                                  className={`text-left p-5 rounded-2xl border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
+                                  className={`text-left p-5 rounded-2xl border active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
                                     selected
                                       ? ""
                                       : "bg-white border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.24)] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(18,19,23,0.06)]"
@@ -736,13 +736,13 @@ export function Contact() {
                                   type="button"
                                   aria-pressed={active}
                                   onClick={() => toggleSpecialty(chip)}
-                                  className={`px-3.5 py-2 rounded-full text-xs font-medium border inline-flex items-center gap-1.5 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
+                                  className={`px-3.5 py-2 min-h-[40px] rounded-full text-xs font-medium border inline-flex items-center gap-1.5 active:scale-[0.98] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
                                     active
                                       ? "bg-[#121317] text-white border-[#121317]"
                                       : "bg-white text-[#45474D] border-[rgba(18,19,23,0.12)] hover:border-[#CD5E33] hover:text-[#121317]"
                                   }`}
                                 >
-                                  {active && <Check size={12} className="text-[#CD5E33]" />}
+                                  {active && <Check size={12} className="text-[#CD5E33] shrink-0" />}
                                   <span>{chip}</span>
                                 </button>
                               );
@@ -759,10 +759,10 @@ export function Contact() {
                           <button
                             type="button"
                             onClick={() => setCurrentStep(2)}
-                            className="px-5 py-2.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors shrink-0"
+                            className="px-5 py-2.5 min-h-[44px] rounded-full bg-[#121317] hover:bg-[#CD5E33] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center gap-2 transition-all shrink-0"
                           >
                             <span>Next: Integrations</span>
-                            <ArrowRight size={15} />
+                            <ArrowRight size={15} className="shrink-0" />
                           </button>
                         </div>
                       </motion.div>
@@ -911,18 +911,18 @@ export function Contact() {
                           <button
                             type="button"
                             onClick={() => setCurrentStep(1)}
-                            className="px-4 py-2.5 rounded-full bg-white hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.12)] text-[#121317] text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+                            className="px-4 py-2.5 min-h-[44px] rounded-full bg-white hover:bg-[#EFF2F7] active:scale-[0.98] border border-[rgba(18,19,23,0.12)] text-[#121317] text-sm font-medium inline-flex items-center gap-1.5 transition-all"
                           >
-                            <ArrowLeft size={14} />
+                            <ArrowLeft size={14} className="shrink-0" />
                             <span>Back</span>
                           </button>
                           <button
                             type="button"
                             onClick={() => setCurrentStep(3)}
-                            className="px-5 py-2.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                            className="px-5 py-2.5 min-h-[44px] rounded-full bg-[#121317] hover:bg-[#CD5E33] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center gap-2 transition-all"
                           >
                             <span>Preview Schedule &amp; Send</span>
-                            <ArrowRight size={15} />
+                            <ArrowRight size={15} className="shrink-0" />
                           </button>
                         </div>
                       </motion.div>

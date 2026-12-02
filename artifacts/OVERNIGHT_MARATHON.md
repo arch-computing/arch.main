@@ -18,10 +18,10 @@
   - Commit: `0b3d6c3`
   - Proof Gallery: [tier3-subservices/](file:///home/hassan-hatim/arch.main/artifacts/marathon-proof/tier3-subservices/) (`32/32` checks passed across all 16 sub-service routes on Desktop `1440×900` & Mobile `390×844`; unified squircle iconography, moved studio stage captions cleanly below media frames, fixed mobile CTA/widget SVG flex guards, and added bespoke 3-card `relevantStories` across Software, Aura AI, Database, and Design sub-services)
 - `[x]` **Tier 4: Interactive Sandboxes (`/demos/*`) & 5 Vertical Solution Pages (`/solutions/*`)**
-  - Commit: *committing now*
+  - Commit: `d375169`
   - Proof Gallery: [tier4-demos-solutions/](file:///home/hassan-hatim/arch.main/artifacts/marathon-proof/tier4-demos-solutions/) (`20/20` checks passed across `/demos`, 4 live interactive sandboxes & 5 vertical solution pages on Desktop `1440×900` & Mobile `390×844`; refined role-switcher active press physics, category filter cards, sticky capsule bar feedback, and vertical field-story metrics)
-- `[ ]` **Tier 5: Conversion, Trust & Editorial Routes (`/contact`, `/about`, `/support`, `/use-cases`, `/resources/*`)**
-  - Commit: *pending*
-  - Proof Gallery: [tier5-conversion-editorial/](file:///home/hassan-hatim/arch.main/artifacts/marathon-proof/tier5-conversion-editorial/)
+- `[x]` **Tier 5: Conversion, Trust & Editorial Routes (`/contact`, `/about`, `/support`, `/use-cases`, `/resources/*`)**
+  - Commit: *committing now*
+  - Proof Gallery: [tier5-conversion-editorial/](file:///home/hassan-hatim/arch.main/artifacts/marathon-proof/tier5-conversion-editorial/) (`16/16` checks passed across all 8 conversion, trust, and resource routes on Desktop `1440×900` & Mobile `390×844`; fixed `WorkShowcase` mobile tab flex squeeze, fixed `Support` email card wrapping on `390px`, unified squircle step numbers, refined `About` stage caption bar, and added tactile 44px targets on `Contact` / `Guides` / `Insights` / `CaseStudies`)
 - `[ ]` **Tier 6: Dawn Final QA Sweep (`82/82`), Build Verification & Morning Briefing**
   - Deliverable: [MORNING_BRIEFING.md](file:///home/hassan-hatim/arch.main/artifacts/MORNING_BRIEFING.md)

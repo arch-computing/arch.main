@@ -276,13 +276,13 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                     key={screen.id}
                     type="button"
                     onClick={() => setActiveIndex(idx)}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
+                    className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium active:scale-[0.98] transition-all whitespace-nowrap ${
                       isActive
-                        ? "bg-[#121317] text-white"
+                        ? "bg-[#121317] text-white shadow-xs"
                         : "bg-transparent text-[#45474D] hover:bg-white hover:text-[#121317]"
                     }`}
                   >
-                    <Icon size={15} className={isActive ? "text-[#CD5E33]" : "text-[#6B7280]"} />
+                    <Icon size={15} className={`shrink-0 ${isActive ? "text-[#CD5E33]" : "text-[#6B7280]"}`} />
                     <span>{screen.tabLabel}</span>
                   </button>
                 );

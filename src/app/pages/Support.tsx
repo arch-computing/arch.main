@@ -396,7 +396,7 @@ export function Support() {
                       </span>
                     </div>
 
-                    <h2 className="text-2xl md:text-[26px] font-[450] tracking-[-0.02em] text-[#121317] mb-3 break-words">
+                    <h2 className="text-[19px] sm:text-2xl md:text-[26px] font-[450] tracking-[-0.02em] text-[#121317] mb-3 break-words">
                       {ch.title}
                     </h2>
                     <p className="text-[15px] text-[#45474D] leading-[1.6] mb-8">
@@ -559,16 +559,16 @@ export function Support() {
 
                 <Link
                   to="/contact"
-                  className="w-fit shrink-0 px-5 py-3 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-sm font-medium inline-flex items-center gap-2"
+                  className="w-fit shrink-0 px-5 py-3 min-h-[44px] rounded-full bg-[#121317] hover:bg-[#2F3034] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center gap-2 transition-all"
                 >
                   <span>Discuss {activeTrack.label}</span>
-                  <ArrowRight size={14} className="text-[#CD5E33]" />
+                  <ArrowRight size={14} className="text-[#CD5E33] shrink-0" />
                 </Link>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* Exact Inclusions */}
-                <div className="bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] p-6">
+                <div className="bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.16)] transition-colors p-6">
                   <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D] mb-4">
                     <ShieldCheck size={14} className="text-[#CD5E33]" />
                     <span>EXACT INCLUSIONS</span>
@@ -584,7 +584,7 @@ export function Support() {
                 </div>
 
                 {/* Response Workflow */}
-                <div className="bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] p-6">
+                <div className="bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.16)] transition-colors p-6">
                   <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D] mb-4">
                     <Clock size={14} className="text-[#CD5E33]" />
                     <span>RESPONSE WORKFLOW</span>
@@ -592,7 +592,7 @@ export function Support() {
                   <div className="space-y-4">
                     {activeTrack.responseWorkflow.map((item, idx) => (
                       <div key={item.step} className="flex items-start gap-3">
-                        <span className="w-6 h-6 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] font-['JetBrains_Mono'] text-[11px] font-medium text-[#CD5E33] flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-6 h-6 rounded-lg bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] font-['JetBrains_Mono'] text-[11px] font-medium text-[#CD5E33] flex items-center justify-center shrink-0 mt-0.5">
                           {idx + 1}
                         </span>
                         <div>

@@ -260,28 +260,28 @@ export function About() {
           </ScrollReveal>
 
           {/* Studio Visual Atmosphere Stage */}
-          <ParallaxMediaStage
-            src="/assets/arch/media/software-stage.jpg"
-            alt="Arch Computing engineering systems in Mukono & Kampala, Uganda"
-            aspectClass="aspect-[16/9] sm:aspect-[16/7]"
-            className="mb-12"
-          >
-            <div className="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/92 backdrop-blur-md border border-black/10 font-['JetBrains_Mono'] text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#121317] shadow-sm">
+          <div className="mb-12 space-y-3">
+            <ParallaxMediaStage
+              src="/assets/arch/media/software-stage.jpg"
+              alt="Arch Computing engineering systems in Mukono & Kampala, Uganda"
+              aspectClass="aspect-[16/9] sm:aspect-[16/7]"
+            />
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+              <span className="w-fit inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#121317] shadow-2xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#CD5E33]" />
                 MUKONO &amp; KAMPALA · FOUNDER-LED STUDIO
               </span>
-              <span className="hidden sm:inline-block px-3.5 py-1.5 rounded-full bg-white/92 backdrop-blur-md border border-black/10 text-xs font-medium text-[#121317] shadow-sm">
+              <span className="text-xs font-medium text-[#45474D]">
                 100% Source Code &amp; Design Files · Zero Lock-In
               </span>
             </div>
-          </ParallaxMediaStage>
+          </div>
 
           {/* Verified Studio Metrics Strip */}
           <ScrollStaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {STUDIO_FACTS.map((fact) => (
               <ScrollStaggerItem key={fact.label}>
-                <div className="h-full rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-7">
+                <div className="h-full rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] hover:bg-white hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(18,19,23,0.05)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] p-7">
                   <div className="text-3xl md:text-4xl font-[450] tracking-[-0.025em] text-[#121317] mb-2">
                     {fact.value}
                   </div>

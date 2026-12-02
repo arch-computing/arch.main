@@ -256,10 +256,10 @@ export function Guides() {
                     <button
                       type="button"
                       onClick={() => setSelectedGuide(guide)}
-                      className="w-full py-3 px-5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-sm font-medium inline-flex items-center justify-between transition-colors"
+                      className="w-full py-3 px-5 min-h-[44px] rounded-full bg-[#121317] hover:bg-[#2F3034] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center justify-between transition-all"
                     >
                       <span>Open guide &amp; checklist</span>
-                      <ArrowRight size={15} className="text-[#CD5E33]" />
+                      <ArrowRight size={15} className="text-[#CD5E33] shrink-0" />
                     </button>
                   </div>
                 </article>

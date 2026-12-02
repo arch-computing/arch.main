@@ -296,10 +296,10 @@ export function Insights() {
                 <button
                   type="button"
                   onClick={() => setSelectedArticle(featuredArticle)}
-                  className="px-6 py-3 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-sm font-medium inline-flex items-center gap-2"
+                  className="px-6 py-3 min-h-[44px] rounded-full bg-[#CD5E33] hover:bg-[#B54D25] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center gap-2 transition-all"
                 >
                   <span>Read engineering note</span>
-                  <ArrowRight size={15} />
+                  <ArrowRight size={15} className="shrink-0" />
                 </button>
                 <span className="font-['JetBrains_Mono'] text-[11px] text-[#A1A6B3]">
                   19 active cohorts · 1,600+ live marks records
@@ -307,11 +307,11 @@ export function Insights() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-full bg-[#1B1C22] border-t lg:border-t-0 lg:border-l border-white/10">
+            <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-full bg-[#1B1C22] border-t lg:border-t-0 lg:border-l border-white/10 ring-1 ring-inset ring-white/[0.06]">
               <img
                 src={featuredArticle.image}
                 alt={featuredArticle.title}
-                className="w-full h-full object-cover object-top"
+                className="w-full h-full object-cover object-left-top"
               />
             </div>
           </article>
