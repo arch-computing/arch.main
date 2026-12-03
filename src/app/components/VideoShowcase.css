@@ -85,12 +85,11 @@
 
 /* Framed product screen used by scenes without lifestyle footage */
 .stage-window {
-  position: absolute;
-  right: 5%;
-  top: 50%;
-  width: min(54%, 980px);
+  position: relative;
+  width: 100%;
+  max-width: 780px;
   aspect-ratio: 16 / 10;
-  transform: translateY(-50%);
+  max-height: min(560px, 66svh);
   border-radius: 18px;
   overflow: hidden;
   background: #0d0a09;
@@ -131,8 +130,8 @@
 }
 
 @keyframes stage-window-float {
-  0%, 100% { transform: translateY(-50%); }
-  50% { transform: translateY(calc(-50% - 8px)); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

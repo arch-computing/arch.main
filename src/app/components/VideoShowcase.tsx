@@ -394,43 +394,25 @@ export const VideoShowcase = () => {
                   )}
 
                   {scene.kind === "window" && scene.image && (
-                    <>
-                      <img
-                        src={scene.image}
-                        alt=""
-                        aria-hidden="true"
-                        className="absolute inset-0 h-full w-full object-cover opacity-40 md:hidden"
-                      />
-                      <motion.div
-                        initial={reduceMotion ? false : { opacity: 0, x: 36 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.15, duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-                        className="stage-window hidden md:block"
-                      >
-                        <div className="stage-window-bar" aria-hidden="true">
-                          <span /> <span /> <span />
-                        </div>
-                        <img src={scene.image} alt={scene.imageAlt} className="h-full w-full object-cover object-top" />
-                        {scene.chip && (
-                          <motion.span
-                            initial={reduceMotion ? false : { opacity: 0, y: 14, scale: 0.94 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            transition={{ delay: reduceMotion ? 0 : scene.chip.delay, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                            className="absolute bottom-5 right-5 inline-flex items-center gap-2 rounded-full bg-[#14110F]/92 px-3.5 py-2 font-['JetBrains_Mono'] text-xs text-white shadow-[0_14px_34px_rgba(0,0,0,0.4)]"
-                          >
-                            <Check size={13} className="text-[#F2B48A]" strokeWidth={3} />
-                            {scene.chip.text}
-                          </motion.span>
-                        )}
-                      </motion.div>
-                    </>
+                    <img
+                      src={scene.image}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 h-full w-full object-cover opacity-40 md:hidden"
+                    />
                   )}
 
                   {/* legibility scrim — warm ink, never a flat black box */}
                   <div className="stage-scrim" aria-hidden="true" />
 
-                  <div className="relative z-[2] flex h-full w-full items-end md:items-center px-6 sm:px-12 lg:px-[6%] pb-24 md:pb-10 pt-10">
-                    <div className="w-full max-w-[460px] space-y-5">
+                  <div className="relative z-[2] flex h-full w-full items-end md:items-center justify-between gap-8 lg:gap-12 px-6 sm:px-12 lg:px-[6%] pb-24 md:pb-16 pt-10">
+                    <div
+                      className={
+                        scene.kind === "window"
+                          ? "w-full md:w-[42%] max-w-[450px] shrink-0 space-y-5"
+                          : "w-full max-w-[460px] space-y-5"
+                      }
+                    >
                       <motion.div
                         initial={reduceMotion ? false : { opacity: 0, y: 14 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -450,6 +432,37 @@ export const VideoShowcase = () => {
                         <LiveCard card={scene.card} reduceMotion={reduceMotion} icons={scene.channelIcons} />
                       )}
                     </div>
+
+                    {scene.kind === "window" && scene.image && (
+                      <motion.div
+                        initial={reduceMotion ? false : { opacity: 0, x: 32 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.15, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                        className="hidden md:flex flex-1 items-center justify-end min-w-0"
+                      >
+                        <div className="stage-window">
+                          <div className="stage-window-bar" aria-hidden="true">
+                            <span /> <span /> <span />
+                          </div>
+                          <img
+                            src={scene.image}
+                            alt={scene.imageAlt}
+                            className="w-full h-full object-cover object-top"
+                          />
+                          {scene.chip && (
+                            <motion.span
+                              initial={reduceMotion ? false : { opacity: 0, y: 14, scale: 0.94 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              transition={{ delay: reduceMotion ? 0 : scene.chip.delay, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                              className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-[#14110F]/92 px-3.5 py-2 font-['JetBrains_Mono'] text-xs text-white shadow-[0_14px_34px_rgba(0,0,0,0.4)]"
+                            >
+                              <Check size={13} className="text-[#F2B48A]" strokeWidth={3} />
+                              {scene.chip.text}
+                            </motion.span>
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
                   </div>
                 </motion.div>
               )}
