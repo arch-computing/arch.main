@@ -39,12 +39,12 @@ export function HeroCanvas({ paused = false }: { paused?: boolean }) {
 
     const strands: WaveStrand[] = Array.from({ length: 18 }, (_, idx) => ({
       index: idx,
-      baseYRatio: 0.16 + idx * 0.044,
-      amplitude: 16 + (idx % 6) * 8 + idx * 1.4,
-      offset: idx * 34,
-      speed: 0.00048 + (idx % 5) * 0.00009,
-      width: idx % 3 === 0 ? 1.9 : 1.35,
-      alpha: Math.max(0.24, Math.min(0.86, 0.34 + Math.sin((idx / 17) * Math.PI) * 0.52)),
+      baseYRatio: 0.14 + (idx / 17) * 0.72,
+      amplitude: Math.min(72, 18 + idx * 4.2),
+      offset: idx * 28,
+      speed: 0.00028 + idx * 0.000018,
+      width: idx % 3 === 0 ? 1.75 : 1.3,
+      alpha: Math.max(0.24, Math.min(0.84, 0.32 + Math.sin((idx / 17) * Math.PI) * 0.52)),
       dotted: idx % 2 === 1,
     }));
 
@@ -82,11 +82,11 @@ export function HeroCanvas({ paused = false }: { paused?: boolean }) {
 
       // Silk gradient across canvas viewport matching warm apricot/terracotta palette
       const grad = ctx.createLinearGradient(0, 0, width, 0);
-      grad.addColorStop(0, "rgba(255, 255, 255, 0.08)");
-      grad.addColorStop(0.22, "rgba(255, 206, 154, 0.88)");
-      grad.addColorStop(0.5, "rgba(235, 146, 86, 0.86)");
-      grad.addColorStop(0.78, "rgba(205, 94, 51, 0.68)");
-      grad.addColorStop(1, "rgba(255, 255, 255, 0.08)");
+      grad.addColorStop(0, "rgba(255, 255, 255, 0.06)");
+      grad.addColorStop(0.22, "rgba(255, 204, 154, 0.88)");
+      grad.addColorStop(0.5, "rgba(236, 154, 96, 0.82)");
+      grad.addColorStop(0.78, "rgba(205, 94, 51, 0.56)");
+      grad.addColorStop(1, "rgba(255, 255, 255, 0.06)");
 
       const stepX = width < 640 ? 22 : 18;
       const startX = -stepX;
@@ -146,7 +146,7 @@ export function HeroCanvas({ paused = false }: { paused?: boolean }) {
         ctx.lineJoin = "round";
         ctx.globalAlpha = s.alpha;
         if (s.dotted) {
-          ctx.setLineDash([1.6, 12]);
+          ctx.setLineDash([1.8, 13]);
         } else {
           ctx.setLineDash([]);
         }

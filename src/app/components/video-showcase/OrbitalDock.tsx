@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router";
+import { useEffect, useRef } from "react";
 import {
   motion,
   MotionValue,
@@ -65,105 +64,66 @@ const CENTER_INDEX = (DOCK_ICONS.length - 1) / 2;
 
 const DockIcon = ({
   Icon,
-  label,
-  accent,
-  href,
   index,
   isInViewRef,
   scrollYProgress,
 }: {
   Icon: LucideIcon;
-  label: string;
-  accent: string;
-  href: string;
   index: number;
   isInViewRef: React.MutableRefObject<boolean>;
   scrollYProgress: MotionValue<number>;
 }) => {
-  const navigate = useNavigate();
-  const y = useMotionValue(Math.round(Math.sin(index * 0.56) * 20));
+  const y = useMotionValue(Math.round(Math.sin(index * 0.56) * 34));
   const xShift = useMotionValue(0);
-  const rotate = useMotionValue(Math.cos(index * 0.56) * 2.5);
-  const [hovered, setHovered] = useState(false);
+  const rotate = useMotionValue(Math.cos(index * 0.56) * 1.6);
 
-  // Subtle calm fade & scale at left/right edges matching Antigravity's ribbon rhythm
+  // Edge fade + scale driven purely by scroll position (the only interaction this ribbon has)
   const distNorm = Math.min(1, Math.abs(index - CENTER_INDEX) / CENTER_INDEX);
   const minEdgeOpacity = Math.max(0.32, 1 - distNorm * 0.68);
-  const minEdgeScale = Math.max(0.84, 1 - distNorm * 0.16);
+  const minEdgeScale = Math.max(0.86, 1 - distNorm * 0.14);
 
   const edgeOpacity = useTransform(
     scrollYProgress,
     [0.02, 0.24, 0.76, 0.98],
     [minEdgeOpacity, 1, 1, minEdgeOpacity]
   );
-
   const edgeScale = useTransform(
     scrollYProgress,
     [0.02, 0.24, 0.76, 0.98],
     [minEdgeScale, 1, 1, minEdgeScale]
   );
 
-  // Calmed, unhurried wave frequency (0.00105) strictly gated to viewport visibility
+  // Quiet idle bounce, gated to viewport visibility
   useAnimationFrame((t) => {
     if (!isInViewRef.current) return;
-    if (hovered) {
-      y.set(-6);
-      xShift.set(0);
-      rotate.set(0);
-      return;
-    }
     const scrollPhase = scrollYProgress.get() * Math.PI * 1.4;
     const phase = t * 0.00105 - index * 0.56 + scrollPhase;
-    y.set(Math.sin(phase) * 20);
+    y.set(Math.sin(phase) * 34);
     xShift.set(Math.cos(phase * 0.85) * 3);
-    rotate.set(Math.cos(phase) * 2.6);
+    rotate.set(Math.cos(phase) * 1.6);
   });
 
   return (
     <motion.li
       data-orbital-card={index}
-      style={{
-        y,
-        x: xShift,
-        rotate,
-        opacity: hovered ? 1 : edgeOpacity,
-        scale: hovered ? 1.18 : edgeScale,
-      }}
-      className="relative flex items-center justify-center mx-1.5 sm:mx-2.5 shrink-0"
+      aria-hidden="true"
+      style={{ y, x: xShift, rotate, opacity: edgeOpacity, scale: edgeScale }}
+      className="relative flex items-center justify-center mx-2 sm:mx-3 shrink-0 pointer-events-none select-none"
     >
-      <button
-        type="button"
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        onFocus={() => setHovered(true)}
-        onBlur={() => setHovered(false)}
-        onClick={() => navigate(href)}
-        aria-label={`Explore ${label}`}
+      <span
+        className="flex items-center justify-center rounded-full w-[64px] h-[64px] sm:w-[88px] sm:h-[88px] md:w-[94px] md:h-[94px] bg-white border border-[rgba(18,19,23,0.06)]"
         style={{
-          borderColor: hovered ? `${accent}70` : "rgba(18, 19, 23, 0.08)",
-          boxShadow: hovered
-            ? `0 16px 34px ${accent}2E, 0 0 0 4px ${accent}18, inset 0 1px 0 rgba(255,255,255,0.95)`
-            : "0 8px 22px rgba(18, 19, 23, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+          boxShadow:
+            "0 12px 32px rgba(18, 19, 23, 0.065), 0 2px 6px rgba(18, 19, 23, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
         }}
-        className="group relative flex items-center justify-center rounded-full w-[54px] h-[54px] sm:w-[62px] sm:h-[62px] bg-[#F8F9FB] hover:bg-white border backdrop-blur-sm transition-[background-color,border-color,box-shadow,transform] duration-300 ease-out active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33]"
       >
         <Icon
-          size={20}
-          strokeWidth={1.65}
-          style={{ color: hovered ? accent : "#2B2E36" }}
-          className="transition-[color,transform] duration-200 group-hover:scale-110"
+          strokeWidth={1.55}
+          style={{ color: "#1F2329" }}
+          className="w-[22px] h-[22px] sm:w-[27px] sm:h-[27px]"
           aria-hidden="true"
         />
-
-        {/* Crisp tooltip below medallion — clearly visible & never hidden under sticky navbar */}
-        <span
-          className={`pointer-events-none transition-all duration-200 absolute -bottom-10 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-full bg-[#121317] text-white font-sans text-xs font-medium shadow-md z-30 ${
-            hovered ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-1"
-          }`}
-        >
-          {label}
-        </span>
-      </button>
+      </span>
     </motion.li>
   );
 };
@@ -197,7 +157,7 @@ export const OrbitalDock = () => {
     <section
       ref={dockRef}
       className="orbital-dock w-full overflow-x-clip overflow-y-visible py-12 md:py-16 bg-white relative flex items-center justify-center"
-      aria-label="Engineering capabilities wave section"
+      aria-hidden="true"
     >
       {/* Whisper edge fades matching Antigravity ribbon */}
       <div className="hidden sm:block absolute inset-y-0 left-0 w-24 md:w-36 bg-gradient-to-r from-white via-white/80 to-transparent z-10 pointer-events-none" />
@@ -205,7 +165,7 @@ export const OrbitalDock = () => {
 
       <div className="w-full overflow-x-auto hide-scrollbar sm:overflow-visible flex justify-center py-14">
         <motion.ul
-          aria-label="Engineering capabilities ribbon"
+          aria-hidden="true"
           style={{
             x: driftX,
             margin: 0,
@@ -216,13 +176,10 @@ export const OrbitalDock = () => {
             width: "max-content",
           }}
         >
-          {DOCK_ICONS.map(({ Icon, label, accent, href }, idx) => (
+          {DOCK_ICONS.map(({ Icon, label }, idx) => (
             <DockIcon
               key={label}
               Icon={Icon}
-              label={label}
-              accent={accent}
-              href={href}
               index={idx}
               isInViewRef={isInViewRef}
               scrollYProgress={scrollYProgress}
