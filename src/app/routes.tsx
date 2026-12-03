@@ -1,10 +1,11 @@
 import { createBrowserRouter, Navigate } from "react-router";
-import { Root } from "./components/Root";
+import { Root, RouteErrorBoundary } from "./components/Root";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     Component: Root,
+    ErrorBoundary: RouteErrorBoundary,
     children: [
       { index: true, lazy: async () => ({ Component: (await import("./pages/Home")).Home }) },
       { path: "about", lazy: async () => ({ Component: (await import("./pages/About")).About }) },

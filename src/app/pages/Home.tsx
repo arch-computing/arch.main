@@ -1,5 +1,5 @@
-import { lazy, Suspense, useRef, useState, useEffect } from "react";
 import { AntigravityHero } from "../components/AntigravityHero";
+import { VideoShowcase } from "../components/VideoShowcase";
 import { OrbitalDock } from "../components/video-showcase/OrbitalDock";
 import { ScrollTypedStatement } from "../components/shared/ScrollMotion";
 import { QuickAnswerSection } from "../components/QuickAnswerSection";
@@ -16,10 +16,6 @@ import { NewsSection } from "../components/NewsSection";
 import { StayInSyncSection } from "../components/shared/StayInSyncSection";
 import { WhatHappensNextSection } from "../components/shared/WhatHappensNextSection";
 import { CTASection } from "../components/CTASection";
-
-const VideoShowcase = lazy(() =>
-  import("../components/VideoShowcase").then((module) => ({ default: module.VideoShowcase }))
-);
 
 const HOME_FAQS: FAQItem[] = [
   {
@@ -52,40 +48,11 @@ const HOME_FAQS: FAQItem[] = [
   },
 ];
 
-function VideoPreviewLoader() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "500px 0px" }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div ref={ref} style={{ minHeight: "420px" }}>
-      {inView && (
-        <Suspense fallback={null}>
-          <VideoShowcase />
-        </Suspense>
-      )}
-    </div>
-  );
-}
-
 export function Home() {
   return (
     <div className="flex flex-col bg-white overflow-x-clip">
       <AntigravityHero />
-      <VideoPreviewLoader />
+      <VideoShowcase />
       <OrbitalDock />
       <ScrollTypedStatement
         eyebrow="ARCH COMPUTING · UGANDA"
