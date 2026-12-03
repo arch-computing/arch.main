@@ -284,7 +284,7 @@ function EducationSolutionWidget() {
                     borderColor: theme.softBorderRgba,
                     color: theme.accentDarkHex,
                   }}
-                  className="px-4 py-2 rounded-full border text-xs font-medium disabled:opacity-50"
+                  className="px-4 py-2 rounded-full border text-xs font-medium disabled:opacity-50 hover:opacity-90 transition-opacity"
                 >
                   Flush Queue to PostgreSQL
                 </button>
@@ -302,10 +302,10 @@ function EducationSolutionWidget() {
                   <button
                     type="button"
                     onClick={() => setReportLang("bilingual")}
-                    className={`px-3 py-1 rounded-full text-xs font-medium ${
+                    className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                       reportLang === "bilingual"
                         ? "bg-[#121317] text-white"
-                        : "text-[#45474D]"
+                        : "text-[#45474D] hover:bg-white hover:text-[#121317]"
                     }`}
                   >
                     English + Arabic (LTR/RTL)
@@ -313,10 +313,10 @@ function EducationSolutionWidget() {
                   <button
                     type="button"
                     onClick={() => setReportLang("english")}
-                    className={`px-3 py-1 rounded-full text-xs font-medium ${
+                    className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                       reportLang === "english"
                         ? "bg-[#121317] text-white"
-                        : "text-[#45474D]"
+                        : "text-[#45474D] hover:bg-white hover:text-[#121317]"
                     }`}
                   >
                     English Standard
@@ -386,10 +386,10 @@ function EducationSolutionWidget() {
                       key={btn.id}
                       type="button"
                       onClick={() => setFeeFilter(btn.id)}
-                      className={`px-3 py-1 rounded-full text-xs font-medium ${
+                      className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                         feeFilter === btn.id
                           ? "bg-[#121317] text-white"
-                          : "bg-[#F8F9FC] text-[#45474D]"
+                          : "bg-[#F8F9FC] hover:bg-[#EFF2F7] text-[#45474D] hover:text-[#121317]"
                       }`}
                     >
                       {btn.label}
@@ -595,7 +595,7 @@ function RetailSmesSolutionWidget() {
                   className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                     branch === key
                       ? "bg-[#121317] text-white"
-                      : "bg-[#F8F9FC] text-[#45474D] border border-[rgba(18,19,23,0.08)]"
+                      : "bg-[#F8F9FC] hover:bg-white text-[#45474D] hover:text-[#121317] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.24)]"
                   }`}
                 >
                   {INITIAL_STOCK[key].label}
@@ -693,10 +693,10 @@ function RetailSmesSolutionWidget() {
                       setRail(method);
                       setReceiptIssued(false);
                     }}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium ${
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                       rail === method
                         ? "bg-[#121317] text-white"
-                        : "bg-white text-[#45474D] border border-[rgba(18,19,23,0.08)]"
+                        : "bg-white hover:bg-[#F8F9FC] text-[#45474D] hover:text-[#121317] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.24)]"
                     }`}
                   >
                     {method}
@@ -884,10 +884,10 @@ function HealthcareSolutionWidget() {
                 key={r}
                 type="button"
                 onClick={() => setRole(r)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
                   role === r
                     ? "bg-[#121317] text-white"
-                    : "bg-[#F8F9FC] text-[#45474D] border border-[rgba(18,19,23,0.08)]"
+                    : "bg-[#F8F9FC] hover:bg-white text-[#45474D] hover:text-[#121317] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.24)]"
                 }`}
               >
                 {r} View
@@ -1077,10 +1077,10 @@ function NgosFieldOpsSolutionWidget() {
             <button
               type="button"
               onClick={() => setOfflineMode((v) => !v)}
-              className={`px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1.5 border ${
+              className={`px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1.5 border transition-colors ${
                 offlineMode
-                  ? ""
-                  : "bg-emerald-50 text-emerald-700 border-emerald-200"
+                  ? "hover:opacity-90"
+                  : "bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200"
               }`}
               style={
                 offlineMode
@@ -1249,7 +1249,7 @@ function ProfessionalServicesSolutionWidget() {
               className={`px-4 py-2 rounded-full text-xs font-medium transition-colors ${
                 selectedStage === step.id
                   ? "bg-[#121317] text-white"
-                  : "bg-[#F8F9FC] text-[#45474D] border border-[rgba(18,19,23,0.08)]"
+                  : "bg-[#F8F9FC] hover:bg-white text-[#45474D] hover:text-[#121317] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.24)]"
               }`}
             >
               {step.label}
@@ -1311,7 +1311,7 @@ function ProfessionalServicesSolutionWidget() {
                 <button
                   type="button"
                   onClick={() => setApprovedByPartner((v) => !v)}
-                  className="px-4 py-2 rounded-full bg-[#121317] text-white text-xs font-medium"
+                  className="px-4 py-2 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-xs font-medium transition-colors"
                 >
                   {approvedByPartner
                     ? "Reset Partner Approval Gate"

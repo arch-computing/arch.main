@@ -132,10 +132,10 @@ export function SoftwareArchitectureSim() {
               setOffline((v) => !v);
               setSyncedNotice(false);
             }}
-            className={`px-3 py-1 rounded-full text-[11px] font-['JetBrains_Mono'] inline-flex items-center gap-1.5 border ${
+            className={`px-3 py-1 rounded-full text-[11px] font-['JetBrains_Mono'] inline-flex items-center gap-1.5 border transition-colors ${
               offline
-                ? "bg-[rgba(205,94,51,0.22)] border-[rgba(205,94,51,0.5)] text-[#F4A282]"
-                : "bg-white/10 border-white/15 text-emerald-300"
+                ? "bg-[rgba(205,94,51,0.22)] hover:bg-[rgba(205,94,51,0.34)] border-[rgba(205,94,51,0.5)] text-[#F4A282]"
+                : "bg-white/10 hover:bg-white/20 border-white/15 text-emerald-300"
             }`}
           >
             {offline ? <WifiOff size={12} /> : <Wifi size={12} />}

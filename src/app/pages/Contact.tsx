@@ -540,7 +540,7 @@ export function Contact() {
                     <span className="font-medium text-[#121317]">{service}</span> ({timeline}). If the window didn’t open automatically, copy the brief below or reach us directly at{" "}
                     <a
                       href={getMailtoHref(service, `Project Brief — ${service}`)}
-                      className="font-medium text-[#121317] underline decoration-[#CD5E33]/50"
+                      className="font-medium text-[#121317] underline decoration-[#CD5E33]/50 hover:text-[#CD5E33] hover:decoration-[#CD5E33] transition-colors"
                     >
                       {BRAND.contactEmail}
                     </a>{" "}
@@ -549,14 +549,14 @@ export function Contact() {
                       href={getWhatsAppHref(service)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-medium text-[#121317] underline decoration-[#CD5E33]/50"
+                      className="font-medium text-[#121317] underline decoration-[#CD5E33]/50 hover:text-[#CD5E33] hover:decoration-[#CD5E33] transition-colors"
                     >
                       WhatsApp {BRAND.phoneDisplay}
                     </a>{" "}
                     or call{" "}
                     <a
                       href={getPhoneHref()}
-                      className="font-medium text-[#121317] underline decoration-[#CD5E33]/50"
+                      className="font-medium text-[#121317] underline decoration-[#CD5E33]/50 hover:text-[#CD5E33] hover:decoration-[#CD5E33] transition-colors"
                     >
                       {BRAND.phoneDisplay}
                     </a>

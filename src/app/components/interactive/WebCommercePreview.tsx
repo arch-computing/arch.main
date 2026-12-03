@@ -67,10 +67,10 @@ export function WebCommercePreview() {
                 setCurrency(cur);
                 setPaid(false);
               }}
-              className={`px-3 py-1 rounded-full font-['JetBrains_Mono'] text-[11px] font-medium border ${
+              className={`px-3 py-1 rounded-full font-['JetBrains_Mono'] text-[11px] font-medium border transition-colors ${
                 currency === cur
                   ? "bg-[#121317] text-white border-[#121317]"
-                  : "bg-white text-[#45474D] border-[rgba(18,19,23,0.1)]"
+                  : "bg-white hover:bg-[#F8F9FC] text-[#45474D] hover:text-[#121317] border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.28)]"
               }`}
             >
               {cur}
@@ -107,7 +107,7 @@ export function WebCommercePreview() {
                   setQty((q) => Math.max(1, q - 1));
                   setPaid(false);
                 }}
-                className="w-7 h-7 rounded-full border border-[rgba(18,19,23,0.14)] text-xs font-medium"
+                className="w-7 h-7 rounded-full border border-[rgba(18,19,23,0.14)] hover:bg-[#121317] hover:text-white hover:border-[#121317] text-xs font-medium transition-colors"
               >
                 -
               </button>
@@ -119,7 +119,7 @@ export function WebCommercePreview() {
                   setQty((q) => q + 1);
                   setPaid(false);
                 }}
-                className="w-7 h-7 rounded-full border border-[rgba(18,19,23,0.14)] text-xs font-medium"
+                className="w-7 h-7 rounded-full border border-[rgba(18,19,23,0.14)] hover:bg-[#121317] hover:text-white hover:border-[#121317] text-xs font-medium transition-colors"
               >
                 +
               </button>

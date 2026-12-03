@@ -169,7 +169,7 @@ export function CookieConsentBanner() {
                   aria-checked={prefsEnabled}
                   aria-label="Toggle interactive sandbox and UX preferences"
                   onClick={() => setPrefsEnabled((v) => !v)}
-                  className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
+                  className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-all hover:opacity-90 cursor-pointer ${
                     prefsEnabled ? "bg-[#121317]" : "bg-[#CBD5E1]"
                   }`}
                 >

@@ -975,8 +975,8 @@ export function AiGovernanceWidget() {
                 onClick={() => toggleControl(item.key)}
                 className={`w-full text-left rounded-2xl border p-4 flex items-start justify-between gap-3 transition-colors ${
                   active
-                    ? "bg-[#1B1C22] border-emerald-500/35"
-                    : "bg-[#181517] border-[rgba(205,94,51,0.45)]"
+                    ? "bg-[#1B1C22] hover:bg-[#22242D] border-emerald-500/35 hover:border-emerald-400/60"
+                    : "bg-[#181517] hover:bg-[#231D20] border-[rgba(205,94,51,0.45)] hover:border-[rgba(205,94,51,0.75)]"
                 }`}
               >
                 <div>

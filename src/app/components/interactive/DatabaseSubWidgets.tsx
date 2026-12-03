@@ -210,8 +210,8 @@ export function PostgresArchitectureWidget() {
             onClick={() => setBtreeEnabled((prev) => !prev)}
             className={`px-3 py-1.5 rounded-full font-['JetBrains_Mono'] text-[11px] border transition-colors ${
               btreeEnabled
-                ? "bg-[#FAF6F3] border-[rgba(205,94,51,0.35)] text-[#B54D25]"
-                : "bg-white border-[rgba(18,19,23,0.15)] text-[#45474D]"
+                ? "bg-[#FAF6F3] hover:bg-[#F5EADF] border-[rgba(205,94,51,0.35)] text-[#B54D25]"
+                : "bg-white hover:bg-[#F8F9FC] border-[rgba(18,19,23,0.15)] hover:border-[rgba(18,19,23,0.3)] text-[#45474D]"
             }`}
           >
             {btreeEnabled ? "BTREE Index: ON" : "BTREE Index: OFF (Seq Scan)"}
@@ -557,8 +557,8 @@ export function LegacyMigrationWidget() {
                 onClick={() => toggleAnomaly(key)}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 border transition-colors ${
                   active
-                    ? "bg-[#FAF6F3] border-[rgba(205,94,51,0.4)] text-[#B54D25]"
-                    : "bg-white border-[rgba(18,19,23,0.1)] text-[#45474D]"
+                    ? "bg-[#FAF6F3] hover:bg-[#F5EADF] border-[rgba(205,94,51,0.4)] text-[#B54D25]"
+                    : "bg-white hover:bg-[#F8F9FC] border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.28)] text-[#45474D]"
                 }`}
               >
                 <span

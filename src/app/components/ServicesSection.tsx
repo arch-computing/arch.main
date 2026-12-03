@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Link } from "react-router";
 import { ArrowRight, Code2, Globe, Database, Sparkles, Palette, Check, Film } from "lucide-react";
 import { DomainThemeKey, getDomainTheme } from "../data/domainThemes";
@@ -122,14 +123,14 @@ export function ServicesSection() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               to="/capabilities"
-              className="px-6 py-3 rounded-full bg-[#121317] hover:bg-[#2F3034] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center gap-2 transition-all"
+              className="arch-cta-primary px-6 py-3 rounded-full text-sm font-medium inline-flex items-center gap-2"
             >
               <span>Explore all capabilities</span>
               <ArrowRight size={15} />
             </Link>
             <Link
               to="/resources/case-studies"
-              className="px-5 py-3 rounded-full bg-[#EFF2F7] hover:bg-[#E6EAF0] active:scale-[0.98] text-[#121317] text-sm font-medium transition-all"
+              className="arch-cta-secondary px-5 py-3 rounded-full text-sm font-medium"
             >
               See live proof
             </Link>
@@ -184,24 +185,25 @@ export function ServicesSection() {
 
                   <Link
                     to={cap.href}
-                    className="group px-6 py-3 rounded-full bg-[#EFF2F7] hover:bg-[#121317] active:scale-[0.98] text-[#121317] hover:text-white text-sm font-medium inline-flex items-center gap-2 transition-all"
+                    className="group px-6 py-3 rounded-full bg-[#EFF2F7] hover:bg-[#121317] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(18,19,23,0.12)] active:scale-[0.98] text-[#121317] hover:text-white text-sm font-medium inline-flex items-center gap-2 transition-all duration-300"
                   >
                     <span>Explore {cap.title}</span>
                     <ArrowRight
                       size={15}
-                      className="transition-transform group-hover:translate-x-1"
+                      className="transition-transform duration-300 group-hover:translate-x-1"
                     />
                   </Link>
                 </ScrollReveal>
 
-                {/* Cohesive Studio Frame with Dedicated Bottom Chrome (Zero Image Overlay Collisions) */}
+                {/* Cohesive Studio Frame with Dedicated Bottom Chrome & Elevated Hover Physics */}
                 <div className={`lg:col-span-7 ${reverseDesktop ? "lg:order-1" : "lg:order-2"}`}>
                   <Link
                     to={cap.href}
-                    className={`group block rounded-[28px] md:rounded-[32px] border overflow-hidden transition-all duration-300 active:scale-[0.99] ${
+                    style={{ "--bento-accent": t.accentHex } as CSSProperties}
+                    className={`group arch-bento-card block rounded-[28px] md:rounded-[32px] border overflow-hidden active:scale-[0.99] ${
                       cap.dark
-                        ? "bg-[#0B0D14] border-white/10 shadow-[0_24px_60px_rgba(6,10,22,0.42)] hover:border-white/25"
-                        : "bg-white border-[rgba(18,19,23,0.09)] shadow-[0_18px_48px_rgba(18,19,23,0.06)] hover:border-[rgba(18,19,23,0.2)] hover:shadow-[0_24px_56px_rgba(18,19,23,0.09)]"
+                        ? "bg-[#0B0D14] border-white/12 shadow-[0_24px_60px_rgba(6,10,22,0.42)]"
+                        : "bg-white border-[rgba(18,19,23,0.09)] shadow-[0_18px_48px_rgba(18,19,23,0.06)]"
                     }`}
                   >
                     <ParallaxMediaStage
@@ -212,36 +214,38 @@ export function ServicesSection() {
                       framed
                     >
                       <div
-                        className={`pointer-events-none absolute inset-0 ring-1 ring-inset ${
-                          cap.dark ? "ring-white/[0.06]" : "ring-black/[0.04]"
+                        className={`pointer-events-none absolute inset-0 ring-1 ring-inset transition-colors duration-300 ${
+                          cap.dark
+                            ? "ring-white/[0.06] group-hover:ring-white/20"
+                            : "ring-black/[0.04] group-hover:ring-black/10"
                         }`}
                         aria-hidden="true"
                       />
                     </ParallaxMediaStage>
 
                     <div
-                      className={`px-5 py-3.5 sm:px-6 sm:py-4 flex items-center justify-between gap-3 border-t ${
+                      className={`px-5 py-3.5 sm:px-6 sm:py-4 flex items-center justify-between gap-3 border-t transition-colors duration-300 ${
                         cap.dark
-                          ? "bg-[#14161F] border-white/10 text-white"
-                          : "bg-[#F8F9FC] border-[rgba(18,19,23,0.07)] text-[#121317]"
+                          ? "bg-[#14161F] group-hover:bg-[#191C27] border-white/10 text-white"
+                          : "bg-[#F8F9FC] group-hover:bg-white border-[rgba(18,19,23,0.07)] text-[#121317]"
                       }`}
                     >
                       <span
-                        className={`font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] truncate ${
-                          cap.dark ? "text-[#A1A6B3]" : "text-[#45474D]"
+                        className={`font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.13em] truncate transition-colors duration-300 ${
+                          cap.dark ? "text-[#C8CDD8] group-hover:text-white" : "text-[#4B5563] group-hover:text-[#121317]"
                         }`}
                       >
                         {cap.stageTag}
                       </span>
                       <span
-                        className={`w-8 h-8 rounded-full flex items-center justify-center border shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 ${
+                        className={`w-8 h-8 rounded-full flex items-center justify-center border shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:translate-x-0.5 ${
                           cap.dark
-                            ? "bg-white/10 border-white/15 text-white"
-                            : "bg-white border-[rgba(18,19,23,0.09)] text-[#121317] shadow-xs"
+                            ? "bg-white/10 border-white/15 text-white group-hover:bg-[#CD5E33] group-hover:border-[#CD5E33]"
+                            : "bg-white border-[rgba(18,19,23,0.1)] text-[#121317] shadow-xs group-hover:bg-[#121317] group-hover:border-[#121317] group-hover:text-white"
                         }`}
                         aria-hidden="true"
                       >
-                        <ArrowRight size={14} style={{ color: t.accentHex }} />
+                        <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5" />
                       </span>
                     </div>
                   </Link>

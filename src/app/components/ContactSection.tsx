@@ -118,7 +118,7 @@ export function ContactSection({ onClose }: Props) {
               </h3>
               <p className="text-sm text-[#45474D] max-w-md mx-auto leading-relaxed mb-7">
                 Your structured project summary has been prepared. You can also reach Arch Computing directly on{" "}
-                <a href={getPhoneHref()} className="font-medium text-[#121317] underline decoration-[#CD5E33]/50">
+                <a href={getPhoneHref()} className="font-medium text-[#121317] underline decoration-[#CD5E33]/50 hover:text-[#CD5E33] hover:decoration-[#CD5E33] transition-colors">
                   {BRAND.phoneDisplay}
                 </a>
                 ,{" "}
@@ -126,14 +126,14 @@ export function ContactSection({ onClose }: Props) {
                   href={getWhatsAppHref(service)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-[#121317] underline decoration-[#CD5E33]/50"
+                  className="font-medium text-[#121317] underline decoration-[#CD5E33]/50 hover:text-[#CD5E33] hover:decoration-[#CD5E33] transition-colors"
                 >
                   WhatsApp
                 </a>
                 , or{" "}
                 <a
                   href={getMailtoHref(service)}
-                  className="font-medium text-[#121317] underline decoration-[#CD5E33]/50"
+                  className="font-medium text-[#121317] underline decoration-[#CD5E33]/50 hover:text-[#CD5E33] hover:decoration-[#CD5E33] transition-colors"
                 >
                   {BRAND.contactEmail}
                 </a>
@@ -142,7 +142,7 @@ export function ContactSection({ onClose }: Props) {
               <button
                 type="button"
                 onClick={onClose}
-                className="px-7 py-3 rounded-full bg-[#121317] text-white text-sm font-medium"
+                className="px-7 py-3 rounded-full bg-[#121317] hover:bg-[#2F3034] hover:-translate-y-0.5 text-white text-sm font-medium transition-all"
               >
                 Done
               </button>

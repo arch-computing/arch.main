@@ -685,7 +685,7 @@ export function AuraAIControlTowerDemo() {
                             aria-checked={enabled}
                             aria-label={policy.label}
                             onClick={() => handleTogglePolicy(policy.key)}
-                            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${
+                            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-all hover:opacity-90 ${
                               enabled ? "bg-[#CD5E33]" : "bg-white/20"
                             }`}
                           >

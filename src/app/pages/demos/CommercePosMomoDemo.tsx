@@ -575,7 +575,7 @@ export function CommercePosMomoDemo() {
                             className={`px-3 py-1.5 rounded-full text-[11px] font-medium border cursor-pointer transition-colors ${
                               activeCategory === cat
                                 ? "bg-[#121317] text-white border-[#121317]"
-                                : "bg-white text-[#45474D] border-[rgba(18,19,23,0.1)]"
+                                : "bg-white hover:bg-[#F8F9FC] text-[#45474D] hover:text-[#121317] border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.28)]"
                             }`}
                           >
                             {cat}
@@ -633,7 +633,7 @@ export function CommercePosMomoDemo() {
                                     )
                                   }
                                   aria-label={`Favorite ${item.name}`}
-                                  className="w-7 h-7 rounded-full bg-white/90 flex items-center justify-center cursor-pointer"
+                                  className="w-7 h-7 rounded-full bg-white/90 hover:bg-white hover:scale-110 flex items-center justify-center cursor-pointer transition-all"
                                 >
                                   <Heart
                                     size={13}
@@ -755,7 +755,7 @@ export function CommercePosMomoDemo() {
                               <button
                                 type="button"
                                 onClick={() => handleAdjustQty(row.sku, -1)}
-                                className="w-7 h-7 rounded-full bg-white border border-[rgba(18,19,23,0.12)] flex items-center justify-center cursor-pointer"
+                                className="w-7 h-7 rounded-full bg-white hover:bg-[#121317] hover:text-white border border-[rgba(18,19,23,0.12)] flex items-center justify-center cursor-pointer transition-colors"
                               >
                                 <Minus size={12} />
                               </button>
@@ -765,7 +765,7 @@ export function CommercePosMomoDemo() {
                               <button
                                 type="button"
                                 onClick={() => handleAdjustQty(row.sku, 1)}
-                                className="w-7 h-7 rounded-full bg-white border border-[rgba(18,19,23,0.12)] flex items-center justify-center cursor-pointer"
+                                className="w-7 h-7 rounded-full bg-white hover:bg-[#121317] hover:text-white border border-[rgba(18,19,23,0.12)] flex items-center justify-center cursor-pointer transition-colors"
                               >
                                 <Plus size={12} />
                               </button>
@@ -790,7 +790,7 @@ export function CommercePosMomoDemo() {
                             setCouponApplied(true);
                           }
                         }}
-                        className="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-medium cursor-pointer"
+                        className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-[#CD5E33] text-white text-xs font-medium cursor-pointer transition-colors"
                       >
                         {couponApplied ? "✓ -10% Applied" : "Apply"}
                       </button>
@@ -812,7 +812,7 @@ export function CommercePosMomoDemo() {
                               className={`px-2 py-2.5 rounded-xl text-[11px] font-medium border flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                                 selected
                                   ? "bg-[#121317] text-white border-[#121317]"
-                                  : "bg-[#F8F9FC] text-[#45474D] border-[rgba(18,19,23,0.08)]"
+                                  : "bg-[#F8F9FC] hover:bg-white text-[#45474D] hover:text-[#121317] border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.26)]"
                               }`}
                             >
                               {rail === "MTN MoMo" ? (
@@ -903,7 +903,7 @@ export function CommercePosMomoDemo() {
                           <button
                             type="button"
                             onClick={() => handleAdvanceEscrow(entry.ref)}
-                            className={`px-2.5 py-1 rounded-full font-['JetBrains_Mono'] text-[10px] font-semibold cursor-pointer ${
+                            className={`px-2.5 py-1 rounded-full font-['JetBrains_Mono'] text-[10px] font-semibold hover:opacity-85 cursor-pointer transition-opacity ${
                               entry.escrowStage === "Released to Seller"
                                 ? "bg-emerald-100 text-emerald-900"
                                 : "bg-amber-100 text-amber-900"
@@ -1042,7 +1042,7 @@ export function CommercePosMomoDemo() {
                             <button
                               type="button"
                               onClick={() => handleRestockSku(item.sku)}
-                              className="px-3 py-1 rounded-full bg-[#121317] text-white text-xs cursor-pointer"
+                              className="px-3 py-1 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-xs cursor-pointer transition-colors"
                             >
                               +10 units
                             </button>

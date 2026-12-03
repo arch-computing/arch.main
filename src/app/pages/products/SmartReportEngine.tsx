@@ -649,10 +649,10 @@ export function SmartReportEngine() {
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full flex items-center justify-between gap-4 text-left cursor-pointer"
+                    className="group w-full flex items-center justify-between gap-4 text-left cursor-pointer hover:text-[#CD5E33] transition-colors"
                   >
-                    <span className="text-base md:text-lg font-medium text-[#121317]">{item.q}</span>
-                    <span className="w-8 h-8 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] flex items-center justify-center shrink-0 text-[#121317]">
+                    <span className="text-base md:text-lg font-medium text-[#121317] group-hover:text-[#CD5E33] transition-colors">{item.q}</span>
+                    <span className="w-8 h-8 rounded-full bg-[#F8F9FC] group-hover:bg-[#121317] group-hover:text-white border border-[rgba(18,19,23,0.08)] flex items-center justify-center shrink-0 text-[#121317] transition-colors">
                       {isOpen ? <Minus size={15} /> : <Plus size={15} />}
                     </span>
                   </button>

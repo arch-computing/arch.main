@@ -141,14 +141,17 @@ export function ParallaxMediaStage({
             }`
       } ${dark ? "bg-[#0B0D14]" : "bg-[#F8F9FC]"} ${aspectClass} ${className}`}
     >
-      <motion.img
-        src={src}
-        alt={alt}
-        loading="eager"
-        decoding="async"
-        style={reduceMotion ? undefined : { y: innerY, scale: 1.04 }}
-        className="w-full h-full object-cover object-center will-change-transform"
-      />
+      <div className="w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] will-change-transform">
+        <motion.img
+          src={src}
+          alt={alt}
+          loading="eager"
+          decoding="async"
+          style={reduceMotion ? undefined : { y: innerY, scale: 1.04 }}
+          className="w-full h-full object-cover object-center will-change-transform"
+        />
+      </div>
+      <span className="arch-bento-sheen" aria-hidden="true" />
       {children}
     </motion.div>
   );

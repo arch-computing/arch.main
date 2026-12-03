@@ -1,21 +1,23 @@
 import { useEffect, useRef } from "react";
 
-interface NodePoint {
-  bx: number;
-  by: number;
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  r: number;
-  phase: number;
+interface WaveStrand {
+  index: number;
+  baseYRatio: number;
+  amplitude: number;
+  offset: number;
   speed: number;
-  isAccent: boolean;
+  width: number;
+  alpha: number;
+  dotted: boolean;
 }
 
 /**
- * Featherweight 2D HTML5 Canvas architectural flow field for the Homepage Hero.
- * Zero WebGL/Three.js overhead; automatically pauses when scrolled outside the viewport.
+ * Improved viewport-gated 2D Canvas version of Arch Computing's signature
+ * 18-strand warm golden-peach silk wave field (4b96ff5 design lineage).
+ * - Smooth organic multi-harmonic wave curves sweeping edge to edge
+ * - Soft luminous glow underlay + crisp silk core stroke (alternating delicate dashed filaments)
+ * - Gentle damped cursor breeze deflection on pointer move
+ * - Zero WebGL overhead; cancels requestAnimationFrame whenever scrolled off-screen
  */
 export function HeroCanvas({ paused = false }: { paused?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -32,28 +34,19 @@ export function HeroCanvas({ paused = false }: { paused?: boolean }) {
     let isVisible = true;
     let width = 0;
     let height = 0;
-    const pointer = { x: -9999, y: -9999, active: false };
-    let nodes: NodePoint[] = [];
 
-    const buildNodes = () => {
-      const count = width < 640 ? 22 : 40;
-      nodes = Array.from({ length: count }, (_, idx) => {
-        const bx = ((idx * 137.508) % 100) / 100 * width;
-        const by = (((idx * 73.13 + 19) % 100) / 100) * height;
-        return {
-          bx,
-          by,
-          x: bx,
-          y: by,
-          vx: 0,
-          vy: 0,
-          r: idx % 5 === 0 ? 2.4 : 1.5,
-          phase: idx * 0.65,
-          speed: 0.00055 + (idx % 4) * 0.00014,
-          isAccent: idx % 4 === 0,
-        };
-      });
-    };
+    const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false };
+
+    const strands: WaveStrand[] = Array.from({ length: 18 }, (_, idx) => ({
+      index: idx,
+      baseYRatio: 0.16 + idx * 0.044,
+      amplitude: 16 + (idx % 6) * 8 + idx * 1.4,
+      offset: idx * 34,
+      speed: 0.00048 + (idx % 5) * 0.00009,
+      width: idx % 3 === 0 ? 1.9 : 1.35,
+      alpha: Math.max(0.24, Math.min(0.86, 0.34 + Math.sin((idx / 17) * Math.PI) * 0.52)),
+      dotted: idx % 2 === 1,
+    }));
 
     const resize = () => {
       const parent = canvas.parentElement;
@@ -61,11 +54,10 @@ export function HeroCanvas({ paused = false }: { paused?: boolean }) {
       const rect = parent.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = Math.max(300, Math.floor(rect.width));
-      height = Math.max(420, Math.floor(rect.height));
+      height = Math.max(440, Math.floor(rect.height));
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      buildNodes();
     };
 
     resize();
@@ -82,66 +74,84 @@ export function HeroCanvas({ paused = false }: { paused?: boolean }) {
       const t = pausedRef.current ? startTime : now;
       ctx.clearRect(0, 0, width, height);
 
-      // Keep dead center clearest so display headline reads cleanly
-      const centerX = width * 0.5;
-      const centerY = height * 0.44;
-      const maxLinkDist = width < 640 ? 120 : 165;
-
-      for (const n of nodes) {
-        const targetX = n.bx + Math.sin(t * n.speed + n.phase) * 24;
-        const targetY = n.by + Math.cos(t * n.speed * 0.9 + n.phase) * 18;
-
-        // Subtle pointer repulsion near cursor
-        let repulseX = 0;
-        let repulseY = 0;
-        if (pointer.active) {
-          const dx = n.x - pointer.x;
-          const dy = n.y - pointer.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist > 0 && dist < 140) {
-            const force = ((140 - dist) / 140) * 18;
-            repulseX = (dx / dist) * force;
-            repulseY = (dy / dist) * force;
-          }
-        }
-
-        n.x += (targetX + repulseX - n.x) * 0.065;
-        n.y += (targetY + repulseY - n.y) * 0.065;
+      // Smooth pointer interpolation
+      if (pointer.active) {
+        pointer.x += (pointer.tx - pointer.x) * 0.08;
+        pointer.y += (pointer.ty - pointer.y) * 0.08;
       }
 
-      // Delicate architectural connecting arcs
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < maxLinkDist) {
-            const midDist = Math.hypot((a.x + b.x) * 0.5 - centerX, (a.y + b.y) * 0.5 - centerY);
-            const centerFade = Math.min(1, Math.max(0.2, midDist / (width * 0.34)));
-            const alpha = (1 - d / maxLinkDist) * 0.14 * centerFade;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle =
-              a.isAccent || b.isAccent
-                ? `rgba(205, 94, 51, ${alpha.toFixed(3)})`
-                : `rgba(18, 19, 23, ${(alpha * 0.72).toFixed(3)})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-        }
-      }
+      // Silk gradient across canvas viewport matching warm apricot/terracotta palette
+      const grad = ctx.createLinearGradient(0, 0, width, 0);
+      grad.addColorStop(0, "rgba(255, 255, 255, 0.08)");
+      grad.addColorStop(0.22, "rgba(255, 206, 154, 0.88)");
+      grad.addColorStop(0.5, "rgba(235, 146, 86, 0.86)");
+      grad.addColorStop(0.78, "rgba(205, 94, 51, 0.68)");
+      grad.addColorStop(1, "rgba(255, 255, 255, 0.08)");
 
-      // Draw crisp constellation nodes
-      for (const n of nodes) {
-        const dCenter = Math.hypot(n.x - centerX, n.y - centerY);
-        const fade = Math.min(1, Math.max(0.24, dCenter / (width * 0.32)));
+      const stepX = width < 640 ? 22 : 18;
+      const startX = -stepX;
+      const endX = width + stepX * 2;
+
+      for (const s of strands) {
+        const baseY = height * s.baseYRatio;
+        const phase = t * s.speed + s.offset;
+        const driftY = Math.sin(t * 0.00042 + s.index * 0.4) * 7;
+
         ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = n.isAccent
-          ? `rgba(205, 94, 51, ${(0.42 * fade).toFixed(3)})`
-          : `rgba(18, 19, 23, ${(0.22 * fade).toFixed(3)})`;
-        ctx.fill();
+        let first = true;
+
+        for (let px = startX; px <= endX; px += stepX) {
+          let py =
+            baseY +
+            driftY +
+            Math.sin((px + phase * 58) / 118) * s.amplitude +
+            Math.cos((px - phase * 34 + s.offset) / 210) * 20;
+
+          // Subtle damped cursor breeze deflection
+          if (pointer.active) {
+            const dx = px - pointer.x;
+            const dy = py - pointer.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 170) {
+              const influence = (1 - dist / 170) * 16;
+              py += (dy >= 0 ? 1 : -1) * influence;
+            }
+          }
+
+          if (first) {
+            ctx.moveTo(px, py);
+            first = false;
+          } else {
+            ctx.lineTo(px, py);
+          }
+        }
+
+        // Soft glowing peach halo under-stroke on primary solid ribbons
+        if (!s.dotted && s.index % 4 === 0) {
+          ctx.save();
+          ctx.setLineDash([]);
+          ctx.strokeStyle = "rgba(255, 194, 140, 0.22)";
+          ctx.lineWidth = 5;
+          ctx.lineCap = "round";
+          ctx.globalAlpha = s.alpha * 0.7;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Core crisp silk/dotted filament stroke
+        ctx.save();
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = s.width;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.globalAlpha = s.alpha;
+        if (s.dotted) {
+          ctx.setLineDash([1.6, 12]);
+        } else {
+          ctx.setLineDash([]);
+        }
+        ctx.stroke();
+        ctx.restore();
       }
     };
 
@@ -174,8 +184,12 @@ export function HeroCanvas({ paused = false }: { paused?: boolean }) {
         e.clientY >= rect.top &&
         e.clientY <= rect.bottom
       ) {
-        pointer.x = e.clientX - rect.left;
-        pointer.y = e.clientY - rect.top;
+        pointer.tx = e.clientX - rect.left;
+        pointer.ty = e.clientY - rect.top;
+        if (!pointer.active) {
+          pointer.x = pointer.tx;
+          pointer.y = pointer.ty;
+        }
         pointer.active = true;
       } else {
         pointer.active = false;

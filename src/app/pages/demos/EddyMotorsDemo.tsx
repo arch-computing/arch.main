@@ -553,7 +553,7 @@ export function EddyMotorsDemo() {
                           className={`p-3 rounded-xl border text-left text-xs font-medium transition-colors cursor-pointer ${
                             dispatchMode === mode
                               ? "border-[#EA580C] bg-orange-50 text-[#0F141A]"
-                              : "border-slate-200 bg-white text-slate-600"
+                              : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-[#0F141A]"
                           }`}
                         >
                           {mode}
@@ -743,17 +743,17 @@ export function EddyMotorsDemo() {
                   <button
                     type="button"
                     onClick={() => setFindingSubmitted(true)}
-                    className="px-4 py-2 rounded-full bg-[#0F141A] text-white text-xs font-semibold cursor-pointer"
+                    className="px-4 py-2 rounded-full bg-[#0F141A] hover:bg-[#EA580C] transition-colors text-white text-xs font-semibold cursor-pointer"
                   >
                     Send Finding for Driver Approval
                   </button>
                   <button
                     type="button"
                     onClick={() => setPartsRequisitioned(true)}
-                    className={`px-4 py-2 rounded-full text-xs font-semibold border cursor-pointer ${
+                    className={`px-4 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                       partsRequisitioned
-                        ? "bg-emerald-50 border-emerald-300 text-emerald-900"
-                        : "bg-slate-50 border-slate-300 text-slate-800"
+                        ? "bg-emerald-50 border-emerald-300 text-emerald-900 hover:bg-emerald-100"
+                        : "bg-slate-50 border-slate-300 text-slate-800 hover:bg-slate-100 hover:border-slate-400"
                     }`}
                   >
                     {partsRequisitioned

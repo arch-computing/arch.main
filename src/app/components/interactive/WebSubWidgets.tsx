@@ -179,7 +179,7 @@ export function EcommerceStorefrontWidget() {
                         aria-label={`Decrease quantity for ${product.name}`}
                         onClick={() => adjustQty(product.id, -1)}
                         disabled={qty === 0}
-                        className="w-7 h-7 rounded-full bg-white border border-[rgba(18,19,23,0.14)] flex items-center justify-center text-[#121317] disabled:opacity-40"
+                        className="w-7 h-7 rounded-full bg-white hover:bg-[#121317] hover:text-white hover:border-[#121317] border border-[rgba(18,19,23,0.14)] flex items-center justify-center text-[#121317] disabled:opacity-40 disabled:pointer-events-none transition-colors"
                       >
                         <Minus size={12} />
                       </button>
@@ -190,7 +190,7 @@ export function EcommerceStorefrontWidget() {
                         type="button"
                         aria-label={`Increase quantity for ${product.name}`}
                         onClick={() => adjustQty(product.id, 1)}
-                        className="w-7 h-7 rounded-full bg-white border border-[rgba(18,19,23,0.14)] flex items-center justify-center text-[#121317]"
+                        className="w-7 h-7 rounded-full bg-white hover:bg-[#121317] hover:text-white hover:border-[#121317] border border-[rgba(18,19,23,0.14)] flex items-center justify-center text-[#121317] transition-colors"
                       >
                         <Plus size={12} />
                       </button>

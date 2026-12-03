@@ -263,7 +263,7 @@ export function About() {
           </ScrollReveal>
 
           {/* Studio Visual Atmosphere Stage */}
-          <div className="mb-12 space-y-3">
+          <div className="mb-12 space-y-3 group arch-bento-card rounded-[28px] md:rounded-[32px]">
             <ParallaxMediaStage
               src="/assets/arch/media/software-stage.jpg"
               alt="Arch Computing engineering systems in Mukono & Kampala, Uganda"

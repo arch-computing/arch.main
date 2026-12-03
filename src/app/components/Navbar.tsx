@@ -217,7 +217,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => handleNavClick("/")}
-              className="navbar-brand-mobile flex lg:hidden items-center gap-2 flex-shrink-0"
+              className="navbar-brand-mobile flex lg:hidden items-center gap-2 flex-shrink-0 hover:opacity-85 transition-opacity"
               aria-label={`${BRAND.name} home`}
             >
               <img src={BRAND_LOGO} alt="" width={28} height={28} className="w-7 h-7 object-contain" />
@@ -283,7 +283,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => handleNavClick("/contact")}
-              className="navbar-mobile-contact lg:hidden"
+              className="navbar-mobile-contact lg:hidden hover:opacity-90 transition-opacity"
             >
               Contact
             </button>
@@ -579,7 +579,7 @@ export function Navbar() {
                         <button
                           type="button"
                           onClick={() => toggleMobileDropdown(key)}
-                          className="w-full flex items-center justify-between py-3 text-left text-lg font-medium text-[#121317]"
+                          className="w-full flex items-center justify-between py-3 text-left text-lg font-medium text-[#121317] hover:text-[#CD5E33] transition-colors"
                         >
                           <span>{menu.label}</span>
                           <ChevronDown
@@ -630,7 +630,7 @@ export function Navbar() {
                     <button
                       type="button"
                       onClick={() => handleNavClick("/contact")}
-                      className="w-full py-3.5 rounded-full bg-[#121317] text-white font-medium text-sm flex items-center justify-center gap-2"
+                      className="w-full py-3.5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors"
                     >
                       <span>Book a Consultation</span>
                       <ArrowUpRight size={16} />

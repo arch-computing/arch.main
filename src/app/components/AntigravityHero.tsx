@@ -2,7 +2,6 @@ import { ArrowDown, ArrowRight, X } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { HeroAtmosphere } from "./shared/HeroAtmosphere";
 import { HeroCanvas } from "./shared/HeroCanvas";
 import "./AntigravityHero.css";
 
@@ -83,7 +82,9 @@ export const AntigravityHero = () => {
 
   return (
     <section ref={heroRef} className="antigravity-hero">
-      <HeroAtmosphere variant="home" />
+      <div className="hero-visual" aria-hidden="true">
+        <div className="hero-glow" />
+      </div>
       <HeroCanvas />
 
       <div className="hero-content">

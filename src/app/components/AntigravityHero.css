@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   min-height: calc(100svh - 24px);
-  background: #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #fff8f3 28%, #fff2e9 58%, #fffaf6 100%);
   color: #121317;
   display: flex;
   align-items: center;
@@ -16,6 +16,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 248, 242, 0.2) 0%, rgba(255, 242, 232, 0.4) 30%, rgba(255, 249, 244, 0.6) 100%);
 }
 
 .hero-dot-grid {
@@ -30,12 +31,11 @@
 
 .hero-glow {
   position: absolute;
-  inset: -14% 0 auto 0;
-  height: 60%;
+  inset: -16% 0 auto 0;
+  height: 58%;
   background:
-    radial-gradient(circle at 50% 18%, rgba(205, 94, 51, 0.09) 0%, transparent 56%),
-    radial-gradient(circle at 30% 34%, rgba(37, 99, 235, 0.045) 0%, transparent 45%);
-  filter: blur(42px);
+    radial-gradient(circle at 50% 6%, rgba(255, 214, 168, 0.88) 0%, rgba(255, 176, 110, 0.36) 24%, rgba(255, 241, 228, 0.08) 54%, transparent 74%);
+  filter: blur(32px);
 }
 
 .hero-orbit-rings {

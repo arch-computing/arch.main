@@ -69,10 +69,10 @@ export function DesignTokenInspector() {
                 pause();
                 setSurface(mode);
               }}
-              className={`px-3 py-1 rounded-full font-['JetBrains_Mono'] text-[11px] capitalize border ${
+              className={`px-3 py-1 rounded-full font-['JetBrains_Mono'] text-[11px] capitalize border transition-colors ${
                 surface === mode
                   ? "bg-[#121317] text-white border-[#121317]"
-                  : "bg-white text-[#45474D] border-[rgba(18,19,23,0.12)]"
+                  : "bg-white hover:bg-[#F8F9FC] text-[#45474D] hover:text-[#121317] border-[rgba(18,19,23,0.12)] hover:border-[rgba(18,19,23,0.28)]"
               }`}
             >
               {mode}
@@ -84,7 +84,7 @@ export function DesignTokenInspector() {
               pause();
               setPillRadius((v) => !v);
             }}
-            className="px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.12)] font-['JetBrains_Mono'] text-[11px] text-[#CD5E33]"
+            className="px-3 py-1 rounded-full bg-white hover:bg-[#FAF6F3] border border-[rgba(18,19,23,0.12)] hover:border-[#CD5E33] font-['JetBrains_Mono'] text-[11px] text-[#CD5E33] transition-colors"
           >
             radius: {pillRadius ? "9999px" : "12px"}
           </button>

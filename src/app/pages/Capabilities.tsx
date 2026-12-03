@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Link, useNavigate } from "react-router";
 import { ArrowRight, ArrowUpRight, Code2, Globe, Database, Sparkles, Palette, Film } from "lucide-react";
 import { DOMAIN_THEMES, DomainThemeKey } from "../data/domainThemes";
@@ -101,7 +102,7 @@ export function Capabilities() {
             <button
               type="button"
               onClick={() => navigate("/contact")}
-              className="px-7 py-3.5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-[15px] font-medium inline-flex items-center gap-2"
+              className="arch-cta-primary px-7 py-3.5 rounded-full text-[15px] font-medium inline-flex items-center gap-2"
             >
               <span>Discuss Your Project</span>
               <ArrowRight size={16} />
@@ -110,7 +111,7 @@ export function Capabilities() {
               href={getWhatsAppHref("/capabilities")}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3.5 rounded-full bg-[#EFF2F7] hover:bg-[#E6EAF0] text-[#121317] text-[15px] font-medium inline-flex items-center gap-2 transition-colors"
+              className="arch-cta-secondary px-6 py-3.5 rounded-full text-[15px] font-medium inline-flex items-center gap-2"
             >
               <WhatsAppIcon size={17} />
               <span>Chat on WhatsApp</span>
@@ -132,16 +133,18 @@ export function Capabilities() {
                 <ScrollStaggerItem key={pill.href}>
                   <Link
                     to={pill.href}
-                    className="group h-full rounded-2xl bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.2)] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(18,19,23,0.06)]"
+                    style={{ "--bento-accent": t.accentHex } as CSSProperties}
+                    className="group arch-bento-card h-full rounded-2xl bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] overflow-hidden flex flex-col justify-between"
                   >
                     <div>
-                      <div className="aspect-[16/9] w-full overflow-hidden bg-[#EFF2F7] border-b border-[rgba(18,19,23,0.07)]">
+                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EFF2F7] border-b border-[rgba(18,19,23,0.07)]">
                         <img
                           src={pill.image}
                           alt={pill.label}
-                          className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                          className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
                           loading="lazy"
                         />
+                        <span className="arch-bento-sheen" aria-hidden="true" />
                       </div>
                       <div className="p-4 pb-1.5">
                         <div className="flex items-center justify-between mb-2">

@@ -596,8 +596,8 @@ export function ClinicPatientOpsDemo() {
                         }
                         className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${
                           rx.dispensed
-                            ? "bg-emerald-100 text-emerald-900"
-                            : "bg-[#121317] text-white"
+                            ? "bg-emerald-100 hover:bg-emerald-200 text-emerald-900 transition-colors"
+                            : "bg-[#121317] hover:bg-[#2F3034] text-white transition-colors"
                         }`}
                       >
                         {rx.dispensed ? "✓ Dispensed & Settled" : "Dispense & Log MoMo →"}
@@ -630,7 +630,7 @@ export function ClinicPatientOpsDemo() {
                             setVisitReason(preset.visitReason);
                             setPriority(preset.priority);
                           }}
-                          className="px-2.5 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.1)] text-[11px] font-medium cursor-pointer"
+                          className="px-2.5 py-1 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.28)] text-[11px] font-medium cursor-pointer transition-colors"
                         >
                           + {preset.fullName}
                         </button>
@@ -660,7 +660,7 @@ export function ClinicPatientOpsDemo() {
                             className={`py-2 rounded-xl border text-xs font-medium cursor-pointer ${
                               priority === level
                                 ? "bg-[#121317] text-white border-[#121317]"
-                                : "bg-[#F8F9FC] text-[#45474D] border-[rgba(18,19,23,0.1)]"
+                                : "bg-[#F8F9FC] hover:bg-white text-[#45474D] hover:text-[#121317] border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.28)] transition-colors"
                             }`}
                           >
                             {level}
@@ -674,7 +674,7 @@ export function ClinicPatientOpsDemo() {
                       )}
                       <button
                         type="submit"
-                        className="w-full py-3 rounded-full bg-[#CD5E33] text-white text-sm font-medium cursor-pointer"
+                        className="w-full py-3 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-sm font-medium cursor-pointer transition-colors"
                       >
                         Assign Ticket &amp; Check In
                       </button>
@@ -703,7 +703,7 @@ export function ClinicPatientOpsDemo() {
                               className={`py-2 rounded-lg text-[11px] font-medium border cursor-pointer ${
                                 selectedPatient.stage === stage
                                   ? "bg-[#121317] text-white border-[#121317]"
-                                  : "bg-white text-[#45474D] border-slate-200"
+                                  : "bg-white hover:bg-slate-50 text-[#45474D] hover:text-[#121317] border-slate-200 hover:border-slate-400 transition-colors"
                               }`}
                             >
                               {stage}
@@ -721,7 +721,7 @@ export function ClinicPatientOpsDemo() {
                           />
                           <button
                             type="submit"
-                            className="w-full py-2.5 rounded-full bg-[#121317] text-white text-xs font-semibold cursor-pointer"
+                            className="w-full py-2.5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-xs font-semibold cursor-pointer transition-colors"
                           >
                             Save Protected Clinical Note
                           </button>
@@ -737,7 +737,7 @@ export function ClinicPatientOpsDemo() {
                             <button
                               type="button"
                               onClick={handleSendRxToPharmacy}
-                              className="px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-medium cursor-pointer"
+                              className="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-medium cursor-pointer transition-colors"
                             >
                               Send to Pharmacy
                             </button>
@@ -745,7 +745,7 @@ export function ClinicPatientOpsDemo() {
                           <button
                             type="button"
                             onClick={() => setLabOrdered(true)}
-                            className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-800 cursor-pointer"
+                            className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-800 hover:text-emerald-600 hover:underline cursor-pointer transition-colors"
                           >
                             <FlaskConical size={13} /> {labOrdered ? "✓ Malaria RDT + CBC Ordered" : "Order Malaria RDT + CBC"}
                           </button>
@@ -777,7 +777,7 @@ export function ClinicPatientOpsDemo() {
                         type="button"
                         onClick={() => setQueueFilter(tab)}
                         className={`px-2.5 py-1 rounded-full text-[11px] font-medium cursor-pointer ${
-                          queueFilter === tab ? "bg-[#121317] text-white" : "bg-[#F8F9FC] text-[#45474D]"
+                          queueFilter === tab ? "bg-[#121317] text-white" : "bg-[#F8F9FC] hover:bg-slate-200 text-[#45474D] transition-colors"
                         }`}
                       >
                         {tab}
@@ -828,7 +828,7 @@ export function ClinicPatientOpsDemo() {
                                 e.stopPropagation();
                                 setWhatsappDispatchedId(patient.id);
                               }}
-                              className="inline-flex items-center gap-1 text-emerald-700 font-medium cursor-pointer"
+                              className="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-900 hover:underline font-medium cursor-pointer transition-colors"
                             >
                               <MessageSquare size={12} />
                               {whatsappDispatchedId === patient.id ? "WhatsApp SMS Sent" : "Notify Queue SMS"}

@@ -774,7 +774,7 @@ export function KasraLuxuryAtelierDemo() {
                       <button
                         type="button"
                         onClick={() => advanceOrderStage(order.id)}
-                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all hover:opacity-85 cursor-pointer ${
                           order.stage === "Kampala Courier Dispatched"
                             ? "bg-emerald-100 text-emerald-900"
                             : order.stage === "Quality Check"
@@ -910,8 +910,8 @@ export function KasraLuxuryAtelierDemo() {
                   <button
                     type="button"
                     onClick={() => setSizeMode("standard")}
-                    className={`px-3 py-1 rounded-full text-xs font-medium cursor-pointer ${
-                      sizeMode === "standard" ? "bg-[#161412] text-white" : "text-[#4D4740]"
+                    className={`px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                      sizeMode === "standard" ? "bg-[#161412] text-white" : "text-[#4D4740] hover:text-[#161412] hover:bg-white/70"
                     }`}
                   >
                     Standard Sizes
@@ -919,8 +919,8 @@ export function KasraLuxuryAtelierDemo() {
                   <button
                     type="button"
                     onClick={() => setSizeMode("bespoke")}
-                    className={`px-3 py-1 rounded-full text-xs font-medium cursor-pointer ${
-                      sizeMode === "bespoke" ? "bg-[#161412] text-white" : "text-[#4D4740]"
+                    className={`px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                      sizeMode === "bespoke" ? "bg-[#161412] text-white" : "text-[#4D4740] hover:text-[#161412] hover:bg-white/70"
                     }`}
                   >
                     Bespoke Measurements
@@ -935,10 +935,10 @@ export function KasraLuxuryAtelierDemo() {
                       key={sz}
                       type="button"
                       onClick={() => setSelectedSize(sz)}
-                      className={`px-4 py-2 rounded-xl font-['JetBrains_Mono'] text-xs font-semibold border cursor-pointer ${
+                      className={`px-4 py-2 rounded-xl font-['JetBrains_Mono'] text-xs font-semibold border transition-colors cursor-pointer ${
                         selectedSize === sz
                           ? "bg-[#161412] text-[#F8F5F0] border-[#161412]"
-                          : "bg-white text-[#161412] border-[rgba(22,20,18,0.14)]"
+                          : "bg-white text-[#161412] border-[rgba(22,20,18,0.14)] hover:bg-[#FAF7F2] hover:border-[#161412]"
                       }`}
                     >
                       {sz}
@@ -1111,7 +1111,7 @@ export function KasraLuxuryAtelierDemo() {
                                   )
                                 )
                               }
-                              className="cursor-pointer"
+                              className="cursor-pointer hover:text-[#C59B4E] transition-colors"
                             >
                               <Minus size={12} />
                             </button>
@@ -1125,7 +1125,7 @@ export function KasraLuxuryAtelierDemo() {
                                   )
                                 )
                               }
-                              className="cursor-pointer"
+                              className="cursor-pointer hover:text-[#C59B4E] transition-colors"
                             >
                               <Plus size={12} />
                             </button>
@@ -1162,10 +1162,10 @@ export function KasraLuxuryAtelierDemo() {
                         key={rail}
                         type="button"
                         onClick={() => setPaymentRail(rail)}
-                        className={`p-2 rounded-xl border text-[11px] font-medium flex flex-col items-center gap-1 cursor-pointer ${
+                        className={`p-2 rounded-xl border text-[11px] font-medium flex flex-col items-center gap-1 transition-colors cursor-pointer ${
                           paymentRail === rail
                             ? "border-[#161412] bg-[#FAF7F2] text-[#161412]"
-                            : "border-[rgba(22,20,18,0.1)] text-[#5E574F]"
+                            : "border-[rgba(22,20,18,0.1)] text-[#5E574F] hover:border-[#161412]/40 hover:bg-[#FAF7F2]/60"
                         }`}
                       >
                         {rail === "MTN MoMo" ? (

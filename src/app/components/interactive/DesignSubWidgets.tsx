@@ -524,7 +524,7 @@ export function DesignSystemsWidget() {
               <button
                 type="button"
                 disabled={isDisabled}
-                className={`px-5 py-2.5 rounded-full text-xs font-medium transition-all ${
+                className={`px-5 py-2.5 rounded-full text-xs font-medium transition-all hover:brightness-95 ${
                   isDisabled
                     ? "bg-[#CD5E33] text-[#FFFFFF] opacity-45 cursor-not-allowed"
                     : isHover
@@ -540,7 +540,7 @@ export function DesignSystemsWidget() {
               <button
                 type="button"
                 disabled={isDisabled}
-                className={`px-5 py-2.5 rounded-full text-xs font-medium transition-all ${
+                className={`px-5 py-2.5 rounded-full text-xs font-medium transition-all hover:opacity-90 ${
                   isDisabled
                     ? "bg-[#121317] text-[#FFFFFF] opacity-45 cursor-not-allowed"
                     : isHover
@@ -556,7 +556,7 @@ export function DesignSystemsWidget() {
               <button
                 type="button"
                 disabled={isDisabled}
-                className={`px-4 py-2.5 rounded-full text-xs font-medium border transition-all ${
+                className={`px-4 py-2.5 rounded-full text-xs font-medium border transition-all hover:border-[#CD5E33] ${
                   isDisabled
                     ? "bg-[#F8F9FC] text-[#45474D] border-[rgba(18,19,23,0.12)] opacity-45 cursor-not-allowed"
                     : isHover

@@ -518,10 +518,10 @@ export function RestaurantFoodOpsDemo() {
                         key={m}
                         type="button"
                         onClick={() => setFulfilment(m)}
-                        className={`p-2 rounded-xl text-[10.5px] font-medium border text-center cursor-pointer ${
+                        className={`p-2 rounded-xl text-[10.5px] font-medium border text-center transition-colors cursor-pointer ${
                           fulfilment === m
                             ? "bg-amber-50 border-amber-500 text-amber-950"
-                            : "bg-stone-50 border-stone-200 text-stone-600"
+                            : "bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100 hover:border-stone-300"
                         }`}
                       >
                         {m.split(" ")[0]} {m.split(" ")[1]}
@@ -586,7 +586,7 @@ export function RestaurantFoodOpsDemo() {
                                     .filter((c) => c.qty > 0)
                                 )
                               }
-                              className="w-6 h-6 rounded-full border border-stone-300 flex items-center justify-center cursor-pointer"
+                              className="w-6 h-6 rounded-full border border-stone-300 flex items-center justify-center hover:bg-stone-100 hover:border-stone-400 transition-colors cursor-pointer"
                             >
                               <Minus size={11} />
                             </button>
@@ -594,7 +594,7 @@ export function RestaurantFoodOpsDemo() {
                             <button
                               type="button"
                               onClick={() => addDish(entry.dishId)}
-                              className="w-6 h-6 rounded-full border border-stone-300 flex items-center justify-center cursor-pointer"
+                              className="w-6 h-6 rounded-full border border-stone-300 flex items-center justify-center hover:bg-stone-100 hover:border-stone-400 transition-colors cursor-pointer"
                             >
                               <Plus size={11} />
                             </button>
@@ -706,7 +706,7 @@ export function RestaurantFoodOpsDemo() {
                       type="button"
                       disabled={t.status === "Handed Off"}
                       onClick={() => advanceTicket(t.id)}
-                      className="px-3.5 py-1.5 rounded-full bg-[#141210] disabled:opacity-40 text-white text-xs font-medium cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-full bg-[#141210] hover:bg-amber-600 transition-colors disabled:opacity-40 disabled:hover:bg-[#141210] text-white text-xs font-medium cursor-pointer"
                     >
                       {t.status === "Queued"
                         ? "Start Firing →"
@@ -807,7 +807,7 @@ export function RestaurantFoodOpsDemo() {
                       <button
                         type="button"
                         onClick={() => advanceTicket(t.id)}
-                        className="px-3.5 py-1.5 rounded-full bg-[#141210] text-white text-xs font-medium cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-full bg-[#141210] hover:bg-amber-600 transition-colors text-white text-xs font-medium cursor-pointer"
                       >
                         {t.status} →
                       </button>

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Link } from "react-router";
 import { ArrowRight, Car, GraduationCap, ShieldCheck, Sparkles, Utensils } from "lucide-react";
 
@@ -123,7 +124,8 @@ export function OurPrototypesSection() {
             return (
               <article
                 key={proto.id}
-                className="group rounded-3xl bg-[#161922] border border-white/10 hover:border-white/25 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                style={{ "--bento-accent": proto.accentHex } as CSSProperties}
+                className="group arch-bento-card rounded-3xl bg-[#161922] border border-white/10 overflow-hidden flex flex-col justify-between"
               >
                 <div>
                   {/* Bespoke Preview Image Frame */}
@@ -135,13 +137,14 @@ export function OurPrototypesSection() {
                       src={proto.image}
                       alt={proto.imageAlt}
                       loading="lazy"
-                      className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.02] ${
+                      className={`w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.055] ${
                         proto.id === "smart-report-engine"
                           ? "object-contain bg-[#FAF7F2]"
                           : "object-cover object-top"
                       }`}
                     />
-                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
+                    <span className="arch-bento-sheen" aria-hidden="true" />
+                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none z-10">
                       <span
                         className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#101218]/92 backdrop-blur-xs border border-white/15 font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.1em]"
                         style={{ color: proto.accentHex }}

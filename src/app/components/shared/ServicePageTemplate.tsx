@@ -376,7 +376,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
 
         {/* Bespoke Studio Visual Stage (for dedicated sub-service & sector pages) */}
         {showAtmosphereStage && (
-          <div className="mt-10 space-y-3">
+          <div className="mt-10 space-y-3 group arch-bento-card rounded-[28px] md:rounded-[32px]">
             <ParallaxMediaStage
               src={stageMedia.src}
               alt={`${config.title} — ${stageMedia.badge}`}

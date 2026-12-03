@@ -106,12 +106,12 @@ export function CTABand() {
                 {NAV_CHIPS.map((nav) => (
                   <button
                     key={nav}
-                    className="bg-transparent border-none cursor-pointer p-0"
+                    type="button"
+                    className="bg-transparent border-none cursor-pointer p-0 text-[#6e819c] hover:text-white transition-colors"
                     style={{
                       fontFamily: "'Inter', sans-serif",
                       fontSize: "10px", fontWeight: 700,
                       textTransform: "uppercase", letterSpacing: "0.12em",
-                      color: "#6e819c",
                     }}
                     onClick={() => {
                       const el = document.querySelector(`#${nav === "capabilities" ? "services" : nav === "cases" ? "work" : nav}`);

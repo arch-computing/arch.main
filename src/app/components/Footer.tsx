@@ -70,7 +70,7 @@ export function Footer() {
             <div className="md:col-span-2 lg:col-span-2 space-y-5">
               <Link
                 to="/"
-                className="inline-flex items-center space-x-3 text-white font-semibold text-lg tracking-tight"
+                className="inline-flex items-center space-x-3 text-white hover:opacity-85 font-semibold text-lg tracking-tight transition-opacity"
               >
                 <img
                   src={BRAND_MARK_ON_DARK}

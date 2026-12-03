@@ -1,4 +1,5 @@
 import { MessageSquare, Zap, FileCheck, Database, ArrowRight } from "lucide-react";
+import type { CSSProperties } from "react";
 import { Link } from "react-router";
 import { ParallaxMediaStage, ScrollReveal, ScrollStaggerGroup, ScrollStaggerItem } from "./shared/ScrollMotion";
 
@@ -78,14 +79,14 @@ export function AuraAISection() {
               <div className="flex flex-wrap items-center gap-3.5">
                 <Link
                   to="/services/aura-ai"
-                  className="px-7 py-3.5 rounded-full bg-[#5B4CE6] hover:bg-[#4F40D8] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                  className="px-7 py-3.5 rounded-full bg-[#5B4CE6] hover:bg-[#4F40D8] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(91,76,230,0.4)] text-white text-sm font-medium inline-flex items-center gap-2 transition-all duration-300"
                 >
                   <span>Explore Aura AI (Beta)</span>
                   <ArrowRight size={15} />
                 </Link>
                 <Link
                   to="/demos/aura-ai-control-tower"
-                  className="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-medium"
+                  className="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 hover:-translate-y-0.5 border border-white/15 text-white text-sm font-medium transition-all duration-300"
                 >
                   Launch Control Tower Demo
                 </Link>
@@ -94,21 +95,29 @@ export function AuraAISection() {
 
             {/* Right Obsidian Luminous Ring Visual */}
             <div className="lg:col-span-5">
-              <ParallaxMediaStage
-                src="/assets/arch/media/aura-ring-stage.jpg"
-                alt="Aura AI luminous indigo orchestration ring"
-                dark
-                aspectClass="aspect-[4/3] sm:aspect-square"
+              <Link
+                to="/demos/aura-ai-control-tower"
+                style={{ "--bento-accent": "#818CF8" } as CSSProperties}
+                className="group arch-bento-card block rounded-[28px] md:rounded-[32px] border border-white/10 overflow-hidden"
               >
-                <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#0B0D14]/90 via-[#0B0D14]/40 to-transparent pointer-events-none">
-                  <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.16em] text-[#818CF8]">
-                    READ-ONLY SQL · AUDIT LOGGED
+                <ParallaxMediaStage
+                  src="/assets/arch/media/aura-ring-stage.jpg"
+                  alt="Aura AI luminous indigo orchestration ring"
+                  dark
+                  aspectClass="aspect-[4/3] sm:aspect-square"
+                  framed
+                >
+                  <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#0B0D14]/92 via-[#0B0D14]/45 to-transparent pointer-events-none z-10">
+                    <div className="font-['JetBrains_Mono'] text-xs uppercase tracking-[0.14em] text-[#A5B4FC]">
+                      READ-ONLY SQL · AUDIT LOGGED
+                    </div>
+                    <div className="text-sm font-medium text-white mt-0.5 flex items-center justify-between gap-2">
+                      <span>Human sign-off enforced on every action</span>
+                      <ArrowRight size={14} className="text-[#A5B4FC] group-hover:translate-x-1 transition-transform" />
+                    </div>
                   </div>
-                  <div className="text-sm font-medium text-white mt-0.5">
-                    Human sign-off enforced on every action
-                  </div>
-                </div>
-              </ParallaxMediaStage>
+                </ParallaxMediaStage>
+              </Link>
             </div>
           </div>
         </div>

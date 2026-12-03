@@ -278,7 +278,7 @@ export function InteractiveDemosSection() {
                           className={`py-2 px-3 rounded-xl text-xs font-medium border transition-all ${
                             academicRole === r
                               ? "bg-[#121317] text-white border-[#121317]"
-                              : "bg-[#F8F9FC] text-[#45474D] border-[rgba(18,19,23,0.08)]"
+                              : "bg-[#F8F9FC] hover:bg-white text-[#374151] hover:text-[#121317] border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.28)]"
                           }`}
                         >
                           {r} View
@@ -296,8 +296,8 @@ export function InteractiveDemosSection() {
                         }}
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${pulseClass("academic-offline")} ${
                           offlineMode
-                            ? "bg-[#FAF6F3] border-[rgba(205,94,51,0.35)] text-[#B54D25]"
-                            : "bg-emerald-50 border-emerald-200 text-emerald-700"
+                            ? "bg-[#FAF6F3] hover:bg-[#F5EBE3] border-[rgba(205,94,51,0.35)] text-[#B54D25]"
+                            : "bg-emerald-50 hover:bg-emerald-100 border-emerald-200 text-emerald-700"
                         }`}
                       >
                         {offlineMode ? <WifiOff size={13} /> : <Wifi size={13} />}
@@ -460,7 +460,7 @@ export function InteractiveDemosSection() {
                             className={`py-2 px-2 rounded-xl text-xs font-medium border transition-all inline-flex flex-col sm:flex-row items-center justify-center gap-1.5 ${pulseClass(`commerce-rail-${rail}`)} ${
                               payRail === rail
                                 ? "bg-[#121317] text-white border-[#121317]"
-                                : "bg-[#F8F9FC] text-[#45474D] border-[rgba(18,19,23,0.08)]"
+                                : "bg-[#F8F9FC] hover:bg-white text-[#374151] hover:text-[#121317] border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.28)]"
                             }`}
                           >
                             <RailIcon size={16} />
@@ -509,7 +509,7 @@ export function InteractiveDemosSection() {
                             setQty((c) => Math.max(1, c - 1));
                             setPaymentSettled(false);
                           }}
-                          className="w-7 h-7 rounded-full border border-[rgba(18,19,23,0.12)] text-xs font-medium"
+                          className="w-7 h-7 rounded-full border border-[rgba(18,19,23,0.14)] hover:bg-[#121317] hover:text-white hover:border-[#121317] text-xs font-medium transition-colors"
                         >
                           -
                         </button>
@@ -525,7 +525,7 @@ export function InteractiveDemosSection() {
                             setQty((c) => c + 1);
                             setPaymentSettled(false);
                           }}
-                          className="w-7 h-7 rounded-full border border-[rgba(18,19,23,0.12)] text-xs font-medium"
+                          className="w-7 h-7 rounded-full border border-[rgba(18,19,23,0.14)] hover:bg-[#121317] hover:text-white hover:border-[#121317] text-xs font-medium transition-colors"
                         >
                           +
                         </button>
@@ -611,7 +611,7 @@ export function InteractiveDemosSection() {
                         className={`w-full text-left px-3.5 py-2 rounded-xl text-xs font-medium border transition-all inline-flex items-center gap-2 ${pulseClass(`aura-${item.id}`)} ${
                           aiScenario === item.id
                             ? "bg-[#121317] text-white border-[#121317]"
-                            : "bg-[#F8F9FC] text-[#45474D] border-[rgba(18,19,23,0.08)]"
+                            : "bg-[#F8F9FC] hover:bg-white text-[#374151] hover:text-[#121317] border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.28)]"
                         }`}
                       >
                         {item.id === "whatsapp" ? (
