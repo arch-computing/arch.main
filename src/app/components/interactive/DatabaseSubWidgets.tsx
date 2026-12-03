@@ -137,7 +137,7 @@ export function PostgresArchitectureWidget() {
   const [simRunCount, setSimRunCount] = useState(1);
   const beatRef = useRef(0);
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1750,
     intervalMs: 4200,
@@ -176,15 +176,6 @@ export function PostgresArchitectureWidget() {
             <Zap size={12} className="text-[#CD5E33]" />
             {spec.indexBadge}
           </span>
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause SQL latency tour" : "Resume SQL latency tour"}
-            className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
-          >
-            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
-            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
-          </button>
         </div>
       </div>
 
@@ -427,7 +418,7 @@ export function LegacyMigrationWidget() {
   const [passCount, setPassCount] = useState(1);
   const beatRef = useRef(0);
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1800,
     intervalMs: 4200,
@@ -548,15 +539,6 @@ export function LegacyMigrationWidget() {
           <span className="font-['JetBrains_Mono'] text-[11px] text-[#A1A6B3]">
             Validation Pass #{passCount} · Checksum Safe
           </span>
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause migration tour" : "Resume migration tour"}
-            className="px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
-          >
-            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
-            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
-          </button>
         </div>
       </div>
 
@@ -835,7 +817,7 @@ export function CloudDevopsWidget() {
   const [cutoverStage, setCutoverStage] = useState<CutoverStage>("Health Check");
   const beatRef = useRef(0);
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1750,
     intervalMs: 4300,
@@ -876,15 +858,6 @@ export function CloudDevopsWidget() {
             <Activity size={12} />
             SSL &amp; PITR Backups Armed
           </span>
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause cloud resilience tour" : "Resume cloud resilience tour"}
-            className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
-          >
-            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
-            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
-          </button>
         </div>
       </div>
 

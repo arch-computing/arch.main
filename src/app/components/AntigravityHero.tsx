@@ -1,6 +1,6 @@
-import { ArrowDown, ArrowRight, Pause, Play, X } from "lucide-react";
+import { ArrowDown, ArrowRight, X } from "lucide-react";
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { HeroAtmosphere } from "./shared/HeroAtmosphere";
 import { HeroCanvas } from "./shared/HeroCanvas";
@@ -28,26 +28,38 @@ const INITIAL_VISIBLE_PREFIX =
 
 export const AntigravityHero = () => {
   const navigate = useNavigate();
+  const heroRef = useRef<HTMLElement | null>(null);
   const [showAnnouncement, setShowAnnouncement] = useState(true);
-  const [paused, setPaused] = useState(false);
+  const [isInView, setIsInView] = useState(true);
 
   const [lineIndex, setLineIndex] = useState(0);
   const [charCount, setCharCount] = useState(INITIAL_VISIBLE_PREFIX.length);
   const [phase, setPhase] = useState<"typing" | "holding" | "deleting">("typing");
 
   useEffect(() => {
-    if (paused) return;
+    const el = heroRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isInView) return;
 
     const currentLine = HERO_TYPEWRITER_LINES[lineIndex];
-    let delay = 28;
+    let delay = 32;
 
     if (phase === "typing") {
       if (charCount >= currentLine.length) {
-        delay = 2600;
+        delay = 2800;
         const t = window.setTimeout(() => setPhase("deleting"), delay);
         return () => window.clearTimeout(t);
       }
-      delay = 24;
+      delay = 28;
       const t = window.setTimeout(() => setCharCount((c) => c + 1), delay);
       return () => window.clearTimeout(t);
     }
@@ -57,22 +69,22 @@ export const AntigravityHero = () => {
         const t = window.setTimeout(() => {
           setLineIndex((i) => (i + 1) % HERO_TYPEWRITER_LINES.length);
           setPhase("typing");
-        }, 220);
+        }, 260);
         return () => window.clearTimeout(t);
       }
-      delay = 12;
+      delay = 14;
       const t = window.setTimeout(() => setCharCount((c) => Math.max(0, c - 2)), delay);
       return () => window.clearTimeout(t);
     }
-  }, [paused, phase, charCount, lineIndex]);
+  }, [isInView, phase, charCount, lineIndex]);
 
   const currentSentence = HERO_TYPEWRITER_LINES[lineIndex];
-  const displayedText = paused ? currentSentence : currentSentence.slice(0, charCount);
+  const displayedText = currentSentence.slice(0, charCount);
 
   return (
-    <section className="antigravity-hero">
+    <section ref={heroRef} className="antigravity-hero">
       <HeroAtmosphere variant="home" />
-      <HeroCanvas paused={paused} />
+      <HeroCanvas />
 
       <div className="hero-content">
         {/* Announcement Pill */}
@@ -122,10 +134,7 @@ export const AntigravityHero = () => {
         <div className="hero-typewriter-box" aria-live="off">
           <p className="hero-subtitle hero-typewriter-text" data-testid="hero-typewriter-line">
             <span>{displayedText}</span>
-            <span
-              className={`hero-cursor ${paused ? "paused" : ""}`}
-              aria-hidden="true"
-            />
+            <span className="hero-cursor" aria-hidden="true" />
           </p>
         </div>
 
@@ -143,16 +152,6 @@ export const AntigravityHero = () => {
             <span>Explore Live Prototypes</span>
             <ArrowDown size={15} className="transition-transform duration-300 group-hover:translate-y-0.5" />
           </a>
-
-          <button
-            type="button"
-            onClick={() => setPaused((p) => !p)}
-            aria-label={paused ? "Resume hero motion" : "Pause hero motion"}
-            title={paused ? "Resume canvas & typewriter" : "Pause canvas & typewriter"}
-            className="h-12 w-12 rounded-full bg-white/85 hover:bg-white border border-[rgba(18,19,23,0.1)] text-[#45474D] hover:text-[#121317] inline-flex items-center justify-center transition-colors cursor-pointer"
-          >
-            {paused ? <Play size={14} className="text-[#CD5E33] fill-current" /> : <Pause size={14} />}
-          </button>
         </div>
 
         {/* Architectural Telemetry Strip (Zero WebGL) */}
@@ -163,7 +162,7 @@ export const AntigravityHero = () => {
             className="group rounded-2xl bg-white/88 backdrop-blur-md border border-[rgba(18,19,23,0.08)] hover:border-[#CD5E33]/40 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(18,19,23,0.06)] active:scale-[0.99]"
           >
             <div className="flex items-center justify-between gap-2 mb-2.5">
-              <span className="font-['JetBrains_Mono'] text-[10px] font-medium uppercase tracking-[0.14em] text-[#059669] inline-flex items-center gap-1.5">
+              <span className="font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.12em] text-[#047857] inline-flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 01 · LIVE PRODUCTION
               </span>
@@ -178,10 +177,10 @@ export const AntigravityHero = () => {
                 <circle cx="46" cy="2" r="2" fill="#10B981" />
               </svg>
             </div>
-            <div className="text-[14.5px] font-medium text-[#121317] group-hover:text-[#CD5E33] transition-colors">
+            <div className="text-[15px] font-medium text-[#121317] group-hover:text-[#CD5E33] transition-colors">
               Smart Report Engine v2
             </div>
-            <div className="text-xs text-[#6B7280] mt-0.5">
+            <div className="text-[13px] text-[#4B5563] mt-0.5">
               207 learners · 1,600+ marks · Offline sync
             </div>
           </Link>
@@ -189,10 +188,10 @@ export const AntigravityHero = () => {
           {/* Card 2 */}
           <Link
             to="/demos/eddy-motors"
-            className="group rounded-2xl bg-white/88 backdrop-blur-md border border-[rgba(18,19,23,0.08)] hover:border-[#2563EB]/40 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(18,19,23,0.06)] active:scale-[0.99]"
+            className="group rounded-2xl bg-white/92 backdrop-blur-md border border-[rgba(18,19,23,0.09)] hover:border-[#2563EB]/45 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(18,19,23,0.06)] active:scale-[0.99]"
           >
             <div className="flex items-center justify-between gap-2 mb-2.5">
-              <span className="font-['JetBrains_Mono'] text-[10px] font-medium uppercase tracking-[0.14em] text-[#2563EB]">
+              <span className="font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.12em] text-[#1D4ED8]">
                 02 · PIPELINE PRODUCTS
               </span>
               <svg width="48" height="16" viewBox="0 0 48 16" fill="none" aria-hidden="true">
@@ -202,10 +201,10 @@ export const AntigravityHero = () => {
                 <circle cx="42" cy="8" r="2.5" fill="#2563EB" />
               </svg>
             </div>
-            <div className="text-[14.5px] font-medium text-[#121317] group-hover:text-[#2563EB] transition-colors">
+            <div className="text-[15px] font-medium text-[#121317] group-hover:text-[#2563EB] transition-colors">
               Kasra · Eddy Motors · Dining
             </div>
-            <div className="text-xs text-[#6B7280] mt-0.5">
+            <div className="text-[13px] text-[#4B5563] mt-0.5">
               Interactive commerce &amp; field platforms
             </div>
           </Link>
@@ -213,10 +212,10 @@ export const AntigravityHero = () => {
           {/* Card 3 */}
           <Link
             to="/about"
-            className="group rounded-2xl bg-white/88 backdrop-blur-md border border-[rgba(18,19,23,0.08)] hover:border-[#CD5E33]/40 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(18,19,23,0.06)] active:scale-[0.99]"
+            className="group rounded-2xl bg-white/92 backdrop-blur-md border border-[rgba(18,19,23,0.09)] hover:border-[#CD5E33]/45 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(18,19,23,0.06)] active:scale-[0.99]"
           >
             <div className="flex items-center justify-between gap-2 mb-2.5">
-              <span className="font-['JetBrains_Mono'] text-[10px] font-medium uppercase tracking-[0.14em] text-[#CD5E33]">
+              <span className="font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.12em] text-[#B54D25]">
                 03 · ZERO LOCK-IN
               </span>
               <svg width="48" height="16" viewBox="0 0 48 16" fill="none" aria-hidden="true">
@@ -225,10 +224,10 @@ export const AntigravityHero = () => {
                 <circle cx="42" cy="4" r="2.2" fill="#CD5E33" />
               </svg>
             </div>
-            <div className="text-[14.5px] font-medium text-[#121317] group-hover:text-[#CD5E33] transition-colors">
+            <div className="text-[15px] font-medium text-[#121317] group-hover:text-[#CD5E33] transition-colors">
               100% Source &amp; Design IP
             </div>
-            <div className="text-xs text-[#6B7280] mt-0.5">
+            <div className="text-[13px] text-[#4B5563] mt-0.5">
               MTN MoMo · Airtel Money · Card milestones
             </div>
           </Link>

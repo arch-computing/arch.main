@@ -9,8 +9,6 @@ import {
   CheckCircle2,
   Layers,
   ArrowRight,
-  Pause,
-  Play,
 } from "lucide-react";
 import { ScrollReveal, ScrollStaggerGroup, ScrollStaggerItem } from "./shared/ScrollMotion";
 import { useAutoShowcase } from "../hooks/useAutoShowcase";
@@ -111,7 +109,6 @@ export function TrustSection() {
     isInView,
     isAutoPlaying,
     pause,
-    toggleAutoPlay,
     hoverHandlers,
   } = useAutoShowcase({
     containerRef: sectionRef,
@@ -153,7 +150,7 @@ export function TrustSection() {
               Smart Report Engine &amp; Control Room.
             </h2>
 
-            <p className="text-base md:text-[17px] text-[#45474D] leading-[1.6]">
+            <p className="text-base md:text-[17px] text-[#374151] leading-[1.6]">
               Instead of generic portfolio mockups, inspect every real module of our live Ugandan school operations and bilingual reporting system.
             </p>
           </div>
@@ -186,7 +183,7 @@ export function TrustSection() {
                 {stat.value}
               </div>
               <div className="text-sm font-medium text-[#121317]">{stat.label}</div>
-              <div className="text-xs text-[#6B7280] mt-0.5">{stat.sub}</div>
+              <div className="text-[13px] text-[#4B5563] mt-0.5">{stat.sub}</div>
             </ScrollStaggerItem>
           ))}
         </ScrollStaggerGroup>
@@ -232,25 +229,6 @@ export function TrustSection() {
                 );
               })}
             </div>
-
-            <button
-              type="button"
-              onClick={toggleAutoPlay}
-              aria-label={isAutoPlaying ? "Pause live module tour" : "Resume live module tour"}
-              className="hidden sm:inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.22)] font-['JetBrains_Mono'] text-[10.5px] font-medium text-[#121317] transition-all active:scale-[0.98]"
-            >
-              {isAutoPlaying ? (
-                <>
-                  <Pause size={11} className="text-emerald-600 shrink-0" />
-                  <span>Live Tour</span>
-                </>
-              ) : (
-                <>
-                  <Play size={11} className="text-[#CD5E33] fill-current shrink-0" />
-                  <span>Paused</span>
-                </>
-              )}
-            </button>
           </div>
 
           {/* Active Screen View */}
@@ -320,7 +298,7 @@ export function TrustSection() {
                   </div>
                 </div>
 
-                <p className="text-xs text-[#6B7280] mt-2.5">
+                <p className="text-xs text-[#4B5563] mt-2.5 font-medium">
                   Client institution name withheld for operational privacy.
                 </p>
               </div>
@@ -336,13 +314,13 @@ export function TrustSection() {
                     className="flex flex-col justify-between h-full"
                   >
                     <div>
-                      <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-2">
+                      <div className="font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.14em] text-[#B54D25] mb-2">
                         {activeScreen.label}
                       </div>
                       <h3 className="text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
                         {activeScreen.headline}
                       </h3>
-                      <p className="text-[15px] text-[#45474D] leading-relaxed mb-6">
+                      <p className="text-[15.5px] text-[#374151] leading-relaxed mb-6">
                         {activeScreen.description}
                       </p>
 
@@ -357,7 +335,7 @@ export function TrustSection() {
                     </div>
 
                     <div className="pt-5 border-t border-[rgba(18,19,23,0.08)]">
-                      <div className="font-['JetBrains_Mono'] text-[10.5px] text-[#6B7280] uppercase tracking-[0.14em] mb-2.5">
+                      <div className="font-['JetBrains_Mono'] text-xs text-[#4B5563] font-medium uppercase tracking-[0.12em] mb-2.5">
                         Architecture Stack
                       </div>
                       <div className="flex flex-wrap gap-2">

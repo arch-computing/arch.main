@@ -70,38 +70,14 @@ export function HeroCanvas({ paused = false }: { paused?: boolean }) {
 
     resize();
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isVisible = entry.isIntersecting;
-      },
-      { threshold: 0.02 }
-    );
-    observer.observe(canvas);
-
-    const onPointerMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      if (
-        e.clientX >= rect.left &&
-        e.clientX <= rect.right &&
-        e.clientY >= rect.top &&
-        e.clientY <= rect.bottom
-      ) {
-        pointer.x = e.clientX - rect.left;
-        pointer.y = e.clientY - rect.top;
-        pointer.active = true;
-      } else {
-        pointer.active = false;
-      }
-    };
-
-    window.addEventListener("resize", resize);
-    window.addEventListener("mousemove", onPointerMove, { passive: true });
-
     const startTime = performance.now();
 
-    const draw = (now: number) => {
-      rafId = window.requestAnimationFrame(draw);
-      if (!isVisible) return;
+    const drawFrame = (now: number) => {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
+      rafId = window.requestAnimationFrame(drawFrame);
 
       const t = pausedRef.current ? startTime : now;
       ctx.clearRect(0, 0, width, height);
@@ -169,10 +145,50 @@ export function HeroCanvas({ paused = false }: { paused?: boolean }) {
       }
     };
 
-    rafId = window.requestAnimationFrame(draw);
+    const startLoop = () => {
+      if (isVisible && rafId === 0) {
+        rafId = window.requestAnimationFrame(drawFrame);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) {
+          startLoop();
+        } else if (rafId !== 0) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { threshold: 0.02 }
+    );
+    observer.observe(canvas);
+
+    const onPointerMove = (e: MouseEvent) => {
+      if (!isVisible) return;
+      const rect = canvas.getBoundingClientRect();
+      if (
+        e.clientX >= rect.left &&
+        e.clientX <= rect.right &&
+        e.clientY >= rect.top &&
+        e.clientY <= rect.bottom
+      ) {
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+        pointer.active = true;
+      } else {
+        pointer.active = false;
+      }
+    };
+
+    window.addEventListener("resize", resize);
+    window.addEventListener("mousemove", onPointerMove, { passive: true });
+
+    startLoop();
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
       observer.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onPointerMove);

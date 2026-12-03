@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Wifi, WifiOff, RefreshCw, Shield, Lock, Unlock, Terminal, Pause, Play } from "lucide-react";
+import { Wifi, WifiOff, RefreshCw, Shield, Lock, Unlock, Terminal, Pause } from "lucide-react";
 import { useAutoShowcase } from "../../hooks/useAutoShowcase";
 
 type RoleKey = "Admin" | "Teacher" | "Finance";
@@ -65,7 +65,7 @@ export function SoftwareArchitectureSim() {
   const [syncedNotice, setSyncedNotice] = useState(false);
   const beatRef = useRef(0);
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1700,
     intervalMs: 4100,
@@ -140,15 +140,6 @@ export function SoftwareArchitectureSim() {
           >
             {offline ? <WifiOff size={12} /> : <Wifi size={12} />}
             <span>{offline ? "OFFLINE (INDEXEDDB)" : "ONLINE SYNC"}</span>
-          </button>
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause architecture simulator" : "Resume architecture simulator"}
-            className="px-2.5 py-1 rounded-full text-[10px] font-['JetBrains_Mono'] uppercase inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 border border-white/15 text-white"
-          >
-            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
-            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
           </button>
         </div>
       </div>

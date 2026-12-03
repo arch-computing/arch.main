@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Activity, CalendarCheck, Check, CheckCircle2, Pause, Play, ShieldCheck } from "lucide-react";
+import { Activity, CalendarCheck, Check, CheckCircle2, ShieldCheck } from "lucide-react";
 import { DomainThemeKey, getDomainTheme } from "../../data/domainThemes";
 import { useAutoShowcase } from "../../hooks/useAutoShowcase";
 
@@ -265,7 +265,7 @@ export function DeliveryPipelineSection({
   const [direction, setDirection] = useState<1 | -1>(1);
   const activeStage = spec.stages[selectedIdx] ?? spec.stages[0];
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef: sectionRef,
     firstDelayMs: 1800,
     intervalMs: 4600,
@@ -302,26 +302,10 @@ export function DeliveryPipelineSection({
             <h2 className="text-3xl sm:text-4xl md:text-[42px] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-4">
               {spec.title}
             </h2>
-            <p className="text-base md:text-[17px] text-[#45474D] leading-[1.6]">
+            <p className="text-base md:text-[17px] text-[#374151] leading-[1.6]">
               {spec.subtitle}
             </p>
           </div>
-
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause stage tour" : "Resume stage tour"}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[rgba(18,19,23,0.1)] text-xs font-medium text-[#45474D] hover:bg-[#F8F9FC] transition-colors cursor-pointer shrink-0 self-start md:self-auto"
-          >
-            {isAutoPlaying ? (
-              <Pause size={12} style={{ color: theme.accentHex }} />
-            ) : (
-              <Play size={12} style={{ color: theme.accentHex }} />
-            )}
-            <span className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.08em]">
-              {isAutoPlaying ? "Auto-tour" : "Paused"}
-            </span>
-          </button>
         </div>
 
         {/* Interactive Stage Rail + Spotlight Blueprint */}
@@ -329,12 +313,22 @@ export function DeliveryPipelineSection({
           {...hoverHandlers}
           className="rounded-[28px] bg-white border border-[rgba(18,19,23,0.08)] p-5 sm:p-7 md:p-8 shadow-[0_1px_2px_rgba(18,19,23,0.03)] mb-12"
         >
-          {/* Interactive 7-Stage Selector Rail */}
-          <div
-            role="tablist"
-            aria-label="Delivery stages"
-            className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 pb-6 border-b border-[rgba(18,19,23,0.08)]"
-          >
+          {/* Interactive 7-Stage Selector Rail + Continuous Progress Bar */}
+          <div className="pb-6 border-b border-[rgba(18,19,23,0.08)] space-y-3">
+            <div className="h-1 w-full rounded-full bg-[#EFF2F7] overflow-hidden" aria-hidden="true">
+              <motion.div
+                className="h-full rounded-full"
+                style={{ backgroundColor: theme.accentHex }}
+                initial={false}
+                animate={{ width: `${((selectedIdx + 1) / spec.stages.length) * 100}%` }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </div>
+            <div
+              role="tablist"
+              aria-label="Delivery stages"
+              className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"
+            >
             {spec.stages.map((stage, idx) => {
               const selected = idx === selectedIdx;
               const isLastMobileOdd = spec.stages.length === 7 && idx === 6;
@@ -357,7 +351,7 @@ export function DeliveryPipelineSection({
                   } ${
                     selected
                       ? "shadow-xs"
-                      : "bg-[#F8F9FC] border-[rgba(18,19,23,0.06)] hover:bg-white hover:border-[rgba(18,19,23,0.16)]"
+                      : "bg-[#F8F9FC] border-[rgba(18,19,23,0.08)] hover:bg-white hover:border-[rgba(18,19,23,0.18)]"
                   }`}
                 >
                   {selected && (
@@ -371,8 +365,8 @@ export function DeliveryPipelineSection({
                   )}
                   <div className="relative z-10 flex items-center justify-between gap-1.5 mb-1">
                     <span
-                      className="font-['JetBrains_Mono'] text-[11px] font-semibold"
-                      style={{ color: selected ? theme.accentDarkHex : "#6B7280" }}
+                      className="font-['JetBrains_Mono'] text-xs font-semibold"
+                      style={{ color: selected ? theme.accentDarkHex : "#4B5563" }}
                     >
                       {stage.num}
                     </span>
@@ -384,12 +378,13 @@ export function DeliveryPipelineSection({
                       />
                     )}
                   </div>
-                  <div className="relative z-10 text-[13px] font-medium text-[#121317] truncate">
+                  <div className="relative z-10 text-[13.5px] font-medium text-[#121317] truncate">
                     {stage.title}
                   </div>
                 </button>
               );
             })}
+            </div>
           </div>
 
           {/* Active Stage Spotlight Panel */}
@@ -459,10 +454,10 @@ export function DeliveryPipelineSection({
                         className="shrink-0 mt-0.5"
                       />
                       <div>
-                        <span className="font-['JetBrains_Mono'] text-[10px] text-[#6B7280] block mb-0.5">
+                        <span className="font-['JetBrains_Mono'] text-xs text-[#4B5563] block mb-0.5">
                           0{bIdx + 1}
                         </span>
-                        <span className="text-[13.5px] font-medium text-[#121317] leading-snug">
+                        <span className="text-sm font-medium text-[#121317] leading-snug">
                           {bullet}
                         </span>
                       </div>
@@ -480,7 +475,7 @@ export function DeliveryPipelineSection({
             <h3 className="text-2xl md:text-[28px] font-[450] tracking-[-0.02em] text-[#121317] mb-1.5">
               You always know what was built — and what happens next
             </h3>
-            <p className="text-[15px] text-[#45474D] leading-relaxed">
+            <p className="text-[15.5px] text-[#374151] leading-relaxed">
               Structured cadence across every sprint so milestone reviews feel straightforward.
             </p>
           </div>
@@ -498,13 +493,13 @@ export function DeliveryPipelineSection({
                         style={{ color: theme.accentHex }}
                         aria-hidden="true"
                       />
-                      <span className="font-['JetBrains_Mono'] text-[11px] font-medium text-[#6B7280]">
+                      <span className="font-['JetBrains_Mono'] text-xs font-medium text-[#4B5563]">
                         {item.num}
                       </span>
                     </div>
 
                     <div
-                      className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] mb-1.5"
+                      className="font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.14em] mb-1.5"
                       style={{ color: theme.accentDarkHex }}
                     >
                       {item.kicker}
@@ -515,7 +510,7 @@ export function DeliveryPipelineSection({
 
                     <ul className="space-y-2.5">
                       {item.bullets.map((b) => (
-                        <li key={b} className="flex items-start gap-2.5 text-sm text-[#45474D]">
+                        <li key={b} className="flex items-start gap-2.5 text-sm text-[#374151]">
                           <Check size={14} style={{ color: theme.accentHex }} className="shrink-0 mt-1" />
                           <span>{b}</span>
                         </li>

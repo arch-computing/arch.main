@@ -123,7 +123,7 @@ export function CustomSaaSWidget() {
   const [crossTenantBlockedCount, setCrossTenantBlockedCount] = useState(1);
   const beatRef = useRef(0);
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1700,
     intervalMs: 4200,
@@ -167,15 +167,6 @@ export function CustomSaaSWidget() {
           <span className="px-3 py-1 rounded-full bg-[rgba(205,94,51,0.2)] border border-[rgba(205,94,51,0.45)] font-['JetBrains_Mono'] text-[11px] text-[#F4A282]">
             {activeWorkspace.tier} · {activeWorkspace.seatsUsed}
           </span>
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause SaaS workspace demo" : "Resume SaaS workspace demo"}
-            className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
-          >
-            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
-            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
-          </button>
         </div>
       </div>
 
@@ -410,7 +401,7 @@ export function InternalToolsWidget() {
   const [filter, setFilter] = useState<QueueFilter>("All");
   const [items, setItems] = useState<ApprovalItem[]>(INITIAL_APPROVALS);
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1750,
     intervalMs: 4200,
@@ -465,15 +456,6 @@ export function InternalToolsWidget() {
           >
             <RefreshCw size={11} />
             <span>Reset Demo Queue</span>
-          </button>
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause ERP queue tour" : "Resume ERP queue tour"}
-            className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
-          >
-            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
-            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
           </button>
         </div>
       </div>
@@ -666,7 +648,7 @@ export function PosInventoryWidget() {
   const [branch, setBranch] = useState<BranchName>("Kampala Flagship");
   const [skus, setSkus] = useState<SkuStockItem[]>(INITIAL_SKUS);
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1750,
     intervalMs: 4200,
@@ -717,15 +699,6 @@ export function PosInventoryWidget() {
           <span className="font-['JetBrains_Mono'] text-[11px] text-[#A1A6B3]">
             TOTAL IN BRANCH: {totalBranchUnits} UNITS
           </span>
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause POS branch tour" : "Resume POS branch tour"}
-            className="px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
-          >
-            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
-            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
-          </button>
         </div>
       </div>
 
@@ -892,7 +865,7 @@ export function ApiPaymentsWidget() {
   const [verified, setVerified] = useState(true);
   const beatRef = useRef(0);
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1750,
     intervalMs: 4200,
@@ -957,15 +930,6 @@ export function ApiPaymentsWidget() {
           >
             {verified ? "HMAC SHA-256 VERIFIED ✓" : "READY TO TRIGGER"}
           </span>
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause webhook tour" : "Resume webhook tour"}
-            className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
-          >
-            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
-            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
-          </button>
         </div>
       </div>
 

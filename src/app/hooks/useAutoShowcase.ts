@@ -69,7 +69,7 @@ export function useAutoShowcase({
   }, [containerRef]);
 
   useEffect(() => {
-    if (!enabled || !isAutoPlaying || (!isInView && !isHovered)) return;
+    if (!enabled || !isAutoPlaying || !isInView) return;
 
     let intervalTimer: number | undefined;
     const delay = hasTickedInViewRef.current ? intervalMs : firstDelayMs;
@@ -88,7 +88,7 @@ export function useAutoShowcase({
         window.clearInterval(intervalTimer);
       }
     };
-  }, [enabled, isAutoPlaying, isInView, isHovered, intervalMs, firstDelayMs]);
+  }, [enabled, isAutoPlaying, isInView, intervalMs, firstDelayMs]);
 
   const pause = useCallback(() => {
     manualPauseRef.current = true;

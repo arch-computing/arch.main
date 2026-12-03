@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Globe, CheckCircle2, ShieldCheck, Smartphone, Pause, Play } from "lucide-react";
+import { Globe, CheckCircle2, ShieldCheck, Smartphone, Pause } from "lucide-react";
 import { useAutoShowcase } from "../../hooks/useAutoShowcase";
 import { AirtelMoneyIcon, CardRailIcon, MtnMomoIcon } from "../shared/ChannelBrandIcons";
 
@@ -13,7 +13,7 @@ export function WebCommercePreview() {
   const [paid, setPaid] = useState(false);
   const stepRef = useRef(0);
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1700,
     intervalMs: 3900,
@@ -76,15 +76,6 @@ export function WebCommercePreview() {
               {cur}
             </button>
           ))}
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause checkout demo" : "Resume checkout demo"}
-            className="ml-1 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.1)] font-['JetBrains_Mono'] text-[10px] uppercase text-[#45474D]"
-          >
-            {isAutoPlaying ? <Pause size={10} className="text-emerald-600" /> : <Play size={10} className="text-[#CD5E33]" />}
-            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
-          </button>
         </div>
       </div>
 

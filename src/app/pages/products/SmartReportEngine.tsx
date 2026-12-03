@@ -18,7 +18,6 @@ import {
   Mail,
   Minus,
   Palette,
-  Pause,
   Phone,
   Play,
   Plus,
@@ -202,7 +201,7 @@ export function SmartReportEngine() {
     });
   }, []);
 
-  const { isInView, isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { isInView, isAutoPlaying, pause, hoverHandlers } = useAutoShowcase({
     containerRef: tourRef,
     firstDelayMs: 2200,
     intervalMs: 5400,
@@ -341,28 +340,10 @@ export function SmartReportEngine() {
               <h2 className="arch-display-lg text-[#121317] mb-3">
                 Five synchronized workspaces. Zero spreadsheet chaos.
               </h2>
-              <p className="text-base text-[#45474D] leading-relaxed">
+              <p className="text-base text-[#374151] leading-relaxed">
                 Click any workspace below to inspect how teachers, Directors of Studies, Head Teachers, and administrators work in lockstep.
               </p>
             </div>
-
-            <button
-              type="button"
-              onClick={toggleAutoPlay}
-              className="w-fit inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[rgba(18,19,23,0.1)] font-['JetBrains_Mono'] text-[11px] font-medium text-[#121317]"
-            >
-              {isAutoPlaying ? (
-                <>
-                  <Pause size={12} className="text-emerald-600" />
-                  <span>Auto-Tour Running</span>
-                </>
-              ) : (
-                <>
-                  <Play size={12} className="text-[#CD5E33] fill-current" />
-                  <span>Paused · Click to Resume</span>
-                </>
-              )}
-            </button>
           </div>
 
           <div

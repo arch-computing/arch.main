@@ -94,7 +94,7 @@ export function AuraAIControlTowerWidget() {
   const [gateStatus, setGateStatus] = useState<"pending" | "approved" | "escalated">("pending");
   const beatRef = useRef(0);
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1700,
     intervalMs: 4200,
@@ -157,15 +157,6 @@ export function AuraAIControlTowerWidget() {
           <span className="px-2.5 py-0.5 rounded-full bg-[rgba(205,94,51,0.2)] border border-[rgba(205,94,51,0.45)] font-['JetBrains_Mono'] text-[10px] font-semibold text-[#F4A282]">
             BETA GOVERNANCE ACTIVE
           </span>
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause Aura AI workflow playback" : "Resume Aura AI workflow playback"}
-            className="px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
-          >
-            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
-            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
-          </button>
         </div>
       </div>
 

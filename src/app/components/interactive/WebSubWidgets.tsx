@@ -61,7 +61,7 @@ export function EcommerceStorefrontWidget() {
   const [checkoutConfirmed, setCheckoutConfirmed] = useState(false);
   const stepRef = useRef(0);
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1700,
     intervalMs: 4000,
@@ -127,15 +127,6 @@ export function EcommerceStorefrontWidget() {
           <span className="px-2.5 py-1 rounded-full bg-[#121317] text-white font-['JetBrains_Mono'] text-[11px]">
             Bag: {itemCount} {itemCount === 1 ? "item" : "items"}
           </span>
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause storefront preview" : "Resume storefront preview"}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.1)] font-['JetBrains_Mono'] text-[10px] uppercase text-[#45474D]"
-          >
-            {isAutoPlaying ? <Pause size={10} className="text-emerald-600" /> : <Play size={10} className="text-[#CD5E33]" />}
-            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
-          </button>
         </div>
       </div>
 
@@ -371,7 +362,7 @@ export function ClientPortalWidget() {
   const [toastDoc, setToastDoc] = useState<string | null>(null);
   const stepRef = useRef(0);
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1750,
     intervalMs: 4200,
@@ -430,15 +421,6 @@ export function ClientPortalWidget() {
               {r}
             </button>
           ))}
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause portal preview" : "Resume portal preview"}
-            className="ml-1 px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase inline-flex items-center gap-1 text-white"
-          >
-            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
-            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
-          </button>
         </div>
       </div>
 
@@ -616,7 +598,7 @@ export function PerformanceSeoWidget() {
   const [profile, setProfile] = useState<BuildProfile>("Marketing Site");
   const [copied, setCopied] = useState(false);
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1750,
     intervalMs: 4300,
@@ -674,15 +656,6 @@ export function PerformanceSeoWidget() {
               {item}
             </button>
           ))}
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause telemetry tour" : "Resume telemetry tour"}
-            className="ml-1 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white border border-[rgba(18,19,23,0.1)] font-['JetBrains_Mono'] text-[10px] uppercase text-[#45474D]"
-          >
-            {isAutoPlaying ? <Pause size={10} className="text-emerald-600" /> : <Play size={10} className="text-[#CD5E33]" />}
-            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
-          </button>
         </div>
       </div>
 

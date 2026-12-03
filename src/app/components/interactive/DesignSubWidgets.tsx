@@ -66,7 +66,7 @@ export function ProductUiUxWidget() {
   const [selectedId, setSelectedId] = useState<string>("OP-408");
   const beatRef = useRef(0);
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1750,
     intervalMs: 4100,
@@ -185,15 +185,6 @@ export function ProductUiUxWidget() {
               <span>1440px Desktop</span>
             </button>
           </div>
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause prototype tour" : "Resume prototype tour"}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[rgba(18,19,23,0.1)] font-['JetBrains_Mono'] text-[10px] uppercase text-[#45474D]"
-          >
-            {isAutoPlaying ? <Pause size={10} className="text-emerald-600" /> : <Play size={10} className="text-[#CD5E33]" />}
-            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
-          </button>
         </div>
       </div>
 
@@ -435,7 +426,7 @@ export function DesignSystemsWidget() {
   const [tokenTab, setTokenTab] = useState<TokenTab>("spacing");
   const [copied, setCopied] = useState(false);
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1750,
     intervalMs: 4100,
@@ -505,15 +496,6 @@ export function DesignSystemsWidget() {
               {state}
             </button>
           ))}
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause component state tour" : "Resume component state tour"}
-            className="ml-1 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[rgba(18,19,23,0.12)] font-['JetBrains_Mono'] text-[10px] uppercase text-[#45474D]"
-          >
-            {isAutoPlaying ? <Pause size={10} className="text-emerald-600" /> : <Play size={10} className="text-[#CD5E33]" />}
-            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
-          </button>
         </div>
       </div>
 
@@ -872,7 +854,7 @@ export function AdsMotionContentWidget() {
     });
   }, []);
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1850,
     intervalMs: 4400,
@@ -914,15 +896,6 @@ export function AdsMotionContentWidget() {
               {spec.label}
             </button>
           ))}
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause ad studio reel" : "Resume ad studio reel"}
-            className="ml-1 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-['JetBrains_Mono'] text-[10px] uppercase text-white"
-          >
-            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
-            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
-          </button>
         </div>
       </div>
 

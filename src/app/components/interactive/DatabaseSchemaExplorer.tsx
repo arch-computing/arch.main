@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Database, KeyRound, ShieldCheck, CheckCircle2, Lock, Pause, Play } from "lucide-react";
+import { Database, KeyRound, ShieldCheck, CheckCircle2, Lock, Pause } from "lucide-react";
 import { useAutoShowcase } from "../../hooks/useAutoShowcase";
 
 type TableKey = "learners" | "cohorts" | "marks_entries" | "payments";
@@ -106,7 +106,7 @@ export function DatabaseSchemaExplorer() {
   const [role, setRole] = useState<DbRole>("teacher");
   const stepRef = useRef(0);
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1750,
     intervalMs: 4100,
@@ -155,15 +155,6 @@ export function DatabaseSchemaExplorer() {
               role: {r}
             </button>
           ))}
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause schema explorer tour" : "Resume schema explorer tour"}
-            className="ml-1 px-2.5 py-1 rounded-full text-[10px] font-['JetBrains_Mono'] uppercase inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 text-white"
-          >
-            {isAutoPlaying ? <Pause size={10} className="text-emerald-400" /> : <Play size={10} className="text-[#F4A282]" />}
-            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
-          </button>
         </div>
       </div>
 

@@ -14,10 +14,10 @@
   --surface-dark-elevated: #1B1C22;
 
   --ink-primary: #121317;
-  --ink-secondary: #45474D;
-  --ink-muted: #6B7280;
+  --ink-secondary: #374151;
+  --ink-muted: #4B5563;
   --ink-on-dark: #F8F9FC;
-  --ink-muted-on-dark: #A1A6B3;
+  --ink-muted-on-dark: #C8CDD8;
 
   /* Locked Arch Brand Accent */
   --arch-orange: #CD5E33;
@@ -59,7 +59,7 @@
   --secondary: #EFF2F7;
   --secondary-foreground: #121317;
   --muted: #F8F9FC;
-  --muted-foreground: #45474D;
+  --muted-foreground: #374151;
   --accent: rgba(205, 94, 51, 0.08);
   --accent-foreground: #121317;
   --destructive: #B54D25;
@@ -111,6 +111,7 @@
   html {
     font-size: var(--font-size);
     scroll-behavior: smooth;
+    scroll-padding-top: 88px;
     overflow-x: clip;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;

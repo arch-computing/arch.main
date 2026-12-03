@@ -13,8 +13,6 @@ import {
   ShieldCheck,
   UserCheck,
   AlertTriangle,
-  Pause,
-  Play,
 } from "lucide-react";
 import { useAutoShowcase } from "../../hooks/useAutoShowcase";
 import {
@@ -69,9 +67,7 @@ export function InteractiveDemosSection() {
   };
 
   const {
-    isAutoPlaying: autoDemo,
     pause: pauseAutoShowcase,
-    toggleAutoPlay,
     hoverHandlers,
   } = useAutoShowcase({
     containerRef: sectionRef,
@@ -234,24 +230,6 @@ export function InteractiveDemosSection() {
               );
             })}
           </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              if (autoDemo) {
-                stopAutoDemo();
-              } else {
-                toggleAutoPlay();
-              }
-            }}
-            aria-label={autoDemo ? "Pause live demo playback" : "Resume live demo playback"}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-xs font-medium text-[#45474D] transition-colors cursor-pointer shrink-0"
-          >
-            {autoDemo ? <Pause size={12} className="text-[#CD5E33]" /> : <Play size={12} className="text-[#CD5E33]" />}
-            <span className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.08em]">
-              {autoDemo ? "Live Demo" : "Paused"}
-            </span>
-          </button>
         </div>
 
         {/* Interactive Workspace Card */}
@@ -272,20 +250,20 @@ export function InteractiveDemosSection() {
                 {/* Controls Column */}
                 <div className="lg:col-span-5 space-y-5">
                   <div>
-                    <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#CD5E33] mb-1.5">
+                    <div className="font-['JetBrains_Mono'] text-xs uppercase tracking-[0.14em] text-[#B54D25] font-medium mb-1.5">
                       VERIFIED PRODUCTION SYSTEM · 207 LEARNERS
                     </div>
                     <h3 className="text-xl font-medium text-[#121317] mb-2">
                       Role permissions &amp; offline marks queue
                     </h3>
-                    <p className="text-sm text-[#45474D] leading-relaxed">
+                    <p className="text-sm text-[#374151] leading-relaxed">
                       Switch staff roles and simulate campus connectivity drops. Marks edits queue cleanly locally and synchronize without spreadsheet conflicts.
                     </p>
                   </div>
 
                   {/* Role toggle */}
                   <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-4 space-y-3">
-                    <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#6B7280]">
+                    <div className="font-['JetBrains_Mono'] text-xs uppercase tracking-[0.12em] text-[#4B5563]">
                       ACTIVE ROLE VIEW
                     </div>
                     <div className="grid grid-cols-2 gap-2">

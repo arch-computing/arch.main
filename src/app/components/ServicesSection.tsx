@@ -105,7 +105,7 @@ export function ServicesSection() {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2.5 mb-4">
               <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
-              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+              <span className="font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.15em] text-[#374151]">
                 EVERYTHING WE BUILD
               </span>
             </div>
@@ -114,7 +114,7 @@ export function ServicesSection() {
               Custom software for every part of your operation.
             </h2>
 
-            <p className="text-base md:text-[18px] text-[#45474D] leading-[1.6] max-w-2xl">
+            <p className="text-base md:text-[18px] text-[#374151] leading-[1.6] max-w-2xl">
               One accountable engineering team for your workflows, databases, customer-facing web platforms, UI design, and automation — built cleanly without agency bloat.
             </p>
           </div>

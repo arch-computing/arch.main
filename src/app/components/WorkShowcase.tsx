@@ -13,8 +13,6 @@ import {
   FileText,
   GraduationCap,
   Layers,
-  Pause,
-  Play,
   Shield,
   Sparkles,
   Store,
@@ -221,7 +219,6 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
     isInView,
     isAutoPlaying,
     pause,
-    toggleAutoPlay,
     hoverHandlers,
   } = useAutoShowcase({
     containerRef: galleryRef,
@@ -354,25 +351,6 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                   );
                 })}
               </div>
-
-              <button
-                type="button"
-                onClick={toggleAutoPlay}
-                aria-label={isAutoPlaying ? "Pause live walkthrough" : "Resume live walkthrough"}
-                className="hidden sm:inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.22)] font-['JetBrains_Mono'] text-[10.5px] font-medium text-[#121317] transition-all active:scale-[0.98]"
-              >
-                {isAutoPlaying ? (
-                  <>
-                    <Pause size={11} className="text-emerald-600 shrink-0" />
-                    <span>Live Tour</span>
-                  </>
-                ) : (
-                  <>
-                    <Play size={11} className="text-[#CD5E33] fill-current shrink-0" />
-                    <span>Paused</span>
-                  </>
-                )}
-              </button>
             </div>
 
             {/* Active Screenshot + Detail */}
@@ -446,14 +424,14 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                       exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 8 }}
                       transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-3">
+                      <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.13em] text-[#B54D25] mb-3">
                         <ActiveIcon size={14} />
                         <span>{activeScreen.eyebrow}</span>
                       </div>
                       <h3 className="text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
                         {activeScreen.title}
                       </h3>
-                      <p className="text-[15px] text-[#45474D] leading-relaxed mb-6">
+                      <p className="text-[15.5px] text-[#374151] leading-relaxed mb-6">
                         {activeScreen.caption}
                       </p>
 
@@ -473,10 +451,10 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
               {/* 5-Thumbnail Quick Strip (all 5 real screenshots visible together) */}
               <div className="mt-8 pt-6 border-t border-[rgba(18,19,23,0.08)]">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#6B7280]">
+                  <span className="font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.13em] text-[#4B5563]">
                     ALL 5 PRODUCTION MODULES
                   </span>
-                  <span className="text-xs text-[#6B7280]">
+                  <span className="text-xs font-medium text-[#4B5563]">
                     Select any screen to inspect
                   </span>
                 </div>
@@ -507,7 +485,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                           <div className="text-xs font-medium text-[#121317] truncate">
                             {screen.tabLabel}
                           </div>
-                          <div className="font-['JetBrains_Mono'] text-[10px] text-[#6B7280] truncate">
+                          <div className="font-['JetBrains_Mono'] text-xs text-[#4B5563] truncate">
                             0{idx + 1}
                           </div>
                         </div>

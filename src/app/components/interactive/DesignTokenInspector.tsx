@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Check, Copy, Pause, Play } from "lucide-react";
+import { Check, Copy, Pause } from "lucide-react";
 import { useAutoShowcase } from "../../hooks/useAutoShowcase";
 
 type SurfaceMode = "light" | "whisper" | "obsidian";
@@ -11,7 +11,7 @@ export function DesignTokenInspector() {
   const [copied, setCopied] = useState(false);
   const tickRef = useRef(0);
 
-  const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
+  const { pause, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1750,
     intervalMs: 4100,
@@ -87,15 +87,6 @@ export function DesignTokenInspector() {
             className="px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.12)] font-['JetBrains_Mono'] text-[11px] text-[#CD5E33]"
           >
             radius: {pillRadius ? "9999px" : "12px"}
-          </button>
-          <button
-            type="button"
-            onClick={toggleAutoPlay}
-            aria-label={isAutoPlaying ? "Pause token tour" : "Resume token tour"}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.12)] font-['JetBrains_Mono'] text-[10px] uppercase text-[#45474D]"
-          >
-            {isAutoPlaying ? <Pause size={10} className="text-emerald-600" /> : <Play size={10} className="text-[#CD5E33]" />}
-            <span>{isAutoPlaying ? "Live" : "Paused"}</span>
           </button>
         </div>
       </div>

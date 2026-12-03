@@ -143,10 +143,10 @@ export function OurPrototypesSection() {
                     />
                     <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
                       <span
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#101218]/90 backdrop-blur-xs border border-white/15 font-['JetBrains_Mono'] text-[10px] font-medium uppercase tracking-[0.12em]"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#101218]/92 backdrop-blur-xs border border-white/15 font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.1em]"
                         style={{ color: proto.accentHex }}
                       >
-                        <Icon size={12} />
+                        <Icon size={13} />
                         <span>{proto.badge}</span>
                       </span>
                     </div>
@@ -156,7 +156,7 @@ export function OurPrototypesSection() {
                     <h3 className="text-xl md:text-2xl font-medium tracking-[-0.02em] text-white mb-2.5 leading-snug">
                       {proto.title}
                     </h3>
-                    <p className="text-sm text-[#B5BAC7] leading-relaxed mb-5">
+                    <p className="text-[15px] text-[#CBD5E1] leading-relaxed mb-5">
                       {proto.subtitle}
                     </p>
 
@@ -164,7 +164,7 @@ export function OurPrototypesSection() {
                       {proto.roles.map((roleLabel) => (
                         <span
                           key={roleLabel}
-                          className="font-['JetBrains_Mono'] text-[10.5px] px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[#E2E8F0]"
+                          className="font-['JetBrains_Mono'] text-xs px-2.5 py-1 rounded-full bg-white/8 border border-white/12 text-[#F1F5F9]"
                         >
                           {roleLabel}
                         </span>
@@ -174,8 +174,8 @@ export function OurPrototypesSection() {
                 </div>
 
                 <div className="px-6 md:px-7 pb-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="text-xs text-[#8E95A5]">
-                    <strong className="text-[#CBD5E1] font-medium">Screens:</strong>{" "}
+                  <div className="text-xs text-[#C8CDD8]">
+                    <strong className="text-white font-medium">Screens:</strong>{" "}
                     {proto.screensSummary}
                   </div>
                   <Link
