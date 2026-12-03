@@ -1,43 +1,57 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import {
   AlertTriangle,
-  ArrowRight,
-  ArrowUpRight,
   CheckCircle2,
   ChevronRight,
   CreditCard,
+  Heart,
   Minus,
   PackageCheck,
   Plus,
   Receipt,
   RotateCcw,
+  Search,
+  ShieldCheck,
+  ShoppingBag,
   ShoppingCart,
   Smartphone,
+  Sparkles,
+  Star,
   Store,
+  Tag,
   Trash2,
+  Truck,
   Warehouse,
 } from "lucide-react";
 import { CTASection } from "../../components/CTASection";
-import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
 import {
   AirtelMoneyIcon,
   CardRailIcon,
   MtnMomoIcon,
 } from "../../components/shared/ChannelBrandIcons";
 
-type PosRole = "Cashier Counter" | "Branch Manager";
+type PosRole = "Buyer Marketplace" | "Cashier Counter" | "Branch Manager";
 type PaymentRail = "MTN MoMo" | "Airtel Money" | "Card";
+type EscrowStage = "Paid · Held in Escrow" | "Courier In Transit" | "Delivered · 48h Inspect" | "Released to Seller";
 
 interface SkuItem {
   sku: string;
   name: string;
   category: string;
   unitPriceUgx: number;
+  compareAtUgx?: number;
+  moqQty?: number;
+  moqDiscountPct?: number;
+  sellerName: string;
+  sellerLocation: string;
+  rating: string;
+  reviews: number;
+  image: string;
   stock: number;
   reorderAt: number;
   branch: string;
+  isFlashDeal?: boolean;
 }
 
 interface BasketItem {
@@ -53,63 +67,111 @@ interface SettlementEntry {
   amountUgx: number;
   timestamp: string;
   status: "MATCHED · VERIFIED";
+  escrowStage: EscrowStage;
   isNew?: boolean;
 }
 
 const INITIAL_SKUS: SkuItem[] = [
   {
-    sku: "SKU-KLA-101",
-    name: "Thermal Receipt Roll Pack (10x)",
-    category: "POS Supplies",
-    unitPriceUgx: 35000,
-    stock: 28,
-    reorderAt: 10,
-    branch: "Kampala Central",
-  },
-  {
     sku: "SKU-KLA-104",
-    name: "Solar Inverter Battery 12V 100Ah",
+    name: "Solar Inverter Battery 12V 100Ah Deep-Cycle",
     category: "Power Hardware",
     unitPriceUgx: 420000,
+    compareAtUgx: 495000,
+    moqQty: 4,
+    moqDiscountPct: 10,
+    sellerName: "KlaPower Official",
+    sellerLocation: "Kampala · Industrial Area",
+    rating: "4.9",
+    reviews: 84,
+    image: "/assets/arch/demos/prod-solar-battery.jpg",
     stock: 7,
     reorderAt: 5,
     branch: "Kampala Central",
+    isFlashDeal: true,
+  },
+  {
+    sku: "SKU-KLA-209",
+    name: "4G Dual-Band Mesh Wi-Fi Router Pack",
+    category: "Networking",
+    unitPriceUgx: 185000,
+    compareAtUgx: 215000,
+    moqQty: 5,
+    moqDiscountPct: 10,
+    sellerName: "NileTech Store",
+    sellerLocation: "Kampala · Kololo",
+    rating: "4.8",
+    reviews: 61,
+    image: "/assets/arch/demos/prod-4g-router.jpg",
+    stock: 11,
+    reorderAt: 4,
+    branch: "Kampala Central",
+    isFlashDeal: true,
   },
   {
     sku: "SKU-MKN-202",
-    name: "Commercial Coffee Beans (2kg Bag)",
+    name: "Commercial Roasted Arabica Coffee (2kg Bag)",
     category: "Wholesale Pantry",
     unitPriceUgx: 68000,
+    moqQty: 5,
+    moqDiscountPct: 10,
+    sellerName: "Mt. Elgon Roasters",
+    sellerLocation: "Mukono · Wantoni Depot",
+    rating: "4.9",
+    reviews: 129,
+    image: "/assets/arch/demos/prod-coffee-beans.jpg",
     stock: 19,
     reorderAt: 8,
     branch: "Mukono Depot",
   },
   {
-    sku: "SKU-KLA-209",
-    name: "4G Dual-SIM Office Router",
-    category: "Networking",
-    unitPriceUgx: 185000,
-    stock: 11,
+    sku: "SKU-KLA-318",
+    name: "Handheld USB Laser Barcode Scanner (POS)",
+    category: "POS Hardware",
+    unitPriceUgx: 145000,
+    compareAtUgx: 170000,
+    moqQty: 3,
+    moqDiscountPct: 10,
+    sellerName: "Arch Retail Systems",
+    sellerLocation: "Kampala · Nakasero",
+    rating: "4.9",
+    reviews: 47,
+    image: "/assets/arch/demos/prod-barcode-scanner.jpg",
+    stock: 6,
     reorderAt: 4,
+    branch: "Kampala Central",
+  },
+  {
+    sku: "SKU-KLA-101",
+    name: "Thermal Receipt Roll Pack 80mm (10 Rolls)",
+    category: "POS Supplies",
+    unitPriceUgx: 35000,
+    moqQty: 5,
+    moqDiscountPct: 10,
+    sellerName: "Arch Retail Systems",
+    sellerLocation: "Kampala · Nakasero",
+    rating: "4.8",
+    reviews: 93,
+    image: "/assets/arch/demos/prod-receipt-rolls.jpg",
+    stock: 28,
+    reorderAt: 10,
     branch: "Kampala Central",
   },
   {
     sku: "SKU-MKN-305",
-    name: "Medical Exam Gloves (Box of 100)",
+    name: "Protective Nitrile Medical Exam Gloves (100x)",
     category: "Clinic Stock",
     unitPriceUgx: 24000,
+    moqQty: 10,
+    moqDiscountPct: 10,
+    sellerName: "MedCare East Africa",
+    sellerLocation: "Mukono · Kira Depot",
+    rating: "4.9",
+    reviews: 152,
+    image: "/assets/arch/demos/prod-exam-gloves.jpg",
     stock: 34,
     reorderAt: 12,
     branch: "Mukono Depot",
-  },
-  {
-    sku: "SKU-KLA-318",
-    name: "Barcode Handheld USB Scanner",
-    category: "POS Hardware",
-    unitPriceUgx: 145000,
-    stock: 6,
-    reorderAt: 4,
-    branch: "Kampala Central",
   },
 ];
 
@@ -122,15 +184,17 @@ const INITIAL_LEDGER: SettlementEntry[] = [
     amountUgx: 70000,
     timestamp: "09:42 EAT",
     status: "MATCHED · VERIFIED",
+    escrowStage: "Delivered · 48h Inspect",
   },
   {
     ref: "AIR-UG-508192",
     rail: "Airtel Money",
     accountHint: "070x ••• 903",
-    itemsSummary: "1× 4G Dual-SIM Office Router",
+    itemsSummary: "1× 4G Dual-Band Mesh Router",
     amountUgx: 185000,
     timestamp: "09:18 EAT",
     status: "MATCHED · VERIFIED",
+    escrowStage: "Paid · Held in Escrow",
   },
   {
     ref: "CARD-UG-319405",
@@ -140,11 +204,12 @@ const INITIAL_LEDGER: SettlementEntry[] = [
     amountUgx: 420000,
     timestamp: "08:51 EAT",
     status: "MATCHED · VERIFIED",
+    escrowStage: "Released to Seller",
   },
 ];
 
 function formatUgx(value: number): string {
-  return `UGX ${value.toLocaleString("en-US")}`;
+  return `UGX ${Math.round(value).toLocaleString("en-US")}`;
 }
 
 function defaultAccountForRail(rail: PaymentRail): string {
@@ -161,9 +226,7 @@ function generateTransactionRef(rail: PaymentRail, sequence: number): string {
 }
 
 export function CommercePosMomoDemo() {
-  const reduceMotion = useReducedMotion();
-
-  const [role, setRole] = useState<PosRole>("Cashier Counter");
+  const [role, setRole] = useState<PosRole>("Buyer Marketplace");
   const [skus, setSkus] = useState<SkuItem[]>(INITIAL_SKUS);
   const [basket, setBasket] = useState<BasketItem[]>([
     { sku: "SKU-KLA-101", qty: 2 },
@@ -176,29 +239,62 @@ export function CommercePosMomoDemo() {
   const [txCounter, setTxCounter] = useState<number>(1);
   const [inputNotice, setInputNotice] = useState<string | null>(null);
 
+  // Two-sided Marketplace filters, Wishlist, Coupon & Seller Listing Form
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [wishlist, setWishlist] = useState<string[]>(["SKU-KLA-104"]);
+  const [couponInput, setCouponInput] = useState("");
+  const [couponApplied, setCouponApplied] = useState(false);
+
+  // Seller Listing Form state
+  const [newProdName, setNewProdName] = useState("");
+  const [newProdCat, setNewProdCat] = useState("Power Hardware");
+  const [newProdPrice, setNewProdPrice] = useState("95000");
+
   const skuMap = new Map(skus.map((item) => [item.sku, item]));
+
+  const filteredMarketplaceSkus = useMemo(() => {
+    return skus.filter((s) => {
+      const catMatch = activeCategory === "All" || s.category === activeCategory;
+      const q = searchQuery.trim().toLowerCase();
+      const qMatch =
+        !q ||
+        s.name.toLowerCase().includes(q) ||
+        s.sellerName.toLowerCase().includes(q) ||
+        s.category.toLowerCase().includes(q);
+      return catMatch && qMatch;
+    });
+  }, [skus, activeCategory, searchQuery]);
 
   const basketRows = basket
     .map((entry) => {
       const product = skuMap.get(entry.sku);
       if (!product) return null;
+      const bulkEligible = product.moqQty && entry.qty >= product.moqQty;
+      const unitEffective = bulkEligible
+        ? Math.round(product.unitPriceUgx * 0.9)
+        : product.unitPriceUgx;
       return {
         ...product,
         qty: entry.qty,
-        lineTotal: product.unitPriceUgx * entry.qty,
+        bulkApplied: Boolean(bulkEligible),
+        lineTotal: unitEffective * entry.qty,
       };
     })
     .filter((row): row is NonNullable<typeof row> => row !== null);
 
-  const basketTotalUgx = basketRows.reduce((sum, item) => sum + item.lineTotal, 0);
+  const basketRawUgx = basketRows.reduce((sum, item) => sum + item.lineTotal, 0);
+  const couponDiscountUgx = couponApplied ? Math.round(basketRawUgx * 0.1) : 0;
+  const basketTotalUgx = Math.max(0, basketRawUgx - couponDiscountUgx);
   const basketItemCount = basketRows.reduce((sum, item) => sum + item.qty, 0);
 
-  const totalInventoryValuationUgx = skus.reduce(
-    (sum, item) => sum + item.unitPriceUgx * item.stock,
-    0
-  );
+  const escrowedBalanceUgx = ledger
+    .filter((e) => e.escrowStage !== "Released to Seller")
+    .reduce((s, e) => s + e.amountUgx, 0);
+  const availableBalanceUgx = ledger
+    .filter((e) => e.escrowStage === "Released to Seller")
+    .reduce((s, e) => s + e.amountUgx, 0);
   const lowStockCount = skus.filter((item) => item.stock <= item.reorderAt).length;
-  const totalSettledUgx = ledger.reduce((sum, entry) => sum + entry.amountUgx, 0);
 
   const handleSelectRail = (nextRail: PaymentRail) => {
     setPayRail(nextRail);
@@ -251,44 +347,49 @@ export function CommercePosMomoDemo() {
     const now = new Date();
     const hh = String(now.getHours()).padStart(2, "0");
     const mm = String(now.getMinutes()).padStart(2, "0");
+    const summaryText = basketRows.map((row) => `${row.qty}× ${row.name}`).join(", ");
 
-    const summary =
-      basketRows.length === 1
-        ? `${basketRows[0].qty}× ${basketRows[0].name}`
-        : `${basketItemCount} items (${basketRows[0].name} +${basketRows.length - 1})`;
-
-    const maskedAccount =
-      payRail === "Card"
-        ? `CARD •••• ${cleaned.slice(-4)}`
-        : `${cleaned.slice(0, 3)}x ••• ${cleaned.slice(-3)}`;
+    setSkus((prev) =>
+      prev.map((sku) => {
+        const ordered = basket.find((b) => b.sku === sku.sku);
+        if (!ordered) return sku;
+        return { ...sku, stock: Math.max(0, sku.stock - ordered.qty) };
+      })
+    );
 
     const newEntry: SettlementEntry = {
       ref,
       rail: payRail,
-      accountHint: maskedAccount,
-      itemsSummary: summary,
+      accountHint: cleaned,
+      itemsSummary: summaryText,
       amountUgx: basketTotalUgx,
       timestamp: `${hh}:${mm} EAT`,
       status: "MATCHED · VERIFIED",
+      escrowStage: "Paid · Held in Escrow",
       isNew: true,
     };
 
-    // Deduct sold quantities from live stock state
-    setSkus((prev) =>
-      prev.map((item) => {
-        const sold = basket.find((b) => b.sku === item.sku);
-        if (!sold) return item;
-        return { ...item, stock: Math.max(0, item.stock - sold.qty) };
-      })
-    );
-
-    setLedger((prev) => [
-      newEntry,
-      ...prev.map((entry) => ({ ...entry, isNew: false })),
-    ]);
+    setLedger((prev) => [newEntry, ...prev]);
     setLastTxRef(ref);
     setBasket([]);
+    setCouponApplied(false);
     setInputNotice(null);
+  };
+
+  const handleAdvanceEscrow = (ref: string) => {
+    const order: EscrowStage[] = [
+      "Paid · Held in Escrow",
+      "Courier In Transit",
+      "Delivered · 48h Inspect",
+      "Released to Seller",
+    ];
+    setLedger((prev) =>
+      prev.map((e) => {
+        if (e.ref !== ref) return e;
+        const idx = order.indexOf(e.escrowStage);
+        return { ...e, escrowStage: order[Math.min(order.length - 1, idx + 1)] };
+      })
+    );
   };
 
   const handleRestockSku = (skuCode: string) => {
@@ -297,6 +398,29 @@ export function CommercePosMomoDemo() {
         item.sku === skuCode ? { ...item, stock: item.stock + 10 } : item
       )
     );
+  };
+
+  const handleSellerPublishProduct = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newProdName.trim()) return;
+    const createdSku: SkuItem = {
+      sku: `SKU-USR-${400 + skus.length}`,
+      name: newProdName.trim(),
+      category: newProdCat,
+      unitPriceUgx: Math.max(5000, Number(newProdPrice) || 75000),
+      moqQty: 5,
+      moqDiscountPct: 10,
+      sellerName: "Verified Partner Store",
+      sellerLocation: "Kampala · Seller Center",
+      rating: "5.0",
+      reviews: 1,
+      image: "/assets/arch/demos/prod-4g-router.jpg",
+      stock: 15,
+      reorderAt: 4,
+      branch: "Kampala Central",
+    };
+    setSkus((prev) => [createdSku, ...prev]);
+    setNewProdName("");
   };
 
   const handleResetDemo = () => {
@@ -308,80 +432,89 @@ export function CommercePosMomoDemo() {
     setLedger(INITIAL_LEDGER);
     setLastTxRef(null);
     setInputNotice(null);
+    setCouponApplied(false);
     setPayRail("MTN MoMo");
     setPhoneOrCardInput("0772 000 184");
   };
 
-  return (
-    <div className="min-h-screen bg-white text-[#121317]">
-      {/* Header & Breadcrumb */}
-      <section className="relative overflow-hidden pt-28 md:pt-32 pb-8 md:pb-12">
-        <HeroAtmosphere variant="web" />
-        <div className="relative z-10 px-6 md:px-12 max-w-7xl mx-auto">
-        <nav
-          aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-1.5 text-xs text-[#6B7280] mb-6"
-        >
-          <Link to="/" className="hover:text-[#121317] transition-colors">
-            Home
-          </Link>
-          <ChevronRight size={12} className="opacity-50" />
-          <Link to="/demos" className="hover:text-[#121317] transition-colors">
-            Live Demos
-          </Link>
-          <ChevronRight size={12} className="opacity-50" />
-          <span className="text-[#121317] font-medium">Retail POS &amp; MoMo</span>
-        </nav>
+  const categories = ["All", "Power Hardware", "Networking", "Wholesale Pantry", "POS Hardware", "POS Supplies", "Clinic Stock"];
 
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2.5 mb-4">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#121317] text-white font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.12em]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#CD5E33]" />
-                COMMERCE &amp; MOBILE MONEY SANDBOX
-              </span>
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] text-xs font-medium text-[#45474D]">
-                UGX Currency · Kampala &amp; Mukono Retail Flow
-              </span>
+  return (
+    <div className="min-h-screen bg-[#F8F9FC] text-[#121317]">
+      {/* Architectural Showroom Hero */}
+      <section className="relative overflow-hidden pt-28 md:pt-36 pb-12 md:pb-16 bg-[#121317] text-white border-b border-white/10">
+        <img
+          src="/assets/arch/demos/commerce-hero.jpg"
+          alt="Arch Commerce Multi-Vendor Showroom & POS Operations"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#121317]/94 via-[#121317]/82 to-[#121317]/48"
+        />
+        <div className="relative z-10 px-6 md:px-12 max-w-7xl mx-auto">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-1.5 text-xs text-slate-300 font-['JetBrains_Mono'] mb-6"
+          >
+            <Link to="/" className="hover:text-white transition-colors">
+              Home
+            </Link>
+            <ChevronRight size={12} className="opacity-50" />
+            <Link to="/demos" className="hover:text-white transition-colors">
+              Live Demos
+            </Link>
+            <ChevronRight size={12} className="opacity-50" />
+            <span className="text-[#F4A282] font-medium">Commerce, Marketplace &amp; POS</span>
+          </nav>
+
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-3xl">
+              <div className="flex flex-wrap items-center gap-2.5 mb-4">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-xs border border-[#CD5E33]/50 text-[#F4A282] font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.12em]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#CD5E33]" />
+                  TWO-SIDED MARKETPLACE + POS &amp; MOMO ESCROW
+                </span>
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/10 backdrop-blur-xs text-xs font-medium text-slate-200">
+                  48h Buyer Protection · Bulk MOQ Tiers
+                </span>
+              </div>
+
+              <h1 className="arch-display-xl text-white mb-4">
+                Multi-Vendor Marketplace, Walk-In POS &amp; Mobile Money Escrow.
+              </h1>
+
+              <p className="text-base md:text-[17px] text-slate-200 leading-[1.6] max-w-2xl">
+                Built for East African commerce: buyers browse studio-photographed products with verified sellers and bulk discounts, walk-in cashiers check out in seconds, and sellers manage stock &amp; escrow payouts live.
+              </p>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-[48px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-4">
-              Retail POS, Stock Audit &amp; MoMo Settlement
-            </h1>
-
-            <p className="text-base md:text-[17px] text-[#45474D] leading-[1.6] max-w-2xl">
-              Simulate a Ugandan retail checkout terminal: tap SKUs in UGX to build a basket,
-              trigger a synthetic MTN MoMo, Airtel Money, or Card push request, and watch stock
-              levels and the auto-matched settlement ledger update live.
-            </p>
+            <button
+              type="button"
+              onClick={handleResetDemo}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 text-xs font-medium text-white w-fit shrink-0 cursor-pointer"
+            >
+              <RotateCcw size={14} />
+              <span>Reset POS &amp; stock</span>
+            </button>
           </div>
-
-          <button
-            type="button"
-            onClick={handleResetDemo}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-xs font-medium text-[#121317] w-fit shrink-0"
-          >
-            <RotateCcw size={14} />
-            <span>Reset POS &amp; stock</span>
-          </button>
-        </div>
         </div>
       </section>
 
-      {/* Main POS & Stock Workspace */}
-      <section className="py-4 md:py-8 px-6 md:px-12 max-w-7xl mx-auto">
-        <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.1)] overflow-hidden shadow-[0_16px_40px_rgba(18,19,23,0.05)]">
+      {/* Main Two-Sided Commerce Workspace */}
+      <section className="py-8 md:py-12 px-6 md:px-12 max-w-7xl mx-auto">
+        <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.1)] overflow-hidden shadow-[0_16px_40px_rgba(18,19,23,0.06)]">
           {/* Top Bar with Role Switcher */}
           <div className="bg-[#121317] text-white px-5 md:px-7 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
               <Store size={17} className="text-[#CD5E33]" />
               <span className="text-sm font-medium">
-                Arch Commerce Terminal · Synthetic Branch Sandbox
+                Arch Commerce Platform · Buyer + Cashier + Seller Center
               </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="POS role switcher">
-              {(["Cashier Counter", "Branch Manager"] as PosRole[]).map((r) => {
+              {(["Buyer Marketplace", "Cashier Counter", "Branch Manager"] as PosRole[]).map((r) => {
                 const active = role === r;
                 return (
                   <button
@@ -390,16 +523,18 @@ export function CommercePosMomoDemo() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setRole(r)}
-                    className={`px-4 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 border active:scale-[0.98] transition-all ${
+                    className={`px-3.5 py-2 rounded-full text-xs font-medium inline-flex items-center gap-2 cursor-pointer transition-all ${
                       active
-                        ? "bg-[#CD5E33] border-[#CD5E33] text-white shadow-sm"
-                        : "bg-white/10 hover:bg-white/15 border-white/15 text-[#F8F9FC]"
+                        ? "bg-[#CD5E33] text-white"
+                        : "bg-white/10 text-[#C6CBD5] hover:bg-white/15 hover:text-white"
                     }`}
                   >
-                    {r === "Cashier Counter" ? (
-                      <ShoppingCart size={13} className="shrink-0" />
+                    {r === "Buyer Marketplace" ? (
+                      <ShoppingBag size={14} />
+                    ) : r === "Cashier Counter" ? (
+                      <ShoppingCart size={14} />
                     ) : (
-                      <Warehouse size={13} className="shrink-0" />
+                      <Warehouse size={14} />
                     )}
                     <span>{r}</span>
                   </button>
@@ -408,146 +543,229 @@ export function CommercePosMomoDemo() {
             </div>
           </div>
 
-          <div className="p-5 md:p-7 space-y-6">
-            <AnimatePresence mode="wait">
-              {role === "Cashier Counter" ? (
-                <motion.div
-                  key="cashier-counter"
-                  initial={reduceMotion ? false : { opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-                  transition={{ duration: 0.18 }}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
-                >
-                  {/* Clickable UGX SKU Grid */}
-                  <div className="lg:col-span-7 space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#6B7280]">
-                          1. TAP PRODUCT SKUS TO ADD TO BASKET
+          <div className="p-5 md:p-8 bg-[#F8F9FC]">
+            {(role === "Buyer Marketplace" || role === "Cashier Counter") && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
+                {/* Left Catalog Column */}
+                <div className="lg:col-span-7 space-y-5">
+                  {role === "Buyer Marketplace" ? (
+                    <div className="space-y-4">
+                      {/* Marketplace Search + Category Bar */}
+                      <div className="flex flex-col sm:flex-row gap-3">
+                        <div className="relative flex-1">
+                          <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                          <input
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            placeholder="Search solar batteries, routers, sellers, POS gear..."
+                            className="w-full rounded-full bg-white border border-[rgba(18,19,23,0.12)] pl-10 pr-4 py-2.5 text-xs focus:outline-none focus:border-[#CD5E33]"
+                          />
                         </div>
-                        <p className="text-xs text-[#45474D] mt-0.5">
-                          Synthetic catalog priced in Uganda Shillings (UGX) with live stock locks.
-                        </p>
+                        <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-800 shrink-0 self-start">
+                          <ShieldCheck size={14} /> Buyer Escrow Protected (48h)
+                        </span>
                       </div>
-                    </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                      {skus.map((item) => {
-                        const inBasket = basket.find((b) => b.sku === item.sku)?.qty ?? 0;
-                        const outOfStock = item.stock <= 0 || inBasket >= item.stock;
-                        return (
+                      <div className="flex flex-wrap gap-1.5">
+                        {categories.map((cat) => (
                           <button
-                            key={item.sku}
+                            key={cat}
                             type="button"
-                            disabled={outOfStock}
-                            onClick={() => handleAddToBasket(item.sku)}
-                            className={`text-left rounded-2xl bg-white border p-4 transition-all ${
-                              outOfStock
-                                ? "opacity-60 cursor-not-allowed border-[rgba(18,19,23,0.06)]"
-                                : "border-[rgba(18,19,23,0.09)] hover:border-[#CD5E33] hover:shadow-sm"
+                            onClick={() => setActiveCategory(cat)}
+                            className={`px-3 py-1.5 rounded-full text-[11px] font-medium border cursor-pointer transition-colors ${
+                              activeCategory === cat
+                                ? "bg-[#121317] text-white border-[#121317]"
+                                : "bg-white text-[#45474D] border-[rgba(18,19,23,0.1)]"
                             }`}
                           >
-                            <div className="flex items-center justify-between gap-2 mb-2">
-                              <span className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#6B7280]">
-                                {item.sku}
-                              </span>
+                            {cat}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <div>
+                      <div className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#6B7280] mb-1">
+                        1. FAST WALK-IN POS TERMINAL
+                      </div>
+                      <p className="text-sm text-[#45474D]">
+                        Tap product cards in Uganda Shillings (UGX) with real-time branch stock locks.
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Photographed Product Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {filteredMarketplaceSkus.map((item) => {
+                      const inBasketQty = basket.find((b) => b.sku === item.sku)?.qty || 0;
+                      const outOfStock = item.stock <= 0;
+                      const isWished = wishlist.includes(item.sku);
+                      return (
+                        <div
+                          key={item.sku}
+                          className="group rounded-2xl bg-white border border-[rgba(18,19,23,0.09)] overflow-hidden flex flex-col justify-between shadow-2xs hover:shadow-md transition-all"
+                        >
+                          <div>
+                            <div className="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+                              <img
+                                src={item.image}
+                                alt={item.name}
+                                loading="lazy"
+                                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                              />
+                              <div className="absolute inset-x-0 top-0 p-2.5 flex items-center justify-between gap-1 bg-gradient-to-b from-black/45 to-transparent">
+                                {item.isFlashDeal ? (
+                                  <span className="px-2 py-0.5 rounded-full bg-[#CD5E33] text-white font-['JetBrains_Mono'] text-[9.5px] font-bold">
+                                    FLASH DEAL · -15%
+                                  </span>
+                                ) : (
+                                  <span className="px-2 py-0.5 rounded-full bg-black/65 text-white font-['JetBrains_Mono'] text-[9.5px]">
+                                    {item.category}
+                                  </span>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setWishlist((prev) =>
+                                      prev.includes(item.sku)
+                                        ? prev.filter((x) => x !== item.sku)
+                                        : [...prev, item.sku]
+                                    )
+                                  }
+                                  aria-label={`Favorite ${item.name}`}
+                                  className="w-7 h-7 rounded-full bg-white/90 flex items-center justify-center cursor-pointer"
+                                >
+                                  <Heart
+                                    size={13}
+                                    className={isWished ? "text-rose-600 fill-rose-600" : "text-slate-700"}
+                                  />
+                                </button>
+                              </div>
                               <span
-                                className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${
-                                  item.stock <= item.reorderAt
-                                    ? "bg-[#FAF6F3] text-[#B54D25] border border-[rgba(205,94,51,0.25)]"
-                                    : "bg-[#F8F9FC] text-[#45474D]"
+                                className={`absolute bottom-2 left-2.5 px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                                  outOfStock
+                                    ? "bg-red-100 text-red-700"
+                                    : item.stock <= item.reorderAt
+                                    ? "bg-amber-100 text-amber-800"
+                                    : "bg-white/92 text-[#121317]"
                                 }`}
                               >
-                                {item.stock} in stock
+                                {outOfStock ? "Out of stock" : `${item.stock} in stock`}
                               </span>
                             </div>
 
-                            <div className="text-sm font-medium text-[#121317] mb-1">
-                              {item.name}
+                            <div className="p-4">
+                              <div className="flex items-center justify-between gap-2 text-[11px] mb-1">
+                                <span className="inline-flex items-center gap-1 font-semibold text-[#121317]">
+                                  <Star size={11} className="text-amber-500 fill-amber-500" />
+                                  {item.rating} ({item.reviews})
+                                </span>
+                                <span className="text-emerald-700 font-medium truncate">
+                                  ✓ {item.sellerName}
+                                </span>
+                              </div>
+                              <div className="text-sm font-semibold text-[#121317] leading-snug line-clamp-2 min-h-[2.5rem]">
+                                {item.name}
+                              </div>
+                              {item.moqQty && (
+                                <div className="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-['JetBrains_Mono'] text-[9.5px]">
+                                  <Tag size={10} /> Wholesale {item.moqQty}+ units: -{item.moqDiscountPct}%
+                                </div>
+                              )}
                             </div>
+                          </div>
 
-                            <div className="flex items-center justify-between pt-2 border-t border-[rgba(18,19,23,0.06)] mt-2">
-                              <span className="font-['JetBrains_Mono'] text-xs font-semibold text-[#121317]">
+                          <div className="px-4 pb-4 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div>
+                              <div className="font-['JetBrains_Mono'] text-xs font-bold text-[#121317]">
                                 {formatUgx(item.unitPriceUgx)}
-                              </span>
-                              <span className="inline-flex items-center gap-1 text-xs font-medium text-[#CD5E33]">
-                                <Plus size={13} />
-                                <span>{inBasket > 0 ? `Add (${inBasket})` : "Add"}</span>
-                              </span>
+                              </div>
+                              {item.compareAtUgx && (
+                                <div className="font-['JetBrains_Mono'] text-[10px] text-slate-400 line-through">
+                                  {formatUgx(item.compareAtUgx)}
+                                </div>
+                              )}
                             </div>
-                          </button>
-                        );
-                      })}
-                    </div>
+                            <button
+                              type="button"
+                              disabled={outOfStock}
+                              onClick={() => handleAddToBasket(item.sku)}
+                              className="px-3 py-1.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] disabled:opacity-40 text-white text-xs font-semibold transition-colors cursor-pointer"
+                            >
+                              {inBasketQty > 0 ? `+ Add (${inBasketQty})` : "+ Add to Cart"}
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
+                </div>
 
-                  {/* Active Basket & Payment Push Terminal */}
-                  <div className="lg:col-span-5 rounded-3xl bg-white border border-[rgba(18,19,23,0.1)] p-5 md:p-6 space-y-5">
-                    <div className="flex items-center justify-between border-b border-[rgba(18,19,23,0.08)] pb-3.5">
+                {/* Right Checkout + Escrow Lifecycle Sidebar */}
+                <div className="lg:col-span-5 space-y-5">
+                  <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.1)] p-5 md:p-6 space-y-5">
+                    <div className="flex items-center justify-between border-b border-[rgba(18,19,23,0.08)] pb-4">
                       <div>
                         <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#CD5E33]">
-                          2. ACTIVE BASKET &amp; PUSH CHECKOUT
+                          2. ACTIVE CART &amp; ESCROW CHECKOUT
                         </div>
-                        <h2 className="text-lg font-medium text-[#121317]">
+                        <h3 className="text-lg font-medium text-[#121317] mt-0.5">
                           {basketItemCount} {basketItemCount === 1 ? "item" : "items"} selected
-                        </h2>
+                        </h3>
                       </div>
-
                       {basketRows.length > 0 && (
                         <button
                           type="button"
                           onClick={() => setBasket([])}
-                          className="text-xs text-[#6B7280] hover:text-[#B54D25] inline-flex items-center gap-1"
+                          className="text-xs text-[#6B7280] hover:text-red-600 inline-flex items-center gap-1 cursor-pointer"
                         >
-                          <Trash2 size={13} />
-                          <span>Clear</span>
+                          <Trash2 size={13} /> Clear
                         </button>
                       )}
                     </div>
 
-                    {/* Basket Lines */}
                     {basketRows.length === 0 ? (
-                      <div className="rounded-2xl bg-[#F8F9FC] border border-dashed border-[rgba(18,19,23,0.16)] p-5 text-center text-xs text-[#6B7280]">
-                        Basket is empty. Tap any SKU on the left to ring up a sale.
+                      <div className="py-6 text-center text-sm text-[#6B7280]">
+                        Basket is empty. Click any photographed product on the left to add items.
                       </div>
                     ) : (
-                      <div className="space-y-2.5 max-h-56 overflow-y-auto pr-1">
+                      <div className="space-y-3 max-h-60 overflow-y-auto pr-1">
                         {basketRows.map((row) => (
                           <div
                             key={row.sku}
-                            className="rounded-xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.07)] p-3 flex items-center justify-between gap-3"
+                            className="flex items-center justify-between gap-3 rounded-xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.06)] p-3"
                           >
-                            <div className="min-w-0">
-                              <div className="text-xs font-medium text-[#121317] truncate">
-                                {row.name}
-                              </div>
-                              <div className="font-['JetBrains_Mono'] text-[11px] text-[#6B7280]">
-                                {formatUgx(row.unitPriceUgx)} × {row.qty} ={" "}
-                                <strong className="text-[#121317]">
-                                  {formatUgx(row.lineTotal)}
-                                </strong>
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <img
+                                src={row.image}
+                                alt={row.name}
+                                className="w-10 h-10 rounded-lg object-cover shrink-0 border border-slate-200"
+                              />
+                              <div className="min-w-0">
+                                <div className="text-xs font-medium text-[#121317] truncate">
+                                  {row.name}
+                                </div>
+                                <div className="font-['JetBrains_Mono'] text-[10.5px] text-[#6B7280]">
+                                  {row.bulkApplied ? "Bulk -10% applied" : `${formatUgx(row.unitPriceUgx)} × ${row.qty}`} ={" "}
+                                  <strong className="text-[#121317]">{formatUgx(row.lineTotal)}</strong>
+                                </div>
                               </div>
                             </div>
-
                             <div className="flex items-center gap-1.5 shrink-0">
                               <button
                                 type="button"
-                                aria-label={`Decrease quantity of ${row.name}`}
                                 onClick={() => handleAdjustQty(row.sku, -1)}
-                                className="w-7 h-7 rounded-lg bg-white border border-[rgba(18,19,23,0.12)] flex items-center justify-center hover:bg-[#EFF2F7]"
+                                className="w-7 h-7 rounded-full bg-white border border-[rgba(18,19,23,0.12)] flex items-center justify-center cursor-pointer"
                               >
                                 <Minus size={12} />
                               </button>
-                              <span className="w-5 text-center font-['JetBrains_Mono'] text-xs">
+                              <span className="w-5 text-center font-['JetBrains_Mono'] text-xs font-medium">
                                 {row.qty}
                               </span>
                               <button
                                 type="button"
-                                aria-label={`Increase quantity of ${row.name}`}
-                                disabled={row.qty >= row.stock}
                                 onClick={() => handleAdjustQty(row.sku, 1)}
-                                className="w-7 h-7 rounded-lg bg-white border border-[rgba(18,19,23,0.12)] flex items-center justify-center hover:bg-[#EFF2F7] disabled:opacity-40"
+                                className="w-7 h-7 rounded-full bg-white border border-[rgba(18,19,23,0.12)] flex items-center justify-center cursor-pointer"
                               >
                                 <Plus size={12} />
                               </button>
@@ -557,366 +775,302 @@ export function CommercePosMomoDemo() {
                       </div>
                     )}
 
+                    {/* Promo Coupon Box */}
+                    <div className="flex gap-2">
+                      <input
+                        value={couponInput}
+                        onChange={(e) => setCouponInput(e.target.value)}
+                        placeholder="Promo code (try ARCH10)"
+                        className="flex-1 rounded-xl border border-[rgba(18,19,23,0.12)] px-3 py-2 text-xs font-['JetBrains_Mono']"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (couponInput.trim().toUpperCase() === "ARCH10") {
+                            setCouponApplied(true);
+                          }
+                        }}
+                        className="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-medium cursor-pointer"
+                      >
+                        {couponApplied ? "✓ -10% Applied" : "Apply"}
+                      </button>
+                    </div>
+
                     {/* Payment Rail Selector */}
                     <div className="space-y-3 pt-2 border-t border-[rgba(18,19,23,0.08)]">
-                      <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.14em] text-[#6B7280]">
-                        3. SELECT PAYMENT RAIL
+                      <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#6B7280]">
+                        3. EXPRESS PAYMENT RAIL
                       </div>
                       <div className="grid grid-cols-3 gap-2">
                         {(["MTN MoMo", "Airtel Money", "Card"] as PaymentRail[]).map((rail) => {
-                          const active = payRail === rail;
-                          const RailIcon =
-                            rail === "MTN MoMo"
-                              ? MtnMomoIcon
-                              : rail === "Airtel Money"
-                              ? AirtelMoneyIcon
-                              : CardRailIcon;
+                          const selected = payRail === rail;
                           return (
                             <button
                               key={rail}
                               type="button"
                               onClick={() => handleSelectRail(rail)}
-                              className={`py-2 px-2.5 rounded-xl text-xs font-medium border transition-all inline-flex items-center justify-center gap-1.5 ${
-                                active
+                              className={`px-2 py-2.5 rounded-xl text-[11px] font-medium border flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                                selected
                                   ? "bg-[#121317] text-white border-[#121317]"
-                                  : "bg-[#F8F9FC] hover:bg-[#EFF2F7] text-[#45474D] border-[rgba(18,19,23,0.09)]"
+                                  : "bg-[#F8F9FC] text-[#45474D] border-[rgba(18,19,23,0.08)]"
                               }`}
                             >
-                              <RailIcon size={16} />
-                              <span className="truncate">{rail}</span>
+                              {rail === "MTN MoMo" ? (
+                                <MtnMomoIcon size={15} />
+                              ) : rail === "Airtel Money" ? (
+                                <AirtelMoneyIcon size={15} />
+                              ) : (
+                                <CardRailIcon size={15} />
+                              )}
+                              <span>{rail}</span>
                             </button>
                           );
                         })}
                       </div>
 
-                      {/* Synthetic Phone Prefix / Card Input */}
-                      <div>
-                        <label
-                          htmlFor="synthetic-payer-input"
-                          className="block font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#6B7280] mb-1.5"
-                        >
-                          {payRail === "Card"
-                            ? "SYNTHETIC CARD MASK (DEMO)"
-                            : `SYNTHETIC ${payRail.toUpperCase()} PHONE PREFIX`}
+                      <div className="space-y-1.5">
+                        <label className="block font-['JetBrains_Mono'] text-[10px] uppercase tracking-wider text-[#6B7280]">
+                          SYNTHETIC {payRail.toUpperCase()} ACCOUNT
                         </label>
-                        <div className="relative">
-                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6B7280]">
-                            {payRail === "Card" ? (
-                              <CreditCard size={15} />
-                            ) : (
-                              <Smartphone size={15} />
-                            )}
-                          </span>
+                        <div className="flex items-center gap-2 rounded-xl border border-[rgba(18,19,23,0.12)] bg-[#F8F9FC] px-3 py-2">
+                          {payRail === "Card" ? (
+                            <CreditCard size={14} className="text-[#6B7280]" />
+                          ) : (
+                            <Smartphone size={14} className="text-[#6B7280]" />
+                          )}
                           <input
-                            id="synthetic-payer-input"
                             type="text"
                             value={phoneOrCardInput}
                             onChange={(e) => setPhoneOrCardInput(e.target.value)}
-                            placeholder={
-                              payRail === "MTN MoMo"
-                                ? "077x / 078x synthetic number"
-                                : payRail === "Airtel Money"
-                                ? "070x / 075x synthetic number"
-                                : "4532 •••• •••• 8810"
-                            }
-                            className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.14)] focus:border-[#CD5E33] focus:outline-none font-['JetBrains_Mono'] text-xs text-[#121317]"
+                            className="w-full bg-transparent text-xs font-['JetBrains_Mono'] text-[#121317] focus:outline-none"
                           />
                         </div>
-
-                        {payRail !== "Card" && (
-                          <div className="flex flex-wrap gap-1.5 mt-2">
-                            {(payRail === "MTN MoMo"
-                              ? ["0772 000 184", "0784 000 310"]
-                              : ["0701 000 429", "0752 000 612"]
-                            ).map((preset) => (
-                              <button
-                                key={preset}
-                                type="button"
-                                onClick={() => setPhoneOrCardInput(preset)}
-                                className="px-2 py-0.5 rounded-md bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10px] text-[#45474D]"
-                              >
-                                {preset}
-                              </button>
-                            ))}
-                          </div>
+                        {inputNotice && (
+                          <div className="text-[11px] text-[#CD5E33]">{inputNotice}</div>
                         )}
                       </div>
                     </div>
 
-                    {inputNotice && (
-                      <div className="rounded-xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.3)] px-3 py-2 text-xs text-[#B54D25]">
-                        {inputNotice}
-                      </div>
-                    )}
-
-                    {/* Total & Request Payment Push CTA */}
                     <div className="pt-3 border-t border-[rgba(18,19,23,0.08)] space-y-3">
+                      {couponDiscountUgx > 0 && (
+                        <div className="flex items-center justify-between text-xs text-emerald-700 font-medium">
+                          <span>Coupon (ARCH10)</span>
+                          <span className="font-['JetBrains_Mono']">-{formatUgx(couponDiscountUgx)}</span>
+                        </div>
+                      )}
                       <div className="flex items-center justify-between">
-                        <span className="text-sm text-[#45474D]">Total Due</span>
-                        <span className="text-2xl font-semibold text-[#121317] font-['JetBrains_Mono']">
+                        <span className="text-sm text-[#45474D]">Total Settlement Due</span>
+                        <span className="text-2xl font-semibold text-[#121317] tracking-tight">
                           {formatUgx(basketTotalUgx)}
                         </span>
                       </div>
-
                       <button
                         type="button"
                         disabled={basketRows.length === 0}
                         onClick={handleRequestPaymentPush}
-                        className="w-full py-3.5 px-5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] disabled:bg-[#CDD4DC] disabled:cursor-not-allowed text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
+                        className="w-full py-3.5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] disabled:opacity-40 text-white text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer transition-all"
                       >
-                        <span>Request Payment Push</span>
-                        <ArrowRight size={15} />
+                        <Receipt size={15} />
+                        <span>Trigger {payRail} Push &amp; Escrow Order</span>
                       </button>
+                    </div>
+                  </div>
 
+                  {/* Interactive Escrow Lifecycle Tracker */}
+                  <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-5 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#121317] font-semibold">
+                        LIVE ESCROW TRACKER (CLICK TO ADVANCE)
+                      </span>
                       {lastTxRef && (
-                        <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900 flex items-start gap-2">
-                          <CheckCircle2 size={15} className="text-emerald-600 shrink-0 mt-0.5" />
-                          <div>
-                            <div className="font-medium">
-                              Verified ref <span className="font-['JetBrains_Mono']">{lastTxRef}</span>
-                            </div>
-                            <div className="text-emerald-700 mt-0.5">
-                              Added live to the auto-matched settlement ledger below and deducted
-                              from branch stock.
-                            </div>
-                          </div>
-                        </div>
+                        <span className="text-[11px] font-semibold text-emerald-700">
+                          New: {lastTxRef}
+                        </span>
                       )}
                     </div>
-                  </div>
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="branch-manager"
-                  initial={reduceMotion ? false : { opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-                  transition={{ duration: 0.18 }}
-                  className="space-y-5"
-                >
-                  {/* Branch Manager Audit KPIs */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-4">
-                      <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#6B7280]">
-                        LIVE STOCK VALUATION
-                      </div>
-                      <div className="text-2xl font-medium text-[#121317] mt-1 font-['JetBrains_Mono']">
-                        {formatUgx(totalInventoryValuationUgx)}
-                      </div>
-                      <div className="text-xs text-[#45474D] mt-0.5">
-                        Across Kampala Central &amp; Mukono Depot
-                      </div>
+                    <div className="space-y-2">
+                      {ledger.slice(0, 3).map((entry) => (
+                        <div
+                          key={entry.ref}
+                          className="rounded-xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.07)] p-3 text-xs flex flex-wrap items-center justify-between gap-2"
+                        >
+                          <div>
+                            <div className="font-['JetBrains_Mono'] font-semibold text-[#121317]">
+                              {entry.ref} · {formatUgx(entry.amountUgx)}
+                            </div>
+                            <div className="text-[11px] text-[#6B7280]">{entry.itemsSummary}</div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => handleAdvanceEscrow(entry.ref)}
+                            className={`px-2.5 py-1 rounded-full font-['JetBrains_Mono'] text-[10px] font-semibold cursor-pointer ${
+                              entry.escrowStage === "Released to Seller"
+                                ? "bg-emerald-100 text-emerald-900"
+                                : "bg-amber-100 text-amber-900"
+                            }`}
+                          >
+                            <Truck size={10} className="inline mr-1" />
+                            {entry.escrowStage}
+                          </button>
+                        </div>
+                      ))}
                     </div>
-
-                    <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-4">
-                      <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#6B7280]">
-                        REORDER ALERTS
-                      </div>
-                      <div className="text-2xl font-medium text-[#CD5E33] mt-1">
-                        {lowStockCount} {lowStockCount === 1 ? "SKU" : "SKUs"}
-                      </div>
-                      <div className="text-xs text-[#45474D] mt-0.5">
-                        At or below threshold after live sales
-                      </div>
-                    </div>
-
-                    <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-4">
-                      <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#6B7280]">
-                        RECONCILED TILL VOLUME
-                      </div>
-                      <div className="text-2xl font-medium text-[#121317] mt-1 font-['JetBrains_Mono']">
-                        {formatUgx(totalSettledUgx)}
-                      </div>
-                      <div className="text-xs text-[#45474D] mt-0.5">
-                        {ledger.length} auto-matched transactions today
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Stock Audit Table */}
-                  <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] overflow-hidden">
-                    <div className="px-5 py-4 border-b border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-2">
-                      <div>
-                        <h2 className="text-base font-medium text-[#121317]">
-                          Branch Manager Stock Audit
-                        </h2>
-                        <p className="text-xs text-[#6B7280]">
-                          Sales completed on the Cashier Counter update stock counts here in real
-                          time.
-                        </p>
-                      </div>
-                      <span className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.12em] text-[#CD5E33]">
-                        AUDIT VIEW · MANAGER PERMISSION
-                      </span>
-                    </div>
-
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-left border-collapse min-w-[720px]">
-                        <thead>
-                          <tr className="bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.12em] text-[#6B7280]">
-                            <th className="py-3 px-4">SKU &amp; Product</th>
-                            <th className="py-3 px-3">Branch</th>
-                            <th className="py-3 px-3">Unit Price</th>
-                            <th className="py-3 px-3">Remaining Stock</th>
-                            <th className="py-3 px-3">Audit Status</th>
-                            <th className="py-3 px-4">Quick Action</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-[rgba(18,19,23,0.06)] text-sm">
-                          {skus.map((item) => {
-                            const low = item.stock <= item.reorderAt;
-                            return (
-                              <tr key={item.sku} className="hover:bg-[#F8F9FC]/70">
-                                <td className="py-3.5 px-4">
-                                  <div className="font-medium text-[#121317]">{item.name}</div>
-                                  <div className="font-['JetBrains_Mono'] text-[11px] text-[#6B7280]">
-                                    {item.sku} · {item.category}
-                                  </div>
-                                </td>
-                                <td className="py-3 px-3 text-xs text-[#45474D]">{item.branch}</td>
-                                <td className="py-3 px-3 font-['JetBrains_Mono'] text-xs text-[#121317]">
-                                  {formatUgx(item.unitPriceUgx)}
-                                </td>
-                                <td className="py-3 px-3 font-['JetBrains_Mono'] text-xs font-semibold text-[#121317]">
-                                  {item.stock} units
-                                </td>
-                                <td className="py-3 px-3">
-                                  {low ? (
-                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.28)] text-[#B54D25] text-[11px] font-medium">
-                                      <AlertTriangle size={11} />
-                                      <span>Low (≤ {item.reorderAt})</span>
-                                    </span>
-                                  ) : (
-                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-medium">
-                                      <PackageCheck size={11} />
-                                      <span>Healthy</span>
-                                    </span>
-                                  )}
-                                </td>
-                                <td className="py-3 px-4">
-                                  <button
-                                    type="button"
-                                    onClick={() => handleRestockSku(item.sku)}
-                                    className="px-3 py-1.5 rounded-full bg-[#F8F9FC] hover:bg-[#121317] hover:text-white border border-[rgba(18,19,23,0.1)] text-xs font-medium text-[#121317] transition-colors"
-                                  >
-                                    +10 Restock
-                                  </button>
-                                </td>
-                              </tr>
-                            );
-                          })}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* Auto-Matched Settlement Ledger (Live across both roles) */}
-            <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.1)] overflow-hidden">
-              <div className="px-5 py-4 border-b border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <Receipt size={16} className="text-[#CD5E33]" />
-                  <div>
-                    <h3 className="text-base font-medium text-[#121317]">
-                      Auto-Matched Settlement Ledger
-                    </h3>
-                    <p className="text-xs text-[#6B7280]">
-                      Every Mobile Money or Card push is automatically matched to its POS order
-                      reference.
-                    </p>
                   </div>
                 </div>
-                <span className="font-['JetBrains_Mono'] text-[11px] text-[#45474D]">
-                  Total Settled: <strong className="text-[#121317]">{formatUgx(totalSettledUgx)}</strong>
-                </span>
               </div>
+            )}
 
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse min-w-[700px]">
-                  <thead>
-                    <tr className="bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.12em] text-[#6B7280]">
-                      <th className="py-3 px-4">Transaction Ref</th>
-                      <th className="py-3 px-3">Payment Rail</th>
-                      <th className="py-3 px-3">Payer Hint</th>
-                      <th className="py-3 px-3">Order Summary</th>
-                      <th className="py-3 px-3">Amount (UGX)</th>
-                      <th className="py-3 px-4">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[rgba(18,19,23,0.06)] text-xs sm:text-sm">
-                    {ledger.map((row) => (
-                      <tr
-                        key={row.ref}
-                        className={row.isNew ? "bg-emerald-50/60" : "hover:bg-[#F8F9FC]/60"}
-                      >
-                        <td className="py-3 px-4 font-['JetBrains_Mono'] text-xs font-semibold text-[#121317]">
-                          {row.ref}
-                          <div className="text-[10.5px] font-normal text-[#6B7280]">
-                            {row.timestamp}
-                          </div>
-                        </td>
-                        <td className="py-3 px-3">
-                          <span className="px-2.5 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] text-[11px] font-medium text-[#121317]">
-                            {row.rail}
-                          </span>
-                        </td>
-                        <td className="py-3 px-3 font-['JetBrains_Mono'] text-xs text-[#45474D]">
-                          {row.accountHint}
-                        </td>
-                        <td className="py-3 px-3 text-xs text-[#45474D]">{row.itemsSummary}</td>
-                        <td className="py-3 px-3 font-['JetBrains_Mono'] text-xs font-semibold text-[#121317]">
-                          {formatUgx(row.amountUgx)}
-                        </td>
-                        <td className="py-3 px-4">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 font-['JetBrains_Mono'] text-[10px] font-medium text-emerald-700">
-                            <CheckCircle2 size={11} />
-                            {row.status}
-                          </span>
-                        </td>
+            {role === "Branch Manager" && (
+              <div className="space-y-6">
+                {/* Two-Sided Seller Wallet KPIs */}
+                <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                  <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-5">
+                    <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-wider text-emerald-700">
+                      AVAILABLE SELLER BALANCE
+                    </div>
+                    <div className="text-xl font-semibold text-[#121317] mt-1">
+                      {formatUgx(availableBalanceUgx)}
+                    </div>
+                  </div>
+                  <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-5">
+                    <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-wider text-amber-700">
+                      HELD IN BUYER ESCROW
+                    </div>
+                    <div className="text-xl font-semibold text-[#121317] mt-1">
+                      {formatUgx(escrowedBalanceUgx)}
+                    </div>
+                  </div>
+                  <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-5">
+                    <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-wider text-[#6B7280]">
+                      SETTLED TX COUNT
+                    </div>
+                    <div className="text-xl font-semibold text-[#121317] mt-1">
+                      {ledger.length} verified
+                    </div>
+                  </div>
+                  <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-5">
+                    <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-wider text-[#6B7280]">
+                      LOW-STOCK ALERTS
+                    </div>
+                    <div className={`text-xl font-semibold mt-1 ${lowStockCount > 0 ? "text-[#CD5E33]" : "text-emerald-700"}`}>
+                      {lowStockCount} SKUs
+                    </div>
+                  </div>
+                </div>
+
+                {/* Seller Publish Product Form */}
+                <form
+                  onSubmit={handleSellerPublishProduct}
+                  className="rounded-2xl bg-white border border-[rgba(18,19,23,0.1)] p-5 flex flex-col md:flex-row md:items-end gap-3"
+                >
+                  <div className="flex-1">
+                    <label className="block font-['JetBrains_Mono'] text-[10px] uppercase tracking-wider text-[#6B7280] mb-1">
+                      + LIST NEW MARKETPLACE PRODUCT (PUBLISHES LIVE)
+                    </label>
+                    <input
+                      value={newProdName}
+                      onChange={(e) => setNewProdName(e.target.value)}
+                      placeholder="e.g. Dual-Band Fiber ONT Modem"
+                      className="w-full rounded-xl border border-[rgba(18,19,23,0.14)] px-3 py-2 text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-['JetBrains_Mono'] text-[10px] uppercase tracking-wider text-[#6B7280] mb-1">
+                      Category
+                    </label>
+                    <select
+                      value={newProdCat}
+                      onChange={(e) => setNewProdCat(e.target.value)}
+                      className="rounded-xl border border-[rgba(18,19,23,0.14)] px-3 py-2 text-xs"
+                    >
+                      {categories.filter((c) => c !== "All").map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block font-['JetBrains_Mono'] text-[10px] uppercase tracking-wider text-[#6B7280] mb-1">
+                      UGX Price
+                    </label>
+                    <input
+                      type="number"
+                      value={newProdPrice}
+                      onChange={(e) => setNewProdPrice(e.target.value)}
+                      className="w-28 rounded-xl border border-[rgba(18,19,23,0.14)] px-3 py-2 text-xs font-['JetBrains_Mono']"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#121317] text-white px-5 py-2.5 text-xs font-semibold hover:bg-[#CD5E33] cursor-pointer transition-colors"
+                  >
+                    <Sparkles size={13} /> Publish SKU
+                  </button>
+                </form>
+
+                {/* Stock Audit Table */}
+                <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10.5px] uppercase text-[#6B7280]">
+                        <th className="py-3 px-4">Product</th>
+                        <th className="py-3 px-4">Seller</th>
+                        <th className="py-3 px-4">Stock</th>
+                        <th className="py-3 px-4 text-right">Unit Price</th>
+                        <th className="py-3 px-4 text-right">Restock</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody className="divide-y divide-[rgba(18,19,23,0.06)] text-sm">
+                      {skus.map((item) => (
+                        <tr key={item.sku}>
+                          <td className="py-3 px-4 flex items-center gap-3 font-medium">
+                            <img src={item.image} alt={item.name} className="w-9 h-9 rounded-lg object-cover" />
+                            <span>{item.name}</span>
+                          </td>
+                          <td className="py-3 px-4 text-xs text-[#6B7280]">{item.sellerName}</td>
+                          <td className="py-3 px-4 font-['JetBrains_Mono'] text-xs">
+                            {item.stock} units{" "}
+                            {item.stock <= item.reorderAt && (
+                              <AlertTriangle size={12} className="inline text-[#CD5E33]" />
+                            )}
+                          </td>
+                          <td className="py-3 px-4 text-right font-['JetBrains_Mono'] text-xs font-semibold">
+                            {formatUgx(item.unitPriceUgx)}
+                          </td>
+                          <td className="py-3 px-4 text-right">
+                            <button
+                              type="button"
+                              onClick={() => handleRestockSku(item.sku)}
+                              className="px-3 py-1 rounded-full bg-[#121317] text-white text-xs cursor-pointer"
+                            >
+                              +10 units
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Settlement Audit Log */}
+                <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-5 space-y-2.5">
+                  <div className="flex items-center gap-2 font-semibold text-sm">
+                    <PackageCheck size={16} className="text-emerald-700" />
+                    <span>Auto-Matched Payment &amp; Escrow Settlement Log</span>
+                  </div>
+                  {ledger.map((entry) => (
+                    <div key={entry.ref} className="flex flex-wrap items-center justify-between gap-2 text-xs p-3 rounded-xl bg-[#F8F9FC]">
+                      <span className="font-['JetBrains_Mono'] font-semibold">
+                        {entry.ref} · {entry.rail}
+                      </span>
+                      <span className="text-[#45474D]">{entry.itemsSummary}</span>
+                      <span className="font-['JetBrains_Mono'] font-bold">{formatUgx(entry.amountUgx)}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Scoping CTA Card */}
-      <section className="py-8 md:py-14 px-6 md:px-12 max-w-7xl mx-auto">
-        <div className="rounded-3xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] p-7 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div className="max-w-2xl">
-            <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#B54D25] mb-2">
-              CUSTOM POS &amp; MOBILE MONEY ARCHITECTURE · 2–4 WEEKS
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
-              Ready to unify branch inventory and Mobile Money reconciliation?
-            </h2>
-            <p className="text-sm sm:text-base text-[#45474D] leading-relaxed">
-              Engineered in Kampala &amp; Mukono with 3 years of experience. Milestone billing via
-              MTN MoMo, Airtel Money, or Card — with 100% Source Code &amp; Design ownership
-              transferred on full payment.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-            <Link
-              to="/contact?service=Software%20%26%20Data%20Systems"
-              className="px-6 py-3.5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
-            >
-              <span>Scope POS &amp; MoMo System</span>
-              <ArrowRight size={15} />
-            </Link>
-            <Link
-              to="/services/software-development/pos-inventory"
-              className="px-6 py-3.5 rounded-full bg-white hover:bg-[#F8F9FC] border border-[rgba(18,19,23,0.14)] text-[#121317] text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
-            >
-              <span>POS &amp; Inventory Specs</span>
-              <ArrowUpRight size={14} className="text-[#CD5E33]" />
-            </Link>
+            )}
           </div>
         </div>
       </section>

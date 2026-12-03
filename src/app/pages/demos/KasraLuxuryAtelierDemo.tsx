@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   ChevronRight,
   Gift,
+  Heart,
   Layers,
   Minus,
   Package,
@@ -12,12 +13,12 @@ import {
   ShieldCheck,
   ShoppingBag,
   Sparkles,
+  Star,
   Store,
   Trash2,
   X,
 } from "lucide-react";
 import { CTASection } from "../../components/CTASection";
-import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
 import {
   AirtelMoneyIcon,
   CardRailIcon,
@@ -45,12 +46,14 @@ interface KasraGarment {
   category: Exclude<GarmentCategory, "All">;
   priceUgx: number;
   stock: number;
+  rating: string;
+  reviews: number;
+  image: string;
   fabric: string;
   opacitySpec: string;
   silhouetteNote: string;
   shaylaIncluded: boolean;
   isMensShirt?: boolean;
-  accentSwatch: string;
   sizes: string[];
 }
 
@@ -91,25 +94,29 @@ const INITIAL_CATALOG: KasraGarment[] = [
     category: "Nikah & Wedding",
     priceUgx: 485000,
     stock: 9,
+    rating: "4.9",
+    reviews: 42,
+    image: "/assets/arch/demos/kasra-nikah-abaya.jpg",
     fabric: "Double-layer Korean pearl crepe & silk satin lapels",
     opacitySpec: "5/5 Complete Opacity · Full breathable lining",
-    silhouetteNote: "Zero-cling ceremonial fall with French seams",
+    silhouetteNote: "Zero-cling ceremonial fall with hand-finished French seams",
     shaylaIncluded: true,
-    accentSwatch: "#D6B778",
     sizes: ['52"', '54"', '56"', '58"'],
   },
   {
     id: "ksr-02",
     sku: "KSR-GR-04",
-    name: "Amira Pleated Silk Kaftan",
+    name: "Amira Velvet & Silk Kaftan",
     category: "Graduation",
     priceUgx: 390000,
     stock: 14,
-    fabric: "Matte Mulberry blend georgette",
+    rating: "4.9",
+    reviews: 31,
+    image: "/assets/arch/demos/kasra-grad-kaftan.jpg",
+    fabric: "Matte Mulberry georgette & satin brocade yoke",
     opacitySpec: "5/5 Complete Opacity · Zero-cling inner slip",
-    silhouetteNote: "Tailored bishop cuff for ceremonial tassel & gown fit",
+    silhouetteNote: "Tailored bishop cuff for graduation gown & ceremony comfort",
     shaylaIncluded: true,
-    accentSwatch: "#C6A35B",
     sizes: ['52"', '54"', '56"', '58"'],
   },
   {
@@ -119,39 +126,45 @@ const INITIAL_CATALOG: KasraGarment[] = [
     category: "Silk Abayas",
     priceUgx: 420000,
     stock: 11,
-    fabric: "Madina charcoal Medina silk",
+    rating: "4.8",
+    reviews: 27,
+    image: "/assets/arch/demos/kasra-obsidian-abaya.jpg",
+    fabric: "Authentic Madina matte obsidian silk",
     opacitySpec: "5/5 Complete Opacity · UV breathable weave",
-    silhouetteNote: "Hand-piped champagne trim with hidden nursing zipper option",
+    silhouetteNote: "Hand-embroidered cuffs with concealed nursing zip option",
     shaylaIncluded: true,
-    accentSwatch: "#2C2723",
     sizes: ['52"', '54"', '56"', '58"'],
   },
   {
     id: "ksr-04",
     sku: "KSR-EV-12",
-    name: "Layla Linen Co-ord Set",
+    name: "Layla Tailored Modest Trench & Co-ord",
     category: "Everyday Dresses & Sets",
     priceUgx: 275000,
     stock: 18,
+    rating: "4.8",
+    reviews: 19,
+    image: "/assets/arch/demos/kasra-linen-coord.jpg",
     fabric: "Pre-washed Belgian flax & cotton blend",
-    opacitySpec: "5/5 Complete Opacity · Wide-leg modesty trouser & tunic",
-    silhouetteNote: "Kampala warm-climate cut · Side pockets & covered placket",
+    opacitySpec: "5/5 Complete Opacity · Wide-leg modesty trouser & coat",
+    silhouetteNote: "Kampala warm-climate drape · Deep pockets & covered placket",
     shaylaIncluded: false,
-    accentSwatch: "#A78B63",
     sizes: ['52"', '54"', '56"', '58"'],
   },
   {
     id: "ksr-05",
     sku: "KSR-HJ-03",
-    name: "Al-Maha Chiffon Shayla Trio",
+    name: "Al-Maha Silk & Cashmere Shayla Trio",
     category: "Hijabs & Shaylas",
     priceUgx: 135000,
     stock: 28,
-    fabric: "Non-slip Malaysian micro-georgette crepe",
+    rating: "5.0",
+    reviews: 54,
+    image: "/assets/arch/demos/kasra-shayla-trio.jpg",
+    fabric: "Non-slip Malaysian chiffon & jacquard silk",
     opacitySpec: "Double-fold 200cm × 72cm coverage",
-    silhouetteNote: "Satin gift ribbon bundle · Sand, Espresso & Charcoal",
+    silhouetteNote: "Curated tone bundle inside satin ribbon atelier box",
     shaylaIncluded: true,
-    accentSwatch: "#8C6F47",
     sizes: ["Standard 200cm"],
   },
   {
@@ -161,27 +174,31 @@ const INITIAL_CATALOG: KasraGarment[] = [
     category: "Men's Luxury Shirts",
     priceUgx: 340000,
     stock: 16,
+    rating: "4.9",
+    reviews: 38,
+    image: "/assets/arch/demos/kasra-mens-white-shirt.jpg",
     fabric: "120s two-ply Egyptian Giza-87 long-staple cotton",
-    opacitySpec: "5/5 Crisp Poplin Weave · Breathable luxury men's shirt",
+    opacitySpec: "5/5 Crisp Poplin Weave · Luxury men's shirt edit",
     silhouetteNote: "Mother-of-pearl buttons, hidden French placket · Luxury Shirts Only",
     shaylaIncluded: false,
     isMensShirt: true,
-    accentSwatch: "#F2EDE4",
     sizes: ['Collar 15.5"', 'Collar 16"', 'Collar 16.5"', 'Collar 17"'],
   },
   {
     id: "ksr-07",
     sku: "KSR-MS-04",
-    name: "Tariq Mandarin Linen Formal Shirt",
+    name: "Tariq Fine Stripe Giza Cotton Shirt",
     category: "Men's Luxury Shirts",
     priceUgx: 315000,
     stock: 10,
-    fabric: "Italian Albini cotton-linen twill",
-    opacitySpec: "5/5 Opaque · Anti-crease travel finish",
-    silhouetteNote: "Structured band collar crafted exclusively for Nikah & executive evening",
+    rating: "4.9",
+    reviews: 24,
+    image: "/assets/arch/demos/kasra-mens-charcoal-shirt.jpg",
+    fabric: "Italian Albini two-ply crisp woven cotton twill",
+    opacitySpec: "5/5 Opaque · Anti-crease executive travel finish",
+    silhouetteNote: "Tailored collar crafted exclusively for Nikah & executive evening wear",
     shaylaIncluded: false,
     isMensShirt: true,
-    accentSwatch: "#3B342D",
     sizes: ['Collar 15.5"', 'Collar 16"', 'Collar 16.5"', 'Collar 17"'],
   },
 ];
@@ -204,7 +221,7 @@ const INITIAL_ORDERS: AtelierOrder[] = [
     rail: "Card",
     currency: "USD",
     totalUgx: 340000,
-    summary: '1× Zahir Giza-87 Sea Island Shirt (Bespoke)',
+    summary: "1× Zahir Giza-87 Sea Island Shirt (Bespoke)",
     bespokeSpec: 'Shoulder 18.5" · Sleeve 25" · Collar 16"',
     hasGiftBox: false,
     stage: "Pending Tailor",
@@ -241,6 +258,7 @@ export function KasraLuxuryAtelierDemo() {
   const [catalog, setCatalog] = useState<KasraGarment[]>(INITIAL_CATALOG);
   const [selectedGarmentId, setSelectedGarmentId] = useState<string>(INITIAL_CATALOG[0].id);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [wishlist, setWishlist] = useState<string[]>(["ksr-01", "ksr-06"]);
 
   // Quick-view customization state
   const [sizeMode, setSizeMode] = useState<"standard" | "bespoke">("standard");
@@ -286,6 +304,12 @@ export function KasraLuxuryAtelierDemo() {
       return sum + (item.priceUgx + (line.giftBox ? GIFT_BOX_UGX : 0)) * line.qty;
     }, 0);
   }, [bag, catalog]);
+
+  const toggleWishlist = (id: string) => {
+    setWishlist((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
 
   const openProductDetail = (garment: KasraGarment) => {
     setSelectedGarmentId(garment.id);
@@ -387,44 +411,52 @@ export function KasraLuxuryAtelierDemo() {
 
   return (
     <div className="bg-[#F8F5F0] text-[#161412] min-h-screen">
-      {/* Luxury Atelier Header */}
-      <section className="relative overflow-hidden pt-28 pb-12 md:pt-36 md:pb-14 border-b border-[rgba(22,20,18,0.1)]">
-        <HeroAtmosphere variant="brand" />
+      {/* Immersive Full-Bleed Boutique Hero */}
+      <section className="relative overflow-hidden pt-28 pb-12 md:pt-36 md:pb-16 bg-[#161412] text-[#F8F5F0] border-b border-white/10">
+        <img
+          src="/assets/arch/demos/kasra-hero.jpg"
+          alt="Kasra Luxury Modest Fashion Boutique Interior"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#161412]/92 via-[#161412]/78 to-[#161412]/48"
+        />
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B645C] font-['JetBrains_Mono'] mb-6">
-            <Link to="/" className="hover:text-[#161412] transition-colors">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#D6CFC4] font-['JetBrains_Mono'] mb-6">
+            <Link to="/" className="hover:text-white transition-colors">
               Home
             </Link>
             <ChevronRight size={13} />
-            <Link to="/demos" className="hover:text-[#161412] transition-colors">
+            <Link to="/demos" className="hover:text-white transition-colors">
               Interactive Demos
             </Link>
             <ChevronRight size={13} />
-            <span className="text-[#161412] font-medium">Kasra Luxury Atelier</span>
+            <span className="text-[#C6A35B] font-medium">Kasra Luxury Atelier</span>
           </div>
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#161412] text-[#C6A35B] mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-xs border border-[#C6A35B]/50 text-[#E5C67E] mb-4">
                 <Sparkles size={13} />
                 <span className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.15em]">
                   MODEST WOMEN&apos;S COUTURE &amp; LUXURY MEN&apos;S SHIRTS ONLY
                 </span>
               </div>
               <h1
-                className="text-4xl md:text-6xl font-semibold tracking-tight text-[#161412] leading-[1.04] mb-4"
+                className="text-4xl md:text-6xl font-semibold tracking-tight text-white leading-[1.04] mb-4"
                 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
               >
-                KASRA — Modern modesty, <span className="italic font-medium">tailored with quiet grace.</span>
+                KASRA — Modern modesty, <span className="italic font-medium text-[#E5C67E]">tailored with quiet grace.</span>
               </h1>
-              <p className="text-base md:text-lg text-[#4D4740] leading-relaxed max-w-2xl">
-                Full interactive luxury storefront + Kampala atelier ops prototype engineered by Arch Computing. Switch roles between Shopper and Atelier Admin, toggle currencies live, customize bespoke measurements, and sync MTN MoMo / Card orders directly to tailoring queues.
+              <p className="text-base md:text-lg text-[#E6E0D6] leading-relaxed max-w-2xl">
+                Walk into an editorial luxury storefront paired with a live Kampala tailoring backend. Browse real silhouettes, switch currencies cleanly, request bespoke height &amp; sleeve measurements, and settle via MoMo or Card.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
               {/* Role Switcher */}
-              <div className="inline-flex p-1 rounded-full bg-[#EAE4D8] border border-[rgba(22,20,18,0.1)]">
+              <div className="inline-flex p-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20">
                 {(["Boutique Shopper", "Atelier Store Admin"] as KasraRole[]).map((r) => (
                   <button
                     key={r}
@@ -432,8 +464,8 @@ export function KasraLuxuryAtelierDemo() {
                     onClick={() => setRole(r)}
                     className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                       role === r
-                        ? "bg-[#161412] text-[#F8F5F0] shadow-sm"
-                        : "text-[#4D4740] hover:text-[#161412]"
+                        ? "bg-[#C6A35B] text-[#161412] shadow-sm"
+                        : "text-[#F8F5F0] hover:text-white"
                     }`}
                   >
                     {r}
@@ -444,7 +476,7 @@ export function KasraLuxuryAtelierDemo() {
               {/* Currency Switcher */}
               <div
                 aria-label="Currency selector"
-                className="inline-flex p-1 rounded-full bg-white border border-[rgba(22,20,18,0.12)]"
+                className="inline-flex p-1 rounded-full bg-black/50 backdrop-blur-md border border-white/20"
               >
                 {(["UGX", "USD", "GBP"] as CurrencyCode[]).map((c) => (
                   <button
@@ -453,8 +485,8 @@ export function KasraLuxuryAtelierDemo() {
                     onClick={() => setCurrency(c)}
                     className={`px-3 py-1.5 rounded-full font-['JetBrains_Mono'] text-xs font-semibold transition-colors cursor-pointer ${
                       currency === c
-                        ? "bg-[#C6A35B] text-[#161412]"
-                        : "text-[#575049] hover:text-[#161412]"
+                        ? "bg-white text-[#161412]"
+                        : "text-[#E6E0D6] hover:text-white"
                     }`}
                   >
                     {c}
@@ -464,27 +496,32 @@ export function KasraLuxuryAtelierDemo() {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#161412] text-[#E6E0D6] px-5 py-3 text-xs">
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 text-[#F8F5F0] px-5 py-3 text-xs">
             <div className="flex items-center gap-2.5">
               <ShieldCheck size={15} className="text-[#C6A35B] shrink-0" />
               <span>
-                <strong>Working Prototype · Sample Catalog &amp; Synthetic Orders</strong> — Built by Arch Computing (Women&apos;s Full Modest Line + Men&apos;s Luxury Shirts Only).
+                <strong>Working Two-Sided Prototype · Sample Boutique Catalog &amp; Tailoring Backend</strong> (Women&apos;s Modest Couture + Men&apos;s Luxury Shirts Only).
               </span>
             </div>
-            <button
-              type="button"
-              onClick={() => setBagOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full bg-[#C6A35B] text-[#161412] px-4 py-1.5 font-semibold hover:bg-[#D5B572] transition-colors cursor-pointer"
-            >
-              <ShoppingBag size={14} />
-              <span>
-                Bag ({bag.reduce((s, l) => s + l.qty, 0)}) · {formatPrice(bagSubtotalUgx, currency)}
+            <div className="flex items-center gap-2">
+              <span className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/10 text-[11px] font-['JetBrains_Mono']">
+                <Heart size={12} className="text-[#C6A35B] fill-[#C6A35B]" /> {wishlist.length} Saved
               </span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setBagOpen(true)}
+                className="inline-flex items-center gap-2 rounded-full bg-[#C6A35B] text-[#161412] px-4 py-1.5 font-semibold hover:bg-[#D5B572] transition-colors cursor-pointer"
+              >
+                <ShoppingBag size={14} />
+                <span>
+                  Bag ({bag.reduce((s, l) => s + l.qty, 0)}) · {formatPrice(bagSubtotalUgx, currency)}
+                </span>
+              </button>
+            </div>
           </div>
 
           {toastMsg && (
-            <div className="mt-4 rounded-xl bg-emerald-950 text-emerald-100 border border-emerald-700/60 px-4 py-3 text-xs flex items-center justify-between gap-3">
+            <div className="mt-4 rounded-xl bg-emerald-950/90 text-emerald-100 border border-emerald-700/60 px-4 py-3 text-xs flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
                 <span>{toastMsg}</span>
@@ -538,103 +575,112 @@ export function KasraLuxuryAtelierDemo() {
               </div>
             </div>
 
-            {/* Garment Grid */}
+            {/* Garment Grid with Studio Photography */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredCatalog.map((item) => (
-                <article
-                  key={item.id}
-                  className="bg-white rounded-2xl border border-[rgba(22,20,18,0.1)] overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
-                >
-                  <div>
-                    <div className="h-56 bg-[#161412] relative flex items-center justify-center p-6 overflow-hidden">
-                      <div
-                        className="absolute inset-0 opacity-20"
-                        style={{
-                          background: `radial-gradient(circle at 35% 30%, ${item.accentSwatch}, transparent 70%)`,
-                        }}
-                      />
-                      {/* Bespoke garment silhouette */}
-                      {item.isMensShirt ? (
-                        <svg width="128" height="146" viewBox="0 0 140 160" fill="none" aria-hidden="true">
-                          <path
-                            d="M46 22L70 34L94 22L124 44L114 78L98 72V144H42V72L26 78L16 44L46 22Z"
-                            fill="#231F1B"
-                            stroke={item.accentSwatch}
-                            strokeWidth="2"
-                          />
-                          <path d="M70 34V144" stroke="#C6A35B" strokeWidth="1.2" strokeDasharray="3 3" />
-                        </svg>
-                      ) : (
-                        <svg width="128" height="146" viewBox="0 0 140 160" fill="none" aria-hidden="true">
-                          <path
-                            d="M52 18C62 27 78 27 88 18L116 38L128 142L100 146L95 68V150H45V68L40 146L12 142L24 38L52 18Z"
-                            fill="#231F1B"
-                            stroke="#C6A35B"
-                            strokeWidth="2"
-                          />
-                          <path d="M46 58Q70 76 94 58" stroke="#C6A35B" strokeWidth="1.2" />
-                        </svg>
-                      )}
-                      <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-black/60 border border-[#C6A35B]/45 font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#C6A35B]">
-                        {item.category}
-                      </span>
-                      <span className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-white/10 font-['JetBrains_Mono'] text-[10px] text-[#F8F5F0]">
-                        {item.stock} in atelier
-                      </span>
-                    </div>
+              {filteredCatalog.map((item) => {
+                const isWished = wishlist.includes(item.id);
+                return (
+                  <article
+                    key={item.id}
+                    className="group bg-white rounded-3xl border border-[rgba(22,20,18,0.1)] overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300"
+                  >
+                    <div>
+                      <div className="relative aspect-[4/3] bg-[#EAE4D8] overflow-hidden">
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          loading="lazy"
+                          className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-x-0 top-0 p-3.5 flex items-center justify-between gap-2 bg-gradient-to-b from-black/45 to-transparent">
+                          <span className="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-xs border border-[#C6A35B]/50 font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#E5C67E]">
+                            {item.category}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => toggleWishlist(item.id)}
+                            aria-label={`Save ${item.name} to wishlist`}
+                            className="w-8 h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-xs transition-transform active:scale-95 cursor-pointer"
+                          >
+                            <Heart
+                              size={14}
+                              className={
+                                isWished
+                                  ? "text-rose-600 fill-rose-600"
+                                  : "text-[#161412]"
+                              }
+                            />
+                          </button>
+                        </div>
+                        <span className="absolute bottom-3 left-3.5 px-2.5 py-1 rounded-full bg-white/92 text-[#161412] font-['JetBrains_Mono'] text-[10px] font-semibold shadow-xs">
+                          {item.stock} left in atelier
+                        </span>
+                      </div>
 
-                    <div className="p-6">
-                      <div className="flex items-start justify-between gap-2 mb-2">
+                      <div className="p-6">
+                        <div className="flex items-center justify-between gap-2 text-xs text-[#7D6E59] mb-1.5">
+                          <span className="inline-flex items-center gap-1 font-semibold text-[#161412]">
+                            <Star size={12} className="text-[#C6A35B] fill-[#C6A35B]" />
+                            {item.rating}
+                            <span className="text-[#7D6E59] font-normal">({item.reviews} fit reviews)</span>
+                          </span>
+                          <span className="font-['JetBrains_Mono'] text-[10px] text-[#9A7B38]">
+                            {item.sku}
+                          </span>
+                        </div>
+
                         <h2
-                          className="text-2xl font-semibold text-[#161412] leading-snug"
+                          className="text-2xl font-semibold text-[#161412] leading-snug mb-2"
                           style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
                         >
                           {item.name}
                         </h2>
-                      </div>
-                      <p className="text-xs text-[#5E574F] leading-relaxed mb-4">
-                        {item.fabric} — {item.silhouetteNote}
-                      </p>
+                        <p className="text-xs text-[#5E574F] leading-relaxed mb-4">
+                          {item.fabric} — {item.silhouetteNote}
+                        </p>
 
-                      <div className="space-y-1.5 text-xs bg-[#FAF7F2] rounded-xl p-3.5 border border-[rgba(22,20,18,0.06)]">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[#7D6E59]">Modesty &amp; Opacity</span>
-                          <span className="font-medium text-[#161412]">5/5 Opaque</span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-[#7D6E59]">Matching Shayla</span>
-                          <span className="font-medium text-[#161412]">
-                            {item.isMensShirt
-                              ? "Men's Shirt Edit"
-                              : item.shaylaIncluded
-                              ? "Included Free"
-                              : "Available Separately"}
-                          </span>
+                        <div className="space-y-1.5 text-xs bg-[#FAF7F2] rounded-xl p-3.5 border border-[rgba(22,20,18,0.06)]">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[#7D6E59]">Opacity &amp; Drape</span>
+                            <span className="font-medium text-[#161412]">5/5 Opaque Lined</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-[#7D6E59]">
+                              {item.isMensShirt ? "Edit" : "Matching Shayla"}
+                            </span>
+                            <span className="font-medium text-[#161412]">
+                              {item.isMensShirt
+                                ? "Men's Shirt Edit"
+                                : item.shaylaIncluded
+                                ? "Included Complimentary"
+                                : "Optional Add-on"}
+                            </span>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div className="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
-                    <div>
-                      <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-wider text-[#8C7B65]">
-                        ATELIER PRICE
+                    <div className="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
+                      <div>
+                        <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-wider text-[#8C7B65]">
+                          ATELIER PRICE
+                        </div>
+                        <div className="font-['JetBrains_Mono'] text-lg font-bold text-[#161412]">
+                          {formatPrice(item.priceUgx, currency)}
+                        </div>
                       </div>
-                      <div className="font-['JetBrains_Mono'] text-lg font-bold text-[#161412]">
-                        {formatPrice(item.priceUgx, currency)}
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => openProductDetail(item)}
+                        className="inline-flex items-center gap-2 rounded-full bg-[#161412] text-[#F8F5F0] px-4 py-2.5 text-xs font-medium hover:bg-[#2B2622] transition-colors cursor-pointer"
+                      >
+                        <Ruler size={13} className="text-[#C6A35B]" />
+                        <span>Select Fit &amp; Bag</span>
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => openProductDetail(item)}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#161412] text-[#F8F5F0] px-4 py-2.5 text-xs font-medium hover:bg-[#2B2622] transition-colors cursor-pointer"
-                    >
-                      <Ruler size={13} className="text-[#C6A35B]" />
-                      <span>Select Fit &amp; Bag</span>
-                    </button>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           </div>
         ) : (
@@ -744,7 +790,7 @@ export function KasraLuxuryAtelierDemo() {
               </div>
             </div>
 
-            {/* Atelier Inventory Stock Control */}
+            {/* Atelier Inventory Stock Control with Thumbnails */}
             <div className="rounded-2xl bg-white border border-[rgba(22,20,18,0.1)] overflow-hidden">
               <div className="px-6 py-4 border-b border-[rgba(22,20,18,0.08)] flex items-center gap-2.5">
                 <Package size={17} className="text-[#9A7B38]" />
@@ -758,10 +804,17 @@ export function KasraLuxuryAtelierDemo() {
                     key={item.id}
                     className="px-6 py-3.5 flex flex-wrap items-center justify-between gap-3"
                   >
-                    <div>
-                      <div className="text-sm font-semibold text-[#161412]">{item.name}</div>
-                      <div className="font-['JetBrains_Mono'] text-[11px] text-[#7D6E59]">
-                        {item.sku} · {item.category} · {formatPrice(item.priceUgx, currency)}
+                    <div className="flex items-center gap-3.5">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="w-12 h-12 rounded-xl object-cover border border-[rgba(22,20,18,0.1)]"
+                      />
+                      <div>
+                        <div className="text-sm font-semibold text-[#161412]">{item.name}</div>
+                        <div className="font-['JetBrains_Mono'] text-[11px] text-[#7D6E59]">
+                          {item.sku} · {item.category} · {formatPrice(item.priceUgx, currency)}
+                        </div>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -803,18 +856,25 @@ export function KasraLuxuryAtelierDemo() {
         >
           <div className="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 shadow-2xl border border-[rgba(22,20,18,0.1)]">
             <div className="flex items-start justify-between gap-4 mb-5">
-              <div>
-                <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#9A7B38]">
-                  {selectedGarment.category} · {selectedGarment.sku}
-                </div>
-                <h3
-                  className="text-3xl font-semibold text-[#161412] mt-1"
-                  style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
-                >
-                  {selectedGarment.name}
-                </h3>
-                <div className="font-['JetBrains_Mono'] text-base font-bold text-[#161412] mt-1">
-                  {formatPrice(selectedGarment.priceUgx, currency)}
+              <div className="flex items-center gap-4">
+                <img
+                  src={selectedGarment.image}
+                  alt={selectedGarment.name}
+                  className="w-20 h-20 rounded-2xl object-cover border border-[rgba(22,20,18,0.12)] shrink-0"
+                />
+                <div>
+                  <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#9A7B38]">
+                    {selectedGarment.category} · {selectedGarment.sku}
+                  </div>
+                  <h3
+                    className="text-2xl md:text-3xl font-semibold text-[#161412] mt-0.5"
+                    style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+                  >
+                    {selectedGarment.name}
+                  </h3>
+                  <div className="font-['JetBrains_Mono'] text-base font-bold text-[#161412] mt-0.5">
+                    {formatPrice(selectedGarment.priceUgx, currency)}
+                  </div>
                 </div>
               </div>
               <button
@@ -1008,11 +1068,18 @@ export function KasraLuxuryAtelierDemo() {
                     const unitUgx = g.priceUgx + (line.giftBox ? GIFT_BOX_UGX : 0);
                     return (
                       <div key={line.key} className="py-4 space-y-2">
-                        <div className="flex justify-between gap-2">
-                          <div>
-                            <div className="text-sm font-semibold text-[#161412]">{g.name}</div>
-                            <div className="font-['JetBrains_Mono'] text-[11px] text-[#7D6E59]">
-                              {line.sizeOrBespoke} {line.giftBox ? "+ Keepsake Box" : ""}
+                        <div className="flex justify-between gap-3">
+                          <div className="flex items-center gap-3">
+                            <img
+                              src={g.image}
+                              alt={g.name}
+                              className="w-12 h-12 rounded-xl object-cover border border-[rgba(22,20,18,0.1)] shrink-0"
+                            />
+                            <div>
+                              <div className="text-sm font-semibold text-[#161412]">{g.name}</div>
+                              <div className="font-['JetBrains_Mono'] text-[11px] text-[#7D6E59]">
+                                {line.sizeOrBespoke} {line.giftBox ? "+ Keepsake Box" : ""}
+                              </div>
                             </div>
                           </div>
                           <button

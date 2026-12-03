@@ -37,8 +37,8 @@ const FLAGSHIP_PROTOTYPES: PrototypeCard[] = [
     title: "Kasra — Modest Women’s Couture & Bespoke Men’s Shirts",
     subtitle:
       "Full editorial storefront and Kampala atelier backend across Graduation, Nikah & Silk Abayas plus a luxury Men’s Giza-87 Shirts edit. Toggle UGX/USD/GBP live, specify custom measurements, add keepsake gift boxes, and manage tailoring queues.",
-    image: "/assets/arch/media/proto-kasra.png",
-    imageAlt: "Kasra luxury modest fashion e-commerce prototype",
+    image: "/assets/arch/demos/kasra-hero.jpg",
+    imageAlt: "Kasra luxury modest fashion boutique & bespoke shirts prototype",
     screensSummary: "Boutique Shopper · Custom Tailoring · Keepsake Gift · Atelier Admin",
     roles: ["Boutique Shopper", "Atelier Store Admin"],
     href: "/demos/kasra-luxury-atelier",
@@ -51,7 +51,7 @@ const FLAGSHIP_PROTOTYPES: PrototypeCard[] = [
     title: "Eddy Motors — Wantoni, Mukono HQ & Nationwide Rescue",
     subtitle:
       "Physical flagship workshop at Wantoni, Mukono (Kampala–Jinja Highway) paired with nationwide Uganda mobile mechanic rescue. Run instant AI OBD2 & symptom triage, approve digital repair photos, track 8-point safety checklists, and settle via MoMo escrow.",
-    image: "/assets/arch/media/proto-eddy-motors.png",
+    image: "/assets/arch/demos/eddy-hero.jpg",
     imageAlt: "Eddy Motors Wantoni Mukono workshop and AI OBD2 dispatch prototype",
     screensSummary: "AI OBD2 Triage · Roadside Mobile Van · Wantoni Bays · MoMo Escrow",
     roles: ["Driver / Owner", "Field Mechanic", "Wantoni HQ"],
@@ -65,8 +65,8 @@ const FLAGSHIP_PROTOTYPES: PrototypeCard[] = [
     title: "Savannah Table — Ordering, Kitchen Display & Rider P&L",
     subtitle:
       "Unified restaurant & quick-commerce flow connecting table QR / delivery checkout directly to the live Kitchen Display bump board (KDS), Kampala boda rider dispatch zones, and real-time kitchen margin P&L.",
-    image: "/assets/arch/media/proto-restaurant.png",
-    imageAlt: "Savannah Table customer ordering, kitchen KDS and rider P&L prototype",
+    image: "/assets/arch/demos/resto-hero.jpg",
+    imageAlt: "Savannah Table candlelit dining, kitchen KDS and rider P&L prototype",
     screensSummary: "Customer Menu · Live KDS Bump Board · Kampala Riders · Net Margin",
     roles: ["Customer Ordering", "Kitchen KDS", "Rider & Owner P&L"],
     href: "/demos/restaurant-food-ops",
