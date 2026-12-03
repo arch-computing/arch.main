@@ -143,6 +143,9 @@ export function Footer() {
               <button type="button" onClick={openCookieSettings} className="hover:text-white transition-colors cursor-pointer">
                 Cookie Settings
               </button>
+              <Link to="/site-map" className="hover:text-white transition-colors">
+                Site Map
+              </Link>
             </div>
           </div>
         </div>

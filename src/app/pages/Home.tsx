@@ -5,6 +5,7 @@ import { ScrollTypedStatement } from "../components/shared/ScrollMotion";
 import { QuickAnswerSection } from "../components/QuickAnswerSection";
 import { TrustSection } from "../components/TrustSection";
 import { ServicesSection } from "../components/ServicesSection";
+import { OurPrototypesSection } from "../components/shared/OurPrototypesSection";
 import { InteractiveDemosSection } from "../components/shared/InteractiveDemosSection";
 import { DeliveryPipelineSection } from "../components/shared/DeliveryPipelineSection";
 import { TargetAudienceSection } from "../components/TargetAudienceSection";
@@ -93,6 +94,7 @@ export function Home() {
       <QuickAnswerSection />
       <TrustSection />
       <ServicesSection />
+      <OurPrototypesSection />
       <InteractiveDemosSection />
       <DeliveryPipelineSection surface="whisper" />
       <TargetAudienceSection />

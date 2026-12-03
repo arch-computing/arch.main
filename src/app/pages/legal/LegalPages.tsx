@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ChevronRight, Printer, ShieldCheck } from "lucide-react";
+import { ChevronRight, ShieldCheck } from "lucide-react";
 import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
 import { LEGAL_DOCUMENTS, openCookieSettings, type PolicyType } from "../../components/policies";
 import { BRAND } from "../../brand";
@@ -8,10 +8,6 @@ import { WhatsAppIcon } from "../../components/shared/ChannelBrandIcons";
 
 function LegalDocumentPage({ docType }: { docType: PolicyType }) {
   const doc = LEGAL_DOCUMENTS[docType];
-
-  const handlePrint = () => {
-    if (typeof window !== "undefined") window.print();
-  };
 
   return (
     <div className="bg-white min-h-screen">
@@ -47,14 +43,6 @@ function LegalDocumentPage({ docType }: { docType: PolicyType }) {
               <span className="px-3.5 py-2 rounded-full bg-[#FAF7F2] border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[11px] text-[#45474D]">
                 {doc.updatedLabel}
               </span>
-              <button
-                type="button"
-                onClick={handlePrint}
-                className="px-4 py-2 rounded-full bg-white hover:bg-[#F8F9FC] border border-[rgba(18,19,23,0.12)] text-xs font-medium text-[#121317] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-              >
-                <Printer size={13} />
-                <span>Print Copy</span>
-              </button>
             </div>
           </div>
 

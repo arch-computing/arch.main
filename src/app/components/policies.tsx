@@ -74,32 +74,33 @@ export const LEGAL_DOCUMENTS: Record<PolicyType, LegalDocumentData> = {
       },
       {
         id: "how-we-use",
-        heading: "3. How we use inquiry & project data",
+        heading: "3. How we use inquiry, WhatsApp & email records",
         paragraphs: [
           "We use inquiry data strictly to evaluate your technical scope, prepare architectural proposals and milestone schedules, coordinate engineering sprints, deliver client deliverables, and provide ongoing technical support. We never sell, rent, or trade contact lists to third-party brokers or advertising networks.",
+          "Messages you send to our WhatsApp Business inbox, telephone line, or direct email addresses may be routed to your assigned engineering contact and retained as part of your project communication record for scoping continuity and quality assurance.",
         ],
       },
       {
         id: "client-systems",
-        heading: "4. Client systems, schools & third-party end-user data boundaries",
+        heading: "4. Client systems, sub-processors & data boundaries",
         paragraphs: [
           "For production platforms Arch Computing builds or maintains on behalf of client organizations — such as school academic control rooms (e.g., Smart Report Engine deployments), retail POS ledgers, or clinic workflows — the client institution remains the sole Data Controller and owner of all operational records.",
-          "Arch Computing acts strictly as a technical engineering partner under explicit client authorization. We enforce PostgreSQL Row-Level Security (RLS) policies, TLS encryption in transit, role-scoped credentials, and confidentiality guarantees — meaning real school, student, patient, or commercial names are withheld from our public showcase unless authorized in writing.",
+          "Where we utilize infrastructure sub-processors (such as cloud edge hosting, PostgreSQL/Supabase managed hosts, DNS, or transactional email relays) to operate this website or agreed client environments, we configure isolated credentials and TLS encryption. We withhold real school, student, patient, or commercial names from public demos unless expressly authorized in writing.",
         ],
       },
       {
         id: "security-retention",
-        heading: "5. Security safeguards & retention",
+        heading: "5. Security safeguards, international transfers & retention",
         paragraphs: [
-          "We protect project communications and hosted repositories through least-privilege access controls, encrypted transport (HTTPS/TLS), isolated environment secrets, and scoped database permissions. We do not misrepresent formal regulatory certifications we do not hold.",
-          "Enquiry correspondence is retained only for as long as needed to support active consultations, statutory accounting obligations under Ugandan law, or written deletion requests.",
+          "We protect project communications and hosted repositories through least-privilege access controls, encrypted transport (HTTPS/TLS), isolated environment secrets, and PostgreSQL Row-Level Security (RLS). No internet transmission or digital storage system is completely secure, so we encourage sharing sensitive production credentials only over agreed private channels after project onboarding.",
+          "Because cloud infrastructure and remote engineering teams operate across regions, inquiry records may be processed on servers outside Uganda subject to contractual confidentiality and lawful safeguards. Correspondence is retained only as long as needed for active consultations, statutory accounting obligations under Ugandan law, or written deletion requests.",
         ],
       },
       {
         id: "your-rights",
         heading: "6. Your privacy rights & contact",
         paragraphs: [
-          `You may request access to, correction of, export of, or deletion of personal contact information you have shared with Arch Computing at any time by writing to ${BRAND.contactEmail} or messaging our team directly via ${BRAND.phoneDisplay}.`,
+          `Under the Uganda Data Protection and Privacy Act, 2019 (supervised by PDPO Uganda), you may request access to, correction of, export of, or deletion of personal contact information you have shared with Arch Computing at any time by writing to ${BRAND.contactEmail} or messaging our team via ${BRAND.phoneDisplay}.`,
         ],
       },
     ],
@@ -116,25 +117,26 @@ export const LEGAL_DOCUMENTS: Record<PolicyType, LegalDocumentData> = {
     sections: [
       {
         id: "scope-delivery",
-        heading: "1. Scoped engagements & realistic delivery timelines",
+        heading: "1. Website information, SOW precedence & delivery timelines",
         paragraphs: [
-          "Every client build is governed by a written technical scope statement specifying deliverables, architectural boundaries, acceptance checks, and milestone dates prior to commencement.",
-          "Typical focused systems, dashboards, or web builds deliver in 2–4 weeks; rapid Aura AI (Beta) workflow automation sprints typically deliver in 1–2 weeks. Larger multi-module engagements follow phased delivery milestones agreed upfront.",
+          "Material on this website — including service descriptions, timeline ranges, and cost notes — is informational only and does not constitute legal, tax, regulatory, or financial advice. Every paid client build is governed strictly by a signed Statement of Work (SOW) or written milestone proposal, which takes precedence over general website copy.",
+          "Typical focused systems, dashboards, or web builds deliver in 2–4 weeks; rapid Aura AI (Beta) workflow automation sprints typically deliver in 1–2 weeks once written requirements are finalized. Larger multi-module engagements follow phased delivery milestones agreed upfront.",
         ],
       },
       {
         id: "milestones-payment",
-        heading: "2. Transparent milestones & accepted payment rails",
+        heading: "2. Transparent milestones, payment rails & lawful business responsibility",
         paragraphs: [
-          "Projects are structured into clear, verifiable milestones with zero surprise retainers or hidden licensing traps. Milestone invoices may be settled via verified MTN MoMo, Airtel Money, Card payments, or formal institutional bank transfer as specified in your proposal.",
+          "Projects are structured into clear, verifiable milestones with zero surprise retainers. Milestone invoices may be settled via verified MTN MoMo, Airtel Money, Card payments, or formal bank transfer as stated in your proposal.",
+          "Clients remain solely responsible for ensuring that their business model, published copy, customer communications, and data processing activities comply with applicable Ugandan laws and any sector-specific regulations.",
         ],
       },
       {
         id: "ip-handover",
-        heading: "3. 100% Source Code & Design File ownership on completion",
+        heading: "3. Intellectual property split & 100% Client Source Code handover",
         paragraphs: [
-          "We do not lock clients into proprietary agencies or perpetual licensing ransom. Upon settlement of the final milestone invoice for custom client engagements, 100% of custom application source code, database schemas/migrations, and editable UI/brand design files transfer cleanly to the client's repositories.",
-          "Turnkey product deployments such as Smart Report Engine follow transparent per-institution licensing or custom ownership terms stated explicitly in the institution's onboarding agreement.",
+          "Arch Computing retains ownership of this website, our public brand identity, generic open-source/reusable engineering scaffolding, and illustrative prototypes built prior to an engagement.",
+          "Upon full settlement of agreed milestone invoices for custom client engagements, 100% of custom application source code, project-specific database schemas/migrations, and editable UI/brand design files transfer cleanly to the client's repositories with zero vendor lock-in. Turnkey products such as Smart Report Engine follow explicit per-institution terms in the signed onboarding agreement.",
         ],
       },
       {
@@ -146,16 +148,16 @@ export const LEGAL_DOCUMENTS: Record<PolicyType, LegalDocumentData> = {
       },
       {
         id: "interactive-sandboxes",
-        heading: "5. Public website sandboxes & synthetic demonstrations",
+        heading: "5. Working prototypes & sample-data disclosure",
         paragraphs: [
-          "Interactive product sandboxes hosted under /demos and showcase visuals on this website use synthetic demonstration data (for example, illustrative learner names and synthetic payment references) to let prospective clients evaluate live behavior without exposing confidential client data.",
+          "Interactive product sandboxes hosted under /demos and showcase visuals on this website — including Smart Report Engine v2, Kasra Atelier, Eddy Motors, and Savannah Table — use synthetic sample data (illustrative names, mock prices, and simulated MoMo events) so prospective clients can evaluate live behavior without exposing confidential client data.",
         ],
       },
       {
         id: "governing-law",
-        heading: "6. Confidentiality & governing law",
+        heading: "6. Confidentiality, limitation of liability & governing law",
         paragraphs: [
-          "Both parties maintain strict confidentiality around proprietary business rules, customer ledgers, and operational metrics shared during scoping or engineering. These Terms are governed by the laws of the Republic of Uganda.",
+          "Both parties maintain strict confidentiality around proprietary business rules, customer ledgers, and operational metrics shared during scoping or engineering (NDAs available on request). To the maximum extent permitted by law, Arch Computing's liability under an engagement is governed by the executed SOW and capped at fees paid for the disputed milestone. These Terms are governed by the laws of the Republic of Uganda.",
         ],
       },
     ],

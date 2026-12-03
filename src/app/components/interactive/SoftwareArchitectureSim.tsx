@@ -19,10 +19,10 @@ const ROLE_DATA: Record<
     badge: "Full Cohort & User Governance",
     canWrite: ["Manage staff roles & cohorts", "Approve final report batches", "Export full audit logs"],
     restricted: ["Cannot purge immutable financial audit rows"],
-    sampleAction: "POST /api/cohorts/s3a/approve-reports",
+    sampleAction: "POST /api/cohorts/p5-blue/approve-reports",
     payload: {
       actor_role: "admin",
-      cohort_id: "S3-EAST-2026",
+      cohort_id: "P5-BLUE-2026",
       learners_verified: 42,
       pdf_batch_status: "SIGNED_READY",
       timestamp: "2026-12-01T10:15:00Z",
@@ -36,9 +36,9 @@ const ROLE_DATA: Record<
     payload: {
       actor_role: "teacher",
       subject: "Mathematics",
-      cohort: "S2-WEST",
+      cohort: "P4-WEST",
       records_queued: 18,
-      sync_strategy: "indexeddb_idempotent_merge",
+      sync_strategy: "powersync_wa_sqlite_merge",
     },
   },
   Finance: {

@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Bot,
+  Car,
   CheckCircle2,
   ChevronRight,
   Code2,
@@ -14,6 +15,7 @@ import {
   ShoppingCart,
   Sparkles,
   Stethoscope,
+  Utensils,
 } from "lucide-react";
 import { CTASection } from "../../components/CTASection";
 import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
@@ -22,12 +24,18 @@ type DemoCategory =
   | "All"
   | "Operations"
   | "Commerce & MoMo"
+  | "Luxury Couture"
+  | "Auto & Field Ops"
+  | "Food & Quick-Commerce"
   | "Aura AI (Beta)"
   | "Healthcare";
 
 const CATEGORIES: DemoCategory[] = [
   "All",
   "Operations",
+  "Luxury Couture",
+  "Auto & Field Ops",
+  "Food & Quick-Commerce",
   "Commerce & MoMo",
   "Aura AI (Beta)",
   "Healthcare",
@@ -131,6 +139,66 @@ const PROTOTYPES: DemoPrototype[] = [
       "MTN MoMo, Airtel Money & Card receipt logging",
     ],
     roles: ["Reception", "Clinician", "Pharmacy"],
+  },
+  {
+    id: "kasra-luxury-atelier",
+    category: "Luxury Couture",
+    badge: "LUXURY COUTURE · UGX/USD/GBP",
+    badgeTone: "orange",
+    title: "Kasra — Modest Women’s Couture & Bespoke Men’s Shirts",
+    subtitle:
+      "Full editorial storefront and Kampala atelier backend covering Graduation, Nikah, Silk Abayas & Everyday Sets plus luxury Men's Giza-87 Shirts Only — featuring bespoke measurements, keepsake gift boxes, and live tailoring queues.",
+    deliveryWindow: "2–4 weeks",
+    launchHref: "/demos/kasra-luxury-atelier",
+    scopeHref: "/contact?service=Web%20%26%20E-Commerce",
+    icon: Sparkles,
+    highlights: [
+      "Women's modest line + Men's Luxury Shirts ONLY catalog",
+      "Live UGX / USD / GBP currency switcher & MoMo checkout",
+      "Bespoke measurement form & Keepsake Gift Box option",
+      "Synced Boutique Shopper & Atelier Store Admin workflow",
+    ],
+    roles: ["Boutique Shopper", "Atelier Store Admin"],
+  },
+  {
+    id: "eddy-motors",
+    category: "Auto & Field Ops",
+    badge: "WANTONI MUKONO · AI OBD2",
+    badgeTone: "obsidian",
+    title: "Eddy Motors — Wantoni HQ Auto Care & Nationwide Mobile Rescue",
+    subtitle:
+      "Flagship Kampala–Jinja Highway workshop in Wantoni, Mukono paired with nationwide Uganda mobile mechanic rescue. Test AI OBD2 & symptom triage, itemized MoMo escrow quotes, digital repair approvals, and 8-point safety checklists.",
+    deliveryWindow: "2–4 weeks",
+    launchHref: "/demos/eddy-motors",
+    scopeHref: "/contact?service=Software%20%26%20Data%20Systems",
+    icon: Car,
+    highlights: [
+      "Aura AI OBD2 code & symptom fault triage with severity verdict",
+      "Wantoni bay booking, home pickup & Uganda-wide rescue dispatch",
+      "Field Mechanic 8-point checklist & driver digital photo approval",
+      "Instant technician MTN MoMo payout & bay capacity board",
+    ],
+    roles: ["Driver / Car Owner", "Field Mechanic", "Eddy Motors HQ"],
+  },
+  {
+    id: "restaurant-food-ops",
+    category: "Food & Quick-Commerce",
+    badge: "KDS & RIDER OPS",
+    badgeTone: "subtle",
+    title: "Savannah Table — Restaurant Ordering, Kitchen KDS & Rider P&L",
+    subtitle:
+      "Unified hospitality and quick-commerce demo connecting QR dining / Kampala delivery orders directly to a live Kitchen Display bump board (KDS), rider dispatch zones, and real-time kitchen net margin metrics.",
+    deliveryWindow: "2–4 weeks",
+    launchHref: "/demos/restaurant-food-ops",
+    scopeHref: "/contact?service=Web%20%26%20E-Commerce",
+    icon: Utensils,
+    highlights: [
+      "Dine-in QR, Counter Pickup & Kampala Delivery order flows",
+      "Customer MTN MoMo checkout fires tickets directly into KDS",
+      "Kitchen Display SLA status progression (Queued -> Handed Off)",
+      "Live daily revenue, COGS & kitchen margin P&L ledger",
+    ],
+    roles: ["Customer Ordering", "Kitchen Display (KDS)", "Rider & Owner P&L"],
   },
 ];
 

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { useAutoShowcase } from "../hooks/useAutoShowcase";
@@ -210,6 +210,13 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
 
+  useEffect(() => {
+    SCHOOL_SCREENS.forEach((s) => {
+      const img = new Image();
+      img.src = s.image;
+    });
+  }, []);
+
   const {
     isInView,
     isAutoPlaying,
@@ -399,27 +406,27 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                     </div>
 
                     <div className="relative aspect-[16/9] w-full bg-[#F8F9FC] overflow-hidden">
-                      <AnimatePresence mode="wait" custom={direction} initial={false}>
+                      <AnimatePresence custom={direction} initial={false}>
                         <motion.img
                           key={activeScreen.id}
                           custom={direction}
                           src={activeScreen.image}
                           alt={activeScreen.title}
-                          initial={reduceMotion ? false : { opacity: 0, x: direction * 30, scale: 0.985 }}
-                          animate={{ opacity: 1, x: 0, scale: 1 }}
-                          exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 22, scale: 0.99 }}
-                          transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
-                          className="w-full h-full object-cover object-top"
+                          initial={reduceMotion ? false : { opacity: 0, x: direction * 18 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 14 }}
+                          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                          className="absolute inset-0 w-full h-full object-cover object-top"
                           decoding="async"
                         />
                       </AnimatePresence>
                       <AnimatePresence mode="wait">
                         <motion.div
                           key={`work-toast-${activeIndex}`}
-                          initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                          initial={reduceMotion ? false : { opacity: 0, y: 6 }}
                           animate={{ opacity: 1, y: 0 }}
-                          exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-                          transition={{ duration: 0.28, delay: reduceMotion ? 0 : 0.12 }}
+                          exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
+                          transition={{ duration: 0.24, delay: reduceMotion ? 0 : 0.08 }}
                           className="hidden sm:inline-flex items-center gap-2 absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-[#121317]/92 backdrop-blur-md border border-white/15 font-['JetBrains_Mono'] text-[10.5px] text-white shadow-lg"
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
@@ -430,14 +437,14 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                   </div>
                 </div>
 
-                <div className="lg:col-span-4 flex flex-col justify-between">
-                  <AnimatePresence mode="wait">
+                <div className="lg:col-span-4 flex flex-col justify-between min-h-[340px] lg:min-h-[385px]">
+                  <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={`work-meta-${activeScreen.id}`}
-                      initial={reduceMotion ? false : { opacity: 0, x: direction * 14 }}
+                      initial={reduceMotion ? false : { opacity: 0, x: direction * 10 }}
                       animate={{ opacity: 1, x: 0 }}
-                      exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 12 }}
-                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 8 }}
+                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-3">
                         <ActiveIcon size={14} />

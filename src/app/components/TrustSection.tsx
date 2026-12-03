@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import {
@@ -99,6 +99,13 @@ export function TrustSection() {
 
   const [activeTab, setActiveTab] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
+
+  useEffect(() => {
+    SHOWCASE_SCREENS.forEach((s) => {
+      const img = new Image();
+      img.src = s.image;
+    });
+  }, []);
 
   const {
     isInView,
@@ -281,17 +288,17 @@ export function TrustSection() {
                   </div>
 
                   <div className="relative aspect-[16/9] w-full bg-[#F8F9FC] overflow-hidden">
-                    <AnimatePresence mode="wait" custom={direction} initial={false}>
+                    <AnimatePresence custom={direction} initial={false}>
                       <motion.img
                         key={activeScreen.id}
                         custom={direction}
                         src={activeScreen.image}
                         alt={activeScreen.headline}
-                        initial={reduceMotion ? false : { opacity: 0, x: direction * 30, scale: 0.985 }}
-                        animate={{ opacity: 1, x: 0, scale: 1 }}
-                        exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 22, scale: 0.99 }}
-                        transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
-                        className="w-full h-full object-cover object-top"
+                        initial={reduceMotion ? false : { opacity: 0, x: direction * 18 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 14 }}
+                        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute inset-0 w-full h-full object-cover object-top"
                         decoding="async"
                       />
                     </AnimatePresence>
@@ -300,10 +307,10 @@ export function TrustSection() {
                     <AnimatePresence mode="wait">
                       <motion.div
                         key={`toast-${activeTab}`}
-                        initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                        initial={reduceMotion ? false : { opacity: 0, y: 6 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-                        transition={{ duration: 0.28, delay: reduceMotion ? 0 : 0.12 }}
+                        exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
+                        transition={{ duration: 0.24, delay: reduceMotion ? 0 : 0.08 }}
                         className="hidden sm:inline-flex items-center gap-2 absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-[#121317]/92 backdrop-blur-md border border-white/15 font-['JetBrains_Mono'] text-[10.5px] text-white shadow-lg"
                       >
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
@@ -318,14 +325,14 @@ export function TrustSection() {
                 </p>
               </div>
 
-              <div className="lg:col-span-4 flex flex-col justify-between h-full">
-                <AnimatePresence mode="wait">
+              <div className="lg:col-span-4 flex flex-col justify-between min-h-[340px] lg:min-h-[385px]">
+                <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={`meta-${activeScreen.id}`}
-                    initial={reduceMotion ? false : { opacity: 0, x: direction * 14 }}
+                    initial={reduceMotion ? false : { opacity: 0, x: direction * 10 }}
                     animate={{ opacity: 1, x: 0 }}
-                    exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 12 }}
-                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 8 }}
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                     className="flex flex-col justify-between h-full"
                   >
                     <div>

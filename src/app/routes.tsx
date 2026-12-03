@@ -126,6 +126,22 @@ export const router = createBrowserRouter([
         path: "demos/clinic-patient-ops",
         lazy: async () => ({ Component: (await import("./pages/demos/ClinicPatientOpsDemo")).ClinicPatientOpsDemo }),
       },
+      {
+        path: "demos/kasra-luxury-atelier",
+        lazy: async () => ({ Component: (await import("./pages/demos/KasraLuxuryAtelierDemo")).KasraLuxuryAtelierDemo }),
+      },
+      {
+        path: "demos/eddy-motors",
+        lazy: async () => ({ Component: (await import("./pages/demos/EddyMotorsDemo")).EddyMotorsDemo }),
+      },
+      {
+        path: "demos/restaurant-food-ops",
+        lazy: async () => ({ Component: (await import("./pages/demos/RestaurantFoodOpsDemo")).RestaurantFoodOpsDemo }),
+      },
+      {
+        path: "site-map",
+        lazy: async () => ({ Component: (await import("./pages/SiteMap")).SiteMap }),
+      },
 
       // Standalone Vertical Solution Pages
       {

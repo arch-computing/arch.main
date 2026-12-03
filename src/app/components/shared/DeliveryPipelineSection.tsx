@@ -393,7 +393,7 @@ export function DeliveryPipelineSection({
           </div>
 
           {/* Active Stage Spotlight Panel */}
-          <div className="pt-6 md:pt-7 overflow-hidden">
+          <div className="pt-6 md:pt-7 overflow-hidden min-h-[210px] lg:min-h-[168px]">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={`${preset}-${activeStage.num}`}

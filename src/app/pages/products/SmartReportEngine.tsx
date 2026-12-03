@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import {
@@ -184,8 +184,8 @@ const FAQS = [
     a: "Secular UNEB assessments render in crisp left-to-right English layout while Theology modules render authentically right-to-left with Arabic typography and Arabic-Indic numerals — both locked to print-exact A4 proportions inside one unified system.",
   },
   {
-    q: "How long does onboarding take and how are milestones paid?",
-    a: "School onboarding — importing your learner roster, configuring cohorts, mapping subjects, branding templates, and training staff — typically ships in 2–4 weeks. Milestone payments accept MTN MoMo, Airtel Money, and Card with 100% institutional ownership of your database and records.",
+    q: "How long does onboarding take and how does v2 Multi-Tenant + AI expansion work?",
+    a: "School onboarding — importing your learner roster, configuring cohorts, mapping subjects, branding templates, and training staff — typically ships in 2–4 weeks. Our upcoming v2 release expands single-campus stability into multi-school tenancies, Secondary O-Level (S.1–S.4 NCDC CBC) and A-Level (S.5–S.6 UNEB UACE) grading tracks, AI parent progress briefs, and direct WhatsApp report card dispatch. Milestone payments accept MTN MoMo, Airtel Money, and Card with 100% institutional ownership.",
   },
 ];
 
@@ -194,6 +194,13 @@ export function SmartReportEngine() {
   const reduceMotion = useReducedMotion();
   const [activeIdx, setActiveIdx] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  useEffect(() => {
+    ENGINE_MODULES.forEach((m) => {
+      const img = new Image();
+      img.src = m.image;
+    });
+  }, []);
 
   const { isInView, isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef: tourRef,
@@ -410,23 +417,23 @@ export function SmartReportEngine() {
 
             <div className="p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8">
-                <div className="rounded-2xl overflow-hidden border border-[rgba(18,19,23,0.1)] bg-[#FAF7F2] aspect-[16/9]">
-                  <AnimatePresence mode="wait">
+                <div className="relative rounded-2xl overflow-hidden border border-[rgba(18,19,23,0.1)] bg-[#FAF7F2] aspect-[16/9]">
+                  <AnimatePresence initial={false}>
                     <motion.img
                       key={activeModule.id}
                       src={activeModule.image}
                       alt={activeModule.headline}
-                      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+                      initial={reduceMotion ? false : { opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={reduceMotion ? undefined : { opacity: 0 }}
                       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                      className="w-full h-full object-cover object-top"
+                      className="absolute inset-0 w-full h-full object-cover object-top"
                     />
                   </AnimatePresence>
                 </div>
               </div>
 
-              <div className="lg:col-span-4 space-y-5">
+              <div className="lg:col-span-4 space-y-5 min-h-[340px] flex flex-col justify-center">
                 <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.15em] text-[#CD5E33]">
                   {activeModule.tag}
                 </div>
@@ -495,6 +502,26 @@ export function SmartReportEngine() {
               </ScrollStaggerItem>
             ))}
           </ScrollStaggerGroup>
+
+          <div className="mt-10 rounded-2xl border border-[#CD5E33]/25 bg-[#FFF9F6] p-6 md:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="max-w-2xl">
+              <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33] font-semibold mb-1.5">
+                ACTIVE V2 ROADMAP · MULTI-TENANT + AURA AI
+              </div>
+              <h3 className="text-lg md:text-xl font-medium text-[#121317] mb-2">
+                Expanding from proven Primary &amp; Nursery schools to multi-tenant Secondary &amp; AI workflows.
+              </h3>
+              <p className="text-sm text-[#45474D] leading-relaxed">
+                Alongside our live UNEB Primary (P.1–P.7), Nursery, and Theology RTL core, v2 introduces multi-school tenancy switching, Uganda Secondary O-Level (S.1–S.4 NCDC CBC 20% project + 80% UCE) &amp; A-Level (S.5–S.6 UNEB UACE /20 pts) schemas, AI parent progress briefs, and direct WhatsApp report dispatch.
+              </p>
+            </div>
+            <Link
+              to="/demos/academic-control-room"
+              className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-[#121317] text-white px-5 py-3 text-sm font-medium hover:bg-[#1E2027] transition-colors"
+            >
+              Preview v2 Multi-Tenant Sandbox →
+            </Link>
+          </div>
         </div>
       </section>
 

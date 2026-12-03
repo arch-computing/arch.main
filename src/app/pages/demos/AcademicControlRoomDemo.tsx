@@ -26,10 +26,54 @@ import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
 
 type RoleView = "Teacher" | "Principal" | "Bursar";
 type WorkspaceTab = "marks" | "report";
+type TenantSectorKey = "primary" | "olevel" | "alevel";
+
+interface TenantPreset {
+  key: TenantSectorKey;
+  schoolName: string;
+  badge: string;
+  cohort: string;
+  curriculumLabel: string;
+  scaleNote: string;
+  subjects: [string, string, string, string];
+  arabicSubjectLabels?: [string, string, string, string];
+}
+
+const TENANT_PRESETS: Record<TenantSectorKey, TenantPreset> = {
+  primary: {
+    key: "primary",
+    schoolName: "Kampala Model Primary",
+    badge: "LIVE CORE · UNEB PLE + THEOLOGY",
+    cohort: "P.5 Blue",
+    curriculumLabel: "Primary (P.1–P.7) + Islamic Theology RTL",
+    scaleNote: "UNEB D1–F9 · Aggregate 4–36",
+    subjects: ["Mathematics", "English", "Arabic Studies", "Basic Science"],
+    arabicSubjectLabels: ["الرياضيات", "اللغة الإنجليزية", "اللغة العربية", "العلوم المتكاملة"],
+  },
+  olevel: {
+    key: "olevel",
+    schoolName: "Mukono Crest Secondary",
+    badge: "V2 ROADMAP · NCDC O-LEVEL CBC",
+    cohort: "S.3 East",
+    curriculumLabel: "Lower Secondary (S.1–S.4) Competency-Based",
+    scaleNote: "20% Project + 80% UCE · A–E Descriptors",
+    subjects: ["Mathematics", "Physics", "Chemistry", "ICT Project"],
+  },
+  alevel: {
+    key: "alevel",
+    schoolName: "Ntinda Science High",
+    cohort: "S.6 PCM/ICT",
+    badge: "V2 ROADMAP · UNEB A-LEVEL UACE",
+    curriculumLabel: "Upper Secondary (S.5–S.6) Principal Combinations",
+    scaleNote: "UACE A–F (6–0 pts) + Sub O (1 pt) / 20 Max",
+    subjects: ["Physics (P510)", "Chemistry (P525)", "Math (P425)", "General Paper"],
+  },
+};
 
 interface SyntheticLearner {
   id: string;
   regNo: string;
+  gender: "Female" | "Male";
   nameEn: string;
   nameAr: string;
   cohort: string;
@@ -46,14 +90,15 @@ interface SyntheticLearner {
 const INITIAL_LEARNERS: SyntheticLearner[] = [
   {
     id: "L-01",
-    regNo: "SYN-2026-014",
-    nameEn: "Amina Namukasa",
-    nameAr: "أمينة ناموكاسا",
-    cohort: "S3-EAST",
-    math: 88,
-    english: 82,
-    arabic: 91,
-    science: 85,
+    regNo: "KMA-2026-014",
+    gender: "Female",
+    nameEn: "Amina Nakato",
+    nameAr: "آمنة ناكاتو",
+    cohort: "P.5 Blue",
+    math: 92,
+    english: 86,
+    arabic: 94,
+    science: 89,
     feeBalanceUgx: 0,
     feeRail: "MTN MoMo",
     feeStatus: "Verified",
@@ -61,14 +106,15 @@ const INITIAL_LEARNERS: SyntheticLearner[] = [
   },
   {
     id: "L-02",
-    regNo: "SYN-2026-019",
-    nameEn: "Ibrahim Kato",
-    nameAr: "إبراهيم كاتو",
-    cohort: "S3-EAST",
-    math: 76,
-    english: 71,
-    arabic: 80,
-    science: 74,
+    regNo: "KMA-2026-019",
+    gender: "Male",
+    nameEn: "Farouk Ssemakula",
+    nameAr: "فاروق سيماكولا",
+    cohort: "P.5 Blue",
+    math: 88,
+    english: 82,
+    arabic: 91,
+    science: 85,
     feeBalanceUgx: 185000,
     feeRail: "Airtel Money",
     feeStatus: "Pending Match",
@@ -76,13 +122,14 @@ const INITIAL_LEARNERS: SyntheticLearner[] = [
   },
   {
     id: "L-03",
-    regNo: "SYN-2026-023",
-    nameEn: "Sarah Nakato",
-    nameAr: "سارة ناكاتو",
-    cohort: "S3-EAST",
-    math: 92,
-    english: 89,
-    arabic: 86,
+    regNo: "KMA-2026-023",
+    gender: "Female",
+    nameEn: "Zahra Nabirye",
+    nameAr: "زهرة نابيري",
+    cohort: "P.5 Blue",
+    math: 94,
+    english: 91,
+    arabic: 87,
     science: 90,
     feeBalanceUgx: 0,
     feeRail: "Card",
@@ -91,14 +138,15 @@ const INITIAL_LEARNERS: SyntheticLearner[] = [
   },
   {
     id: "L-04",
-    regNo: "SYN-2026-031",
-    nameEn: "Yusuf Ssemakula",
-    nameAr: "يوسف سيماكولا",
-    cohort: "S3-EAST",
-    math: 64,
-    english: 68,
-    arabic: 72,
-    science: 61,
+    regNo: "KMA-2026-031",
+    gender: "Male",
+    nameEn: "Ibrahim Lwanga",
+    nameAr: "إبراهيم لوانغا",
+    cohort: "P.5 Blue",
+    math: 76,
+    english: 74,
+    arabic: 82,
+    science: 78,
     feeBalanceUgx: 240000,
     feeRail: "MTN MoMo",
     feeStatus: "Pending Match",
@@ -106,14 +154,15 @@ const INITIAL_LEARNERS: SyntheticLearner[] = [
   },
   {
     id: "L-05",
-    regNo: "SYN-2026-037",
-    nameEn: "Grace Babirye",
-    nameAr: "غريس بابيري",
-    cohort: "S3-EAST",
-    math: 53,
-    english: 62,
-    arabic: 59,
-    science: 57,
+    regNo: "KMA-2026-037",
+    gender: "Female",
+    nameEn: "Mariam Namukasa",
+    nameAr: "مريم ناموكاسا",
+    cohort: "P.5 Blue",
+    math: 64,
+    english: 68,
+    arabic: 79,
+    science: 66,
     feeBalanceUgx: 0,
     feeRail: "Airtel Money",
     feeStatus: "Verified",
@@ -218,6 +267,8 @@ export function AcademicControlRoomDemo() {
 
   const [role, setRole] = useState<RoleView>("Teacher");
   const [activeTab, setActiveTab] = useState<WorkspaceTab>("marks");
+  const [tenantKey, setTenantKey] = useState<TenantSectorKey>("primary");
+  const [aiScanVisible, setAiScanVisible] = useState(false);
   const [isOffline, setIsOffline] = useState(false);
   const [queuedChanges, setQueuedChanges] = useState<string[]>([]);
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
@@ -225,6 +276,7 @@ export function AcademicControlRoomDemo() {
   const [learners, setLearners] = useState<SyntheticLearner[]>(INITIAL_LEARNERS);
   const [selectedLearnerId, setSelectedLearnerId] = useState<string>(INITIAL_LEARNERS[0].id);
   const [cohortApproved, setCohortApproved] = useState(false);
+  const tenant = TENANT_PRESETS[tenantKey];
 
   const selectedLearner =
     learners.find((l) => l.id === selectedLearnerId) ?? learners[0];
@@ -292,7 +344,7 @@ export function AcademicControlRoomDemo() {
     const nextState = !cohortApproved;
     setCohortApproved(nextState);
     recordMutation(
-      `IndexedDB POST cohort/S3-EAST/approval=${nextState ? "SIGNED_LOCKED" : "DRAFT"}`
+      `IndexedDB POST cohort/${tenant.cohort.replace(/\s+/g, "-")}/approval=${nextState ? "SIGNED_LOCKED" : "DRAFT"}`
     );
   };
 
@@ -361,18 +413,16 @@ export function AcademicControlRoomDemo() {
                 VERIFIED SCHOOL SYSTEM ARCHITECTURE
               </span>
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] text-xs font-medium text-[#45474D]">
-                Synthetic Sandbox Cohort · S3-EAST
+                {tenant.schoolName} · {tenant.cohort}
               </span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl md:text-[48px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-4">
-              Smart Report Engine &amp; Academic Control Room
+              Smart Report Engine v2 · Multi-Tenant Control Room
             </h1>
 
             <p className="text-base md:text-[17px] text-[#45474D] leading-[1.6] max-w-2xl">
-              Explore the multi-role architecture powering our live Ugandan school deployment:
-              switch staff permissions, edit marks offline with IndexedDB queuing, and preview
-              bilingual English (LTR) + Arabic (RTL) report cards in real time.
+              Switch live between Uganda education sectors (Primary UNEB + Islamic Theology, Secondary O-Level NCDC CBC, and A-Level UACE), test offline SQLite queuing, run AI parent summaries, and preview error-free bilingual English/Arabic reports.
             </p>
           </div>
 
@@ -532,6 +582,76 @@ export function AcademicControlRoomDemo() {
             </div>
           </div>
 
+          {/* Multi-Tenant Ugandan School & Curriculum Sector Switcher (v2 Architecture) */}
+          <div className="bg-[#FAF7F2] border-b border-[rgba(18,19,23,0.08)] px-5 md:px-7 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#9A3E1B] mr-1">
+                MULTI-TENANT SECTOR:
+              </span>
+              {(["primary", "olevel", "alevel"] as TenantSectorKey[]).map((key) => {
+                const preset = TENANT_PRESETS[key];
+                const isOn = tenantKey === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setTenantKey(key)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                      isOn
+                        ? "bg-[#0F4D25] text-white border-[#0F4D25]"
+                        : "bg-white hover:bg-[#F3EFE8] text-[#45474D] border-[rgba(18,19,23,0.1)]"
+                    }`}
+                  >
+                    {preset.schoolName} ({preset.cohort})
+                  </button>
+                );
+              })}
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-['JetBrains_Mono'] text-[10.5px] text-[#57534E]">
+                {tenant.scaleNote}
+              </span>
+              <button
+                type="button"
+                onClick={() => setAiScanVisible((v) => !v)}
+                className="px-3 py-1.5 rounded-full bg-white hover:bg-[#FFF3EE] border border-[rgba(205,94,51,0.3)] font-['JetBrains_Mono'] text-[10.5px] font-medium text-[#9A3E1B] transition-colors cursor-pointer"
+              >
+                {aiScanVisible ? "Hide AI Summary" : "✦ Run AI Term Summary"}
+              </button>
+            </div>
+          </div>
+
+          {aiScanVisible && (
+            <div className="bg-[#121317] text-white px-5 md:px-7 py-4 border-b border-white/10">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+                <div className="rounded-xl bg-white/5 border border-white/10 p-3.5">
+                  <div className="font-['JetBrains_Mono'] text-[10px] text-[#F4A282] uppercase tracking-wider mb-1">
+                    AI PARENT BRIEF · {selectedLearner.nameEn.toUpperCase()}
+                  </div>
+                  <p className="text-[#E5E7EB] leading-relaxed">
+                    "{selectedLearner.nameEn} maintains a strong {selectedAvg}% average in {tenant.cohort}, excelling in {tenant.subjects[0]} ({selectedLearner.math}%) and {tenant.subjects[2]} ({selectedLearner.arabic}%)."
+                  </p>
+                </div>
+                <div className="rounded-xl bg-white/5 border border-white/10 p-3.5">
+                  <div className="font-['JetBrains_Mono'] text-[10px] text-emerald-400 uppercase tracking-wider mb-1">
+                    AI ANOMALY SCAN · {tenant.cohort.toUpperCase()}
+                  </div>
+                  <p className="text-[#E5E7EB] leading-relaxed">
+                    Zero corrupted formulas detected across {learners.length} learners. Flagged 1 minor variance (&gt;10% shift vs BOT) for Head Teacher verification before A4 print.
+                  </p>
+                </div>
+                <div className="rounded-xl bg-white/5 border border-white/10 p-3.5">
+                  <div className="font-['JetBrains_Mono'] text-[10px] text-sky-400 uppercase tracking-wider mb-1">
+                    WHATSAPP PARENT DELIVERY QUEUE
+                  </div>
+                  <p className="text-[#E5E7EB] leading-relaxed">
+                    Signed PDF report dossier queued for guardian dispatch with MTN MoMo fee clearance slip ({selectedLearner.feeStatus}).
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Reporting-Cycle Stage Pipeline */}
           <div className="px-5 md:px-7 pt-4">
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -647,7 +767,7 @@ export function AcademicControlRoomDemo() {
                         {classAverageOverall}%
                       </div>
                       <div className="text-[11px] text-[#45474D] mt-0.5">
-                        5 synthetic learners · S3-EAST
+                        5 synthetic learners · {tenant.cohort}
                       </div>
                     </div>
 
@@ -683,11 +803,11 @@ export function AcademicControlRoomDemo() {
                         <thead>
                           <tr className="bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.12em] text-[#6B7280]">
                             <th className="py-3.5 px-4">Synthetic Learner</th>
-                            <th className="py-3.5 px-3">Math (0–100)</th>
-                            <th className="py-3.5 px-3">English</th>
-                            <th className="py-3.5 px-3">Arabic</th>
-                            <th className="py-3.5 px-3">Science</th>
-                            <th className="py-3.5 px-3">Math Grade</th>
+                            <th className="py-3.5 px-3">{tenant.subjects[0]}</th>
+                            <th className="py-3.5 px-3">{tenant.subjects[1]}</th>
+                            <th className="py-3.5 px-3">{tenant.subjects[2]}</th>
+                            <th className="py-3.5 px-3">{tenant.subjects[3]}</th>
+                            <th className="py-3.5 px-3">Grade</th>
                             {role === "Bursar" ? (
                               <th className="py-3.5 px-4">MoMo / Card Fee Ledger</th>
                             ) : (
@@ -713,7 +833,7 @@ export function AcademicControlRoomDemo() {
                                     {learner.nameEn}
                                   </div>
                                   <div className="font-['JetBrains_Mono'] text-[11px] text-[#6B7280]">
-                                    {learner.regNo} · {learner.cohort}
+                                    {learner.regNo} · {tenant.cohort}
                                   </div>
                                 </td>
 
@@ -882,7 +1002,7 @@ export function AcademicControlRoomDemo() {
                         </h3>
                         <p className="text-xs text-[#45474D] mt-1">
                           Learner: <strong className="text-[#121317]">{selectedLearner.nameEn}</strong>{" "}
-                          · Reg: {selectedLearner.regNo} · Cohort: {selectedLearner.cohort}
+                          · Reg: {selectedLearner.regNo} · Cohort: {tenant.cohort} · {tenant.schoolName}
                         </p>
                       </div>
 
@@ -894,9 +1014,9 @@ export function AcademicControlRoomDemo() {
                           التقرير الأكاديمي الفصلي (نموذج تجريبي)
                         </h3>
                         <p className="text-xs text-[#45474D] mt-1">
-                          الطالب:{" "}
-                          <strong className="text-[#121317]">{selectedLearner.nameAr}</strong> ·
-                          الصف: {selectedLearner.cohort}
+                          {selectedLearner.gender === "Female" ? "الطالبة:" : "الطالب:"}{" "}
+                          <strong className="text-[#121317]">{selectedLearner.nameAr}</strong> ·{" "}
+                          الصف: {tenant.cohort}
                         </p>
                       </div>
                     </div>
@@ -906,14 +1026,14 @@ export function AcademicControlRoomDemo() {
                       {/* English LTR Table */}
                       <div dir="ltr" className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-4">
                         <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.14em] text-[#6B7280] mb-3">
-                          ENGLISH ASSESSMENT SUMMARY (LTR)
+                          {tenant.curriculumLabel.toUpperCase()} (LTR)
                         </div>
                         <div className="space-y-2.5 text-sm">
                           {[
-                            { label: "Mathematics", score: selectedLearner.math },
-                            { label: "English Language", score: selectedLearner.english },
-                            { label: "Arabic Studies", score: selectedLearner.arabic },
-                            { label: "Integrated Science", score: selectedLearner.science },
+                            { label: tenant.subjects[0], score: selectedLearner.math },
+                            { label: tenant.subjects[1], score: selectedLearner.english },
+                            { label: tenant.subjects[2], score: selectedLearner.arabic },
+                            { label: tenant.subjects[3], score: selectedLearner.science },
                           ].map((subj) => {
                             const g = computeGrade(subj.score);
                             return (

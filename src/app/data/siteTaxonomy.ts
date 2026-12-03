@@ -153,19 +153,29 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
         overviewHref: "/demos",
         items: [
           {
-            label: "All Interactive Sandboxes",
+            label: "All Interactive Sandboxes (7)",
             href: "/demos",
             themeKey: "brand",
+          },
+          {
+            label: "Kasra Luxury Couture Storefront",
+            href: "/demos/kasra-luxury-atelier",
+            themeKey: "design",
+          },
+          {
+            label: "Eddy Motors Wantoni & AI OBD2",
+            href: "/demos/eddy-motors",
+            themeKey: "brand",
+          },
+          {
+            label: "Savannah Table Food & KDS Ops",
+            href: "/demos/restaurant-food-ops",
+            themeKey: "web",
           },
           {
             label: "Retail POS & MoMo Sandbox",
             href: "/demos/commerce-pos-momo",
             themeKey: "retail",
-          },
-          {
-            label: "Clinic Intake & Queue Sandbox",
-            href: "/demos/clinic-patient-ops",
-            themeKey: "healthcare",
           },
         ],
       },
@@ -551,7 +561,8 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: "Demos & Company",
     links: [
-      { label: "Interactive Sandboxes", href: "/demos" },
+      { label: "All 7 Live Prototypes", href: "/demos" },
+      { label: "Complete Site Map", href: "/site-map" },
       { label: "Use Cases Explorer", href: "/use-cases" },
       { label: "Guides & FAQs", href: "/resources/faqs" },
       { label: "About Arch Computing", href: "/about" },

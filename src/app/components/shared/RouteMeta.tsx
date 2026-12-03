@@ -57,6 +57,26 @@ const EXACT_META: Record<string, MetaEntry> = {
     description:
       "Interactive role-switching sandbox for marks entry, offline SQLite queuing, and bilingual English/Arabic reports.",
   },
+  "/demos/kasra-luxury-atelier": {
+    title: "Kasra Luxury Atelier Prototype — Modest Couture & Bespoke Shirts | Arch Computing",
+    description:
+      "Interactive luxury e-commerce and atelier operations prototype in UGX/USD/GBP built by Arch Computing.",
+  },
+  "/demos/eddy-motors": {
+    title: "Eddy Motors Prototype — Wantoni Auto Care & AI OBD2 Triage | Arch Computing",
+    description:
+      "Interactive Wantoni, Mukono workshop + nationwide Uganda mobile mechanic dispatch & AI OBD2 diagnostic prototype.",
+  },
+  "/demos/restaurant-food-ops": {
+    title: "Savannah Table Prototype — Restaurant, KDS & Rider Ops | Arch Computing",
+    description:
+      "Interactive restaurant ordering, live Kitchen Display (KDS), and Kampala rider dispatch prototype.",
+  },
+  "/site-map": {
+    title: "Site Map — Complete Route Directory | Arch Computing",
+    description:
+      "Complete architectural index of Arch Computing pages, capabilities, industry solutions, demos, and policies.",
+  },
   "/services/design/ads-motion-content": {
     title: "Digital Ads, Motion & Content Studio — Arch Computing",
     description:

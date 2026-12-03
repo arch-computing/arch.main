@@ -257,7 +257,7 @@ export function InteractiveDemosSection() {
         {/* Interactive Workspace Card */}
         <div
           {...hoverHandlers}
-          className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 md:p-8 overflow-hidden"
+          className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 md:p-8 overflow-hidden min-h-[470px] lg:min-h-[410px] flex flex-col justify-center"
         >
           <AnimatePresence mode="wait">
             {activeTab === "academic" && (

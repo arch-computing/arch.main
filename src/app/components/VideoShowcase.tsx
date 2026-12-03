@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import {
   AnimatePresence,
@@ -147,10 +147,10 @@ function ShowreelVisualStage({
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={sceneIndex}
-        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 32, scale: 0.985 }}
-        animate={{ opacity: 1, x: 0, scale: 1 }}
-        exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -24, scale: 0.99 }}
-        transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
+        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 16 }}
+        animate={{ opacity: 1, x: 0 }}
+        exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -12 }}
+        transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
         className="w-full h-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center px-6 sm:px-12 md:px-16 pt-6 sm:pt-8 pb-4"
       >
         {/* Left Editorial Typography */}
@@ -408,6 +408,13 @@ export const VideoShowcase = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentServiceIndex, setCurrentServiceIndex] = useState(0);
   const [adVariantIdx, setAdVariantIdx] = useState(0);
+
+  useEffect(() => {
+    SCENES.forEach((sc) => {
+      const b = new Image();
+      b.src = sc.backdropImage;
+    });
+  }, []);
 
   const motionMouseX = useMotionValue(0);
   const motionMouseY = useMotionValue(0);

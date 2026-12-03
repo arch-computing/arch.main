@@ -131,6 +131,39 @@ const ROUTE_CONTEXTS: Array<{ match: (path: string) => boolean; ctx: PageContact
     },
   },
   {
+    match: (p) => p.startsWith("/demos/kasra-luxury-atelier"),
+    ctx: {
+      topic: "Kasra Luxury Couture E-Commerce Prototype",
+      subject: "Inquiry from Kasra Luxury Couture Storefront Demo",
+      whatsappText:
+        "Hello Arch Computing! I just explored the Kasra Luxury Atelier e-commerce prototype and would like to build a branded storefront & bespoke backend for our boutique.",
+      emailBody:
+        "Hello Arch Computing team,\n\nI explored your Kasra Luxury Couture storefront & tailoring backend prototype and would like to scope a bespoke e-commerce build.\n\nBrand Name & Product Lines:\nCurrencies & MoMo Requirements:\n",
+    },
+  },
+  {
+    match: (p) => p.startsWith("/demos/eddy-motors"),
+    ctx: {
+      topic: "Eddy Motors Auto Care & AI OBD2 Prototype",
+      subject: "Inquiry from Eddy Motors Auto Care & AI Dispatch Demo",
+      whatsappText:
+        "Hello Arch Computing! I just tested the Eddy Motors Wantoni & Mobile Rescue prototype with AI OBD2 triage and would like a field dispatch or garage platform.",
+      emailBody:
+        "Hello Arch Computing team,\n\nI explored your Eddy Motors Driver / Mechanic / HQ prototype and would like to scope a similar garage or field-service system.\n\nWorkshop / Fleet Size:\nRegions Covered:\n",
+    },
+  },
+  {
+    match: (p) => p.startsWith("/demos/restaurant-food-ops"),
+    ctx: {
+      topic: "Savannah Table Food & KDS Ops Prototype",
+      subject: "Inquiry from Savannah Table Ordering & KDS Demo",
+      whatsappText:
+        "Hello Arch Computing! I just tried your Savannah Table ordering, Kitchen Display (KDS), and rider dispatch prototype.",
+      emailBody:
+        "Hello Arch Computing team,\n\nI explored your Savannah Table Restaurant & Quick-Commerce demo and would like to build a custom ordering + kitchen system.\n\nLocations / Daily Ticket Volume:\n",
+    },
+  },
+  {
     match: (p) => p.startsWith("/demos"),
     ctx: {
       topic: "Interactive Product Sandboxes",

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   AlertCircle,
@@ -865,6 +865,13 @@ export function AdsMotionContentWidget() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [formatIdx, setFormatIdx] = useState(0);
 
+  useEffect(() => {
+    AD_STUDIO_SPECS.forEach((s) => {
+      const img = new Image();
+      img.src = s.stageImage;
+    });
+  }, []);
+
   const { isAutoPlaying, pause, toggleAutoPlay, hoverHandlers } = useAutoShowcase({
     containerRef,
     firstDelayMs: 1850,
@@ -932,15 +939,16 @@ export function AdsMotionContentWidget() {
             </span>
           </div>
 
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={activeSpec.id}
-              initial={{ opacity: 0, y: 12, scale: 0.99 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.99 }}
-              transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-4 my-auto"
-            >
+          <div className="min-h-[340px] flex flex-col justify-center">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={activeSpec.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-4 my-auto"
+              >
               <div className="aspect-[16/9] w-full rounded-xl overflow-hidden border border-white/12 bg-black">
                 <img
                   src={activeSpec.stageImage}
@@ -957,8 +965,9 @@ export function AdsMotionContentWidget() {
                   {activeSpec.hookCopy}
                 </p>
               </div>
-            </motion.div>
-          </AnimatePresence>
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
           {/* Animated Scrubber Track */}
           <div className="mt-5 pt-4 border-t border-white/10 space-y-2.5">
