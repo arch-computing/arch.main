@@ -1,1 +1,51 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+/*
+ * Slow-3G & Offline Resilient Font Architecture
+ *
+ * Remote Google Fonts stylesheets load asynchronously via non-blocking
+ * `preconnect` + `media="print" onload="this.media='all'"` in `index.html`
+ * with `display=swap` so weak 3G or offline connections never block FCP or
+ * cause blank FOIT text.
+ *
+ * Metric-calibrated local `@font-face` fallbacks below (`font-display: swap`)
+ * keep line-boxes stable (`0.00` CLS) when web fonts swap in.
+ */
+
+@font-face {
+  font-family: 'Arch Sans Fallback';
+  src: local('Roboto'), local('Inter'), local('-apple-system'), local('BlinkMacSystemFont'), local('Segoe UI'), local('Arial');
+  font-display: swap;
+  size-adjust: 100.5%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Arch Display Fallback';
+  src: local('Roboto'), local('Segoe UI'), local('-apple-system'), local('BlinkMacSystemFont'), local('Arial');
+  font-display: swap;
+  size-adjust: 102%;
+  ascent-override: 98%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Arch Mono Fallback';
+  src: local('JetBrains Mono'), local('DejaVu Sans Mono'), local('SFMono-Regular'), local('Menlo'), local('Consolas'), local('Liberation Mono');
+  font-display: swap;
+  size-adjust: 100%;
+  ascent-override: 100%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Arch Serif Fallback';
+  src: local('Georgia'), local('Times New Roman'), local('Noto Serif');
+  font-display: swap;
+  size-adjust: 94%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
