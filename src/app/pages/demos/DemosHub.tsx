@@ -19,6 +19,10 @@ import {
 } from "lucide-react";
 import { CTASection } from "../../components/CTASection";
 import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
+import {
+  MobileSnapDots,
+  useMobileSnapCarousel,
+} from "../../components/shared/InteractiveFeatureCards";
 
 type DemoCategory =
   | "All"
@@ -220,37 +224,40 @@ export function DemosHub() {
       ? PROTOTYPES
       : PROTOTYPES.filter((item) => item.category === selectedCategory);
 
+  const demosCarousel = useMobileSnapCarousel(filteredPrototypes.length);
+  const pillarsCarousel = useMobileSnapCarousel(3);
+
   return (
-    <div className="min-h-screen bg-white text-[#121317]">
+    <div className="min-h-screen bg-white text-[#121317] overflow-x-clip">
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-28 md:pt-36 pb-10 md:pb-16">
+      <section className="relative overflow-hidden pt-24 sm:pt-28 md:pt-36 pb-8 md:pb-16">
         <HeroAtmosphere variant="brand" />
-        <div className="relative z-10 px-6 md:px-12 max-w-7xl mx-auto">
+        <div className="relative z-10 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-1.5 text-xs text-[#6B7280] mb-6"
+          className="flex flex-wrap items-center gap-1.5 text-xs text-[#6B7280] mb-4 md:mb-6"
         >
-          <Link to="/" className="hover:text-[#121317] transition-colors">
+          <Link to="/" className="hover:text-[#121317] transition-colors py-1">
             Home
           </Link>
           <ChevronRight size={12} className="opacity-50" />
           <span className="text-[#121317] font-medium">Live Demos</span>
         </nav>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 items-end">
           <div className="lg:col-span-8">
-            <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] mb-5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#CD5E33]" />
-              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#45474D]">
+            <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] mb-4 md:mb-5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#CD5E33] shrink-0" />
+              <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] text-[#45474D]">
                 INTERACTIVE ENGINEERING SANDBOXES
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-[56px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-5">
+            <h1 className="text-[clamp(1.85rem,6.8vw,3.5rem)] sm:text-5xl md:text-[56px] font-[450] tracking-[-0.03em] leading-[1.08] break-words text-[#121317] mb-4 md:mb-5">
               Explore live working prototypes before we scope a single line.
             </h1>
 
-            <p className="text-base md:text-[18px] text-[#45474D] leading-[1.65] max-w-2xl">
+            <p className="text-[15px] sm:text-base md:text-[18px] text-[#45474D] leading-[1.6] md:leading-[1.65] max-w-2xl">
               Built in Kampala &amp; Mukono across 3 years of engineering experience. Test our
               multi-role permissions, offline IndexedDB queuing, UGX Mobile Money settlement, and
               Aura AI (Beta) guardrails directly in your browser.
@@ -258,8 +265,8 @@ export function DemosHub() {
           </div>
 
           <div className="lg:col-span-4">
-            <div className="rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] p-5 space-y-2.5">
-              <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#B54D25]">
+            <div className="rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] p-4 sm:p-5 space-y-2">
+              <div className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] uppercase tracking-[0.14em] text-[#B54D25]">
                 DELIVERY &amp; OWNERSHIP GUARANTEE
               </div>
               <p className="text-sm text-[#121317] font-medium leading-snug">
@@ -274,11 +281,11 @@ export function DemosHub() {
         </div>
 
         {/* Verified School Production Proof Strip */}
-        <div className="mt-10 rounded-3xl bg-[#121317] text-white p-6 md:p-8 border border-white/10">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10">
+        <div className="mt-7 md:mt-10 rounded-2xl sm:rounded-3xl bg-[#121317] text-white p-4 sm:p-6 md:p-8 border border-white/10">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-white/10">
             <div>
-              <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#F4A282] mb-1.5">
-                <ShieldCheck size={14} />
+              <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] uppercase tracking-[0.14em] text-[#F4A282] mb-1.5">
+                <ShieldCheck size={14} className="shrink-0" />
                 <span>VERIFIED PRODUCTION SYSTEM · UGANDA</span>
               </div>
               <h2 className="text-lg md:text-xl font-medium text-white">
@@ -287,20 +294,20 @@ export function DemosHub() {
             </div>
             <Link
               to="/demos/academic-control-room"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] active:scale-[0.98] text-white text-xs sm:text-sm font-medium w-fit transition-all"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] active:scale-[0.97] text-white text-xs sm:text-sm font-medium w-full sm:w-fit transition-all"
             >
               <span>Launch Academic Sandbox</span>
               <ArrowRight size={15} className="shrink-0" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-6">
+          <div className="grid grid-cols-2 min-[360px]:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-4 pt-4 sm:pt-6">
             {PRODUCTION_METRICS.map((metric) => (
-              <div key={metric.label} className="rounded-2xl bg-white/5 border border-white/10 p-3.5">
-                <div className="text-2xl font-medium text-white tracking-tight">
+              <div key={metric.label} className="rounded-xl sm:rounded-2xl bg-white/5 border border-white/10 p-3 sm:p-3.5">
+                <div className="text-xl sm:text-2xl font-medium text-white tracking-tight">
                   {metric.value}
                 </div>
-                <div className="text-[11.5px] text-[#A1A6B3] mt-0.5">{metric.label}</div>
+                <div className="text-[11px] sm:text-[11.5px] text-[#A1A6B3] mt-0.5 leading-snug">{metric.label}</div>
               </div>
             ))}
           </div>
@@ -309,11 +316,11 @@ export function DemosHub() {
       </section>
 
       {/* Filter Pills + Prototype Cards */}
-      <section className="py-10 md:py-16 bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <section className="py-10 md:py-16 overflow-x-clip bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 md:mb-8">
             <div>
-              <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.16em] text-[#45474D] mb-1">
+              <div className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.16em] text-[#45474D] mb-1">
                 CHOOSE A WORKFLOW SANDBOX
               </div>
               <p className="text-sm text-[#6B7280]">
@@ -322,7 +329,7 @@ export function DemosHub() {
             </div>
 
             <div
-              className="flex flex-wrap gap-2"
+              className="flex md:flex-wrap overflow-x-auto md:overflow-visible gap-2 -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-1 md:pb-0 hide-scrollbar"
               role="tablist"
               aria-label="Filter demo prototypes by category"
             >
@@ -335,7 +342,7 @@ export function DemosHub() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSelectedCategory(category)}
-                    className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium border active:scale-[0.98] transition-all ${
+                    className={`shrink-0 min-h-[44px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium border active:scale-[0.97] transition-all ${
                       active
                         ? "bg-[#121317] text-white border-[#121317] shadow-[0_6px_16px_rgba(18,19,23,0.12)]"
                         : "bg-white hover:bg-[#EFF2F7] text-[#45474D] border-[rgba(18,19,23,0.1)]"
@@ -348,8 +355,12 @@ export function DemosHub() {
             </div>
           </div>
 
-          {/* Cards Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Cards Grid / Mobile Touch-Snap Carousel */}
+          <div
+            ref={demosCarousel.trackRef}
+            onScroll={demosCarousel.onScroll}
+            className="flex md:grid md:grid-cols-1 lg:grid-cols-2 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
+          >
             <AnimatePresence mode="popLayout">
               {filteredPrototypes.map((proto) => {
                 const Icon = proto.icon;
@@ -359,6 +370,16 @@ export function DemosHub() {
                     : proto.badgeTone === "obsidian"
                     ? "bg-[#121317] border-[#121317] text-white"
                     : "bg-[#F8F9FC] border-[rgba(18,19,23,0.1)] text-[#45474D]";
+                const iconColorClass =
+                  proto.category === "Aura AI (Beta)"
+                    ? "text-[#5B4CE6]"
+                    : proto.category === "Commerce & MoMo"
+                    ? "text-[#059669]"
+                    : proto.category === "Healthcare"
+                    ? "text-[#0F9D76]"
+                    : proto.category === "Luxury Couture" || proto.category === "Food & Quick-Commerce"
+                    ? "text-[#CD5E33]"
+                    : "text-[#2563EB]";
 
                 return (
                   <motion.article
@@ -368,12 +389,16 @@ export function DemosHub() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={reduceMotion ? undefined : { opacity: 0, scale: 0.98 }}
                     transition={{ duration: 0.2 }}
-                    className="rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-6 md:p-8 flex flex-col justify-between shadow-[0_1px_2px_rgba(18,19,23,0.03)] hover:border-[rgba(18,19,23,0.18)] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(18,19,23,0.06)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    className={`${
+                      filteredPrototypes.length > 1
+                        ? "w-[85vw] max-w-[336px] shrink-0 snap-center md:w-auto md:max-w-none"
+                        : "w-full"
+                    } rounded-2xl sm:rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-5 sm:p-6 md:p-8 flex flex-col justify-between shadow-[0_1px_2px_rgba(18,19,23,0.03)] hover:border-[rgba(18,19,23,0.18)] md:hover:-translate-y-0.5 md:hover:shadow-[0_14px_34px_rgba(18,19,23,0.06)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]`}
                   >
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 mb-4 sm:mb-5">
                         <span
-                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.12em] ${badgeStyles}`}
+                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.12em] ${badgeStyles}`}
                         >
                           {proto.badge}
                         </span>
@@ -381,28 +406,20 @@ export function DemosHub() {
                         <Icon
                           size={22}
                           strokeWidth={1.65}
-                          className={
-                            proto.theme === "ai"
-                              ? "text-[#5B4CE6]"
-                              : proto.theme === "retail"
-                              ? "text-[#059669]"
-                              : proto.theme === "healthcare"
-                              ? "text-[#0F9D76]"
-                              : "text-[#2563EB]"
-                          }
+                          className={iconColorClass}
                         />
                       </div>
 
-                      <h3 className="text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
+                      <h3 className="text-xl sm:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-2.5 sm:mb-3">
                         {proto.title}
                       </h3>
 
-                      <p className="text-sm text-[#45474D] leading-relaxed mb-5">
+                      <p className="text-[13.5px] sm:text-sm text-[#45474D] leading-relaxed mb-4 sm:mb-5">
                         {proto.subtitle}
                       </p>
 
                       {proto.proofNote && (
-                        <div className="rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] px-4 py-3 mb-5 text-xs text-[#121317]">
+                        <div className="rounded-xl sm:rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] px-3.5 sm:px-4 py-2.5 sm:py-3 mb-4 sm:mb-5 text-xs text-[#121317]">
                           <span className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#B54D25] block mb-1">
                             LIVE PRODUCTION FOOTPRINT
                           </span>
@@ -410,15 +427,15 @@ export function DemosHub() {
                         </div>
                       )}
 
-                      <div className="mb-5">
-                        <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.14em] text-[#6B7280] mb-2.5">
+                      <div className="mb-4 sm:mb-5">
+                        <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.14em] text-[#6B7280] mb-2 sm:mb-2.5">
                           WHAT YOU CAN TEST INSIDE
                         </div>
-                        <ul className="space-y-2">
+                        <ul className="space-y-1.5 sm:space-y-2">
                           {proto.highlights.map((point) => (
                             <li
                               key={point}
-                              className="flex items-start gap-2.5 text-sm text-[#45474D]"
+                              className="flex items-start gap-2 text-[13px] sm:text-sm text-[#45474D]"
                             >
                               <CheckCircle2
                                 size={15}
@@ -430,7 +447,7 @@ export function DemosHub() {
                         </ul>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-1.5 mb-6">
+                      <div className="flex flex-wrap items-center gap-1.5 mb-5 sm:mb-6">
                         <span className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#6B7280] mr-1">
                           ROLES:
                         </span>
@@ -445,10 +462,10 @@ export function DemosHub() {
                       </div>
                     </div>
 
-                    <div className="pt-5 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-3">
+                    <div className="pt-4 sm:pt-5 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
                       <Link
                         to={proto.launchHref}
-                        className="px-5 py-3 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                        className="w-full sm:w-auto min-h-[44px] px-5 py-3 rounded-full bg-[#121317] hover:bg-[#CD5E33] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
                       >
                         <span>Launch Interactive Demo</span>
                         <ArrowRight size={15} />
@@ -457,7 +474,7 @@ export function DemosHub() {
                       {proto.id === "academic-control-room" && (
                         <Link
                           to="/products/smart-report-engine"
-                          className="px-4 py-2.5 rounded-full bg-[#FAF7F2] hover:bg-[#F0ECE4] border border-[rgba(18,19,23,0.1)] text-[#121317] text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+                          className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#FAF7F2] hover:bg-[#F0ECE4] active:scale-[0.97] border border-[rgba(18,19,23,0.1)] text-[#121317] text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-all"
                         >
                           <span>Product Page</span>
                           <ArrowUpRight size={14} className="text-[#0F4D25]" />
@@ -465,7 +482,7 @@ export function DemosHub() {
                       )}
                       <Link
                         to={proto.scopeHref}
-                        className="px-4 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.08)] text-[#121317] text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+                        className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] active:scale-[0.97] border border-[rgba(18,19,23,0.08)] text-[#121317] text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-all"
                       >
                         <span>Scope similar build</span>
                         <ArrowUpRight size={14} className="text-[#CD5E33]" />
@@ -476,15 +493,25 @@ export function DemosHub() {
               })}
             </AnimatePresence>
           </div>
+          <MobileSnapDots
+            count={filteredPrototypes.length}
+            activeIndex={demosCarousel.activeIndex}
+            onSelect={demosCarousel.scrollToIndex}
+            label="Interactive prototypes carousel"
+          />
         </div>
       </section>
 
       {/* Why Arch Engineering Sandboxes */}
-      <section className="py-14 md:py-20 bg-white border-t border-[rgba(18,19,23,0.08)]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-6 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white">
-              <Layers size={22} strokeWidth={1.65} className="text-[#CD5E33] mb-4" />
+      <section className="py-12 md:py-20 overflow-x-clip bg-white border-t border-[rgba(18,19,23,0.08)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+          <div
+            ref={pillarsCarousel.trackRef}
+            onScroll={pillarsCarousel.onScroll}
+            className="flex md:grid md:grid-cols-3 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
+          >
+            <div className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none rounded-2xl sm:rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 sm:p-6 transition-all duration-300 md:hover:-translate-y-0.5 hover:bg-white">
+              <Layers size={22} strokeWidth={1.65} className="text-[#CD5E33] mb-3.5 sm:mb-4" />
               <h3 className="text-lg font-medium text-[#121317] mb-2">
                 Click-through clarity upfront
               </h3>
@@ -494,8 +521,8 @@ export function DemosHub() {
               </p>
             </div>
 
-            <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-6 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white">
-              <Sparkles size={22} strokeWidth={1.65} className="text-[#5B4CE6] mb-4" />
+            <div className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none rounded-2xl sm:rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 sm:p-6 transition-all duration-300 md:hover:-translate-y-0.5 hover:bg-white">
+              <Sparkles size={22} strokeWidth={1.65} className="text-[#5B4CE6] mb-3.5 sm:mb-4" />
               <h3 className="text-lg font-medium text-[#121317] mb-2">
                 Built for Ugandan realities
               </h3>
@@ -505,8 +532,8 @@ export function DemosHub() {
               </p>
             </div>
 
-            <div className="rounded-3xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] p-6 transition-all duration-300 hover:-translate-y-0.5">
-              <Code2 size={22} strokeWidth={1.65} className="text-[#CD5E33] mb-4" />
+            <div className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none rounded-2xl sm:rounded-3xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] p-5 sm:p-6 transition-all duration-300 md:hover:-translate-y-0.5">
+              <Code2 size={22} strokeWidth={1.65} className="text-[#CD5E33] mb-3.5 sm:mb-4" />
               <h3 className="text-lg font-medium text-[#121317] mb-2">
                 100% Source Code &amp; Design ownership
               </h3>
@@ -516,6 +543,12 @@ export function DemosHub() {
               </p>
             </div>
           </div>
+          <MobileSnapDots
+            count={3}
+            activeIndex={pillarsCarousel.activeIndex}
+            onSelect={pillarsCarousel.scrollToIndex}
+            label="Engineering sandbox advantages"
+          />
         </div>
       </section>
 

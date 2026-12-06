@@ -27,7 +27,11 @@ import {
   WifiOff,
 } from "lucide-react";
 import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
-import { ScrollReveal, ScrollStaggerGroup, ScrollStaggerItem } from "../../components/shared/ScrollMotion";
+import { ScrollReveal } from "../../components/shared/ScrollMotion";
+import {
+  MobileSnapDots,
+  useMobileSnapCarousel,
+} from "../../components/shared/InteractiveFeatureCards";
 import { WhatHappensNextSection } from "../../components/shared/WhatHappensNextSection";
 import { CTASection } from "../../components/CTASection";
 import {
@@ -193,6 +197,8 @@ export function SmartReportEngine() {
   const reduceMotion = useReducedMotion();
   const [activeIdx, setActiveIdx] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const templatesCarousel = useMobileSnapCarousel(PRINT_TEMPLATES.length);
+  const pillarsCarousel = useMobileSnapCarousel(ARCHITECTURE_PILLARS.length);
 
   useEffect(() => {
     ENGINE_MODULES.forEach((m) => {
@@ -212,13 +218,13 @@ export function SmartReportEngine() {
   const isPlaying = isInView && isAutoPlaying;
 
   return (
-    <div className="bg-white">
+    <div className="bg-white overflow-x-clip">
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24 bg-white border-b border-[rgba(18,19,23,0.08)]">
+      <section className="relative overflow-hidden pt-24 pb-12 md:pt-36 md:pb-24 bg-white border-b border-[rgba(18,19,23,0.08)]">
         <HeroAtmosphere variant="education" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B7280] font-['JetBrains_Mono'] mb-6">
-            <Link to="/" className="hover:text-[#121317] transition-colors">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B7280] font-['JetBrains_Mono'] mb-4 md:mb-6">
+            <Link to="/" className="hover:text-[#121317] transition-colors py-1">
               Home
             </Link>
             <ChevronRight size={13} />
@@ -228,27 +234,27 @@ export function SmartReportEngine() {
           </div>
 
           <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-[rgba(18,19,23,0.09)] shadow-2xs mb-6">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#121317]">
+            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/95 border border-[rgba(18,19,23,0.09)] shadow-2xs mb-4 md:mb-6 max-w-full">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+              <span className="font-['JetBrains_Mono'] text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.13em] text-[#121317] truncate">
                 FLAGSHIP ACADEMIC PLATFORM · LIVE PRODUCTION IN UGANDA
               </span>
             </div>
 
-            <h1 className="arch-display-xl text-[#121317] mb-6">
+            <h1 className="arch-display-xl text-[clamp(2rem,7.2vw,4.5rem)] leading-[1.06] break-words text-[#121317] mb-4 md:mb-6">
               Smart Report Engine.
             </h1>
 
-            <p className="text-lg md:text-[21px] text-[#45474D] leading-[1.58] max-w-3xl mb-8">
+            <p className="text-[15.5px] sm:text-lg md:text-[21px] text-[#45474D] leading-[1.58] max-w-3xl mb-6 md:mb-8">
               An offline-first academic control room, dual-curriculum assessment matrix, and print-locked A4 bilingual report card engine built by Arch Computing for Ugandan and East African schools — uniting{" "}
               <strong className="font-medium text-[#121317]">UNEB D1–F9</strong> and{" "}
               <strong className="font-medium text-[#121317]">Arabic Theology RTL</strong> in one accountable system.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 mb-12">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 mb-8 md:mb-12">
               <Link
                 to="/demos/academic-control-room"
-                className="arch-cta-primary px-7 py-3.5 rounded-full text-white text-sm font-medium inline-flex items-center gap-2"
+                className="arch-cta-primary min-h-[46px] px-6 sm:px-7 py-3.5 rounded-full text-white text-sm font-medium inline-flex items-center justify-center gap-2 active:scale-[0.97]"
               >
                 <Play size={14} className="text-[#CD5E33] fill-current" />
                 <span>Launch Live Interactive Sandbox</span>
@@ -262,7 +268,7 @@ export function SmartReportEngine() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3.5 rounded-full bg-white hover:bg-[#FAF7F2] border border-[rgba(18,19,23,0.14)] text-[#121317] text-sm font-medium inline-flex items-center gap-2.5 transition-all active:scale-[0.98]"
+                className="min-h-[46px] px-6 py-3.5 rounded-full bg-white hover:bg-[#FAF7F2] border border-[rgba(18,19,23,0.14)] text-[#121317] text-sm font-medium inline-flex items-center justify-center gap-2.5 transition-all active:scale-[0.97]"
               >
                 <WhatsAppIcon size={17} />
                 <span>Book School Demo on WhatsApp</span>
@@ -270,7 +276,7 @@ export function SmartReportEngine() {
 
               <Link
                 to="/contact?service=Smart%20Report%20Engine"
-                className="px-5 py-3.5 rounded-full bg-[#F2F4F8] hover:bg-[#E7EBF2] text-[#121317] text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                className="min-h-[46px] px-5 py-3.5 rounded-full bg-[#F2F4F8] hover:bg-[#E7EBF2] active:scale-[0.97] text-[#121317] text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
               >
                 <span>Request Onboarding Quote</span>
               </Link>
@@ -279,13 +285,13 @@ export function SmartReportEngine() {
 
           {/* Hero Flagship Browser Stage */}
           <ScrollReveal>
-            <div className="rounded-[26px] md:rounded-[32px] overflow-hidden border border-[rgba(18,19,23,0.12)] bg-[#121317] shadow-[0_28px_72px_rgba(18,19,23,0.14)]">
+            <div className="rounded-2xl sm:rounded-[26px] md:rounded-[32px] overflow-hidden border border-[rgba(18,19,23,0.12)] bg-[#121317] shadow-[0_28px_72px_rgba(18,19,23,0.14)]">
               <div className="px-4 sm:px-6 py-3 bg-[#14161D] border-b border-white/10 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#CD5E33]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                  <span className="ml-2 font-['JetBrains_Mono'] text-[11.5px] text-[#A1A6B3] truncate">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#CD5E33] shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/20 shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/20 shrink-0" />
+                  <span className="ml-2 font-['JetBrains_Mono'] text-[11px] sm:text-[11.5px] text-[#A1A6B3] truncate">
                     arch-smart-engine // reporting-cycle-control-room
                   </span>
                 </div>
@@ -300,22 +306,25 @@ export function SmartReportEngine() {
                   src="/images/showcase/control-room.jpg"
                   alt="Arch Smart Report Engine Reporting-Cycle Control Room with 207 learners across 19 cohorts"
                   className="w-full h-full object-cover object-top"
+                  fetchPriority="high"
                   decoding="async"
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 mt-6">
-              {VERIFIED_PROOF.map((item) => (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3.5 mt-5 sm:mt-6">
+              {VERIFIED_PROOF.map((item, idx) => (
                 <div
                   key={item.label}
-                  className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-4 md:p-5 shadow-2xs"
+                  className={`rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-3.5 sm:p-4 md:p-5 shadow-2xs ${
+                    idx === VERIFIED_PROOF.length - 1 ? "col-span-2 sm:col-span-1" : ""
+                  }`}
                 >
-                  <div className="text-2xl md:text-[28px] font-[600] tracking-[-0.025em] text-[#121317] tabular-nums">
+                  <div className="text-xl sm:text-2xl md:text-[28px] font-[600] tracking-[-0.025em] text-[#121317] tabular-nums">
                     {item.metric}
                   </div>
                   <div className="text-xs font-semibold text-[#121317] mt-1">{item.label}</div>
-                  <div className="text-[11.5px] text-[#6B7280] mt-0.5 leading-snug">{item.detail}</div>
+                  <div className="text-[11px] sm:text-[11.5px] text-[#6B7280] mt-0.5 leading-snug">{item.detail}</div>
                 </div>
               ))}
             </div>
@@ -327,20 +336,20 @@ export function SmartReportEngine() {
       </section>
 
       {/* Interactive 5-Module Product Tour */}
-      <section ref={tourRef} className="py-20 md:py-28 bg-[#FAF7F2]/65 border-b border-[rgba(18,19,23,0.08)]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <section ref={tourRef} className="py-12 md:py-28 overflow-x-clip bg-[#FAF7F2]/65 border-b border-[rgba(18,19,23,0.08)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-7 md:mb-10">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 mb-3">
+              <div className="inline-flex items-center gap-2 mb-2.5 sm:mb-3">
                 <span className="w-4 h-px bg-[#0F4D25]" />
-                <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.15em] text-[#0F4D25]">
+                <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.15em] text-[#0F4D25]">
                   COMPLETE WORKFLOW TOUR
                 </span>
               </div>
-              <h2 className="arch-display-lg text-[#121317] mb-3">
+              <h2 className="arch-display-lg text-[clamp(1.6rem,5.8vw,2.625rem)] text-[#121317] mb-2.5 sm:mb-3 break-words">
                 Five synchronized workspaces. Zero spreadsheet chaos.
               </h2>
-              <p className="text-base text-[#374151] leading-relaxed">
+              <p className="text-[15px] sm:text-base text-[#374151] leading-relaxed">
                 Click any workspace below to inspect how teachers, Directors of Studies, Head Teachers, and administrators work in lockstep.
               </p>
             </div>
@@ -348,10 +357,10 @@ export function SmartReportEngine() {
 
           <div
             {...hoverHandlers}
-            className="rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-[0_20px_56px_rgba(18,19,23,0.06)] overflow-hidden"
+            className="rounded-2xl sm:rounded-3xl bg-white border border-[rgba(18,19,23,0.09)] shadow-[0_20px_56px_rgba(18,19,23,0.06)] overflow-hidden"
           >
             {/* Module Switcher Pills */}
-            <div className="p-3 sm:p-4 bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)] flex items-center gap-2 overflow-x-auto hide-scrollbar">
+            <div className="p-2.5 sm:p-4 bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)] flex items-center gap-2 overflow-x-auto hide-scrollbar">
               {ENGINE_MODULES.map((mod, idx) => {
                 const Icon = mod.icon;
                 const active = idx === activeIdx;
@@ -363,7 +372,7 @@ export function SmartReportEngine() {
                       setActiveIdx(idx);
                       pause();
                     }}
-                    className={`relative shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`relative shrink-0 min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium active:scale-[0.97] transition-all cursor-pointer whitespace-nowrap ${
                       active ? "text-white" : "text-[#45474D] hover:bg-white hover:text-[#121317]"
                     }`}
                   >
@@ -396,14 +405,16 @@ export function SmartReportEngine() {
               />
             )}
 
-            <div className="p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="p-4 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
               <div className="lg:col-span-8">
-                <div className="relative rounded-2xl overflow-hidden border border-[rgba(18,19,23,0.1)] bg-[#FAF7F2] aspect-[16/9]">
+                <div className="relative rounded-xl sm:rounded-2xl overflow-hidden border border-[rgba(18,19,23,0.1)] bg-[#FAF7F2] aspect-[16/9]">
                   <AnimatePresence initial={false}>
                     <motion.img
                       key={activeModule.id}
                       src={activeModule.image}
                       alt={activeModule.headline}
+                      loading="lazy"
+                      decoding="async"
                       initial={reduceMotion ? false : { opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={reduceMotion ? undefined : { opacity: 0 }}
@@ -414,29 +425,29 @@ export function SmartReportEngine() {
                 </div>
               </div>
 
-              <div className="lg:col-span-4 space-y-5 min-h-[340px] flex flex-col justify-center">
-                <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.15em] text-[#CD5E33]">
+              <div className="lg:col-span-4 space-y-4 sm:space-y-5 min-h-0 lg:min-h-[340px] flex flex-col justify-center">
+                <div className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.15em] text-[#CD5E33]">
                   {activeModule.tag}
                 </div>
-                <h3 className="text-2xl font-[500] tracking-[-0.02em] text-[#121317] leading-snug">
+                <h3 className="text-xl sm:text-2xl font-[500] tracking-[-0.02em] text-[#121317] leading-snug">
                   {activeModule.headline}
                 </h3>
-                <p className="text-[15px] text-[#45474D] leading-relaxed">
+                <p className="text-[14.5px] sm:text-[15px] text-[#45474D] leading-relaxed">
                   {activeModule.description}
                 </p>
-                <div className="space-y-2.5 pt-1">
+                <div className="space-y-2 sm:space-y-2.5 pt-1">
                   {activeModule.bullets.map((b) => (
-                    <div key={b} className="flex items-start gap-2.5 text-sm text-[#121317]">
+                    <div key={b} className="flex items-start gap-2.5 text-[13.5px] sm:text-sm text-[#121317]">
                       <CheckCircle2 size={16} className="text-[#0F4D25] shrink-0 mt-0.5" />
                       <span>{b}</span>
                     </div>
                   ))}
                 </div>
-                <div className="pt-4 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap gap-2">
+                <div className="pt-3.5 sm:pt-4 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap gap-2">
                   {activeModule.stack.map((tag) => (
                     <span
                       key={tag}
-                      className="font-['JetBrains_Mono'] text-[11px] px-3 py-1 rounded-full bg-[#FAF7F2] border border-[rgba(18,19,23,0.08)] text-[#121317]"
+                      className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] px-2.5 sm:px-3 py-1 rounded-full bg-[#FAF7F2] border border-[rgba(18,19,23,0.08)] text-[#121317]"
                     >
                       {tag}
                     </span>
@@ -449,44 +460,55 @@ export function SmartReportEngine() {
       </section>
 
       {/* 6 Print-Locked Templates */}
-      <section className="py-20 md:py-24 bg-white border-b border-[rgba(18,19,23,0.08)]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-2xl mb-12">
-            <div className="inline-flex items-center gap-2 mb-3">
+      <section className="py-12 md:py-24 overflow-x-clip bg-white border-b border-[rgba(18,19,23,0.08)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+          <div className="max-w-2xl mb-7 md:mb-12">
+            <div className="inline-flex items-center gap-2 mb-2.5 sm:mb-3">
               <Languages size={15} className="text-[#CD5E33]" />
-              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.15em] text-[#45474D]">
+              <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.15em] text-[#45474D]">
                 PRINT-LOCKED DUAL-CURRICULUM TEMPLATES
               </span>
             </div>
-            <h2 className="arch-display-lg text-[#121317] mb-3">
+            <h2 className="arch-display-lg text-[clamp(1.6rem,5.8vw,2.625rem)] text-[#121317] mb-2.5 sm:mb-3 break-words">
               Six pixel-exact A4 templates built for batch printing.
             </h2>
-            <p className="text-base text-[#45474D] leading-relaxed">
+            <p className="text-[15px] sm:text-base text-[#45474D] leading-relaxed">
               Every template enforces locked CSS @page geometry, Pre-Print QA checks, transparent ink teacher/head signatures, and dynamic dated seals — so page breaks never shift mid-batch.
             </p>
           </div>
 
-          <ScrollStaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div
+            ref={templatesCarousel.trackRef}
+            onScroll={templatesCarousel.onScroll}
+            className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-3.5 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
+          >
             {PRINT_TEMPLATES.map((tpl) => (
-              <ScrollStaggerItem
+              <div
                 key={tpl.name}
-                className="rounded-2xl p-6 bg-[#FAF7F2]/70 border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.2)] transition-colors"
+                className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none rounded-2xl p-5 sm:p-6 bg-[#FAF7F2]/70 border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.2)] transition-colors"
               >
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.13em] text-[#0F4D25] font-semibold">
+                  <span className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] uppercase tracking-[0.13em] text-[#0F4D25] font-semibold">
                     {tpl.track}
                   </span>
-                  <FileCheck2 size={16} className="text-[#CD5E33]" />
+                  <FileCheck2 size={16} className="text-[#CD5E33] shrink-0" />
                 </div>
-                <h3 className="text-lg font-semibold text-[#121317] mb-2">{tpl.name}</h3>
-                <p className="text-sm text-[#45474D] leading-relaxed">{tpl.detail}</p>
-              </ScrollStaggerItem>
+                <h3 className="text-[17px] sm:text-lg font-semibold text-[#121317] mb-2">{tpl.name}</h3>
+                <p className="text-[13.5px] sm:text-sm text-[#45474D] leading-relaxed">{tpl.detail}</p>
+              </div>
             ))}
-          </ScrollStaggerGroup>
+          </div>
+          <MobileSnapDots
+            count={PRINT_TEMPLATES.length}
+            activeIndex={templatesCarousel.activeIndex}
+            onSelect={templatesCarousel.scrollToIndex}
+            accentHex="#0F4D25"
+            label="Print templates carousel"
+          />
 
-          <div className="mt-10 rounded-2xl border border-[#CD5E33]/25 bg-[#FFF9F6] p-6 md:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="mt-8 md:mt-10 rounded-2xl border border-[#CD5E33]/25 bg-[#FFF9F6] p-5 sm:p-6 md:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
             <div className="max-w-2xl">
-              <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33] font-semibold mb-1.5">
+              <div className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-[#CD5E33] font-semibold mb-1.5">
                 ACTIVE V2 ROADMAP · MULTI-TENANT + AURA AI
               </div>
               <h3 className="text-lg md:text-xl font-medium text-[#121317] mb-2">
@@ -498,7 +520,7 @@ export function SmartReportEngine() {
             </div>
             <Link
               to="/demos/academic-control-room"
-              className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-[#121317] text-white px-5 py-3 text-sm font-medium hover:bg-[#1E2027] transition-colors"
+              className="w-full sm:w-auto min-h-[44px] shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-[#121317] text-white px-5 py-3 text-sm font-medium hover:bg-[#1E2027] active:scale-[0.97] transition-all"
             >
               Preview v2 Multi-Tenant Sandbox →
             </Link>
@@ -507,62 +529,73 @@ export function SmartReportEngine() {
       </section>
 
       {/* Architecture Pillars */}
-      <section className="py-20 md:py-24 bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-2xl mb-12">
-            <div className="inline-flex items-center gap-2 mb-3">
+      <section className="py-12 md:py-24 overflow-x-clip bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+          <div className="max-w-2xl mb-7 md:mb-12">
+            <div className="inline-flex items-center gap-2 mb-2.5 sm:mb-3">
               <Database size={15} className="text-[#0F4D25]" />
-              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.15em] text-[#45474D]">
+              <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.15em] text-[#45474D]">
                 UNDER THE HOOD
               </span>
             </div>
-            <h2 className="arch-display-lg text-[#121317] mb-3">
+            <h2 className="arch-display-lg text-[clamp(1.6rem,5.8vw,2.625rem)] text-[#121317] mb-3 break-words">
               Engineered for Ugandan school reality, not brittle demos.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div
+            ref={pillarsCarousel.trackRef}
+            onScroll={pillarsCarousel.onScroll}
+            className="flex md:grid md:grid-cols-2 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
+          >
             {ARCHITECTURE_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <div
                   key={pillar.title}
-                  className="rounded-2xl bg-white p-7 border border-[rgba(18,19,23,0.08)] shadow-2xs"
+                  className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none rounded-2xl bg-white p-5 sm:p-7 border border-[rgba(18,19,23,0.08)] shadow-2xs"
                 >
                   <div
-                    className="w-11 h-11 rounded-xl flex items-center justify-center mb-4"
+                    className="w-11 h-11 rounded-xl flex items-center justify-center mb-3.5 sm:mb-4"
                     style={{ backgroundColor: `${pillar.accent}12`, color: pillar.accent }}
                   >
                     <Icon size={20} />
                   </div>
-                  <h3 className="text-xl font-[500] text-[#121317] mb-2">{pillar.title}</h3>
-                  <p className="text-[15px] text-[#45474D] leading-relaxed">{pillar.desc}</p>
+                  <h3 className="text-lg sm:text-xl font-[500] text-[#121317] mb-2">{pillar.title}</h3>
+                  <p className="text-[14px] sm:text-[15px] text-[#45474D] leading-relaxed">{pillar.desc}</p>
                 </div>
               );
             })}
           </div>
+          <MobileSnapDots
+            count={ARCHITECTURE_PILLARS.length}
+            activeIndex={pillarsCarousel.activeIndex}
+            onSelect={pillarsCarousel.scrollToIndex}
+            accentHex="#0F4D25"
+            label="Architecture pillars carousel"
+          />
         </div>
       </section>
 
       {/* Onboarding, Ownership & Direct Channels */}
-      <section className="py-20 md:py-24 bg-[#121317] text-white">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="py-12 md:py-24 overflow-x-clip bg-[#121317] text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 md:gap-10 items-center">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 mb-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 mb-4 md:mb-5">
                 <Sparkles size={13} className="text-[#F4A282]" />
-                <span className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#F4A282]">
+                <span className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] uppercase tracking-[0.14em] text-[#F4A282]">
                   SCHOOL ONBOARDING · 2–4 WEEKS
                 </span>
               </div>
-              <h2 className="arch-display-lg text-white mb-4">
+              <h2 className="arch-display-lg text-[clamp(1.6rem,5.8vw,2.625rem)] text-white mb-3.5 md:mb-4 break-words">
                 Deploy across your school before next term exams.
               </h2>
-              <p className="text-base text-[#B6BAC7] leading-relaxed mb-7 max-w-2xl">
+              <p className="text-[15px] sm:text-base text-[#B6BAC7] leading-relaxed mb-6 md:mb-7 max-w-2xl">
                 We migrate existing Excel/CSV rosters, configure your UNEB and/or Theology grading rules, white-label every A4 template with your crest and stamp, and train your staff in person or remotely across Uganda.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <a
                   href={getWhatsAppHref(
                     "Smart Report Engine",
@@ -570,14 +603,14 @@ export function SmartReportEngine() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="arch-cta-accent px-6 py-3.5 rounded-full text-white text-sm font-medium inline-flex items-center gap-2.5"
+                  className="arch-cta-accent min-h-[46px] px-6 py-3.5 rounded-full text-white text-sm font-medium inline-flex items-center justify-center gap-2.5 active:scale-[0.97]"
                 >
                   <WhatsAppIcon size={17} />
                   <span>Chat About School Setup</span>
                 </a>
                 <a
                   href={getPhoneHref()}
-                  className="px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                  className="min-h-[46px] px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/15 active:scale-[0.97] border border-white/15 text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
                 >
                   <Phone size={15} className="shrink-0" />
                   <span>{BRAND.phoneDisplay}</span>
@@ -587,7 +620,7 @@ export function SmartReportEngine() {
                     "Smart Report Engine",
                     "School Onboarding Inquiry — Smart Report Engine"
                   )}
-                  className="px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                  className="min-h-[46px] px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/15 active:scale-[0.97] border border-white/15 text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
                 >
                   <Mail size={15} className="text-[#CD5E33] shrink-0" />
                   <span>Email Team</span>
@@ -596,7 +629,7 @@ export function SmartReportEngine() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-white/6 border border-white/12 p-6 md:p-7 space-y-5">
+              <div className="rounded-2xl bg-white/6 border border-white/12 p-5 sm:p-6 md:p-7 space-y-5">
                 <div>
                   <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#A1A6B3]">
                     MILESTONE BILLING &amp; OWNERSHIP
@@ -630,13 +663,13 @@ export function SmartReportEngine() {
       </section>
 
       {/* FAQs */}
-      <section className="py-20 md:py-24 bg-white border-b border-[rgba(18,19,23,0.08)]">
-        <div className="max-w-4xl mx-auto px-6 md:px-12">
-          <div className="text-center mb-12">
-            <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.15em] text-[#CD5E33]">
+      <section className="py-12 md:py-24 overflow-x-clip bg-white border-b border-[rgba(18,19,23,0.08)]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-12">
+          <div className="text-center mb-8 md:mb-12">
+            <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.15em] text-[#CD5E33]">
               SCHOOL QUESTIONS ANSWERED
             </span>
-            <h2 className="arch-display-md text-[#121317] mt-2">
+            <h2 className="arch-display-md text-[clamp(1.5rem,5.5vw,2.25rem)] text-[#121317] mt-2">
               Everything principals &amp; directors ask before onboarding
             </h2>
           </div>
@@ -645,19 +678,19 @@ export function SmartReportEngine() {
             {FAQS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div key={item.q} className="py-5">
+                <div key={item.q} className="py-3.5 sm:py-5">
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="group w-full flex items-center justify-between gap-4 text-left cursor-pointer hover:text-[#CD5E33] transition-colors"
+                    className="group w-full min-h-[48px] flex items-center justify-between gap-4 text-left cursor-pointer hover:text-[#CD5E33] active:scale-[0.99] transition-all"
                   >
-                    <span className="text-base md:text-lg font-medium text-[#121317] group-hover:text-[#CD5E33] transition-colors">{item.q}</span>
-                    <span className="w-8 h-8 rounded-full bg-[#F8F9FC] group-hover:bg-[#121317] group-hover:text-white border border-[rgba(18,19,23,0.08)] flex items-center justify-center shrink-0 text-[#121317] transition-colors">
+                    <span className="text-[15.5px] sm:text-base md:text-lg font-medium text-[#121317] group-hover:text-[#CD5E33] transition-colors">{item.q}</span>
+                    <span className="w-9 h-9 rounded-full bg-[#F8F9FC] group-hover:bg-[#121317] group-hover:text-white border border-[rgba(18,19,23,0.08)] flex items-center justify-center shrink-0 text-[#121317] transition-colors">
                       {isOpen ? <Minus size={15} /> : <Plus size={15} />}
                     </span>
                   </button>
                   {isOpen && (
-                    <p className="mt-3 pr-10 text-[15px] text-[#45474D] leading-relaxed">
+                    <p className="mt-2.5 sm:mt-3 pr-4 sm:pr-10 text-[14.5px] sm:text-[15px] text-[#45474D] leading-relaxed">
                       {item.a}
                     </p>
                   )}

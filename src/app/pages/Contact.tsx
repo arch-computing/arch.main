@@ -494,24 +494,24 @@ export function Contact() {
       };
 
   return (
-    <div className="min-h-screen bg-white text-[#121317]">
+    <div className="min-h-screen bg-white text-[#121317] overflow-x-clip">
       {/* Hero Header */}
-      <section className="relative overflow-hidden pt-28 md:pt-34 pb-10 md:pb-12 bg-white">
+      <section className="relative overflow-hidden pt-24 sm:pt-28 md:pt-34 pb-7 md:pb-12 bg-white">
         <HeroAtmosphere variant="brand" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2.5 mb-5">
+            <div className="inline-flex items-center gap-2.5 mb-4 md:mb-5">
               <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
-              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+              <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 INTERACTIVE PROJECT SCOPING
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-[54px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-5">
+            <h1 className="text-[clamp(1.85rem,6.8vw,3.375rem)] sm:text-5xl md:text-[54px] font-[450] tracking-[-0.03em] leading-[1.08] break-words text-[#121317] mb-4 md:mb-5">
               Scope your build in 3 clear steps.
             </h1>
 
-            <p className="text-base md:text-[18px] text-[#45474D] leading-[1.65] max-w-2xl">
+            <p className="text-[15px] sm:text-base md:text-[18px] text-[#45474D] leading-[1.6] md:leading-[1.65] max-w-2xl">
               Choose your capability, integrations, and engagement model below to preview a realistic M1–M4 milestone schedule—then send your structured brief directly to our engineering team.
             </p>
           </div>
@@ -519,11 +519,11 @@ export function Contact() {
       </section>
 
       {/* Main 2-Column Consultation Grid */}
-      <section className="pb-20 md:pb-28 bg-white">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <section className="pb-14 md:pb-28 overflow-x-clip bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-start">
             {/* Left Column: 3-Step Guided Scope Builder */}
-            <div className="lg:col-span-7 bg-[#F8F9FC] rounded-3xl border border-[rgba(18,19,23,0.08)] p-5 sm:p-8 md:p-9">
+            <div className="lg:col-span-7 min-w-0 bg-[#F8F9FC] rounded-2xl sm:rounded-3xl border border-[rgba(18,19,23,0.08)] p-4 sm:p-8 md:p-9">
               {submittedVia ? (
                 <div className="py-4">
                   <div className="w-12 h-12 rounded-[14px] bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] text-[#CD5E33] flex items-center justify-center mb-5">
@@ -571,7 +571,7 @@ export function Contact() {
                       <button
                         type="button"
                         onClick={() => copyToClipboard(buildSummary(), "brief")}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#121317] hover:text-[#CD5E33] transition-colors"
+                        className="min-h-[44px] px-3 rounded-full inline-flex items-center gap-1.5 text-xs font-medium text-[#121317] hover:text-[#CD5E33] active:scale-[0.97] transition-all"
                       >
                         {copiedField === "brief" ? (
                           <>
@@ -595,7 +595,7 @@ export function Contact() {
                     <button
                       type="button"
                       onClick={() => setSubmittedVia(null)}
-                      className="px-5 py-2.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                      className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center gap-2 transition-all"
                     >
                       <RotateCcw size={14} />
                       <span>Edit scope or resend</span>
@@ -635,7 +635,7 @@ export function Contact() {
                             type="button"
                             onClick={() => setCurrentStep(step.id)}
                             aria-current={isActive ? "step" : undefined}
-                            className={`text-left px-3 py-2.5 rounded-xl border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
+                            className={`min-h-[48px] text-left px-2.5 sm:px-3 py-2.5 rounded-xl border active:scale-[0.97] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
                               isActive
                                 ? "bg-[#121317] text-white border-[#121317] shadow-xs"
                                 : isCompleted
@@ -659,7 +659,7 @@ export function Contact() {
                                 <Check size={12} className="text-[#CD5E33] shrink-0" />
                               )}
                             </div>
-                            <div className="text-xs font-medium mt-0.5 truncate">
+                            <div className="text-[11px] sm:text-xs font-medium mt-0.5 truncate">
                               <span className="hidden sm:inline">{step.label}</span>
                               <span className="sm:hidden">{step.shortLabel}</span>
                             </div>
@@ -672,7 +672,7 @@ export function Contact() {
                   {/* Step Content */}
                   <AnimatePresence mode="wait">
                     {currentStep === 1 && (
-                      <motion.div key="step-1" {...stepMotionProps} className="space-y-6">
+                      <motion.div key="step-1" {...stepMotionProps} className="space-y-5 sm:space-y-6">
                         {/* Primary Capability */}
                         <div>
                           <div className="flex items-center justify-between gap-2 mb-3">
@@ -684,8 +684,8 @@ export function Contact() {
                             </span>
                           </div>
 
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            {CAPABILITY_OPTIONS.map((option) => {
+                          <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                            {CAPABILITY_OPTIONS.map((option, idx) => {
                               const Icon = option.icon;
                               const selected = service === option.label;
                               return (
@@ -703,32 +703,34 @@ export function Contact() {
                                         }
                                       : undefined
                                   }
-                                  className={`text-left p-5 rounded-2xl border active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
+                                  className={`text-left p-3.5 sm:p-5 rounded-2xl border min-h-[44px] active:scale-[0.97] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
+                                    idx === CAPABILITY_OPTIONS.length - 1 ? "col-span-2 sm:col-span-1" : ""
+                                  } ${
                                     selected
                                       ? ""
-                                      : "bg-white border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.24)] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(18,19,23,0.06)]"
+                                      : "bg-white border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.24)] md:hover:-translate-y-0.5 md:hover:shadow-[0_8px_24px_rgba(18,19,23,0.06)]"
                                   }`}
                                 >
-                                  <div className="flex items-center justify-between gap-2 mb-3">
+                                  <div className="flex items-center justify-between gap-2 mb-2 sm:mb-3">
                                     <Icon
-                                      size={22}
+                                      size={20}
                                       strokeWidth={1.65}
                                       style={{ color: option.accentHex }}
                                       aria-hidden="true"
                                     />
                                     {selected && (
                                       <Check
-                                        size={16}
+                                        size={15}
                                         strokeWidth={2}
                                         style={{ color: option.accentHex }}
                                         aria-hidden="true"
                                       />
                                     )}
                                   </div>
-                                  <div className="text-sm font-semibold text-[#121317] mb-1">
+                                  <div className="text-[13px] sm:text-sm font-semibold text-[#121317] mb-1 leading-snug">
                                     {option.label}
                                   </div>
-                                  <p className="text-xs text-[#45474D] leading-relaxed">
+                                  <p className="text-[11px] sm:text-xs text-[#45474D] leading-snug sm:leading-relaxed">
                                     {option.summary}
                                   </p>
                                 </button>
@@ -757,7 +759,7 @@ export function Contact() {
                                   type="button"
                                   aria-pressed={active}
                                   onClick={() => toggleSpecialty(chip)}
-                                  className={`px-3.5 py-2 min-h-[40px] rounded-full text-xs font-medium border inline-flex items-center gap-1.5 active:scale-[0.98] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
+                                  className={`px-3.5 py-2.5 min-h-[44px] rounded-full text-xs font-medium border inline-flex items-center gap-1.5 active:scale-[0.97] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
                                     active
                                       ? "bg-[#121317] text-white border-[#121317]"
                                       : "bg-white text-[#45474D] border-[rgba(18,19,23,0.12)] hover:border-[#CD5E33] hover:text-[#121317]"
@@ -772,7 +774,7 @@ export function Contact() {
                         </div>
 
                         {/* Step 1 Footer */}
-                        <div className="pt-3 border-t border-[rgba(18,19,23,0.08)] flex items-center justify-between gap-4">
+                        <div className="pt-3 border-t border-[rgba(18,19,23,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                           <div className="text-xs text-[#45474D] truncate">
                             Selected:{" "}
                             <span className="font-medium text-[#121317]">{service}</span>
@@ -780,7 +782,7 @@ export function Contact() {
                           <button
                             type="button"
                             onClick={() => setCurrentStep(2)}
-                            className="px-5 py-2.5 min-h-[44px] rounded-full bg-[#121317] hover:bg-[#CD5E33] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center gap-2 transition-all shrink-0"
+                            className="w-full sm:w-auto px-5 py-3 min-h-[46px] rounded-full bg-[#121317] hover:bg-[#CD5E33] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all shrink-0"
                           >
                             <span>Next: Integrations</span>
                             <ArrowRight size={15} className="shrink-0" />
@@ -790,7 +792,7 @@ export function Contact() {
                     )}
 
                     {currentStep === 2 && (
-                      <motion.div key="step-2" {...stepMotionProps} className="space-y-6">
+                      <motion.div key="step-2" {...stepMotionProps} className="space-y-5 sm:space-y-6">
                         {/* Integrations & Readiness */}
                         <div>
                           <div className="flex items-center justify-between gap-2 mb-3">
@@ -811,7 +813,7 @@ export function Contact() {
                                   type="button"
                                   aria-pressed={active}
                                   onClick={() => toggleIntegration(item.label)}
-                                  className={`text-left p-3.5 rounded-xl border flex items-start gap-3 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
+                                  className={`min-h-[48px] text-left p-3.5 rounded-xl border flex items-start gap-3 active:scale-[0.97] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
                                     active
                                       ? "bg-[#FAF6F3] border-[#CD5E33]"
                                       : "bg-white border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.25)]"
@@ -851,7 +853,7 @@ export function Contact() {
                             </span>
                           </div>
 
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5">
                             {TIMELINE_OPTIONS.map((opt) => {
                               const active = timeline === opt.label;
                               return (
@@ -860,7 +862,7 @@ export function Contact() {
                                   type="button"
                                   aria-pressed={active}
                                   onClick={() => setTimeline(opt.label)}
-                                  className={`text-left p-3.5 rounded-xl border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
+                                  className={`min-h-[48px] text-left p-3 sm:p-3.5 rounded-xl border active:scale-[0.97] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
                                     active
                                       ? "bg-[#121317] text-white border-[#121317]"
                                       : "bg-white text-[#121317] border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.28)]"
@@ -870,11 +872,11 @@ export function Contact() {
                                     <span className="text-xs font-semibold">{opt.label}</span>
                                     <CalendarClock
                                       size={14}
-                                      className={active ? "text-[#CD5E33]" : "text-[#6B7280]"}
+                                      className={`shrink-0 ${active ? "text-[#CD5E33]" : "text-[#6B7280]"}`}
                                     />
                                   </div>
                                   <p
-                                    className={`text-[11.5px] leading-snug ${
+                                    className={`text-[11px] sm:text-[11.5px] leading-snug ${
                                       active ? "text-[#D1D5DB]" : "text-[#45474D]"
                                     }`}
                                   >
@@ -897,7 +899,7 @@ export function Contact() {
                             </span>
                           </div>
 
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5">
                             {ENGAGEMENT_MODELS.map((model) => {
                               const active = engagementModel === model.label;
                               return (
@@ -906,7 +908,7 @@ export function Contact() {
                                   type="button"
                                   aria-pressed={active}
                                   onClick={() => setEngagementModel(model.label)}
-                                  className={`text-left p-3.5 rounded-xl border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
+                                  className={`min-h-[48px] text-left p-3 sm:p-3.5 rounded-xl border active:scale-[0.97] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] ${
                                     active
                                       ? "bg-[#FAF6F3] border-[#CD5E33]"
                                       : "bg-white border-[rgba(18,19,23,0.1)] hover:border-[rgba(18,19,23,0.25)]"
@@ -916,9 +918,9 @@ export function Contact() {
                                     <span className="text-xs font-semibold text-[#121317]">
                                       {model.label}
                                     </span>
-                                    {active && <Check size={13} className="text-[#CD5E33]" />}
+                                    {active && <Check size={13} className="text-[#CD5E33] shrink-0" />}
                                   </div>
-                                  <p className="text-[11.5px] text-[#45474D] leading-snug">
+                                  <p className="text-[11px] sm:text-[11.5px] text-[#45474D] leading-snug">
                                     {model.detail}
                                   </p>
                                 </button>
@@ -932,7 +934,7 @@ export function Contact() {
                           <button
                             type="button"
                             onClick={() => setCurrentStep(1)}
-                            className="px-4 py-2.5 min-h-[44px] rounded-full bg-white hover:bg-[#EFF2F7] active:scale-[0.98] border border-[rgba(18,19,23,0.12)] text-[#121317] text-sm font-medium inline-flex items-center gap-1.5 transition-all"
+                            className="px-4 py-2.5 min-h-[46px] rounded-full bg-white hover:bg-[#EFF2F7] active:scale-[0.97] border border-[rgba(18,19,23,0.12)] text-[#121317] text-sm font-medium inline-flex items-center gap-1.5 transition-all"
                           >
                             <ArrowLeft size={14} className="shrink-0" />
                             <span>Back</span>
@@ -940,7 +942,7 @@ export function Contact() {
                           <button
                             type="button"
                             onClick={() => setCurrentStep(3)}
-                            className="px-5 py-2.5 min-h-[44px] rounded-full bg-[#121317] hover:bg-[#CD5E33] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center gap-2 transition-all"
+                            className="px-5 py-2.5 min-h-[46px] rounded-full bg-[#121317] hover:bg-[#CD5E33] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center gap-2 transition-all"
                           >
                             <span>Preview Schedule &amp; Send</span>
                             <ArrowRight size={15} className="shrink-0" />
@@ -972,24 +974,24 @@ export function Contact() {
                               </span>
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
                               {milestones.map((m) => (
                                 <div
                                   key={m.code}
-                                  className="rounded-xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.07)] p-3"
+                                  className="rounded-xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.07)] p-2.5 sm:p-3"
                                 >
-                                  <div className="flex items-center justify-between gap-2 mb-1">
-                                    <span className="font-['JetBrains_Mono'] text-[11px] font-semibold text-[#CD5E33]">
+                                  <div className="flex items-center justify-between gap-1.5 mb-1">
+                                    <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-semibold text-[#CD5E33]">
                                       {m.code}
                                     </span>
-                                    <span className="font-['JetBrains_Mono'] text-[10.5px] text-[#6B7280]">
+                                    <span className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] text-[#6B7280] truncate">
                                       {m.window}
                                     </span>
                                   </div>
-                                  <div className="text-xs font-semibold text-[#121317] mb-1">
+                                  <div className="text-[11.5px] sm:text-xs font-semibold text-[#121317] mb-1 leading-snug">
                                     {m.title}
                                   </div>
-                                  <p className="text-[11.5px] text-[#45474D] leading-relaxed">
+                                  <p className="text-[11px] sm:text-[11.5px] text-[#45474D] leading-snug sm:leading-relaxed">
                                     {m.deliverable}
                                   </p>
                                 </div>
@@ -998,7 +1000,7 @@ export function Contact() {
 
                             <div className="mt-3 pt-3 border-t border-[rgba(18,19,23,0.07)] flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#45474D]">
                               <span className="inline-flex items-center gap-1.5">
-                                <ShieldCheck size={14} className="text-[#CD5E33]" />
+                                <ShieldCheck size={14} className="text-[#CD5E33] shrink-0" />
                                 <span>
                                   MTN MoMo, Airtel Money &amp; Card milestones · 100% Source Code &amp; Design Files on M4
                                 </span>
@@ -1006,7 +1008,7 @@ export function Contact() {
                               <button
                                 type="button"
                                 onClick={() => setCurrentStep(2)}
-                                className="font-medium text-[#121317] hover:text-[#CD5E33] underline decoration-[#CD5E33]/40"
+                                className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#F8F9FC] hover:bg-[#FAF6F3] border border-[rgba(18,19,23,0.1)] active:scale-[0.97] font-medium text-[#121317] hover:text-[#CD5E33] inline-flex items-center transition-all"
                               >
                                 Adjust scope
                               </button>
@@ -1014,7 +1016,7 @@ export function Contact() {
                           </div>
 
                           {/* Contact Details */}
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                             <div>
                               <label
                                 htmlFor="contact-name"
@@ -1029,7 +1031,7 @@ export function Contact() {
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
                                 placeholder="Full name"
-                                className="w-full px-4 py-3 rounded-xl bg-white border border-[rgba(18,19,23,0.12)] text-sm text-[#121317] placeholder:text-[#6B7280]/60 focus:outline-none focus:border-[#CD5E33]"
+                                className="w-full min-h-[46px] px-4 py-3 rounded-xl bg-white border border-[rgba(18,19,23,0.12)] text-base sm:text-sm text-[#121317] placeholder:text-[#6B7280]/60 focus:outline-none focus:border-[#CD5E33]"
                               />
                             </div>
 
@@ -1046,12 +1048,12 @@ export function Contact() {
                                 value={organization}
                                 onChange={(e) => setOrganization(e.target.value)}
                                 placeholder="School, clinic, company, or NGO"
-                                className="w-full px-4 py-3 rounded-xl bg-white border border-[rgba(18,19,23,0.12)] text-sm text-[#121317] placeholder:text-[#6B7280]/60 focus:outline-none focus:border-[#CD5E33]"
+                                className="w-full min-h-[46px] px-4 py-3 rounded-xl bg-white border border-[rgba(18,19,23,0.12)] text-base sm:text-sm text-[#121317] placeholder:text-[#6B7280]/60 focus:outline-none focus:border-[#CD5E33]"
                               />
                             </div>
                           </div>
 
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                             <div>
                               <label
                                 htmlFor="contact-email"
@@ -1066,7 +1068,7 @@ export function Contact() {
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="you@organization.com"
-                                className="w-full px-4 py-3 rounded-xl bg-white border border-[rgba(18,19,23,0.12)] text-sm text-[#121317] placeholder:text-[#6B7280]/60 focus:outline-none focus:border-[#CD5E33]"
+                                className="w-full min-h-[46px] px-4 py-3 rounded-xl bg-white border border-[rgba(18,19,23,0.12)] text-base sm:text-sm text-[#121317] placeholder:text-[#6B7280]/60 focus:outline-none focus:border-[#CD5E33]"
                               />
                             </div>
 
@@ -1083,7 +1085,7 @@ export function Contact() {
                                 value={phone}
                                 onChange={(e) => setPhone(e.target.value)}
                                 placeholder="+256 7XX XXX XXX"
-                                className="w-full px-4 py-3 rounded-xl bg-white border border-[rgba(18,19,23,0.12)] text-sm text-[#121317] placeholder:text-[#6B7280]/60 focus:outline-none focus:border-[#CD5E33]"
+                                className="w-full min-h-[46px] px-4 py-3 rounded-xl bg-white border border-[rgba(18,19,23,0.12)] text-base sm:text-sm text-[#121317] placeholder:text-[#6B7280]/60 focus:outline-none focus:border-[#CD5E33]"
                               />
                             </div>
                           </div>
@@ -1102,7 +1104,7 @@ export function Contact() {
                               value={brief}
                               onChange={(e) => setBrief(e.target.value)}
                               placeholder="Describe your workflow today, key users, and what you want the first milestone to solve..."
-                              className="w-full px-4 py-3 rounded-xl bg-white border border-[rgba(18,19,23,0.12)] text-sm text-[#121317] placeholder:text-[#6B7280]/60 focus:outline-none focus:border-[#CD5E33] resize-y"
+                              className="w-full px-4 py-3 rounded-xl bg-white border border-[rgba(18,19,23,0.12)] text-base sm:text-sm text-[#121317] placeholder:text-[#6B7280]/60 focus:outline-none focus:border-[#CD5E33] resize-y"
                             />
                           </div>
 
@@ -1110,7 +1112,7 @@ export function Contact() {
                           <div className="pt-1 flex flex-col sm:flex-row gap-3">
                             <button
                               type="submit"
-                              className="flex-1 px-5 py-3.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
+                              className="flex-1 min-h-[48px] px-5 py-3.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
                             >
                               <MessageCircle size={16} />
                               <span>Send Structured Brief via WhatsApp</span>
@@ -1119,7 +1121,7 @@ export function Contact() {
                             <button
                               type="button"
                               onClick={handleEmailSubmit}
-                              className="flex-1 px-5 py-3.5 rounded-full bg-white hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.14)] text-[#121317] text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
+                              className="flex-1 min-h-[48px] px-5 py-3.5 rounded-full bg-white hover:bg-[#EFF2F7] active:scale-[0.97] border border-[rgba(18,19,23,0.14)] text-[#121317] text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
                             >
                               <Mail size={16} className="text-[#CD5E33]" />
                               <span>Send Structured Brief via Email</span>
@@ -1130,7 +1132,7 @@ export function Contact() {
                             <button
                               type="button"
                               onClick={() => setCurrentStep(2)}
-                              className="px-4 py-2 rounded-full bg-white hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.12)] text-[#121317] text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+                              className="min-h-[44px] px-4 py-2.5 rounded-full bg-white hover:bg-[#EFF2F7] active:scale-[0.97] border border-[rgba(18,19,23,0.12)] text-[#121317] text-xs font-medium inline-flex items-center gap-1.5 transition-all"
                             >
                               <ArrowLeft size={13} />
                               <span>Back to Integrations</span>
@@ -1139,7 +1141,7 @@ export function Contact() {
                             <button
                               type="button"
                               onClick={() => copyToClipboard(buildSummary(), "brief")}
-                              className="px-4 py-2 rounded-full bg-white hover:bg-[#FAF6F3] border border-[rgba(18,19,23,0.12)] text-[#45474D] hover:text-[#121317] text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+                              className="min-h-[44px] px-4 py-2.5 rounded-full bg-white hover:bg-[#FAF6F3] active:scale-[0.97] border border-[rgba(18,19,23,0.12)] text-[#45474D] hover:text-[#121317] text-xs font-medium inline-flex items-center gap-1.5 transition-all"
                             >
                               {copiedField === "brief" ? (
                                 <>
@@ -1167,25 +1169,24 @@ export function Contact() {
             </div>
 
             {/* Right Column: Direct Channels + Commercial Guarantees */}
-            <div className="lg:col-span-5 flex flex-col gap-6">
+            <div className="lg:col-span-5 flex flex-col gap-5 sm:gap-6 min-w-0">
               {/* Direct Channels Card */}
-              <div className="rounded-3xl bg-[#121317] text-white p-7 md:p-8 border border-white/10">
-                <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-3">
+              <div className="rounded-2xl sm:rounded-3xl bg-[#121317] text-white p-5 sm:p-7 md:p-8 border border-white/10">
+                <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-2.5 sm:mb-3">
                   DIRECT CHANNELS
                 </div>
-                <h2 className="text-2xl font-[450] tracking-[-0.02em] text-white mb-2">
+                <h2 className="text-xl sm:text-2xl font-[450] tracking-[-0.02em] text-white mb-2">
                   Speak with the engineering team directly
                 </h2>
-                <p className="text-sm text-[#A1A6B3] leading-relaxed mb-7">
+                <p className="text-sm text-[#A1A6B3] leading-relaxed mb-5 sm:mb-7">
                   Prefer a quick message or call instead of scoping step by step? Reach us directly on WhatsApp, phone, or email.
                 </p>
 
-                <div className="space-y-4">
-                  {/* Phone / WhatsApp */}
+                <div className="space-y-3.5 sm:space-y-4">
                   {/* Direct Phone Dialer + WhatsApp Inbox */}
-                  <div className="rounded-2xl bg-[#1B1C22] border border-white/10 p-4 space-y-3">
+                  <div className="rounded-2xl bg-[#1B1C22] border border-white/10 p-3.5 sm:p-4 space-y-3">
                     <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-start gap-3.5 min-w-0">
+                      <div className="flex items-start gap-3 min-w-0">
                         <Phone size={20} strokeWidth={1.75} className="text-[#CD5E33] shrink-0 mt-0.5" />
                         <div className="min-w-0">
                           <div className="text-xs text-[#A1A6B3] mb-0.5">
@@ -1205,16 +1206,16 @@ export function Contact() {
                         type="button"
                         onClick={() => copyToClipboard(BRAND.phoneDisplay, "phone")}
                         aria-label="Copy phone number"
-                        className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 flex items-center justify-center text-white shrink-0"
+                        className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-white/15 active:scale-[0.95] flex items-center justify-center text-white shrink-0 transition-all"
                       >
-                        {copiedField === "phone" ? <Check size={14} /> : <Copy size={14} />}
+                        {copiedField === "phone" ? <Check size={15} /> : <Copy size={15} />}
                       </button>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/10">
                       <a
                         href={getPhoneHref()}
-                        className="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white inline-flex items-center justify-center gap-1.5 transition-colors"
+                        className="min-h-[44px] py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 active:scale-[0.97] text-xs font-medium text-white inline-flex items-center justify-center gap-1.5 transition-all"
                       >
                         <Phone size={13} className="text-[#CD5E33]" />
                         <span>Call Dialer</span>
@@ -1223,7 +1224,7 @@ export function Contact() {
                         href={getWhatsAppHref(service || "/contact")}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="py-2 px-3 rounded-xl bg-white/10 hover:bg-emerald-500/20 text-xs font-medium text-white inline-flex items-center justify-center gap-1.5 transition-colors"
+                        className="min-h-[44px] py-2.5 px-3 rounded-xl bg-white/10 hover:bg-emerald-500/20 active:scale-[0.97] text-xs font-medium text-white inline-flex items-center justify-center gap-1.5 transition-all"
                       >
                         <WhatsAppIcon size={14} />
                         <span>WhatsApp</span>
@@ -1232,14 +1233,14 @@ export function Contact() {
                   </div>
 
                   {/* Email */}
-                  <div className="rounded-2xl bg-[#1B1C22] border border-white/10 p-4 flex items-center justify-between gap-3">
-                    <div className="flex items-start gap-3.5 min-w-0">
+                  <div className="rounded-2xl bg-[#1B1C22] border border-white/10 p-3.5 sm:p-4 flex items-center justify-between gap-3">
+                    <div className="flex items-start gap-3 min-w-0">
                       <Mail size={20} strokeWidth={1.75} className="text-[#CD5E33] shrink-0 mt-0.5" />
                       <div className="min-w-0">
                         <div className="text-xs text-[#A1A6B3] mb-0.5">Email App (Prefilled)</div>
                         <a
                           href={getMailtoHref(service || "/contact")}
-                          className="text-[15px] font-medium text-white hover:text-[#CD5E33] transition-colors block truncate"
+                          className="text-[14.5px] sm:text-[15px] font-medium text-white hover:text-[#CD5E33] transition-colors block truncate"
                         >
                           {BRAND.contactEmail}
                         </a>
@@ -1250,14 +1251,14 @@ export function Contact() {
                       type="button"
                       onClick={() => copyToClipboard(BRAND.contactEmail, "email")}
                       aria-label="Copy email address"
-                      className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 flex items-center justify-center text-white shrink-0"
+                      className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/10 hover:bg-white/15 active:scale-[0.95] flex items-center justify-center text-white shrink-0 transition-all"
                     >
-                      {copiedField === "email" ? <Check size={14} /> : <Copy size={14} />}
+                      {copiedField === "email" ? <Check size={15} /> : <Copy size={15} />}
                     </button>
                   </div>
 
                   {/* Location */}
-                  <div className="rounded-2xl bg-[#1B1C22] border border-white/10 p-4 flex items-start gap-3.5">
+                  <div className="rounded-2xl bg-[#1B1C22] border border-white/10 p-3.5 sm:p-4 flex items-start gap-3">
                     <MapPin size={20} strokeWidth={1.75} className="text-[#CD5E33] shrink-0 mt-0.5" />
                     <div>
                       <div className="text-xs text-[#A1A6B3] mb-0.5">Location</div>
@@ -1273,7 +1274,7 @@ export function Contact() {
               </div>
 
               {/* Commercial Guarantees Card */}
-              <div className="rounded-3xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] p-7 md:p-8">
+              <div className="rounded-2xl sm:rounded-3xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] p-5 sm:p-7 md:p-8">
                 <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-2">
                   COMMERCIAL GUARANTEES
                 </div>

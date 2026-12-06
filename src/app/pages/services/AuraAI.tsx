@@ -96,11 +96,11 @@ const AURA_AI_CONFIG: ServicePageConfig = {
   primaryCtaLabel: "Scope an automation pilot",
   deliveryWindow: "1–2 weeks",
   heroVisual: (
-    <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-3 md:p-4">
+    <div className="rounded-2xl sm:rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-2.5 sm:p-3 md:p-4">
       <ArchAIVisual />
-      <div className="pt-3.5 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#45474D]">
+      <div className="pt-3 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#45474D]">
         <span className="font-medium text-[#121317]">Aura AI · Orchestration &amp; Control Tower (Beta)</span>
-        <span className="font-['JetBrains_Mono'] text-[11px] text-[#CD5E33]">
+        <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] text-[#CD5E33]">
           BETA · HUMAN-GATED SPRINTS
         </span>
       </div>

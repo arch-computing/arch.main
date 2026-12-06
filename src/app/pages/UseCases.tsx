@@ -20,6 +20,10 @@ import { HeroAtmosphere } from "../components/shared/HeroAtmosphere";
 import { WhatHappensNextSection } from "../components/shared/WhatHappensNextSection";
 import { CTASection } from "../components/CTASection";
 import { ScrollReveal } from "../components/shared/ScrollMotion";
+import {
+  MobileSnapDots,
+  useMobileSnapCarousel,
+} from "../components/shared/InteractiveFeatureCards";
 
 type SectorId = "all" | "education" | "smes" | "healthcare" | "ngos" | "professional";
 
@@ -315,6 +319,7 @@ export function UseCases() {
     activeFilter === "all"
       ? USE_CASES
       : USE_CASES.filter((item) => item.sector === activeFilter);
+  const casesCarousel = useMobileSnapCarousel(visibleCases.length);
 
 const SECTOR_THEME_MAP: Record<Exclude<SectorId, "all">, DomainThemeKey> = {
   education: "education",
@@ -351,24 +356,24 @@ function getUseCaseMedia(item: UseCaseCard): string {
 }
 
   return (
-    <div className="min-h-screen bg-white text-[#121317]">
+    <div className="min-h-screen bg-white text-[#121317] overflow-x-clip">
       {/* Architectural Hero */}
-      <section className="relative overflow-hidden pt-28 md:pt-36 pb-8 md:pb-12 bg-white">
+      <section className="relative overflow-hidden pt-24 sm:pt-28 md:pt-36 pb-6 md:pb-12 bg-white">
         <HeroAtmosphere variant="brand" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           <ScrollReveal y={18} className="max-w-3xl">
-            <div className="inline-flex items-center gap-2.5 mb-5">
+            <div className="inline-flex items-center gap-2.5 mb-4 md:mb-5">
               <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
-              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+              <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 USE CASES &amp; SECTORS
               </span>
             </div>
 
-            <h1 className="arch-display-xl text-4xl sm:text-5xl md:text-[58px] text-[#121317] mb-5">
+            <h1 className="arch-display-xl text-[clamp(1.85rem,6.8vw,3.625rem)] sm:text-5xl md:text-[58px] leading-[1.08] break-words text-[#121317] mb-4 md:mb-5">
               Practical software shaped around how your team actually works.
             </h1>
 
-            <p className="text-base md:text-[18px] text-[#45474D] leading-[1.65] max-w-2xl">
+            <p className="text-[15px] sm:text-base md:text-[18px] text-[#45474D] leading-[1.6] md:leading-[1.65] max-w-2xl">
               Explore concrete operational workflows we build for Ugandan, East African, and remote organizations — tailored cleanly per department with full source ownership.
             </p>
           </ScrollReveal>
@@ -386,150 +391,162 @@ function getUseCaseMedia(item: UseCaseCard): string {
       />
 
       {/* Sector Cards Grid */}
-      <section className="py-12 md:py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {visibleCases.map((item, idx) => {
+      <section className="py-10 md:py-16 overflow-x-clip bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+          <div
+            ref={casesCarousel.trackRef}
+            onScroll={casesCarousel.onScroll}
+            className="flex md:grid md:grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
+          >
+            {visibleCases.map((item) => {
               const Icon = item.icon;
               const t = getDomainTheme(SECTOR_THEME_MAP[item.sector]);
               const solutionHref = SECTOR_SOLUTION_HREF[item.sector];
               const mediaSrc = getUseCaseMedia(item);
               return (
-                <ScrollReveal key={item.id} delay={Math.min(idx * 0.04, 0.16)}>
-                  <article className="group h-full rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.2)] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(18,19,23,0.06)]">
-                    <div>
-                      <div className="aspect-[16/8] w-full overflow-hidden bg-[#EFF2F7] border-b border-[rgba(18,19,23,0.07)]">
-                        <img
-                          src={mediaSrc}
-                          alt={`${item.sectorLabel} — ${item.title}`}
-                          className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
-                          loading="lazy"
-                        />
-                      </div>
-
-                      <div className="p-7 md:p-8">
-                        {/* Top Row: Open Borderless Domain-Colored Icon + Sector Label */}
-                        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                      <div className="inline-flex items-center gap-3">
-                        <Icon
-                          size={24}
-                          strokeWidth={1.6}
-                          style={{ color: t.accentHex }}
-                          aria-hidden="true"
-                        />
-                        <span
-                          className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em]"
-                          style={{ color: t.accentDarkHex }}
-                        >
-                          {item.sectorLabel}
-                        </span>
-                      </div>
-
-                      <Link
-                        to={solutionHref}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[#45474D] hover:text-[#121317] transition-colors"
-                      >
-                        <span>Sector solution</span>
-                        <ArrowUpRight size={13} style={{ color: t.accentHex }} />
-                      </Link>
+                <article
+                  key={item.id}
+                  className="group w-[86vw] max-w-[340px] shrink-0 snap-center md:w-auto md:max-w-none h-auto md:h-full rounded-2xl sm:rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.2)] overflow-hidden flex flex-col justify-between transition-all duration-300 md:hover:-translate-y-0.5 md:hover:shadow-[0_14px_34px_rgba(18,19,23,0.06)]"
+                >
+                  <div>
+                    <div className="aspect-[16/8] w-full overflow-hidden bg-[#EFF2F7] border-b border-[rgba(18,19,23,0.07)]">
+                      <img
+                        src={mediaSrc}
+                        alt={`${item.sectorLabel} — ${item.title}`}
+                        className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
 
-                    {/* Optional Verified Production Badge (Education) */}
-                    {item.verifiedBadge && (
-                      <div className="mb-4">
-                        {item.verifiedLink ? (
-                          <Link
-                            to={item.verifiedLink}
-                            style={{ backgroundColor: t.softBgHex, borderColor: t.softBorderRgba }}
-                            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium text-[#121317] hover:opacity-90"
-                          >
-                            <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-                            <span>{item.verifiedBadge}</span>
-                            <ArrowUpRight size={13} style={{ color: t.accentHex }} />
-                          </Link>
-                        ) : (
+                    <div className="p-5 sm:p-7 md:p-8">
+                      {/* Top Row: Open Borderless Domain-Colored Icon + Sector Label */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-4 sm:mb-5">
+                        <div className="inline-flex items-center gap-2.5 sm:gap-3">
+                          <Icon
+                            size={22}
+                            strokeWidth={1.6}
+                            style={{ color: t.accentHex }}
+                            aria-hidden="true"
+                          />
                           <span
-                            style={{ backgroundColor: t.softBgHex, borderColor: t.softBorderRgba }}
-                            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium text-[#121317]"
+                            className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em]"
+                            style={{ color: t.accentDarkHex }}
                           >
-                            <ShieldCheck size={13} style={{ color: t.accentHex }} />
-                            <span>{item.verifiedBadge}</span>
+                            {item.sectorLabel}
                           </span>
-                        )}
-                      </div>
-                    )}
+                        </div>
 
-                    <h2 className="text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-2.5">
-                      {item.title}
-                    </h2>
-                    <p className="text-[15px] text-[#45474D] leading-relaxed mb-6">
-                      {item.summary}
-                    </p>
-
-                    {/* Operational Pain Points */}
-                    <div className="mb-6">
-                      <div className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#6B7280] mb-3">
-                        OPERATIONAL PAIN POINTS WE SOLVE
+                        <Link
+                          to={solutionHref}
+                          className="min-h-[44px] -my-2 inline-flex items-center gap-1 text-xs font-medium text-[#45474D] hover:text-[#121317] active:scale-[0.97] transition-all"
+                        >
+                          <span>Sector solution</span>
+                          <ArrowUpRight size={13} style={{ color: t.accentHex }} />
+                        </Link>
                       </div>
-                      <ul className="space-y-2">
-                        {item.painPoints.map((pain) => (
-                          <li
-                            key={pain}
-                            className="flex items-start gap-2.5 text-sm text-[#45474D] leading-relaxed"
-                          >
+
+                      {/* Optional Verified Production Badge (Education) */}
+                      {item.verifiedBadge && (
+                        <div className="mb-3.5 sm:mb-4">
+                          {item.verifiedLink ? (
+                            <Link
+                              to={item.verifiedLink}
+                              style={{ backgroundColor: t.softBgHex, borderColor: t.softBorderRgba }}
+                              className="inline-flex items-center gap-2 min-h-[36px] px-3 py-1.5 rounded-full border text-[11.5px] sm:text-xs font-medium text-[#121317] hover:opacity-90 active:scale-[0.97]"
+                            >
+                              <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                              <span>{item.verifiedBadge}</span>
+                              <ArrowUpRight size={13} style={{ color: t.accentHex }} className="shrink-0" />
+                            </Link>
+                          ) : (
                             <span
-                              className="w-1.5 h-1.5 rounded-full mt-2 shrink-0"
-                              style={{ backgroundColor: t.accentHex }}
-                            />
-                            <span>{pain}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                              style={{ backgroundColor: t.softBgHex, borderColor: t.softBorderRgba }}
+                              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-[11.5px] sm:text-xs font-medium text-[#121317]"
+                            >
+                              <ShieldCheck size={13} style={{ color: t.accentHex }} className="shrink-0" />
+                              <span>{item.verifiedBadge}</span>
+                            </span>
+                          )}
+                        </div>
+                      )}
 
-                    {/* Software Modules Built */}
-                    <div className="mb-7">
-                      <div className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#6B7280] mb-3">
-                        MODULES ARCH BUILDS
+                      <h2 className="text-xl sm:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-2 sm:mb-2.5">
+                        {item.title}
+                      </h2>
+                      <p className="text-[14px] sm:text-[15px] text-[#45474D] leading-relaxed mb-5 sm:mb-6">
+                        {item.summary}
+                      </p>
+
+                      {/* Operational Pain Points */}
+                      <div className="mb-5 sm:mb-6">
+                        <div className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#6B7280] mb-2.5 sm:mb-3">
+                          OPERATIONAL PAIN POINTS WE SOLVE
+                        </div>
+                        <ul className="space-y-2">
+                          {item.painPoints.map((pain) => (
+                            <li
+                              key={pain}
+                              className="flex items-start gap-2.5 text-[13px] sm:text-sm text-[#45474D] leading-relaxed"
+                            >
+                              <span
+                                className="w-1.5 h-1.5 rounded-full mt-2 shrink-0"
+                                style={{ backgroundColor: t.accentHex }}
+                              />
+                              <span>{pain}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {item.modules.map((mod) => (
-                          <div
-                            key={mod}
-                            className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-[rgba(18,19,23,0.07)] text-[13px] text-[#121317]"
-                          >
-                            <CheckCircle2
-                              size={14}
-                              className="shrink-0"
-                              style={{ color: t.accentHex }}
-                            />
-                            <span>{mod}</span>
-                          </div>
-                        ))}
-                      </div>
-                      </div>
+
+                      {/* Software Modules Built */}
+                      <div className="mb-5 sm:mb-7">
+                        <div className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#6B7280] mb-2.5 sm:mb-3">
+                          MODULES ARCH BUILDS
+                        </div>
+                        <div className="grid grid-cols-2 gap-2">
+                          {item.modules.map((mod) => (
+                            <div
+                              key={mod}
+                              className="flex items-start gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-white border border-[rgba(18,19,23,0.07)] text-[12px] sm:text-[13px] text-[#121317]"
+                            >
+                              <CheckCircle2
+                                size={14}
+                                className="shrink-0 mt-0.5"
+                                style={{ color: t.accentHex }}
+                              />
+                              <span>{mod}</span>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </div>
+                  </div>
 
-                    {/* Card Footer CTA */}
-                    <div className="px-7 md:px-8 pb-7 md:pb-8 pt-5 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-4">
-                      <span className="text-xs text-[#6B7280]">
-                        Full Source Code &amp; Design Files handed over on completion
-                      </span>
+                  {/* Card Footer CTA */}
+                  <div className="px-5 sm:px-7 md:px-8 pb-5 sm:pb-7 md:pb-8 pt-4 sm:pt-5 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+                    <span className="text-xs text-[#6B7280]">
+                      Full Source Code &amp; Design Files handed over on completion
+                    </span>
 
-                      <Link
-                        to={`/contact?service=${encodeURIComponent(item.contactService)}`}
-                        className="px-5 py-2.5 rounded-full bg-[#121317] hover:opacity-90 text-white text-xs font-medium inline-flex items-center gap-2 shrink-0 transition-opacity"
-                      >
-                        <span>Scope this setup</span>
-                        <ArrowRight size={13} style={{ color: t.accentHex }} />
-                      </Link>
-                    </div>
-                  </article>
-                </ScrollReveal>
+                    <Link
+                      to={`/contact?service=${encodeURIComponent(item.contactService)}`}
+                      className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#121317] hover:opacity-90 active:scale-[0.97] text-white text-xs font-medium inline-flex items-center gap-2 shrink-0 transition-all"
+                    >
+                      <span>Scope this setup</span>
+                      <ArrowRight size={13} style={{ color: t.accentHex }} />
+                    </Link>
+                  </div>
+                </article>
               );
             })}
           </div>
+          <MobileSnapDots
+            count={visibleCases.length}
+            activeIndex={casesCarousel.activeIndex}
+            onSelect={casesCarousel.scrollToIndex}
+            label="Sector workflows carousel"
+          />
         </div>
       </section>
 

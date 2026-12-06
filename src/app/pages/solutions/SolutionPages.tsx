@@ -106,14 +106,14 @@ function EducationSolutionWidget() {
   ];
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] shadow-sm overflow-hidden">
+    <div className="rounded-2xl sm:rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] shadow-sm overflow-hidden">
       {/* Top Bar */}
-      <div className="px-6 py-4 bg-[#121317] text-[#F8F9FC] flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-          <div>
+      <div className="px-4 sm:px-6 py-4 bg-[#121317] text-[#F8F9FC] flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0" />
+          <div className="min-w-0">
             <div
-              className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em]"
+              className="font-['JetBrains_Mono'] text-[10px] sm:text-[11px] uppercase tracking-[0.14em]"
               style={{ color: "#93C5FD" }}
             >
               LIVE PRODUCTION ARCHITECTURE · EDUCATION
@@ -127,7 +127,7 @@ function EducationSolutionWidget() {
         <Link
           to="/demos/academic-control-room"
           style={{ backgroundColor: theme.accentHex }}
-          className="px-4 py-2 rounded-full hover:opacity-90 text-white text-xs font-medium inline-flex items-center gap-1.5 transition-opacity"
+          className="min-h-[44px] px-4 py-2.5 rounded-full hover:opacity-90 active:scale-[0.97] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-all"
         >
           <span>Launch Interactive Academic Demo</span>
           <ArrowRight size={14} />
@@ -136,7 +136,7 @@ function EducationSolutionWidget() {
 
       {/* Role Workflow Tabs */}
       <div
-        className="px-6 pt-5 pb-3 border-b border-[rgba(18,19,23,0.08)] flex flex-wrap gap-2"
+        className="px-4 sm:px-6 pt-4 sm:pt-5 pb-3 border-b border-[rgba(18,19,23,0.08)] flex sm:flex-wrap overflow-x-auto sm:overflow-visible gap-2 hide-scrollbar"
         style={{ backgroundColor: theme.softBgHex }}
       >
         {tabs.map((tab) => {
@@ -147,7 +147,7 @@ function EducationSolutionWidget() {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`px-3.5 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${
+              className={`shrink-0 min-h-[44px] px-4 py-2.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 active:scale-[0.97] transition-all ${
                 active
                   ? "bg-[#121317] text-white"
                   : "bg-white text-[#45474D] border border-[rgba(18,19,23,0.08)] hover:text-[#121317]"
@@ -161,11 +161,11 @@ function EducationSolutionWidget() {
       </div>
 
       {/* Main Preview Body */}
-      <div className="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-8">
+      <div className="p-4 sm:p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+        <div className="lg:col-span-8 min-w-0">
           {activeTab === "control-room" && (
-            <div className="space-y-5">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="space-y-4 sm:space-y-5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
                 {[
                   { value: "1", label: "System in production" },
                   { value: "207", label: "Enrolled learners" },
@@ -174,28 +174,28 @@ function EducationSolutionWidget() {
                 ].map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-4"
+                    className="rounded-xl sm:rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-3.5 sm:p-4"
                   >
-                    <div className="text-2xl font-semibold text-[#121317] tracking-tight">
+                    <div className="text-xl sm:text-2xl font-semibold text-[#121317] tracking-tight">
                       {stat.value}
                     </div>
-                    <div className="text-xs text-[#45474D] mt-1">
+                    <div className="text-[11.5px] sm:text-xs text-[#45474D] mt-1">
                       {stat.label}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="rounded-2xl border border-[rgba(18,19,23,0.08)] p-5 bg-white">
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D]">
+              <div className="rounded-2xl border border-[rgba(18,19,23,0.08)] p-4 sm:p-5 bg-white">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5 sm:mb-4">
+                  <div className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-[#45474D]">
                     ROLE-SCOPED WORKFLOW MATRIX
                   </div>
                   <span className="text-xs font-medium" style={{ color: theme.accentDarkHex }}>
                     20+ teachers · Row-Level Security
                   </span>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
                   {[
                     {
                       role: "Headteacher / Admin",
@@ -232,9 +232,9 @@ function EducationSolutionWidget() {
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-4">
                 <div className="flex items-center gap-2.5">
                   {isOffline ? (
-                    <WifiOff size={16} style={{ color: theme.accentHex }} />
+                    <WifiOff size={16} style={{ color: theme.accentHex }} className="shrink-0" />
                   ) : (
-                    <Wifi size={16} className="text-emerald-600" />
+                    <Wifi size={16} className="text-emerald-600 shrink-0" />
                   )}
                   <span className="text-xs font-medium text-[#121317]">
                     {isOffline
@@ -242,25 +242,25 @@ function EducationSolutionWidget() {
                       : "Online — Direct PostgreSQL Idempotent Sync"}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setIsOffline((v) => !v)}
-                    className="px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-[rgba(18,19,23,0.12)] hover:border-[#121317] text-[#121317]"
+                    className="min-h-[44px] px-3.5 py-2 rounded-full text-xs font-medium bg-white border border-[rgba(18,19,23,0.12)] hover:border-[#121317] text-[#121317] active:scale-[0.97] transition-all"
                   >
                     {isOffline ? "Restore Connection" : "Simulate Offline Drop"}
                   </button>
                   <button
                     type="button"
                     onClick={handleSimulateMarkEdit}
-                    className="px-3 py-1.5 rounded-full text-xs font-medium bg-[#121317] text-white hover:bg-[#2F3034]"
+                    className="min-h-[44px] px-3.5 py-2 rounded-full text-xs font-medium bg-[#121317] text-white hover:bg-[#2F3034] active:scale-[0.97] transition-all"
                   >
                     Log Subject Mark
                   </button>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[rgba(18,19,23,0.08)] p-5 bg-white flex flex-wrap items-center justify-between gap-4">
+              <div className="rounded-2xl border border-[rgba(18,19,23,0.08)] p-4 sm:p-5 bg-white flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#6B7280]">
                     INDEXEDDB LOCAL QUEUE
@@ -284,7 +284,7 @@ function EducationSolutionWidget() {
                     borderColor: theme.softBorderRgba,
                     color: theme.accentDarkHex,
                   }}
-                  className="px-4 py-2 rounded-full border text-xs font-medium disabled:opacity-50 hover:opacity-90 transition-opacity"
+                  className="min-h-[44px] px-4 py-2.5 rounded-full border text-xs font-medium disabled:opacity-50 hover:opacity-90 active:scale-[0.97] transition-all"
                 >
                   Flush Queue to PostgreSQL
                 </button>
@@ -298,11 +298,11 @@ function EducationSolutionWidget() {
                 <div className="text-xs font-medium text-[#45474D]">
                   Deterministic PDF engine supporting mixed LTR + RTL layouts
                 </div>
-                <div className="inline-flex rounded-full bg-[#F8F9FC] p-1 border border-[rgba(18,19,23,0.08)]">
+                <div className="inline-flex flex-wrap rounded-2xl sm:rounded-full bg-[#F8F9FC] p-1 border border-[rgba(18,19,23,0.08)] gap-1">
                   <button
                     type="button"
                     onClick={() => setReportLang("bilingual")}
-                    className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-medium active:scale-[0.97] transition-all ${
                       reportLang === "bilingual"
                         ? "bg-[#121317] text-white"
                         : "text-[#45474D] hover:bg-white hover:text-[#121317]"
@@ -313,7 +313,7 @@ function EducationSolutionWidget() {
                   <button
                     type="button"
                     onClick={() => setReportLang("english")}
-                    className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-medium active:scale-[0.97] transition-all ${
                       reportLang === "english"
                         ? "bg-[#121317] text-white"
                         : "text-[#45474D] hover:bg-white hover:text-[#121317]"
@@ -325,13 +325,13 @@ function EducationSolutionWidget() {
               </div>
 
               <div
-                className="rounded-2xl border p-5 space-y-3"
+                className="rounded-2xl border p-4 sm:p-5 space-y-3"
                 style={{
                   backgroundColor: theme.softBgHex,
                   borderColor: theme.softBorderRgba,
                 }}
               >
-                <div className="flex items-center justify-between border-b border-[rgba(18,19,23,0.08)] pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(18,19,23,0.08)] pb-3">
                   <div>
                     <div className="text-xs font-semibold text-[#121317]">
                       End-of-Term Academic Report Card
@@ -346,20 +346,20 @@ function EducationSolutionWidget() {
                     </div>
                   )}
                 </div>
-                <div className="grid grid-cols-3 gap-2 text-xs">
-                  <div className="rounded-lg bg-white p-2.5 border border-[rgba(18,19,23,0.06)]">
-                    <div className="text-[#6B7280] text-[11px]">Attendance</div>
-                    <div className="font-semibold text-[#121317]">Verified</div>
+                <div className="grid grid-cols-3 gap-1.5 sm:gap-2 text-xs">
+                  <div className="rounded-lg bg-white p-2 sm:p-2.5 border border-[rgba(18,19,23,0.06)]">
+                    <div className="text-[#6B7280] text-[10.5px] sm:text-[11px]">Attendance</div>
+                    <div className="font-semibold text-[#121317] text-[11.5px] sm:text-xs">Verified</div>
                   </div>
-                  <div className="rounded-lg bg-white p-2.5 border border-[rgba(18,19,23,0.06)]">
-                    <div className="text-[#6B7280] text-[11px]">Grade Engine</div>
-                    <div className="font-semibold text-[#121317]">
+                  <div className="rounded-lg bg-white p-2 sm:p-2.5 border border-[rgba(18,19,23,0.06)]">
+                    <div className="text-[#6B7280] text-[10.5px] sm:text-[11px]">Grade Engine</div>
+                    <div className="font-semibold text-[#121317] text-[11.5px] sm:text-xs">
                       1,600+ marks
                     </div>
                   </div>
-                  <div className="rounded-lg bg-white p-2.5 border border-[rgba(18,19,23,0.06)]">
-                    <div className="text-[#6B7280] text-[11px]">Sign-off</div>
-                    <div className="font-semibold text-[#121317]">
+                  <div className="rounded-lg bg-white p-2 sm:p-2.5 border border-[rgba(18,19,23,0.06)]">
+                    <div className="text-[#6B7280] text-[10.5px] sm:text-[11px]">Sign-off</div>
+                    <div className="font-semibold text-[#121317] text-[11.5px] sm:text-xs">
                       Headteacher QR
                     </div>
                   </div>
@@ -374,7 +374,7 @@ function EducationSolutionWidget() {
                 <span className="text-xs font-medium text-[#45474D]">
                   Sample bursar reconciliation queue (MTN MoMo &amp; Airtel Money)
                 </span>
-                <div className="flex gap-1.5">
+                <div className="flex flex-wrap gap-1.5">
                   {(
                     [
                       { id: "all", label: "All Rails" },
@@ -386,7 +386,7 @@ function EducationSolutionWidget() {
                       key={btn.id}
                       type="button"
                       onClick={() => setFeeFilter(btn.id)}
-                      className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
+                      className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-medium active:scale-[0.97] transition-all ${
                         feeFilter === btn.id
                           ? "bg-[#121317] text-white"
                           : "bg-[#F8F9FC] hover:bg-[#EFF2F7] text-[#45474D] hover:text-[#121317]"
@@ -402,7 +402,7 @@ function EducationSolutionWidget() {
                 {feeRows.map((row) => (
                   <div
                     key={row.ref}
-                    className="rounded-xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs"
+                    className="rounded-xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] px-3.5 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs"
                   >
                     <div>
                       <span className="font-['JetBrains_Mono'] font-semibold text-[#121317]">
@@ -410,7 +410,7 @@ function EducationSolutionWidget() {
                       </span>
                       <span className="text-[#45474D] ml-2">· {row.learner}</span>
                     </div>
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                       <span className="text-[#6B7280]">{row.rail}</span>
                       <span className="font-semibold text-[#121317]">
                         {row.amount}
@@ -438,7 +438,7 @@ function EducationSolutionWidget() {
         </div>
 
         {/* Right Summary & Launch CTA */}
-        <div className="lg:col-span-4 rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 space-y-4">
+        <div className="lg:col-span-4 rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-4 sm:p-5 space-y-4">
           <div
             className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em]"
             style={{ color: theme.accentDarkHex }}
@@ -465,14 +465,14 @@ function EducationSolutionWidget() {
           <div className="space-y-2.5">
             <Link
               to="/demos/academic-control-room"
-              className="w-full px-4 py-3 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors"
+              className="w-full min-h-[44px] px-4 py-3 rounded-full bg-[#121317] hover:bg-[#2F3034] active:scale-[0.97] text-white text-xs font-medium inline-flex items-center justify-center gap-2 transition-all"
             >
               <span>Open Academic Control Room Demo</span>
               <ArrowRight size={14} />
             </Link>
             <Link
               to="/products/smart-report-engine"
-              className="w-full px-4 py-2.5 rounded-full bg-white border border-[rgba(18,19,23,0.12)] hover:border-[#121317] text-[#121317] text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors"
+              className="w-full min-h-[44px] px-4 py-2.5 rounded-full bg-white border border-[rgba(18,19,23,0.12)] hover:border-[#121317] active:scale-[0.97] text-[#121317] text-xs font-medium inline-flex items-center justify-center gap-2 transition-all"
             >
               <span>Explore Smart Report Engine Overview</span>
             </Link>
@@ -549,13 +549,13 @@ function RetailSmesSolutionWidget() {
   };
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] shadow-sm overflow-hidden">
-      <div className="px-6 py-4 bg-[#121317] text-[#F8F9FC] flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <Store size={18} style={{ color: "#6EE7B7" }} />
-          <div>
+    <div className="rounded-2xl sm:rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] shadow-sm overflow-hidden">
+      <div className="px-4 sm:px-6 py-4 bg-[#121317] text-[#F8F9FC] flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+        <div className="flex items-center gap-3 min-w-0">
+          <Store size={18} style={{ color: "#6EE7B7" }} className="shrink-0" />
+          <div className="min-w-0">
             <div
-              className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em]"
+              className="font-['JetBrains_Mono'] text-[10px] sm:text-[11px] uppercase tracking-[0.14em]"
               style={{ color: "#6EE7B7" }}
             >
               MULTI-BRANCH STOCK &amp; CHECKOUT SIMULATOR
@@ -569,21 +569,21 @@ function RetailSmesSolutionWidget() {
         <Link
           to="/demos/commerce-pos-momo"
           style={{ backgroundColor: theme.accentHex }}
-          className="px-4 py-2 rounded-full hover:opacity-90 text-white text-xs font-medium inline-flex items-center gap-1.5 transition-opacity"
+          className="min-h-[44px] px-4 py-2.5 rounded-full hover:opacity-90 active:scale-[0.97] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-all"
         >
           <span>Launch Full POS &amp; MoMo Demo</span>
           <ArrowRight size={14} />
         </Link>
       </div>
 
-      <div className="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="p-4 sm:p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
         {/* Left Branch Stock Panel */}
-        <div className="lg:col-span-7 space-y-4">
+        <div className="lg:col-span-7 space-y-4 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D]">
               SELECT BRANCH LEDGER
             </span>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex sm:flex-wrap overflow-x-auto sm:overflow-visible gap-1.5 hide-scrollbar max-w-full">
               {(Object.keys(INITIAL_STOCK) as BranchKey[]).map((key) => (
                 <button
                   key={key}
@@ -592,7 +592,7 @@ function RetailSmesSolutionWidget() {
                     setBranch(key);
                     setReceiptIssued(false);
                   }}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                  className={`shrink-0 min-h-[44px] px-3.5 py-2 rounded-full text-xs font-medium active:scale-[0.97] transition-all ${
                     branch === key
                       ? "bg-[#121317] text-white"
                       : "bg-[#F8F9FC] hover:bg-white text-[#45474D] hover:text-[#121317] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.24)]"
@@ -612,7 +612,7 @@ function RetailSmesSolutionWidget() {
               return (
                 <div
                   key={item.sku}
-                  className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-4 flex flex-wrap items-center justify-between gap-3"
+                  className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3"
                 >
                   <div>
                     <div className="flex items-center gap-2">
@@ -645,20 +645,20 @@ function RetailSmesSolutionWidget() {
                       type="button"
                       aria-label={`Decrease ${item.name}`}
                       onClick={() => adjustQty(item.sku, -1, item.stock)}
-                      className="w-8 h-8 rounded-full bg-white border border-[rgba(18,19,23,0.12)] flex items-center justify-center text-[#121317] hover:border-[#121317]"
+                      className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white border border-[rgba(18,19,23,0.12)] flex items-center justify-center text-[#121317] hover:border-[#121317] active:scale-[0.95] transition-all"
                     >
-                      <Minus size={13} />
+                      <Minus size={14} />
                     </button>
-                    <span className="w-7 text-center text-sm font-semibold text-[#121317]">
+                    <span className="w-7 text-center text-sm font-semibold text-[#121317] tabular-nums">
                       {qty}
                     </span>
                     <button
                       type="button"
                       aria-label={`Increase ${item.name}`}
                       onClick={() => adjustQty(item.sku, 1, item.stock)}
-                      className="w-8 h-8 rounded-full bg-white border border-[rgba(18,19,23,0.12)] flex items-center justify-center text-[#121317] hover:border-[#121317]"
+                      className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white border border-[rgba(18,19,23,0.12)] flex items-center justify-center text-[#121317] hover:border-[#121317] active:scale-[0.95] transition-all"
                     >
-                      <Plus size={13} />
+                      <Plus size={14} />
                     </button>
                   </div>
                 </div>
@@ -669,7 +669,7 @@ function RetailSmesSolutionWidget() {
 
         {/* Right MoMo Till Checkout */}
         <div
-          className="lg:col-span-5 rounded-2xl border p-5 flex flex-col justify-between space-y-5"
+          className="lg:col-span-5 rounded-2xl border p-4 sm:p-5 flex flex-col justify-between space-y-5"
           style={{
             backgroundColor: theme.softBgHex,
             borderColor: theme.softBorderRgba,
@@ -693,7 +693,7 @@ function RetailSmesSolutionWidget() {
                       setRail(method);
                       setReceiptIssued(false);
                     }}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-medium active:scale-[0.97] transition-all ${
                       rail === method
                         ? "bg-[#121317] text-white"
                         : "bg-white hover:bg-[#F8F9FC] text-[#45474D] hover:text-[#121317] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.24)]"
@@ -740,13 +740,13 @@ function RetailSmesSolutionWidget() {
               type="button"
               disabled={subtotal === 0}
               onClick={() => setReceiptIssued(true)}
-              className="w-full px-4 py-2.5 rounded-full bg-[#121317] hover:bg-[#2F3034] disabled:opacity-40 text-white text-xs font-medium transition-colors"
+              className="w-full min-h-[44px] px-4 py-3 rounded-full bg-[#121317] hover:bg-[#2F3034] disabled:opacity-40 active:scale-[0.97] text-white text-xs font-medium transition-all"
             >
               Simulate {rail} Checkout &amp; Deduct Stock
             </button>
             <Link
               to="/demos/commerce-pos-momo"
-              className="w-full px-4 py-2.5 rounded-full bg-white border border-[rgba(18,19,23,0.12)] hover:border-[#121317] text-[#121317] text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full min-h-[44px] px-4 py-2.5 rounded-full bg-white border border-[rgba(18,19,23,0.12)] hover:border-[#121317] active:scale-[0.97] text-[#121317] text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all"
             >
               <span>Open Full POS &amp; MoMo Demo</span>
               <ArrowRight size={13} />
@@ -841,13 +841,13 @@ function HealthcareSolutionWidget() {
   };
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] shadow-sm overflow-hidden">
-      <div className="px-6 py-4 bg-[#121317] text-[#F8F9FC] flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <Stethoscope size={18} style={{ color: theme.accentHex }} />
-          <div>
+    <div className="rounded-2xl sm:rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] shadow-sm overflow-hidden">
+      <div className="px-4 sm:px-6 py-4 bg-[#121317] text-[#F8F9FC] flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+        <div className="flex items-center gap-3 min-w-0">
+          <Stethoscope size={18} style={{ color: theme.accentHex }} className="shrink-0" />
+          <div className="min-w-0">
             <div
-              className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em]"
+              className="font-['JetBrains_Mono'] text-[10px] sm:text-[11px] uppercase tracking-[0.14em]"
               style={{ color: theme.accentHex }}
             >
               CLINIC TRIAGE &amp; WHATSAPP REMINDER WORKFLOW
@@ -861,14 +861,14 @@ function HealthcareSolutionWidget() {
         <Link
           to="/demos/clinic-patient-ops"
           style={{ backgroundColor: theme.accentHex }}
-          className="px-4 py-2 rounded-full hover:opacity-90 text-white text-xs font-medium inline-flex items-center gap-1.5 transition-opacity"
+          className="min-h-[44px] px-4 py-2.5 rounded-full hover:opacity-90 active:scale-[0.97] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-all"
         >
           <span>Launch Clinic Ops Demo</span>
           <ArrowRight size={14} />
         </Link>
       </div>
 
-      <div className="p-6 md:p-8 space-y-5">
+      <div className="p-4 sm:p-6 md:p-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[rgba(18,19,23,0.08)]">
           <div>
             <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D]">
@@ -884,7 +884,7 @@ function HealthcareSolutionWidget() {
                 key={r}
                 type="button"
                 onClick={() => setRole(r)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-medium active:scale-[0.97] transition-all ${
                   role === r
                     ? "bg-[#121317] text-white"
                     : "bg-[#F8F9FC] hover:bg-white text-[#45474D] hover:text-[#121317] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.24)]"
@@ -934,7 +934,7 @@ function HealthcareSolutionWidget() {
                 <button
                   type="button"
                   onClick={() => sendReminder(row.id, row.patientCode)}
-                  className="px-3 py-1.5 rounded-full bg-white border border-[rgba(18,19,23,0.1)] hover:border-[#121317] text-xs font-medium text-[#121317] inline-flex items-center gap-1.5"
+                  className="min-h-[44px] px-3.5 py-2 rounded-full bg-white border border-[rgba(18,19,23,0.1)] hover:border-[#121317] active:scale-[0.97] text-xs font-medium text-[#121317] inline-flex items-center gap-1.5 transition-all"
                 >
                   <MessageSquare size={12} style={{ color: theme.accentHex }} />
                   <span>
@@ -946,7 +946,7 @@ function HealthcareSolutionWidget() {
                 <button
                   type="button"
                   onClick={() => advanceStage(row.id)}
-                  className="px-3 py-1.5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-xs font-medium"
+                  className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#121317] hover:bg-[#2F3034] active:scale-[0.97] text-white text-xs font-medium transition-all"
                 >
                   Advance Stage
                 </button>
@@ -957,7 +957,7 @@ function HealthcareSolutionWidget() {
 
         {reminderLog && (
           <div
-            className="rounded-xl border px-4 py-3 text-xs text-[#121317] flex items-center justify-between gap-3"
+            className="rounded-xl border px-4 py-3 text-xs text-[#121317] flex flex-wrap items-center justify-between gap-3"
             style={{
               backgroundColor: theme.softBgHex,
               borderColor: theme.softBorderRgba,
@@ -966,7 +966,7 @@ function HealthcareSolutionWidget() {
             <span>{reminderLog}</span>
             <Link
               to="/demos/clinic-patient-ops"
-              className="font-medium hover:underline shrink-0"
+              className="min-h-[44px] inline-flex items-center font-medium hover:underline shrink-0"
               style={{ color: theme.accentDarkHex }}
             >
               Inspect full demo →
@@ -1041,13 +1041,13 @@ function NgosFieldOpsSolutionWidget() {
   ).length;
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] shadow-sm overflow-hidden">
-      <div className="px-6 py-4 bg-[#121317] text-[#F8F9FC] flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <Globe2 size={18} style={{ color: "#86EFAC" }} />
-          <div>
+    <div className="rounded-2xl sm:rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] shadow-sm overflow-hidden">
+      <div className="px-4 sm:px-6 py-4 bg-[#121317] text-[#F8F9FC] flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+        <div className="flex items-center gap-3 min-w-0">
+          <Globe2 size={18} style={{ color: "#86EFAC" }} className="shrink-0" />
+          <div className="min-w-0">
             <div
-              className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em]"
+              className="font-['JetBrains_Mono'] text-[10px] sm:text-[11px] uppercase tracking-[0.14em]"
               style={{ color: "#86EFAC" }}
             >
               OFFLINE FIELD CAPTURE &amp; DONOR ACCOUNTABILITY SIMULATOR
@@ -1061,23 +1061,23 @@ function NgosFieldOpsSolutionWidget() {
         <Link
           to="/contact"
           style={{ backgroundColor: theme.accentHex }}
-          className="px-4 py-2 rounded-full hover:opacity-90 text-white text-xs font-medium inline-flex items-center gap-1.5 transition-opacity"
+          className="min-h-[44px] px-4 py-2.5 rounded-full hover:opacity-90 active:scale-[0.97] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-all"
         >
           <span>Scope Your Field System</span>
           <ArrowRight size={14} />
         </Link>
       </div>
 
-      <div className="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-5 rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 space-y-4">
-          <div className="flex items-center justify-between">
+      <div className="p-4 sm:p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+        <div className="lg:col-span-5 rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-4 sm:p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D]">
               FIELD DEVICE CONNECTIVITY
             </span>
             <button
               type="button"
               onClick={() => setOfflineMode((v) => !v)}
-              className={`px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1.5 border transition-colors ${
+              className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 border active:scale-[0.97] transition-all ${
                 offlineMode
                   ? "hover:opacity-90"
                   : "bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200"
@@ -1104,7 +1104,7 @@ function NgosFieldOpsSolutionWidget() {
             <select
               value={district}
               onChange={(e) => setDistrict(e.target.value)}
-              className="w-full rounded-xl bg-white border border-[rgba(18,19,23,0.12)] px-3 py-2 text-xs text-[#121317]"
+              className="w-full min-h-[44px] rounded-xl bg-white border border-[rgba(18,19,23,0.12)] px-3 py-2 text-sm sm:text-xs text-[#121317]"
             >
               <option value="Buikwe Outreach Zone">Buikwe Outreach Zone</option>
               <option value="Mukono Rural Sub-County">
@@ -1120,7 +1120,7 @@ function NgosFieldOpsSolutionWidget() {
             <button
               type="button"
               onClick={handleCaptureLog}
-              className="flex-1 px-4 py-2.5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-xs font-medium"
+              className="flex-1 min-h-[44px] px-4 py-2.5 rounded-full bg-[#121317] hover:bg-[#2F3034] active:scale-[0.97] text-white text-xs font-medium transition-all"
             >
               Capture Field Log
             </button>
@@ -1128,7 +1128,7 @@ function NgosFieldOpsSolutionWidget() {
               type="button"
               onClick={handleSyncAll}
               disabled={pendingCount === 0}
-              className="px-4 py-2.5 rounded-full bg-white border border-[rgba(18,19,23,0.12)] hover:border-[#121317] disabled:opacity-40 text-xs font-medium text-[#121317]"
+              className="min-h-[44px] px-4 py-2.5 rounded-full bg-white border border-[rgba(18,19,23,0.12)] hover:border-[#121317] disabled:opacity-40 active:scale-[0.97] text-xs font-medium text-[#121317] transition-all"
             >
               Sync ({pendingCount})
             </button>
@@ -1206,13 +1206,13 @@ function ProfessionalServicesSolutionWidget() {
   const [approvedByPartner, setApprovedByPartner] = useState(false);
 
   return (
-    <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] shadow-sm overflow-hidden">
-      <div className="px-6 py-4 bg-[#121317] text-[#F8F9FC] flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <Briefcase size={18} style={{ color: "#94A3B8" }} />
-          <div>
+    <div className="rounded-2xl sm:rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] shadow-sm overflow-hidden">
+      <div className="px-4 sm:px-6 py-4 bg-[#121317] text-[#F8F9FC] flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+        <div className="flex items-center gap-3 min-w-0">
+          <Briefcase size={18} style={{ color: "#94A3B8" }} className="shrink-0" />
+          <div className="min-w-0">
             <div
-              className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em]"
+              className="font-['JetBrains_Mono'] text-[10px] sm:text-[11px] uppercase tracking-[0.14em]"
               style={{ color: "#94A3B8" }}
             >
               CLIENT INTAKE, BILLING &amp; AURA AI QUALIFICATION
@@ -1226,15 +1226,15 @@ function ProfessionalServicesSolutionWidget() {
         <Link
           to="/demos/aura-ai-control-tower"
           style={{ backgroundColor: theme.accentHex }}
-          className="px-4 py-2 rounded-full hover:opacity-90 text-white text-xs font-medium inline-flex items-center gap-1.5 transition-opacity"
+          className="min-h-[44px] px-4 py-2.5 rounded-full hover:opacity-90 active:scale-[0.97] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-all"
         >
           <span>Launch Aura AI Control Tower</span>
           <ArrowRight size={14} />
         </Link>
       </div>
 
-      <div className="p-6 md:p-8 space-y-5">
-        <div className="flex flex-wrap gap-2">
+      <div className="p-4 sm:p-6 md:p-8 space-y-5">
+        <div className="flex sm:flex-wrap overflow-x-auto sm:overflow-visible gap-2 hide-scrollbar">
           {[
             { id: "intake", label: "01. Client Matter Intake" },
             { id: "aura-triage", label: "02. Aura AI (Beta) Qualification" },
@@ -1246,7 +1246,7 @@ function ProfessionalServicesSolutionWidget() {
               onClick={() =>
                 setSelectedStage(step.id as "intake" | "aura-triage" | "billing")
               }
-              className={`px-4 py-2 rounded-full text-xs font-medium transition-colors ${
+              className={`shrink-0 min-h-[44px] px-4 py-2.5 rounded-full text-xs font-medium active:scale-[0.97] transition-all ${
                 selectedStage === step.id
                   ? "bg-[#121317] text-white"
                   : "bg-[#F8F9FC] hover:bg-white text-[#45474D] hover:text-[#121317] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.24)]"
@@ -1257,8 +1257,8 @@ function ProfessionalServicesSolutionWidget() {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-8 rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+          <div className="lg:col-span-8 rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-4 sm:p-5">
             {selectedStage === "intake" && (
               <div className="space-y-3">
                 <div
@@ -1311,7 +1311,7 @@ function ProfessionalServicesSolutionWidget() {
                 <button
                   type="button"
                   onClick={() => setApprovedByPartner((v) => !v)}
-                  className="px-4 py-2 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-xs font-medium transition-colors"
+                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] active:scale-[0.97] text-white text-xs font-medium transition-all"
                 >
                   {approvedByPartner
                     ? "Reset Partner Approval Gate"
@@ -1363,7 +1363,7 @@ function ProfessionalServicesSolutionWidget() {
           </div>
 
           <div
-            className="lg:col-span-4 rounded-2xl border p-5 space-y-3"
+            className="lg:col-span-4 rounded-2xl border p-4 sm:p-5 space-y-3"
             style={{
               backgroundColor: theme.softBgHex,
               borderColor: theme.softBorderRgba,
@@ -1378,7 +1378,7 @@ function ProfessionalServicesSolutionWidget() {
             </p>
             <Link
               to="/demos/aura-ai-control-tower"
-              className="w-full px-4 py-2.5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full min-h-[44px] px-4 py-2.5 rounded-full bg-[#121317] hover:bg-[#2F3034] active:scale-[0.97] text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all"
             >
               <span>Open Aura AI Control Tower</span>
               <ArrowRight size={13} />

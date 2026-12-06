@@ -85,69 +85,73 @@ const DESIGN_CONFIG: ServicePageConfig = {
   primaryCtaLabel: "Start a design sprint",
   deliveryWindow: "1–3 weeks",
   heroVisual: (
-    <div className="rounded-3xl bg-[#FAF6F3] border border-[rgba(190,59,110,0.18)] p-3 md:p-4 shadow-[0_20px_52px_rgba(18,19,23,0.08)]">
-      <div className="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#F3EDE8]">
+    <div className="rounded-2xl sm:rounded-3xl bg-[#FAF6F3] border border-[rgba(190,59,110,0.18)] p-2.5 sm:p-3 md:p-4 shadow-[0_20px_52px_rgba(18,19,23,0.08)]">
+      <div className="aspect-[16/10] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-[#F3EDE8]">
         <img
           src="/assets/arch/media/design-ui-craft-hero.png"
           alt="Sculptural Arch Computing Product UI/UX & Design System showcase"
           className="w-full h-full object-cover object-center"
+          fetchPriority="high"
+          decoding="async"
         />
       </div>
-      <div className="pt-3.5 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#45474D]">
+      <div className="pt-3 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#45474D]">
         <span className="font-medium text-[#121317] inline-flex items-center gap-1.5">
           <Sparkles size={13} className="text-[#BE3B6E]" />
           <span>Product UI/UX &amp; Design Systems</span>
         </span>
-        <span className="font-['JetBrains_Mono'] text-[11px] text-[#992B56]">
+        <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] text-[#992B56]">
           390PX + 1440PX · COMPLETE FILES YOURS
         </span>
       </div>
     </div>
   ),
   editorialShowcase: (
-    <section className="py-16 md:py-24 bg-[#FAF6F3] border-t border-[rgba(190,59,110,0.14)]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <ScrollReveal className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <section className="py-12 md:py-24 overflow-x-clip bg-[#FAF6F3] border-t border-[rgba(190,59,110,0.14)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        <ScrollReveal className="grid grid-cols-1 lg:grid-cols-12 gap-7 md:gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6">
-            <div className="rounded-3xl overflow-hidden border border-[rgba(18,19,23,0.1)] bg-white shadow-[0_24px_60px_rgba(18,19,23,0.09)]">
+            <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-[rgba(18,19,23,0.1)] bg-white shadow-[0_24px_60px_rgba(18,19,23,0.09)]">
               <div className="aspect-[16/10] overflow-hidden bg-[#F5F1EC]">
                 <img
                   src="/assets/arch/media/brand-identity-editorial.png"
                   alt="Editorial Brand Identity Monograph & Swatch Architecture"
                   className="w-full h-full object-cover object-center"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
-              <div className="px-6 py-4 bg-white border-t border-[rgba(18,19,23,0.07)] flex items-center justify-between text-xs">
+              <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-white border-t border-[rgba(18,19,23,0.07)] flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-medium text-[#121317]">Brand Identity Monograph &amp; Material Specs</span>
-                <span className="font-['JetBrains_Mono'] text-[10.5px] text-[#BE3B6E]">ARCH DESIGN SYSTEM</span>
+                <span className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] text-[#BE3B6E]">ARCH DESIGN SYSTEM</span>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 space-y-4 sm:space-y-6">
             <div className="inline-flex items-center gap-2.5">
               <span className="w-5 h-px bg-[#BE3B6E]" aria-hidden="true" />
-              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+              <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 CRAFT, TYPOGRAPHY &amp; BRAND COHESION
               </span>
             </div>
 
-            <h2 className="arch-display-lg text-3xl md:text-[42px] text-[#121317]">
+            <h2 className="arch-display-lg text-[clamp(1.6rem,5.8vw,2.625rem)] md:text-[42px] text-[#121317] break-words">
               Design that speaks with confidence before a single word is read.
             </h2>
 
-            <p className="text-[15.5px] md:text-[17px] text-[#45474D] leading-[1.65]">
+            <p className="text-[14.5px] sm:text-[15.5px] md:text-[17px] text-[#45474D] leading-[1.6] md:leading-[1.65]">
               Disjointed templates ruin brand trust. We architect typography scales, warm stone and obsidian surface contrast, and custom visual systems so your website, product UI, PDFs, and social campaigns feel unmistakably carved from the same hand.
             </p>
 
             {/* Live Typography & Brand Token Specimen Card */}
-            <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.09)] p-5 shadow-xs space-y-4">
-              <div className="flex items-end justify-between border-b border-[rgba(18,19,23,0.07)] pb-3.5">
+            <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.09)] p-4 sm:p-5 shadow-xs space-y-3.5 sm:space-y-4">
+              <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[rgba(18,19,23,0.07)] pb-3.5">
                 <div>
                   <span className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.14em] text-[#BE3B6E]">
                     DISPLAY SCALE · OPTICAL SIZING
                   </span>
-                  <div className="text-4xl font-[450] tracking-[-0.035em] text-[#121317] mt-1">
+                  <div className="text-3xl sm:text-4xl font-[450] tracking-[-0.035em] text-[#121317] mt-1">
                     Aa Bb Cc
                   </div>
                 </div>
@@ -163,7 +167,7 @@ const DESIGN_CONFIG: ServicePageConfig = {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-[#45474D]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#45474D]">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 size={14} className="text-[#BE3B6E] shrink-0" />
                   <span>Tokenized color, spacing &amp; focus specs</span>
@@ -175,10 +179,10 @@ const DESIGN_CONFIG: ServicePageConfig = {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
               <Link
                 to="/services/design/ads-motion-content"
-                className="group arch-cta-accent px-6 py-3 rounded-full text-white text-sm font-medium inline-flex items-center gap-2"
+                className="group arch-cta-accent min-h-[46px] px-6 py-3 rounded-full text-white text-sm font-medium inline-flex items-center justify-center gap-2 active:scale-[0.97]"
                 style={{ backgroundColor: "#BE3B6E" }}
               >
                 <span>Pair with Ads &amp; Motion Studio</span>
@@ -186,7 +190,7 @@ const DESIGN_CONFIG: ServicePageConfig = {
               </Link>
               <Link
                 to="/services/design/design-systems"
-                className="arch-cta-secondary px-5 py-3 rounded-full text-[#121317] text-sm font-medium"
+                className="arch-cta-secondary min-h-[46px] px-5 py-3 rounded-full text-[#121317] text-sm font-medium inline-flex items-center justify-center active:scale-[0.97]"
               >
                 Inspect Component Libraries
               </Link>

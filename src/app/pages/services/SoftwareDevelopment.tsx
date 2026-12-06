@@ -83,19 +83,21 @@ const SOFTWARE_CONFIG: ServicePageConfig = {
   primaryCtaLabel: "Scope your software",
   deliveryWindow: "2–4 weeks",
   heroVisual: (
-    <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-3 md:p-4">
-      <div className="rounded-2xl overflow-hidden border border-[rgba(18,19,23,0.08)] bg-[#121317]">
+    <div className="rounded-2xl sm:rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-2.5 sm:p-3 md:p-4">
+      <div className="aspect-[16/10] rounded-xl sm:rounded-2xl overflow-hidden border border-[rgba(18,19,23,0.08)] bg-[#121317]">
         <img
           src="/images/showcase/control-room.jpg"
           alt="Smart Report Engine & Academic Control Room production dashboard"
-          className="w-full h-auto object-cover"
+          className="w-full h-full object-cover"
+          fetchPriority="high"
+          decoding="async"
         />
       </div>
-      <div className="pt-3.5 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#45474D]">
+      <div className="pt-3 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#45474D]">
         <span className="font-medium text-[#121317]">
           Smart Report Engine &amp; Academic Control Room
         </span>
-        <span className="font-['JetBrains_Mono'] text-[11px] text-[#CD5E33]">
+        <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] text-[#CD5E33]">
           1 SYSTEM IN PRODUCTION · 207 LEARNERS
         </span>
       </div>

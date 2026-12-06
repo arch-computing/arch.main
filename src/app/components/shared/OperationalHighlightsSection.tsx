@@ -1,5 +1,6 @@
 import { ShieldCheck, Layers, KeyRound, CheckCircle2 } from "lucide-react";
 import { DomainThemeKey, getDomainTheme } from "../../data/domainThemes";
+import { MobileSnapDots, useMobileSnapCarousel } from "./InteractiveFeatureCards";
 
 interface HighlightItem {
   eyebrow: string;
@@ -102,58 +103,71 @@ export function OperationalHighlightsSection({
   const theme = getDomainTheme(themeKey);
   const items = HIGHLIGHTS_BY_THEME[themeKey] ?? DEFAULT_HIGHLIGHTS;
   const icons = [ShieldCheck, Layers, KeyRound];
+  const { trackRef, activeIndex, onScroll, scrollToIndex } = useMobileSnapCarousel(items.length);
 
   return (
     <section
-      className={`py-20 md:py-24 border-t border-[rgba(18,19,23,0.08)] ${
+      className={`py-12 md:py-24 overflow-x-clip border-t border-[rgba(18,19,23,0.08)] ${
         surface === "whisper" ? "bg-[#F8F9FC]" : "bg-white"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="max-w-2xl mb-10">
-          <div className="inline-flex items-center gap-2.5 mb-3">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        <div className="max-w-2xl mb-7 md:mb-10">
+          <div className="inline-flex items-center gap-2.5 mb-2.5 md:mb-3">
             <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
-            <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+            <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
               VERIFIED ENGINEERING STANDARDS
             </span>
           </div>
-          <h2 className="text-3xl md:text-[38px] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317]">
+          <h2 className="text-[clamp(1.55rem,5.5vw,2.375rem)] md:text-[38px] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317]">
             Built to hold up in daily operations
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div
+          ref={trackRef}
+          onScroll={onScroll}
+          className="flex md:grid md:grid-cols-3 gap-3.5 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
+        >
           {items.map((item, idx) => {
             const Icon = icons[idx % icons.length];
             return (
               <div
                 key={item.title}
-                className={`rounded-2xl border border-[rgba(18,19,23,0.08)] p-7 flex flex-col justify-between ${
+                className={`w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none rounded-2xl border border-[rgba(18,19,23,0.08)] p-5 sm:p-7 flex flex-col justify-between ${
                   surface === "whisper" ? "bg-white" : "bg-[#F8F9FC]"
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-5">
+                  <div className="flex items-center justify-between gap-2 mb-4 sm:mb-5">
                     <span
-                      className="font-['JetBrains_Mono'] text-[10.5px] font-semibold uppercase tracking-[0.14em]"
+                      className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.14em]"
                       style={{ color: theme.accentDarkHex }}
                     >
                       {item.eyebrow}
                     </span>
                     <Icon size={20} strokeWidth={1.6} style={{ color: theme.accentHex }} />
                   </div>
-                  <h3 className="text-lg font-medium text-[#121317] mb-2.5">{item.title}</h3>
-                  <p className="text-sm text-[#45474D] leading-relaxed mb-5">{item.desc}</p>
+                  <h3 className="text-[17px] sm:text-lg font-medium text-[#121317] mb-2">{item.title}</h3>
+                  <p className="text-[13.5px] sm:text-sm text-[#45474D] leading-relaxed mb-4 sm:mb-5">{item.desc}</p>
                 </div>
 
-                <div className="pt-4 border-t border-[rgba(18,19,23,0.07)] flex items-center gap-2 text-xs font-medium text-[#121317]">
-                  <CheckCircle2 size={14} style={{ color: theme.accentHex }} />
+                <div className="pt-3.5 sm:pt-4 border-t border-[rgba(18,19,23,0.07)] flex items-center gap-2 text-xs font-medium text-[#121317]">
+                  <CheckCircle2 size={14} style={{ color: theme.accentHex }} className="shrink-0" />
                   <span>{item.proof}</span>
                 </div>
               </div>
             );
           })}
         </div>
+
+        <MobileSnapDots
+          count={items.length}
+          activeIndex={activeIndex}
+          onSelect={scrollToIndex}
+          accentHex={theme.accentHex}
+          label="Engineering standards carousel"
+        />
       </div>
     </section>
   );

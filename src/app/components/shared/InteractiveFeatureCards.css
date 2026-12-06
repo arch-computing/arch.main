@@ -14,8 +14,27 @@
 
 @media (max-width: 767px) {
   .arch-feature-cards-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    width: auto;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+
+  .arch-feature-cards-grid::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+  .arch-feature-cards-grid {
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
   }
 }
 
@@ -40,29 +59,51 @@
   justify-content: space-between;
   position: relative;
   overflow: hidden;
-  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+  touch-action: pan-x pan-y;
+  -webkit-tap-highlight-color: transparent;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.3s ease;
   will-change: transform;
 }
 
-@media (max-width: 767px) {
+@media (hover: hover) and (pointer: fine) {
   .arch-interactive-card {
-    border-radius: 24px;
-    min-height: 330px;
-    padding: 26px;
+    transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+  }
+
+  .arch-interactive-card:hover {
+    --hover-alpha: 1;
+  }
+
+  .arch-interactive-card[data-auto-active="true"]:not(:hover) {
+    --hover-alpha: 1;
+    transform: perspective(1100px) translateY(-4px) translateZ(0);
+    box-shadow: 0 26px 52px -18px rgba(6, 10, 22, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   }
 }
 
-.arch-interactive-card:hover,
-.arch-interactive-card[data-auto-active="true"] {
-  --hover-alpha: 1;
+@media (max-width: 767px) {
+  .arch-interactive-card {
+    flex: 0 0 auto;
+    width: 84vw;
+    max-width: 320px;
+    scroll-snap-align: center;
+    border-radius: 20px;
+    min-height: 288px;
+    padding: 20px;
+  }
+
+  .arch-interactive-card[data-auto-active="true"] {
+    --hover-alpha: 0.75;
+  }
 }
 
-.arch-interactive-card[data-auto-active="true"]:not(:hover) {
-  transform: perspective(1100px) translateY(-4px) translateZ(0);
-  box-shadow: 0 26px 52px -18px rgba(6, 10, 22, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+@media (prefers-reduced-motion: no-preference) {
+  .arch-interactive-card:active {
+    transform: scale(0.98) translateZ(0);
+    transition-duration: 140ms;
+  }
 }
 
 .arch-interactive-card__spotlight {
@@ -122,6 +163,12 @@
   pointer-events: none;
 }
 
+@media (max-width: 767px) {
+  .arch-interactive-card__icon-stage {
+    min-height: 92px;
+  }
+}
+
 .arch-interactive-card__icon-badge {
   position: relative;
   width: 64px;
@@ -134,17 +181,30 @@
   align-items: center;
   justify-content: center;
   box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  transform: translate3d(calc(var(--dx) * 10px), calc(var(--dy) * 10px), 0);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.25s ease,
     box-shadow 0.25s ease;
 }
 
-.arch-interactive-card:hover .arch-interactive-card__icon-badge {
-  border-color: var(--card-accent, #ffffff);
-  box-shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.65),
-    0 0 24px -4px var(--card-spotlight-color, rgba(255, 255, 255, 0.22)),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+@media (max-width: 767px) {
+  .arch-interactive-card__icon-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch-interactive-card__icon-badge {
+    transform: translate3d(calc(var(--dx) * 10px), calc(var(--dy) * 10px), 0);
+  }
+
+  .arch-interactive-card:hover .arch-interactive-card__icon-badge {
+    border-color: var(--card-accent, #ffffff);
+    box-shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.65),
+      0 0 24px -4px var(--card-spotlight-color, rgba(255, 255, 255, 0.22)),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
 }
 
 .arch-interactive-card__icon-ring {
@@ -156,8 +216,16 @@
   transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.arch-interactive-card:hover .arch-interactive-card__icon-ring {
-  transform: scale(1.05);
+@media (max-width: 767px) {
+  .arch-interactive-card__icon-ring {
+    border-radius: 20px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch-interactive-card:hover .arch-interactive-card__icon-ring {
+    transform: scale(1.05);
+  }
 }
 
 .arch-interactive-card__watermark {
@@ -166,19 +234,22 @@
   right: -8px;
   color: var(--card-icon-color, #ffffff);
   opacity: 0.08;
-  transform: translate3d(calc(var(--dx) * -18px), calc(var(--dy) * -18px), 0)
-    rotate(calc(var(--dx) * 8deg));
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
 
-.arch-interactive-card:hover .arch-interactive-card__watermark {
-  opacity: 0.16;
+@media (hover: hover) and (pointer: fine) {
+  .arch-interactive-card__watermark {
+    transform: translate3d(calc(var(--dx) * -18px), calc(var(--dy) * -18px), 0)
+      rotate(calc(var(--dx) * 8deg));
+  }
+
+  .arch-interactive-card:hover .arch-interactive-card__watermark {
+    opacity: 0.16;
+  }
 }
 
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .arch-interactive-card {
-    transform: none !important;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .arch-interactive-card,
   .arch-interactive-card__icon-badge,
   .arch-interactive-card__watermark,
   .arch-interactive-card__icon-ring {

@@ -1,9 +1,175 @@
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, MouseEvent } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { useAutoShowcase } from "../../hooks/useAutoShowcase";
 import "./InteractiveFeatureCards.css";
+
+export function useMobileSnapCarousel(count: number) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    if (activeIndex >= count && count > 0) {
+      setActiveIndex(0);
+    }
+  }, [count, activeIndex]);
+
+  const onScroll = useCallback(() => {
+    const el = trackRef.current;
+    if (!el || count <= 1) return;
+    const children = Array.from(el.children) as HTMLElement[];
+    if (children.length === 0) return;
+    const center = el.scrollLeft + el.clientWidth / 2;
+    let closest = 0;
+    let minDist = Infinity;
+    for (let i = 0; i < children.length; i++) {
+      const childCenter = children[i].offsetLeft + children[i].offsetWidth / 2;
+      const dist = Math.abs(childCenter - center);
+      if (dist < minDist) {
+        minDist = dist;
+        closest = i;
+      }
+    }
+    setActiveIndex(closest);
+  }, [count]);
+
+  const scrollToIndex = useCallback((idx: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(el.children.length - 1, idx));
+    const child = el.children[clamped] as HTMLElement | undefined;
+    if (!child) return;
+    const targetLeft = child.offsetLeft - (el.clientWidth - child.offsetWidth) / 2;
+    el.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    setActiveIndex(clamped);
+  }, []);
+
+  return { trackRef, activeIndex, onScroll, scrollToIndex };
+}
+
+export function MobileSnapDots({
+  count,
+  activeIndex,
+  onSelect,
+  accentHex = "#CD5E33",
+  label = "Carousel navigation",
+  breakpointClass = "md:hidden",
+  dark = false,
+}: {
+  count: number;
+  activeIndex: number;
+  onSelect: (idx: number) => void;
+  accentHex?: string;
+  label?: string;
+  breakpointClass?: string;
+  dark?: boolean;
+}) {
+  if (count <= 1) return null;
+
+  if (count > 5) {
+    const progressPct = ((activeIndex + 1) / count) * 100;
+    return (
+      <div
+        className={`mt-2.5 flex items-center justify-between gap-2.5 ${breakpointClass}`}
+        role="group"
+        aria-label={label}
+      >
+        <button
+          type="button"
+          aria-label="Previous item"
+          disabled={activeIndex <= 0}
+          onClick={() => onSelect(Math.max(0, activeIndex - 1))}
+          className={`min-w-[44px] min-h-[44px] rounded-full border inline-flex items-center justify-center active:scale-[0.95] disabled:opacity-35 transition-all ${
+            dark
+              ? "bg-white/10 border-white/15 text-white"
+              : "bg-white border-[rgba(18,19,23,0.12)] text-[#121317]"
+          }`}
+        >
+          <ChevronLeft size={16} />
+        </button>
+
+        <div className="flex-1 flex items-center gap-3 min-w-0">
+          <div
+            className={`flex-1 h-1.5 rounded-full overflow-hidden ${
+              dark ? "bg-white/15" : "bg-[rgba(18,19,23,0.1)]"
+            }`}
+          >
+            <div
+              className="h-full rounded-full transition-all duration-300"
+              style={{ width: `${progressPct}%`, backgroundColor: accentHex }}
+            />
+          </div>
+          <span
+            className={`font-['JetBrains_Mono'] text-[11px] tabular-nums shrink-0 ${
+              dark ? "text-white/70" : "text-[#6B7280]"
+            }`}
+          >
+            {String(activeIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          aria-label="Next item"
+          disabled={activeIndex >= count - 1}
+          onClick={() => onSelect(Math.min(count - 1, activeIndex + 1))}
+          className={`min-w-[44px] min-h-[44px] rounded-full border inline-flex items-center justify-center active:scale-[0.95] disabled:opacity-35 transition-all ${
+            dark
+              ? "bg-white/10 border-white/15 text-white"
+              : "bg-white border-[rgba(18,19,23,0.12)] text-[#121317]"
+          }`}
+        >
+          <ChevronRight size={16} />
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`mt-1.5 flex items-center justify-between gap-2 ${breakpointClass}`}
+      role="group"
+      aria-label={label}
+    >
+      <div className="flex items-center -ml-2">
+        {Array.from({ length: count }).map((_, idx) => {
+          const active = idx === activeIndex;
+          return (
+            <button
+              key={idx}
+              type="button"
+              aria-label={`Show card ${idx + 1} of ${count}`}
+              aria-current={active ? "true" : undefined}
+              onClick={() => onSelect(idx)}
+              className="min-w-[44px] min-h-[44px] px-1 inline-flex items-center justify-center active:scale-[0.95] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] rounded-full"
+            >
+              <span
+                className="h-1.5 rounded-full transition-all duration-300"
+                style={{
+                  width: active ? "22px" : "6px",
+                  backgroundColor: active
+                    ? accentHex
+                    : dark
+                      ? "rgba(255,255,255,0.25)"
+                      : "rgba(18,19,23,0.18)",
+                }}
+              />
+            </button>
+          );
+        })}
+      </div>
+      <span
+        className={`font-['JetBrains_Mono'] text-[10.5px] tabular-nums shrink-0 ${
+          dark ? "text-white/65" : "text-[#6B7280]"
+        }`}
+      >
+        {String(activeIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+      </span>
+    </div>
+  );
+}
 
 export type FeatureArtworkPattern =
   | "viewport-grid"
@@ -133,6 +299,7 @@ export function InteractiveFeatureCards({
   const reduceMotion = useReducedMotion();
   const [autoActiveIdx, setAutoActiveIdx] = useState(0);
   const [pointerInside, setPointerInside] = useState(false);
+  const { trackRef, activeIndex, onScroll, scrollToIndex } = useMobileSnapCarousel(cards.length);
 
   const { hoverHandlers } = useAutoShowcase({
     containerRef: sectionRef,
@@ -177,27 +344,29 @@ export function InteractiveFeatureCards({
   return (
     <section
       ref={sectionRef}
-      className={`py-20 md:py-24 border-t border-[rgba(18,19,23,0.08)] ${
+      className={`py-12 md:py-24 overflow-x-clip border-t border-[rgba(18,19,23,0.08)] ${
         surface === "whisper" ? "bg-[#F8F9FC]" : "bg-white"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2.5 mb-3">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        <div className="max-w-3xl mb-7 md:mb-12">
+          <div className="inline-flex items-center gap-2.5 mb-2.5 md:mb-3">
             <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
-            <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+            <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
               {eyebrow}
             </span>
           </div>
-          <h2 className="text-3xl md:text-[42px] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-3">
+          <h2 className="text-[clamp(1.6rem,5.8vw,2.625rem)] md:text-[42px] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-2.5 md:mb-3 break-words">
             {title}
           </h2>
           {subtitle && (
-            <p className="text-base md:text-[17px] text-[#45474D] leading-[1.6]">{subtitle}</p>
+            <p className="text-[15px] md:text-[17px] text-[#45474D] leading-[1.6]">{subtitle}</p>
           )}
         </div>
 
         <div
+          ref={trackRef}
+          onScroll={onScroll}
           className="arch-feature-cards-grid"
           onMouseEnter={() => {
             setPointerInside(true);
@@ -223,13 +392,21 @@ export function InteractiveFeatureCards({
             } as CSSProperties;
 
             return (
-              <article
+              <motion.article
                 key={card.title}
+                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.42,
+                  delay: Math.min(idx * 0.06, 0.18),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 data-auto-active={isAutoActive ? "true" : undefined}
                 style={customVars}
                 onMouseMove={handlePointerMove}
                 onMouseLeave={handlePointerLeave}
-                className="arch-interactive-card"
+                className="arch-interactive-card active:scale-[0.98]"
               >
                 {/* Layered Architectural Geometry Backdrop */}
                 <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -245,39 +422,47 @@ export function InteractiveFeatureCards({
                 <div className="arch-interactive-card__icon-stage">
                   <div className="arch-interactive-card__icon-badge">
                     <span className="arch-interactive-card__icon-ring" aria-hidden="true" />
-                    <Icon size={28} strokeWidth={1.65} aria-hidden="true" />
+                    <Icon size={26} strokeWidth={1.65} aria-hidden="true" />
                   </div>
 
                   {card.metaLabel && (
-                    <span className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-white/85">
+                    <span className="font-['JetBrains_Mono'] text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-white/85">
                       {card.metaLabel}
                     </span>
                   )}
 
                   <div className="arch-interactive-card__watermark" aria-hidden="true">
-                    <Icon size={120} strokeWidth={1} />
+                    <Icon size={112} strokeWidth={1} />
                   </div>
                 </div>
 
                 {/* Typography Body */}
-                <div className="relative z-[5] mt-auto pt-6">
+                <div className="relative z-[5] mt-auto pt-4 sm:pt-6">
                   <div
-                    className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.15em] mb-2"
+                    className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.15em] mb-1.5 sm:mb-2"
                     style={{ color: card.accentHex }}
                   >
                     {card.eyebrow}
                   </div>
-                  <h3 className="text-[22px] font-medium tracking-[-0.015em] leading-[1.28] text-white mb-2.5">
+                  <h3 className="text-[19px] sm:text-[22px] font-medium tracking-[-0.015em] leading-[1.26] text-white mb-2">
                     {card.title}
                   </h3>
-                  <p className="text-[14.5px] leading-[1.6] text-slate-300/90">
+                  <p className="text-[13.5px] sm:text-[14.5px] leading-[1.58] text-slate-300/90">
                     {card.description}
                   </p>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>
+
+        <MobileSnapDots
+          count={cards.length}
+          activeIndex={activeIndex}
+          onSelect={scrollToIndex}
+          accentHex={cards[0]?.accentHex ?? "#CD5E33"}
+          label="Feature pillars carousel"
+        />
       </div>
     </section>
   );

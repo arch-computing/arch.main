@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { ArrowRight, Compass, Layers, PenTool, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { DomainThemeKey, getDomainTheme } from "../../data/domainThemes";
+import { MobileSnapDots, useMobileSnapCarousel } from "./InteractiveFeatureCards";
 
 export interface RelevantStoryItem {
   eyebrow: string;
@@ -206,6 +207,7 @@ export function RelevantStoriesSection({
   const theme = getDomainTheme(themeKey);
   const items = stories ?? STORIES_BY_THEME[themeKey] ?? DEFAULT_STORIES;
   const isFourCardLayout = items.length === 4;
+  const { trackRef, activeIndex, onScroll, scrollToIndex } = useMobileSnapCarousel(items.length);
 
   const getColSpanClass = (idx: number) => {
     if (isFourCardLayout) {
@@ -220,34 +222,38 @@ export function RelevantStoriesSection({
 
   return (
     <section
-      className={`py-20 md:py-24 border-t border-[rgba(18,19,23,0.08)] ${
+      className={`py-12 md:py-24 overflow-x-clip border-t border-[rgba(18,19,23,0.08)] ${
         surface === "whisper" ? "bg-[#F8F9FC]" : "bg-white"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 md:mb-12">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2.5 mb-3">
+            <div className="inline-flex items-center gap-2.5 mb-2.5 md:mb-3">
               <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
-              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+              <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 {eyebrow}
               </span>
             </div>
-            <h2 className="text-3xl md:text-[42px] font-[450] tracking-[-0.025em] leading-[1.1] text-[#121317]">
+            <h2 className="text-[clamp(1.6rem,5.8vw,2.625rem)] md:text-[42px] font-[450] tracking-[-0.025em] leading-[1.1] text-[#121317]">
               {title}
             </h2>
           </div>
 
           <Link
             to="/resources/case-studies"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#121317] hover:opacity-80 shrink-0"
+            className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-[#121317] hover:opacity-80 active:scale-[0.97] transition-all shrink-0"
           >
             <span>Explore case architecture</span>
             <ArrowRight size={14} style={{ color: theme.accentHex }} />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
+        <div
+          ref={trackRef}
+          onScroll={onScroll}
+          className="flex md:grid md:grid-cols-2 lg:grid-cols-12 gap-3.5 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
+        >
           {items.map((story, idx) => {
             const Icon = story.icon ?? Sparkles;
             const spanCls = getColSpanClass(idx);
@@ -256,7 +262,7 @@ export function RelevantStoriesSection({
             return (
               <article
                 key={story.title}
-                className={`group relative rounded-[24px] border border-[rgba(33,34,38,0.07)] hover:border-[rgba(33,34,38,0.18)] p-7 md:p-8 flex flex-col justify-between overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(18,19,23,0.05)] ${spanCls} ${
+                className={`group relative w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none rounded-2xl sm:rounded-[24px] border border-[rgba(33,34,38,0.07)] hover:border-[rgba(33,34,38,0.18)] p-5 sm:p-7 md:p-8 flex flex-col justify-between overflow-hidden active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hover:-translate-y-0.5 md:hover:shadow-[0_12px_32px_rgba(18,19,23,0.05)] ${spanCls} ${
                   surface === "whisper" ? "bg-white" : "bg-[#F8F9FC] hover:bg-white"
                 }`}
               >
@@ -270,9 +276,9 @@ export function RelevantStoriesSection({
                 />
 
                 <div className="relative z-10">
-                  <div className="flex items-center justify-between gap-3 mb-4">
+                  <div className="flex items-center justify-between gap-3 mb-3 sm:mb-4">
                     <span
-                      className="font-['JetBrains_Mono'] text-[10.5px] font-semibold uppercase tracking-[0.14em]"
+                      className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.14em]"
                       style={{ color: theme.accentDarkHex }}
                     >
                       {story.eyebrow}
@@ -286,32 +292,32 @@ export function RelevantStoriesSection({
                   </div>
 
                   <h3
-                    className={`font-[450] tracking-[-0.02em] text-[#121317] leading-[1.25] mb-3 ${
-                      isHeroSlot ? "text-xl md:text-2xl" : "text-lg md:text-xl"
+                    className={`font-[450] tracking-[-0.02em] text-[#121317] leading-[1.25] mb-2.5 sm:mb-3 ${
+                      isHeroSlot ? "text-[18px] sm:text-xl md:text-2xl" : "text-[17px] sm:text-lg md:text-xl"
                     }`}
                   >
                     {story.title}
                   </h3>
 
                   <p
-                    className={`text-[#45474D] leading-[1.65] mb-7 ${
-                      isHeroSlot ? "text-[15.5px] md:text-base" : "text-[14.5px]"
+                    className={`text-[#45474D] leading-[1.6] mb-5 sm:mb-7 ${
+                      isHeroSlot ? "text-[14px] sm:text-[15.5px] md:text-base" : "text-[13.5px] sm:text-[14.5px]"
                     }`}
                   >
                     {story.body}
                   </p>
                 </div>
 
-                <div className="relative z-10 pt-4 border-t border-[rgba(33,34,38,0.08)] flex flex-wrap items-center justify-between gap-3">
+                <div className="relative z-10 pt-3.5 sm:pt-4 border-t border-[rgba(33,34,38,0.08)] flex flex-wrap items-center justify-between gap-2.5">
                   <div>
-                    <div className="text-[13.5px] font-medium text-[#121317]">{story.role}</div>
+                    <div className="text-[13px] sm:text-[13.5px] font-medium text-[#121317]">{story.role}</div>
                     <div className="text-xs text-[#6B7280]">{story.discipline}</div>
                   </div>
 
                   {story.href && (
                     <Link
                       to={story.href}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#121317] hover:underline"
+                      className="inline-flex items-center gap-1.5 min-h-[44px] px-1 text-xs font-medium text-[#121317] hover:underline active:scale-[0.97] transition-transform"
                     >
                       <span>{story.linkLabel ?? "Inspect"}</span>
                       <ArrowRight
@@ -326,6 +332,14 @@ export function RelevantStoriesSection({
             );
           })}
         </div>
+
+        <MobileSnapDots
+          count={items.length}
+          activeIndex={activeIndex}
+          onSelect={scrollToIndex}
+          accentHex={theme.accentHex}
+          label="Stories carousel"
+        />
       </div>
     </section>
   );
