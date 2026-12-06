@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate, useLocation } from "react-router";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import * as Dialog from "@radix-ui/react-dialog";
 import {
   ArrowRight,
   ChevronDown,
@@ -13,6 +13,7 @@ import {
   ArrowUpRight,
   Menu,
   X,
+  Phone,
   Server,
   Layers,
   Building2,
@@ -96,6 +97,13 @@ const DESKTOP_MENU_KEYS: Array<MegaMenuConfig["key"]> = [
   "company",
 ];
 
+const MOBILE_QUICK_LINKS = [
+  { label: "Live Demos", href: "/demos", badge: "7" },
+  { label: "All Capabilities", href: "/capabilities" },
+  { label: "Aura AI", href: "/services/aura-ai", badge: "Beta" },
+  { label: "Case Studies", href: "/resources/case-studies" },
+];
+
 export function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -109,6 +117,8 @@ export function Navbar() {
     capabilities: "software",
   });
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hamburgerBtnRef = useRef<HTMLButtonElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const [navHidden, setNavHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -119,7 +129,12 @@ export function Navbar() {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       setScrolled(currentScrollY > 12);
-      if (currentScrollY > lastScrollY && currentScrollY > 120 && !activeDropdown) {
+      if (
+        currentScrollY > lastScrollY &&
+        currentScrollY > 120 &&
+        !activeDropdown &&
+        !isMobileMenuOpen
+      ) {
         setNavHidden(true);
       } else {
         setNavHidden(false);
@@ -129,22 +144,73 @@ export function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [activeDropdown]);
+  }, [activeDropdown, isMobileMenuOpen]);
 
   useEffect(() => {
     setActiveDropdown(null);
     setIsMobileMenuOpen(false);
+    setMobileDropdown(null);
   }, [location.pathname, location.search, location.hash]);
 
+  // Lock body scroll and broadcast mobile-nav state to floating UI chrome
   useEffect(() => {
-    const root = document.getElementById("root");
-    if (isMobileMenuOpen && !shouldReduceMotion) {
-      root?.classList.add("nav-open-scale");
-    } else {
-      root?.classList.remove("nav-open-scale");
+    if (typeof document === "undefined") return;
+    const html = document.documentElement;
+    const body = document.body;
+
+    if (isMobileMenuOpen) {
+      setNavHidden(false);
+      body.style.overflow = "hidden";
+      html.setAttribute("data-mobile-nav-open", "true");
+      window.dispatchEvent(
+        new CustomEvent("arch:mobile-nav-change", { detail: { open: true } })
+      );
+      const focusTimer = window.setTimeout(() => {
+        closeBtnRef.current?.focus({ preventScroll: true });
+      }, 40);
+      return () => {
+        window.clearTimeout(focusTimer);
+        body.style.overflow = "";
+        html.removeAttribute("data-mobile-nav-open");
+        window.dispatchEvent(
+          new CustomEvent("arch:mobile-nav-change", { detail: { open: false } })
+        );
+      };
     }
-    return () => root?.classList.remove("nav-open-scale");
-  }, [isMobileMenuOpen, shouldReduceMotion]);
+
+    body.style.overflow = "";
+    html.removeAttribute("data-mobile-nav-open");
+    window.dispatchEvent(
+      new CustomEvent("arch:mobile-nav-change", { detail: { open: false } })
+    );
+    return undefined;
+  }, [isMobileMenuOpen]);
+
+  // Close mobile drawer on Escape or when resizing to desktop
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setIsMobileMenuOpen(false);
+        window.setTimeout(() => hamburgerBtnRef.current?.focus({ preventScroll: true }), 20);
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize, { passive: true });
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [isMobileMenuOpen]);
 
   const handleMouseEnter = (key: MegaMenuConfig["key"]) => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -184,21 +250,344 @@ export function Navbar() {
     setMobileDropdown((cur) => (cur === key ? null : key));
   };
 
-  return (
-    <Dialog.Root open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen} modal={false}>
-      <header className={`navbar ${navHidden ? "hidden" : ""} ${scrolled ? "scrolled" : ""}`}>
-        <nav className="max-w-7xl mx-auto px-5 md:px-10 flex items-center justify-between h-full">
-          {/* Left: Mobile Trigger + Brand */}
-          <div className="flex items-center gap-3 min-w-0">
-            <Dialog.Trigger asChild>
-              <button
-                type="button"
-                className="lg:hidden p-2 -ml-2 rounded-full text-[#121317] hover:bg-[rgba(18,19,23,0.05)]"
-                aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+  const mobilePortal =
+    typeof document !== "undefined"
+      ? createPortal(
+          <AnimatePresence>
+            {isMobileMenuOpen && (
+              <motion.div
+                id="arch-mobile-nav-drawer"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Navigation menu"
+                initial={
+                  shouldReduceMotion
+                    ? { opacity: 1 }
+                    : { opacity: 0, transform: "translate3d(0, -8px, 0)" }
+                }
+                animate={{ opacity: 1, transform: "translate3d(0, 0px, 0)" }}
+                exit={
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, transform: "translate3d(0, -6px, 0)" }
+                }
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.2,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="mobile-nav-portal lg:hidden"
               >
-                {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-              </button>
-            </Dialog.Trigger>
+                {/* Crisp Top Header Bar inside Portal (z-[9995]) */}
+                <div className="mobile-nav-topbar">
+                  <div className="mobile-nav-topbar-inner">
+                    <a
+                      href="/"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavClick("/");
+                      }}
+                      className="inline-flex items-center gap-2.5 min-h-[44px] min-w-0 hover:opacity-85 active:scale-[0.98] transition-all"
+                      aria-label={`${BRAND.name} home`}
+                    >
+                      <img
+                        src={BRAND_LOGO}
+                        alt=""
+                        width={28}
+                        height={28}
+                        className="w-7 h-7 object-contain shrink-0"
+                      />
+                      <span className="font-semibold text-[16px] tracking-[-0.02em] text-[#121317] truncate">
+                        Arch Computing
+                      </span>
+                    </a>
+
+                    <button
+                      ref={closeBtnRef}
+                      type="button"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      aria-label="Close navigation menu"
+                      className="mobile-nav-close-btn"
+                    >
+                      <X size={20} strokeWidth={2} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Scrollable Middle Navigation Body */}
+                <div className="mobile-nav-scroll">
+                  {/* Direct Quick-Destination Bento */}
+                  <motion.div
+                    initial={
+                      shouldReduceMotion
+                        ? false
+                        : { opacity: 0, transform: "translate3d(0, 10px, 0)" }
+                    }
+                    animate={{ opacity: 1, transform: "translate3d(0, 0px, 0)" }}
+                    transition={{
+                      duration: shouldReduceMotion ? 0 : 0.22,
+                      delay: shouldReduceMotion ? 0 : 0.03,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="grid grid-cols-2 gap-2 mb-4"
+                  >
+                    {MOBILE_QUICK_LINKS.map((item) => {
+                      const isActiveRoute = location.pathname === item.href;
+                      return (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleNavClick(item.href);
+                          }}
+                          className={`min-h-[46px] px-3.5 py-2.5 rounded-2xl border flex items-center justify-between gap-1.5 text-[13px] font-medium active:scale-[0.97] transition-all ${
+                            isActiveRoute
+                              ? "bg-[#FAF6F3] border-[#CD5E33]/35 text-[#121317]"
+                              : "bg-white/90 border-[rgba(18,19,23,0.08)] text-[#121317] hover:bg-[#F8F9FC]"
+                          }`}
+                        >
+                          <span className="truncate">{item.label}</span>
+                          {item.badge ? (
+                            <span className="px-1.5 py-0.5 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] font-['JetBrains_Mono'] text-[9.5px] font-semibold uppercase tracking-wider text-[#B54D25] shrink-0">
+                              {item.badge}
+                            </span>
+                          ) : (
+                            <ArrowUpRight size={14} className="text-[#6B7280] shrink-0" />
+                          )}
+                        </a>
+                      );
+                    })}
+                  </motion.div>
+
+                  {/* Staggered Accordion Sections: Platform / Capabilities / Solutions / Work / Company */}
+                  <nav aria-label="Mobile primary navigation" className="divide-y divide-[rgba(18,19,23,0.08)] border-y border-[rgba(18,19,23,0.08)]">
+                    {DESKTOP_MENU_KEYS.map((key, idx) => {
+                      const menu = MEGA_MENUS[key];
+                      const isOpen = mobileDropdown === key;
+                      const groups =
+                        menu.layout === "master-detail" && menu.categories
+                          ? menu.categories.map((c) => ({
+                              heading: c.label,
+                              overviewHref: c.overviewHref,
+                              items: c.items,
+                            }))
+                          : (menu.columns ?? []).map((c) => ({
+                              heading: c.heading,
+                              overviewHref: undefined,
+                              items: c.items,
+                            }));
+
+                      return (
+                        <motion.div
+                          key={key}
+                          initial={
+                            shouldReduceMotion
+                              ? false
+                              : { opacity: 0, transform: "translate3d(0, 12px, 0)" }
+                          }
+                          animate={{ opacity: 1, transform: "translate3d(0, 0px, 0)" }}
+                          transition={{
+                            duration: shouldReduceMotion ? 0 : 0.24,
+                            delay: shouldReduceMotion ? 0 : 0.05 + idx * 0.035,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => toggleMobileDropdown(key)}
+                            aria-expanded={isOpen}
+                            className="w-full min-h-[54px] flex items-center justify-between gap-3 py-3 text-left text-[17px] font-medium tracking-[-0.015em] text-[#121317] active:scale-[0.99] transition-colors"
+                          >
+                            <span>{menu.label}</span>
+                            <span
+                              className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
+                                isOpen
+                                  ? "bg-[#FAF6F3] text-[#CD5E33]"
+                                  : "bg-[rgba(18,19,23,0.04)] text-[#45474D]"
+                              }`}
+                            >
+                              <ChevronDown
+                                size={17}
+                                className={`transition-transform duration-200 ${
+                                  isOpen ? "rotate-180" : ""
+                                }`}
+                              />
+                            </span>
+                          </button>
+
+                          <AnimatePresence initial={false}>
+                            {isOpen && (
+                              <motion.div
+                                initial={
+                                  shouldReduceMotion
+                                    ? { opacity: 1 }
+                                    : { opacity: 0, transform: "translate3d(0, -4px, 0)" }
+                                }
+                                animate={{ opacity: 1, transform: "translate3d(0, 0px, 0)" }}
+                                exit={
+                                  shouldReduceMotion
+                                    ? { opacity: 0 }
+                                    : { opacity: 0, transform: "translate3d(0, -4px, 0)" }
+                                }
+                                transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
+                                className="pb-4 space-y-3.5"
+                              >
+                                {/* Section Overview Pill */}
+                                <a
+                                  href={menu.ctaHref}
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    handleNavClick(menu.ctaHref);
+                                  }}
+                                  className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] text-[13px] font-medium text-[#121317] active:scale-[0.97] transition-all"
+                                >
+                                  <span>{menu.ctaLabel}</span>
+                                  <ArrowUpRight size={14} className="text-[#CD5E33]" />
+                                </a>
+
+                                <div className="space-y-3">
+                                  {groups.map((grp) => (
+                                    <div
+                                      key={grp.heading}
+                                      className="rounded-2xl bg-white/88 border border-[rgba(18,19,23,0.07)] p-2 space-y-0.5"
+                                    >
+                                      <div className="px-2.5 pt-1.5 pb-1 font-['JetBrains_Mono'] text-[10.5px] font-semibold uppercase tracking-[0.13em] text-[#6B7280]">
+                                        {grp.heading}
+                                      </div>
+                                      {grp.items.map((item) => {
+                                        const t = getDomainTheme(item.themeKey);
+                                        return (
+                                          <a
+                                            key={item.href + item.label}
+                                            href={item.href}
+                                            onClick={(e) => {
+                                              e.preventDefault();
+                                              handleNavClick(item.href);
+                                            }}
+                                            className="w-full min-h-[44px] py-2 px-2.5 rounded-xl text-left text-[14px] text-[#121317] hover:bg-[#F8F9FC] active:bg-[#EFF2F7] active:scale-[0.99] flex items-center justify-between gap-2.5 transition-all"
+                                          >
+                                            <span className="flex items-center gap-2.5 min-w-0">
+                                              {item.iconName ? (
+                                                <span
+                                                  className="shrink-0"
+                                                  style={{ color: t.accentHex }}
+                                                >
+                                                  {renderTaxonomyIcon(item.iconName)}
+                                                </span>
+                                              ) : (
+                                                <span
+                                                  className="w-1.5 h-1.5 rounded-full shrink-0"
+                                                  style={{ backgroundColor: t.accentHex }}
+                                                />
+                                              )}
+                                              <span className="min-w-0">
+                                                <span className="block font-medium leading-snug text-[#121317]">
+                                                  {item.label}
+                                                </span>
+                                                {item.desc && (
+                                                  <span className="block text-[12px] text-[#6B7280] leading-snug mt-0.5">
+                                                    {item.desc}
+                                                  </span>
+                                                )}
+                                              </span>
+                                            </span>
+
+                                            <span className="flex items-center gap-1.5 shrink-0">
+                                              {item.badge && (
+                                                <span
+                                                  className="px-2 py-0.5 rounded-full text-[10px] font-['JetBrains_Mono'] font-semibold border"
+                                                  style={{
+                                                    color: t.accentDarkHex,
+                                                    backgroundColor: t.softBgHex,
+                                                    borderColor: t.softBorderRgba,
+                                                  }}
+                                                >
+                                                  {item.badge}
+                                                </span>
+                                              )}
+                                              <ChevronRight
+                                                size={14}
+                                                className="text-[#9CA3AF]"
+                                              />
+                                            </span>
+                                          </a>
+                                        );
+                                      })}
+                                    </div>
+                                  ))}
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </motion.div>
+                      );
+                    })}
+                  </nav>
+                </div>
+
+                {/* Sticky Bottom Direct-Action CTAs (Talk to our team, WhatsApp, Phone) */}
+                <div className="mobile-nav-footer">
+                  <a
+                    href="/contact"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick("/contact");
+                    }}
+                    className="w-full min-h-[48px] px-5 rounded-full arch-cta-primary text-white font-medium text-[14.5px] flex items-center justify-center gap-2 active:scale-[0.97] transition-all"
+                  >
+                    <span>Talk to our team</span>
+                    <ArrowRight size={16} />
+                  </a>
+
+                  <div className="grid grid-cols-2 gap-2.5 mt-2.5">
+                    <a
+                      href={getWhatsAppHref(location.pathname)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="min-h-[44px] px-3.5 rounded-full bg-[#EFF2F7] hover:bg-[#E5E9F0] border border-[rgba(18,19,23,0.08)] text-[#121317] font-medium text-[13px] flex items-center justify-center gap-2 active:scale-[0.97] transition-all"
+                    >
+                      <WhatsAppIcon size={16} />
+                      <span>WhatsApp</span>
+                    </a>
+
+                    <a
+                      href={BRAND.phoneHref}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      aria-label={`Call ${BRAND.name} at ${BRAND.phoneDisplay}`}
+                      className="min-h-[44px] px-3.5 rounded-full bg-[#FAF6F3] hover:bg-[#F3ECE6] border border-[rgba(205,94,51,0.22)] text-[#121317] font-medium text-[13px] flex items-center justify-center gap-2 active:scale-[0.97] transition-all"
+                    >
+                      <Phone size={15} className="text-[#CD5E33] shrink-0" />
+                      <span>Phone</span>
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )
+      : null;
+
+  return (
+    <>
+      <header
+        className={`navbar ${navHidden ? "navbar--hidden" : ""} ${scrolled ? "scrolled" : ""}`}
+      >
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between gap-2 h-full">
+          {/* Left: Mobile Trigger + Brand */}
+          <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
+            <button
+              ref={hamburgerBtnRef}
+              type="button"
+              onClick={() => setIsMobileMenuOpen((open) => !open)}
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] -ml-2 rounded-full text-[#121317] hover:bg-[rgba(18,19,23,0.05)] active:scale-[0.95] transition-all shrink-0"
+              aria-label="Open navigation menu"
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="arch-mobile-nav-drawer"
+            >
+              <Menu size={22} strokeWidth={1.85} />
+            </button>
 
             {/* Desktop Brand */}
             <button
@@ -217,11 +606,11 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => handleNavClick("/")}
-              className="navbar-brand-mobile flex lg:hidden items-center gap-2 flex-shrink-0 hover:opacity-85 transition-opacity"
+              className="navbar-brand-mobile flex lg:hidden items-center gap-2 min-w-0 min-h-[44px] hover:opacity-85 active:scale-[0.98] transition-all"
               aria-label={`${BRAND.name} home`}
             >
-              <img src={BRAND_LOGO} alt="" width={28} height={28} className="w-7 h-7 object-contain" />
-              <span className="navbar-brand-name font-semibold text-[16px] tracking-[-0.02em] text-[#121317] whitespace-nowrap">
+              <img src={BRAND_LOGO} alt="" width={28} height={28} className="w-7 h-7 object-contain shrink-0" />
+              <span className="navbar-brand-name font-semibold text-[15.5px] tracking-[-0.02em] text-[#121317] truncate">
                 Arch Computing
               </span>
             </button>
@@ -279,11 +668,11 @@ export function Navbar() {
           </div>
 
           {/* Right CTA */}
-          <div className="flex items-center gap-3 flex-shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
             <button
               type="button"
               onClick={() => handleNavClick("/contact")}
-              className="navbar-mobile-contact lg:hidden hover:opacity-90 transition-opacity"
+              className="navbar-mobile-contact lg:hidden hover:opacity-90 active:scale-[0.96] transition-all"
             >
               Contact
             </button>
@@ -543,114 +932,14 @@ export function Navbar() {
         })}
       </header>
 
-      {/* Backdrop Overlay */}
+      {/* Desktop Mega-Menu Backdrop Overlay */}
       <div
         className={`nav-overlay ${activeDropdown ? "visible" : ""}`}
         onClick={() => setActiveDropdown(null)}
       />
 
-      {/* Mobile Fullscreen Drawer */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <Dialog.Portal forceMount>
-            <Dialog.Overlay asChild>
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
-                className="mobile-menu-overlay"
-              >
-                <Dialog.Title className="sr-only">Navigation Menu</Dialog.Title>
-                <Dialog.Description className="sr-only">
-                  Primary navigation menu for Arch Computing
-                </Dialog.Description>
-                <Dialog.Content className="flex flex-col gap-1 outline-none">
-                  {DESKTOP_MENU_KEYS.map((key) => {
-                    const menu = MEGA_MENUS[key];
-                    const isOpen = mobileDropdown === key;
-                    const groups =
-                      menu.layout === "master-detail" && menu.categories
-                        ? menu.categories.map((c) => ({ heading: c.label, items: c.items }))
-                        : (menu.columns ?? []).map((c) => ({ heading: c.heading, items: c.items }));
-
-                    return (
-                      <div key={key} className="border-b border-[rgba(18,19,23,0.08)] py-2">
-                        <button
-                          type="button"
-                          onClick={() => toggleMobileDropdown(key)}
-                          className="w-full flex items-center justify-between py-3 text-left text-lg font-medium text-[#121317] hover:text-[#CD5E33] transition-colors"
-                        >
-                          <span>{menu.label}</span>
-                          <ChevronDown
-                            size={18}
-                            className={`transition-transform ${isOpen ? "rotate-180 text-[#CD5E33]" : ""}`}
-                          />
-                        </button>
-                        {isOpen && (
-                          <div className="pb-3 pl-2 space-y-3">
-                            {groups.map((grp) => (
-                              <div key={grp.heading} className="space-y-1">
-                                <div className="px-3 pt-1 font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.14em] text-[#6B7280]">
-                                  {grp.heading}
-                                </div>
-                                {grp.items.map((item) => {
-                                  const t = getDomainTheme(item.themeKey);
-                                  return (
-                                    <button
-                                      key={item.href + item.label}
-                                      type="button"
-                                      onClick={() => handleNavClick(item.href)}
-                                      className="w-full text-left py-2 px-3 rounded-lg text-[14.5px] text-[#121317] hover:bg-[#F8F9FC] flex items-center justify-between gap-2"
-                                    >
-                                      <span>{item.label}</span>
-                                      {item.badge && (
-                                        <span
-                                          className="px-2 py-0.5 rounded-full text-[10px] font-['JetBrains_Mono']"
-                                          style={{
-                                            color: t.accentDarkHex,
-                                            backgroundColor: t.softBgHex,
-                                          }}
-                                        >
-                                          {item.badge}
-                                        </span>
-                                      )}
-                                    </button>
-                                  );
-                                })}
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-
-                  <div className="pt-6 space-y-3">
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick("/contact")}
-                      className="w-full py-3.5 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors"
-                    >
-                      <span>Book a Consultation</span>
-                      <ArrowUpRight size={16} />
-                    </button>
-                    <a
-                      href={getWhatsAppHref(location.pathname)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full py-3.5 rounded-full bg-[#EFF2F7] hover:bg-[#E5E9F0] text-[#121317] font-medium text-sm flex items-center justify-center gap-2 transition-colors"
-                    >
-                      <WhatsAppIcon size={16} />
-                      <span>Message on WhatsApp</span>
-                    </a>
-                  </div>
-                </Dialog.Content>
-              </motion.div>
-            </Dialog.Overlay>
-          </Dialog.Portal>
-        )}
-      </AnimatePresence>
-    </Dialog.Root>
+      {/* Fullscreen Portal Mobile Navigation Drawer */}
+      {mobilePortal}
+    </>
   );
 }

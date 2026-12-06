@@ -73,14 +73,14 @@ export function FloatingPillNav({
   };
 
   return (
-    <div className="sticky top-[80px] z-30 pointer-events-none px-4 sm:px-6 my-2 flex justify-center">
+    <div className="sticky top-[74px] sm:top-[80px] z-30 pointer-events-none w-full max-w-full min-w-0 px-2.5 sm:px-6 my-2 flex justify-center">
       <nav
         aria-label={mode === "filter" ? "Category filter navigation" : "Section navigation"}
-        className="pointer-events-auto max-w-full inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-2 rounded-full bg-white/68 backdrop-blur-xl backdrop-saturate-150 border border-black/[0.07] shadow-[0_8px_30px_rgba(18,19,23,0.06),inset_0_1px_0_rgba(255,255,255,0.85)] overflow-x-auto hide-scrollbar"
+        className="pointer-events-auto min-w-0 max-w-[calc(100vw-20px)] sm:max-w-[calc(100vw-48px)] inline-flex items-center gap-1 sm:gap-1.5 p-1 sm:px-2.5 sm:py-1.5 rounded-full bg-white supports-[backdrop-filter:blur(1px)]:bg-white/68 supports-[backdrop-filter:blur(1px)]:backdrop-blur-xl supports-[backdrop-filter:blur(1px)]:backdrop-saturate-150 border border-black/[0.07] shadow-[0_8px_30px_rgba(18,19,23,0.06),inset_0_1px_0_rgba(255,255,255,0.85)] overflow-x-auto overscroll-x-contain snap-x hide-scrollbar"
       >
         <div
           role={mode === "filter" ? "tablist" : undefined}
-          className="flex items-center gap-1 sm:gap-1.5"
+          className="flex items-center gap-1 sm:gap-1.5 shrink-0"
         >
           {items.map((item) => {
             const isActive = currentActive === item.id;
@@ -100,7 +100,7 @@ export function FloatingPillNav({
                       }
                     : undefined
                 }
-                className={`px-3.5 sm:px-4 py-1.5 rounded-full text-[13px] sm:text-sm font-medium whitespace-nowrap active:scale-[0.98] transition-all ${
+                className={`min-h-[44px] inline-flex items-center justify-center px-3.5 sm:px-4 py-2 rounded-full text-[13px] sm:text-sm font-medium whitespace-nowrap shrink-0 snap-start active:scale-[0.97] transition-all ${
                   isActive
                     ? "font-semibold"
                     : "text-[#45474D] hover:text-[#121317] hover:bg-black/[0.04]"
@@ -113,7 +113,7 @@ export function FloatingPillNav({
         </div>
 
         {rightMeta && (
-          <span className="hidden md:inline-block pl-3 ml-1 border-l border-[rgba(18,19,23,0.1)] font-['JetBrains_Mono'] text-[11px] text-[#6B7280] whitespace-nowrap">
+          <span className="hidden md:inline-block pl-3 ml-1 border-l border-[rgba(18,19,23,0.1)] font-['JetBrains_Mono'] text-[11px] text-[#6B7280] whitespace-nowrap shrink-0">
             {rightMeta}
           </span>
         )}
