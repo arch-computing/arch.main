@@ -527,29 +527,27 @@ export interface FooterColumn {
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
-    title: "Platform & Core",
+    title: "Capabilities",
     links: [
-      { label: "Aura AI Platform (Beta)", href: "/services/aura-ai" },
-      { label: "Smart Report Engine", href: "/products/smart-report-engine" },
       { label: "Software Development", href: "/services/software-development" },
       { label: "Web & E-Commerce", href: "/services/web" },
       { label: "Database Architecture", href: "/services/database" },
       { label: "Brand & Product Design", href: "/services/design" },
+      { label: "Aura AI (Beta)", href: "/services/aura-ai" },
     ],
   },
   {
-    title: "Specialties",
+    title: "Products & Demos",
     links: [
+      { label: "Smart Report Engine", href: "/products/smart-report-engine" },
+      { label: "All 7 Live Prototypes", href: "/demos" },
       { label: "Custom SaaS & Portals", href: "/services/software-development/custom-saas" },
-      { label: "Operational Dashboards", href: "/services/software-development/internal-tools-erp" },
-      { label: "MoMo & API Integrations", href: "/services/software-development/api-payment-integrations" },
-      { label: "Spreadsheet Migrations", href: "/services/database/legacy-data-migration" },
-      { label: "WhatsApp & AI Governance", href: "/services/aura-ai/ai-governance-security" },
-      { label: "Digital Ads & Motion Studio", href: "/services/design/ads-motion-content" },
+      { label: "MoMo & API Rails", href: "/services/software-development/api-payment-integrations" },
+      { label: "Ads & Motion Studio", href: "/services/design/ads-motion-content" },
     ],
   },
   {
-    title: "Verticals",
+    title: "Industries",
     links: [
       { label: "Schools & Education", href: "/solutions/education" },
       { label: "SMEs & Retail POS", href: "/solutions/retail-smes" },
@@ -559,15 +557,13 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: "Demos & Company",
+    title: "Company",
     links: [
-      { label: "All 7 Live Prototypes", href: "/demos" },
-      { label: "Complete Site Map", href: "/site-map" },
-      { label: "Use Cases Explorer", href: "/use-cases" },
+      { label: "About Arch", href: "/about" },
+      { label: "Use Cases", href: "/use-cases" },
       { label: "Guides & FAQs", href: "/resources/faqs" },
-      { label: "About Arch Computing", href: "/about" },
       { label: "Client Support", href: "/support" },
-      { label: "Book a Consultation", href: "/contact", highlight: true },
+      { label: "Start a Project", href: "/contact", highlight: true },
     ],
   },
 ];
