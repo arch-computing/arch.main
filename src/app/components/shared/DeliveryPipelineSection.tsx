@@ -1,8 +1,9 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Activity, CalendarCheck, Check, CheckCircle2, ShieldCheck } from "lucide-react";
 import { DomainThemeKey, getDomainTheme } from "../../data/domainThemes";
 import { useAutoShowcase } from "../../hooks/useAutoShowcase";
+import { ScrollReveal } from "./ScrollMotion";
 
 interface PipelineStage {
   num: string;
@@ -258,6 +259,7 @@ export function DeliveryPipelineSection({
   themeKey?: DomainThemeKey;
 }) {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const railRef = useRef<HTMLDivElement | null>(null);
   const spec = DELIVERY_PRESETS[preset] ?? DELIVERY_PRESETS.software;
   const theme = getDomainTheme(themeKey);
   const reduceMotion = useReducedMotion();
@@ -275,6 +277,15 @@ export function DeliveryPipelineSection({
     },
   });
 
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail || window.innerWidth >= 640) return;
+    const btn = rail.children[selectedIdx] as HTMLElement | undefined;
+    if (!btn) return;
+    const target = btn.offsetLeft - rail.clientWidth / 2 + btn.offsetWidth / 2;
+    rail.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+  }, [selectedIdx]);
+
   const handleSelectStage = (idx: number) => {
     pause();
     setDirection(idx >= selectedIdx ? 1 : -1);
@@ -285,208 +296,211 @@ export function DeliveryPipelineSection({
     <section
       ref={sectionRef}
       id="delivery-process"
-      className={`py-20 md:py-28 border-t border-[rgba(18,19,23,0.08)] ${
+      className={`py-12 md:py-24 border-t border-[rgba(18,19,23,0.08)] ${
         surface === "whisper" ? "bg-[#F8F9FC]" : "bg-white"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         {/* Top Heading + Live Tour Toggle */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 md:mb-12">
+        <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 md:mb-12">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2.5 mb-4">
+            <div className="inline-flex items-center gap-2.5 mb-3 md:mb-4">
               <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 {spec.eyebrow}
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-[42px] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-4">
+            <h2 className="text-[clamp(1.75rem,5.2vw,2.625rem)] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-3 md:mb-4">
               {spec.title}
             </h2>
-            <p className="text-base md:text-[17px] text-[#374151] leading-[1.6]">
+            <p className="text-[15px] md:text-[17px] text-[#374151] leading-[1.6]">
               {spec.subtitle}
             </p>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Interactive Stage Rail + Spotlight Blueprint */}
-        <div
-          {...hoverHandlers}
-          className="rounded-[28px] bg-white border border-[rgba(18,19,23,0.08)] p-5 sm:p-7 md:p-8 shadow-[0_1px_2px_rgba(18,19,23,0.03)] mb-12"
-        >
-          {/* Interactive 7-Stage Selector Rail + Continuous Progress Bar */}
-          <div className="pb-6 border-b border-[rgba(18,19,23,0.08)] space-y-3">
-            <div className="h-1 w-full rounded-full bg-[#EFF2F7] overflow-hidden" aria-hidden="true">
-              <motion.div
-                className="h-full rounded-full"
-                style={{ backgroundColor: theme.accentHex }}
-                initial={false}
-                animate={{ width: `${((selectedIdx + 1) / spec.stages.length) * 100}%` }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </div>
-            <div
-              role="tablist"
-              aria-label="Delivery stages"
-              className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"
-            >
-            {spec.stages.map((stage, idx) => {
-              const selected = idx === selectedIdx;
-              const isLastMobileOdd = spec.stages.length === 7 && idx === 6;
-              return (
-                <button
-                  key={stage.num}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => handleSelectStage(idx)}
-                  style={
-                    selected
-                      ? {
-                          borderColor: theme.accentHex,
-                        }
-                      : undefined
-                  }
-                  className={`relative overflow-hidden text-left px-3.5 py-3 rounded-2xl border transition-colors duration-200 active:scale-[0.98] cursor-pointer ${
-                    isLastMobileOdd ? "col-span-2 sm:col-span-1" : ""
-                  } ${
-                    selected
-                      ? "shadow-xs"
-                      : "bg-[#F8F9FC] border-[rgba(18,19,23,0.08)] hover:bg-white hover:border-[rgba(18,19,23,0.18)]"
-                  }`}
-                >
-                  {selected && (
-                    <motion.span
-                      layoutId={`pipeline-active-${preset}`}
-                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 rounded-2xl pointer-events-none"
-                      style={{ backgroundColor: theme.softBgHex }}
-                      aria-hidden="true"
-                    />
-                  )}
-                  <div className="relative z-10 flex items-center justify-between gap-1.5 mb-1">
-                    <span
-                      className="font-['JetBrains_Mono'] text-xs font-semibold"
-                      style={{ color: selected ? theme.accentDarkHex : "#4B5563" }}
-                    >
-                      {stage.num}
-                    </span>
-                    {stage.highlight && (
-                      <span
-                        className="w-1.5 h-1.5 rounded-full"
-                        style={{ backgroundColor: theme.accentHex }}
-                        title="Core verification gate"
-                      />
-                    )}
-                  </div>
-                  <div className="relative z-10 text-[13.5px] font-medium text-[#121317] truncate">
-                    {stage.title}
-                  </div>
-                </button>
-              );
-            })}
-            </div>
-          </div>
-
-          {/* Active Stage Spotlight Panel */}
-          <div className="pt-6 md:pt-7 overflow-hidden min-h-[210px] lg:min-h-[168px]">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={`${preset}-${activeStage.num}`}
-                role="tabpanel"
-                initial={reduceMotion ? false : { opacity: 0, x: direction * 24, scale: 0.99 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 18, scale: 0.99 }}
-                transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+        <ScrollReveal y={20}>
+          <div
+            {...hoverHandlers}
+            className="rounded-2xl sm:rounded-[28px] bg-white border border-[rgba(18,19,23,0.08)] p-4 sm:p-7 md:p-8 shadow-[0_1px_2px_rgba(18,19,23,0.03)] mb-8 md:mb-12"
+          >
+            {/* Interactive 7-Stage Selector Rail + Continuous Progress Bar */}
+            <div className="pb-4 sm:pb-6 border-b border-[rgba(18,19,23,0.08)] space-y-3">
+              <div className="h-1 w-full rounded-full bg-[#EFF2F7] overflow-hidden" aria-hidden="true">
+                <motion.div
+                  className="h-full rounded-full"
+                  style={{ backgroundColor: theme.accentHex }}
+                  initial={false}
+                  animate={{ width: `${((selectedIdx + 1) / spec.stages.length) * 100}%` }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </div>
+              <div
+                ref={railRef}
+                role="tablist"
+                aria-label="Delivery stages"
+                className="flex sm:grid sm:grid-cols-4 lg:grid-cols-7 overflow-x-auto sm:overflow-visible snap-x snap-mandatory hide-scrollbar gap-2 pb-1 sm:pb-0 -mx-1 px-1 sm:mx-0 sm:px-0"
               >
-                <div className="lg:col-span-5">
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <span
-                      className="font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-[0.14em]"
-                      style={{ color: theme.accentDarkHex }}
+                {spec.stages.map((stage, idx) => {
+                  const selected = idx === selectedIdx;
+                  return (
+                    <button
+                      key={stage.num}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => handleSelectStage(idx)}
+                      style={
+                        selected
+                          ? {
+                              borderColor: theme.accentHex,
+                            }
+                          : undefined
+                      }
+                      className={`relative overflow-hidden min-w-[126px] sm:min-w-0 shrink-0 snap-start min-h-[48px] text-left px-3.5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl border transition-colors duration-200 active:scale-[0.97] cursor-pointer ${
+                        selected
+                          ? "shadow-xs"
+                          : "bg-[#F8F9FC] border-[rgba(18,19,23,0.08)] hover:bg-white hover:border-[rgba(18,19,23,0.18)]"
+                      }`}
                     >
-                      STAGE {activeStage.num} OF 07
-                    </span>
-                    <span className="h-px w-8 bg-[rgba(18,19,23,0.12)]" aria-hidden="true" />
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[#121317]">
-                      <Check size={12} style={{ color: theme.accentHex }} />
-                      <span>{activeStage.gateLabel}</span>
-                    </span>
-                  </div>
-                  <h3 className="text-2xl md:text-3xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
-                    {activeStage.title}
-                  </h3>
-                  <p className="text-sm text-[#45474D] leading-relaxed mb-4">
-                    {spec.signoffNote}
-                  </p>
-                  {/* Step progress track */}
-                  <div className="h-1.5 w-full rounded-full bg-[#EFF2F7] overflow-hidden">
-                    <motion.div
-                      className="h-full rounded-full"
-                      initial={false}
-                      animate={{ scaleX: (selectedIdx + 1) / spec.stages.length }}
-                      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                      style={{
-                        originX: 0,
-                        backgroundColor: theme.accentHex,
-                      }}
-                    />
-                  </div>
-                </div>
-
-                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {activeStage.bullets.map((bullet, bIdx) => (
-                    <motion.div
-                      key={bullet}
-                      initial={reduceMotion ? false : { opacity: 0, x: direction * 10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{
-                        duration: 0.24,
-                        delay: reduceMotion ? 0 : bIdx * 0.045,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.06)] px-4 py-3.5 flex items-start gap-3"
-                    >
-                      <CheckCircle2
-                        size={16}
-                        strokeWidth={1.75}
-                        style={{ color: theme.accentHex }}
-                        className="shrink-0 mt-0.5"
-                      />
-                      <div>
-                        <span className="font-['JetBrains_Mono'] text-xs text-[#4B5563] block mb-0.5">
-                          0{bIdx + 1}
+                      {selected && (
+                        <motion.span
+                          layoutId={`pipeline-active-${preset}`}
+                          transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                          className="absolute inset-0 rounded-xl sm:rounded-2xl pointer-events-none"
+                          style={{ backgroundColor: theme.softBgHex }}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <div className="relative z-10 flex items-center justify-between gap-1.5 mb-0.5 sm:mb-1">
+                        <span
+                          className="font-['JetBrains_Mono'] text-xs font-semibold"
+                          style={{ color: selected ? theme.accentDarkHex : "#4B5563" }}
+                        >
+                          {stage.num}
                         </span>
-                        <span className="text-sm font-medium text-[#121317] leading-snug">
-                          {bullet}
-                        </span>
+                        {stage.highlight && (
+                          <span
+                            className="w-1.5 h-1.5 rounded-full"
+                            style={{ backgroundColor: theme.accentHex }}
+                            title="Core verification gate"
+                          />
+                        )}
                       </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
+                      <div className="relative z-10 text-[13px] sm:text-[13.5px] font-medium text-[#121317] truncate">
+                        {stage.title}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-        {/* Calm Hairline-Divided Cadence Strip */}
-        <div>
-          <div className="max-w-2xl mb-6">
-            <h3 className="text-2xl md:text-[28px] font-[450] tracking-[-0.02em] text-[#121317] mb-1.5">
+            {/* Active Stage Spotlight Panel */}
+            <div className="pt-5 md:pt-7 overflow-hidden min-h-[495px] min-[375px]:min-h-[375px] sm:min-h-[240px] lg:min-h-[168px]">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={`${preset}-${activeStage.num}`}
+                  role="tabpanel"
+                  initial={reduceMotion ? false : { opacity: 0, x: direction * 24, scale: 0.99 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 18, scale: 0.99 }}
+                  transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center"
+                >
+                  <div className="lg:col-span-5">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1.5 sm:mb-2">
+                      <span
+                        className="font-['JetBrains_Mono'] text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em]"
+                        style={{ color: theme.accentDarkHex }}
+                      >
+                        STAGE {activeStage.num} OF 07
+                      </span>
+                      <span className="h-px w-6 sm:w-8 bg-[rgba(18,19,23,0.12)]" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-[#121317]">
+                        <Check size={12} style={{ color: theme.accentHex }} />
+                        <span>{activeStage.gateLabel}</span>
+                      </span>
+                    </div>
+                    <h3 className="text-xl sm:text-2xl md:text-3xl font-[450] tracking-[-0.02em] text-[#121317] mb-2 sm:mb-3">
+                      {activeStage.title}
+                    </h3>
+                    <p className="text-[13.5px] sm:text-sm text-[#45474D] leading-relaxed mb-3.5 sm:mb-4">
+                      {spec.signoffNote}
+                    </p>
+                    {/* Step progress track */}
+                    <div className="h-1.5 w-full rounded-full bg-[#EFF2F7] overflow-hidden">
+                      <motion.div
+                        className="h-full rounded-full"
+                        initial={false}
+                        animate={{ scaleX: (selectedIdx + 1) / spec.stages.length }}
+                        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                        style={{
+                          originX: 0,
+                          backgroundColor: theme.accentHex,
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-7 grid grid-cols-2 gap-2.5 sm:gap-3">
+                    {activeStage.bullets.map((bullet, bIdx) => (
+                      <motion.div
+                        key={bullet}
+                        initial={reduceMotion ? false : { opacity: 0, x: direction * 10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{
+                          duration: 0.24,
+                          delay: reduceMotion ? 0 : bIdx * 0.045,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="rounded-xl sm:rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.06)] p-3 sm:px-4 sm:py-3.5 flex flex-col sm:flex-row items-start gap-2 sm:gap-3"
+                      >
+                        <CheckCircle2
+                          size={15}
+                          strokeWidth={1.75}
+                          style={{ color: theme.accentHex }}
+                          className="shrink-0 sm:mt-0.5"
+                        />
+                        <div>
+                          <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-xs text-[#4B5563] block mb-0.5">
+                            0{bIdx + 1}
+                          </span>
+                          <span className="text-[13px] sm:text-sm font-medium text-[#121317] leading-snug">
+                            {bullet}
+                          </span>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </ScrollReveal>
+
+        {/* Calm Hairline-Divided Cadence Strip (Swipeable Snap Row on <768px, 3-Col Strip on md:+) */}
+        <ScrollReveal y={20}>
+          <div className="max-w-2xl mb-5 sm:mb-6">
+            <h3 className="text-xl sm:text-2xl md:text-[28px] font-[450] tracking-[-0.02em] text-[#121317] mb-1.5">
               You always know what was built — and what happens next
             </h3>
-            <p className="text-[15.5px] text-[#374151] leading-relaxed">
+            <p className="text-[14.5px] sm:text-[15.5px] text-[#374151] leading-relaxed">
               Structured cadence across every sprint so milestone reviews feel straightforward.
             </p>
           </div>
 
-          <div className="rounded-[24px] bg-white border border-[rgba(18,19,23,0.08)] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[rgba(18,19,23,0.08)] overflow-hidden">
+          <div className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 md:gap-0 pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 md:rounded-[24px] md:bg-white md:border md:border-[rgba(18,19,23,0.08)] md:divide-x md:divide-[rgba(18,19,23,0.08)]">
             {CADENCE_ITEMS.map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.num} className="p-6 md:p-7 flex flex-col justify-between">
+                <div
+                  key={item.num}
+                  className="w-[84vw] max-w-[310px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink rounded-2xl md:rounded-none bg-white md:bg-transparent border border-[rgba(18,19,23,0.08)] md:border-0 p-4 sm:p-6 md:p-7 flex flex-col justify-between"
+                >
                   <div>
-                    <div className="flex items-center justify-between gap-3 mb-5">
+                    <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-5">
                       <Icon
                         size={20}
                         strokeWidth={1.65}
@@ -499,18 +513,18 @@ export function DeliveryPipelineSection({
                     </div>
 
                     <div
-                      className="font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.14em] mb-1.5"
+                      className="font-['JetBrains_Mono'] text-[11px] sm:text-xs font-medium uppercase tracking-[0.14em] mb-1.5"
                       style={{ color: theme.accentDarkHex }}
                     >
                       {item.kicker}
                     </div>
-                    <h4 className="text-lg font-medium tracking-[-0.01em] text-[#121317] mb-4">
+                    <h4 className="text-[17px] sm:text-lg font-medium tracking-[-0.01em] text-[#121317] mb-3 sm:mb-4">
                       {item.title}
                     </h4>
 
-                    <ul className="space-y-2.5">
+                    <ul className="space-y-2 sm:space-y-2.5">
                       {item.bullets.map((b) => (
-                        <li key={b} className="flex items-start gap-2.5 text-sm text-[#374151]">
+                        <li key={b} className="flex items-start gap-2 sm:gap-2.5 text-[13.5px] sm:text-sm text-[#374151]">
                           <Check size={14} style={{ color: theme.accentHex }} className="shrink-0 mt-1" />
                           <span>{b}</span>
                         </li>
@@ -521,7 +535,7 @@ export function DeliveryPipelineSection({
               );
             })}
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

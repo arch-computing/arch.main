@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { BRAND } from "../brand";
 import { DomainThemeKey, getDomainTheme } from "../data/domainThemes";
 import { MtnMomoIcon, AirtelMoneyIcon, CardRailIcon, WhatsAppIcon } from "./shared/ChannelBrandIcons";
+import { ScrollReveal } from "./shared/ScrollMotion";
 import { useContextualContactLinks } from "../utils/contactLinks";
 
 export interface CTASectionProps {
@@ -31,109 +32,111 @@ export function CTASection({
   const { whatsappHref, mailtoHref, phoneHref } = useContextualContactLinks(title);
 
   return (
-    <section className="py-16 md:py-24 bg-white border-t border-[rgba(18,19,23,0.08)]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="relative rounded-[32px] bg-[#121317] text-white p-8 md:p-14 lg:p-16 overflow-hidden border border-white/10 shadow-[0_28px_72px_rgba(18,19,23,0.18)]">
-          {/* Domain-Tinted Ambient Glow + Subtle Contour Texture */}
-          <div
-            className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full opacity-30 blur-[100px]"
-            style={{ background: theme.accentHex }}
-            aria-hidden="true"
-          />
-          <svg
-            className="pointer-events-none absolute inset-0 w-full h-full opacity-[0.12]"
-            viewBox="0 0 1200 420"
-            preserveAspectRatio="none"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path d="M-40 310 Q 320 210, 640 280 T 1260 220" stroke={theme.accentHex} strokeWidth="1.4" />
-            <path d="M-40 355 Q 360 265, 680 325 T 1260 270" stroke="#FFFFFF" strokeWidth="1" strokeDasharray="3 10" />
-          </svg>
+    <section className="py-12 md:py-24 bg-white border-t border-[rgba(18,19,23,0.08)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        <ScrollReveal>
+          <div className="relative rounded-2xl sm:rounded-[28px] lg:rounded-[32px] bg-[#121317] text-white p-5 sm:p-8 md:p-14 lg:p-16 overflow-hidden border border-white/10 shadow-[0_28px_72px_rgba(18,19,23,0.18)]">
+            {/* Domain-Tinted Ambient Glow + Subtle Contour Texture */}
+            <div
+              className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full opacity-30 blur-[100px]"
+              style={{ background: theme.accentHex }}
+              aria-hidden="true"
+            />
+            <svg
+              className="pointer-events-none absolute inset-0 w-full h-full opacity-[0.12]"
+              viewBox="0 0 1200 420"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M-40 310 Q 320 210, 640 280 T 1260 220" stroke={theme.accentHex} strokeWidth="1.4" />
+              <path d="M-40 355 Q 360 265, 680 325 T 1260 270" stroke="#FFFFFF" strokeWidth="1" strokeDasharray="3 10" />
+            </svg>
 
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-xs font-['JetBrains_Mono'] uppercase tracking-[0.14em] text-[#F8F9FC] mb-6">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>{eyebrow}</span>
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-7 sm:gap-10">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-[11px] sm:text-xs font-['JetBrains_Mono'] uppercase tracking-[0.14em] text-[#F8F9FC] mb-4 sm:mb-6">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>{eyebrow}</span>
+                </div>
+
+                <h2 className="text-[clamp(1.65rem,5.4vw,3rem)] font-[450] tracking-[-0.025em] leading-[1.1] text-white mb-3 sm:mb-4">
+                  {title}
+                </h2>
+
+                <p className="text-[14.5px] sm:text-base md:text-[17px] text-[#A1A6B3] leading-[1.6] max-w-xl mb-5">
+                  {subtitle}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] active:scale-[0.97] border border-white/15 text-xs font-medium text-white transition-all"
+                  >
+                    <WhatsAppIcon size={14} />
+                    <span>WhatsApp Engineering</span>
+                  </a>
+                  <a
+                    href={phoneHref}
+                    className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] active:scale-[0.97] border border-white/15 text-xs font-medium text-[#E5E7EB] hover:text-white transition-all"
+                  >
+                    <Phone size={13} style={{ color: theme.accentHex }} />
+                    <span>{BRAND.phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={mailtoHref}
+                    className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] active:scale-[0.97] border border-white/15 text-xs font-medium text-[#E5E7EB] hover:text-white transition-all"
+                  >
+                    <Mail size={13} style={{ color: theme.accentHex }} />
+                    <span>Email Brief</span>
+                  </a>
+                </div>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl md:text-[48px] font-[450] tracking-[-0.025em] leading-[1.1] text-white mb-4">
-                {title}
-              </h2>
+              <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 sm:gap-3.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => navigate(primaryHref)}
+                  style={{ backgroundColor: theme.accentHex }}
+                  className="group arch-cta-accent min-h-[48px] w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-white text-[15px] font-medium inline-flex items-center justify-center gap-2.5 text-center sm:whitespace-nowrap active:scale-[0.97]"
+                >
+                  <span>{primaryLabel}</span>
+                  <ArrowRight size={16} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+                </button>
 
-              <p className="text-base md:text-[17px] text-[#A1A6B3] leading-[1.6] max-w-xl mb-5">
-                {subtitle}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-2.5">
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-xs font-medium text-white transition-colors"
+                <button
+                  type="button"
+                  onClick={() => navigate(secondaryHref)}
+                  className="min-h-[48px] w-full sm:w-auto px-6 sm:px-7 py-3.5 sm:py-4 rounded-full bg-white/10 hover:bg-white/16 md:hover:-translate-y-0.5 active:scale-[0.97] border border-white/15 text-white text-[15px] font-medium inline-flex items-center justify-center text-center sm:whitespace-nowrap transition-all duration-300"
                 >
-                  <WhatsAppIcon size={14} />
-                  <span>WhatsApp Engineering</span>
-                </a>
-                <a
-                  href={phoneHref}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-xs font-medium text-[#E5E7EB] hover:text-white transition-colors"
-                >
-                  <Phone size={13} style={{ color: theme.accentHex }} />
-                  <span>{BRAND.phoneDisplay}</span>
-                </a>
-                <a
-                  href={mailtoHref}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-xs font-medium text-[#E5E7EB] hover:text-white transition-colors"
-                >
-                  <Mail size={13} style={{ color: theme.accentHex }} />
-                  <span>Email Brief</span>
-                </a>
+                  <span>{secondaryLabel}</span>
+                </button>
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => navigate(primaryHref)}
-                style={{ backgroundColor: theme.accentHex }}
-                className="group arch-cta-accent px-8 py-4 rounded-full text-white text-[15px] font-medium inline-flex items-center justify-center gap-2.5 text-center sm:whitespace-nowrap"
-              >
-                <span>{primaryLabel}</span>
-                <ArrowRight size={16} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigate(secondaryHref)}
-                className="px-7 py-4 rounded-full bg-white/10 hover:bg-white/16 hover:-translate-y-0.5 active:scale-[0.98] border border-white/15 text-white text-[15px] font-medium inline-flex items-center justify-center text-center sm:whitespace-nowrap transition-all duration-300"
-              >
-                <span>{secondaryLabel}</span>
-              </button>
+            {/* Verified Founder Guarantees */}
+            <div className="relative z-10 mt-7 sm:mt-10 pt-5 sm:pt-7 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-xs text-[#A1A6B3]">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={15} style={{ color: theme.accentHex }} className="shrink-0" />
+                <span>2–4 weeks standard · 1–2 weeks automation</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1 shrink-0" aria-hidden="true">
+                  <MtnMomoIcon size={15} />
+                  <AirtelMoneyIcon size={15} />
+                  <CardRailIcon size={15} dark />
+                </span>
+                <span>MTN MoMo, Airtel Money &amp; Card accepted</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={15} style={{ color: theme.accentHex }} className="shrink-0" />
+                <span>Source Code &amp; Design Files handed over on full payment</span>
+              </div>
             </div>
           </div>
-
-          {/* Verified Founder Guarantees */}
-          <div className="relative z-10 mt-10 pt-7 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#A1A6B3]">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 size={15} style={{ color: theme.accentHex }} className="shrink-0" />
-              <span>2–4 weeks standard · 1–2 weeks automation</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 shrink-0" aria-hidden="true">
-                <MtnMomoIcon size={15} />
-                <AirtelMoneyIcon size={15} />
-                <CardRailIcon size={15} dark />
-              </span>
-              <span>MTN MoMo, Airtel Money &amp; Card accepted</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 size={15} style={{ color: theme.accentHex }} className="shrink-0" />
-              <span>Source Code &amp; Design Files handed over on full payment</span>
-            </div>
-          </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

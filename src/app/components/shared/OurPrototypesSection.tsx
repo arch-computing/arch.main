@@ -1,6 +1,7 @@
-import type { CSSProperties } from "react";
+import { useCallback, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
 import { ArrowRight, Car, GraduationCap, ShieldCheck, Sparkles, Utensils } from "lucide-react";
+import { ScrollReveal } from "./ScrollMotion";
 
 interface PrototypeCard {
   id: string;
@@ -76,10 +77,42 @@ const FLAGSHIP_PROTOTYPES: PrototypeCard[] = [
 ];
 
 export function OurPrototypesSection() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  const handleScroll = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const center = el.scrollLeft + el.clientWidth / 2;
+    const children = Array.from(el.children) as HTMLElement[];
+    let best = 0;
+    let bestDist = Infinity;
+    children.forEach((child, idx) => {
+      const dist = Math.abs(child.offsetLeft + child.offsetWidth / 2 - center);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = idx;
+      }
+    });
+    setActiveIdx(best);
+  }, []);
+
+  const scrollToProto = (idx: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(FLAGSHIP_PROTOTYPES.length - 1, idx));
+    const child = el.children[clamped] as HTMLElement | undefined;
+    if (child) {
+      const left = child.offsetLeft - (el.clientWidth - child.offsetWidth) / 2;
+      el.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+      setActiveIdx(clamped);
+    }
+  };
+
   return (
     <section
       id="prototypes"
-      className="py-20 md:py-28 bg-[#101218] text-white border-y border-white/10 relative overflow-hidden"
+      className="py-12 md:py-28 bg-[#101218] text-white border-y border-white/10 relative overflow-hidden"
     >
       <div
         aria-hidden="true"
@@ -90,127 +123,169 @@ export function OurPrototypesSection() {
         }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 md:mb-14">
+        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 lg:gap-6 mb-8 md:mb-14">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2.5 mb-3">
+            <div className="inline-flex items-center gap-2.5 mb-2.5 md:mb-3">
               <span className="h-[2px] w-6 bg-[#CD5E33]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#CD5E33]">
                 OUR WORKING PROTOTYPES
               </span>
             </div>
-            <h2 className="arch-display-xl text-white mb-4">
+            <h2 className="text-[clamp(1.85rem,5.6vw,3.5rem)] md:text-[clamp(2.85rem,2rem+3vw,5.25rem)] leading-[1.05] tracking-[-0.032em] font-[450] text-white mb-3 md:mb-4">
               Working products we engineered and run on live sample data.
             </h2>
-            <p className="text-base md:text-lg text-[#B5BAC7] leading-relaxed">
+            <p className="text-[15px] md:text-lg text-[#B5BAC7] leading-relaxed">
               Interactive prototypes designed and built by our engineers across every user role — customer views, operator workflows, Mobile Money settlement, and admin control rooms. Open any product below and test it hands-on.
             </p>
           </div>
 
           <Link
             to="/demos"
-            className="shrink-0 inline-flex items-center gap-2 rounded-full bg-white text-[#101218] px-5 py-3 text-sm font-semibold hover:bg-[#FAF7F2] transition-colors self-start lg:self-end"
+            className="shrink-0 min-h-[44px] inline-flex items-center gap-2 rounded-full bg-white text-[#101218] px-5 py-2.5 sm:py-3 text-sm font-semibold hover:bg-[#FAF7F2] active:scale-[0.97] transition-all self-start lg:self-end"
           >
             <span>Explore all 7 live demos</span>
-            <ArrowRight size={15} />
+            <ArrowRight size={15} className="shrink-0" />
           </Link>
-        </div>
+        </ScrollReveal>
 
-        {/* 2x2 Showcase Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
-          {FLAGSHIP_PROTOTYPES.map((proto) => {
-            const Icon = proto.icon;
-            return (
-              <article
-                key={proto.id}
-                style={{ "--bento-accent": proto.accentHex } as CSSProperties}
-                className="group arch-bento-card rounded-3xl bg-[#161922] border border-white/10 overflow-hidden flex flex-col justify-between"
-              >
-                <div>
-                  {/* Bespoke Preview Image Frame */}
-                  <Link
-                    to={proto.href}
-                    className="block relative aspect-[16/10] bg-[#0B0D12] overflow-hidden border-b border-white/10"
-                  >
-                    <img
-                      src={proto.image}
-                      alt={proto.imageAlt}
-                      loading="lazy"
-                      className={`w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.055] ${
-                        proto.id === "smart-report-engine"
-                          ? "object-contain bg-[#FAF7F2]"
-                          : "object-cover object-top"
-                      }`}
-                    />
-                    <span className="arch-bento-sheen" aria-hidden="true" />
-                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none z-10">
-                      <span
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#101218]/92 backdrop-blur-xs border border-white/15 font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.1em]"
-                        style={{ color: proto.accentHex }}
-                      >
-                        <Icon size={13} />
-                        <span>{proto.badge}</span>
-                      </span>
-                    </div>
-                  </Link>
-
-                  <div className="p-6 md:p-7">
-                    <h3 className="text-xl md:text-2xl font-medium tracking-[-0.02em] text-white mb-2.5 leading-snug">
-                      {proto.title}
-                    </h3>
-                    <p className="text-[15px] text-[#CBD5E1] leading-relaxed mb-5">
-                      {proto.subtitle}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 mb-5">
-                      {proto.roles.map((roleLabel) => (
+        {/* Mobile Touch-Snap Carousel (<768px) / 2x2 Showcase Grid (md:+) */}
+        <ScrollReveal y={20}>
+          <div
+            ref={trackRef}
+            onScroll={handleScroll}
+            className="flex md:grid md:grid-cols-2 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 md:gap-6 lg:gap-7 pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-smooth"
+          >
+            {FLAGSHIP_PROTOTYPES.map((proto) => {
+              const Icon = proto.icon;
+              return (
+                <article
+                  key={proto.id}
+                  style={{ "--bento-accent": proto.accentHex } as CSSProperties}
+                  className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink group arch-bento-card rounded-2xl sm:rounded-3xl bg-[#161922] border border-white/10 overflow-hidden flex flex-col justify-between active:scale-[0.99]"
+                >
+                  <div>
+                    {/* Bespoke Preview Image Frame */}
+                    <Link
+                      to={proto.href}
+                      className="block relative aspect-[16/10] bg-[#0B0D12] overflow-hidden border-b border-white/10"
+                    >
+                      <img
+                        src={proto.image}
+                        alt={proto.imageAlt}
+                        loading="lazy"
+                        decoding="async"
+                        className={`w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.055] ${
+                          proto.id === "smart-report-engine"
+                            ? "object-contain bg-[#FAF7F2]"
+                            : "object-cover object-top"
+                        }`}
+                      />
+                      <span className="arch-bento-sheen" aria-hidden="true" />
+                      <div className="absolute top-3 left-3 right-3 sm:top-3.5 sm:left-3.5 sm:right-3.5 flex items-center justify-between gap-2 pointer-events-none z-10">
                         <span
-                          key={roleLabel}
-                          className="font-['JetBrains_Mono'] text-xs px-2.5 py-1 rounded-full bg-white/8 border border-white/12 text-[#F1F5F9]"
+                          className="max-w-full inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-[#101218]/92 backdrop-blur-xs border border-white/15 font-['JetBrains_Mono'] text-[10px] sm:text-xs font-medium uppercase tracking-[0.1em]"
+                          style={{ color: proto.accentHex }}
                         >
-                          {roleLabel}
+                          <Icon size={12} className="shrink-0" />
+                          <span className="truncate">{proto.badge}</span>
                         </span>
-                      ))}
+                      </div>
+                    </Link>
+
+                    <div className="p-4 sm:p-6 md:p-7">
+                      <h3 className="text-[18px] sm:text-xl md:text-2xl font-medium tracking-[-0.02em] text-white mb-2 md:mb-2.5 leading-snug">
+                        {proto.title}
+                      </h3>
+                      <p className="text-[13.5px] md:text-[15px] text-[#CBD5E1] leading-[1.55] md:leading-relaxed mb-4 md:mb-5">
+                        {proto.subtitle}
+                      </p>
+
+                      <div className="flex flex-wrap gap-1.5 mb-2 md:mb-5">
+                        {proto.roles.map((roleLabel) => (
+                          <span
+                            key={roleLabel}
+                            className="font-['JetBrains_Mono'] text-[11px] sm:text-xs px-2.5 py-0.5 sm:py-1 rounded-full bg-white/8 border border-white/12 text-[#F1F5F9]"
+                          >
+                            {roleLabel}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <div className="px-6 md:px-7 pb-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="text-xs text-[#C8CDD8]">
-                    <strong className="text-white font-medium">Screens:</strong>{" "}
-                    {proto.screensSummary}
+                  <div className="px-4 sm:px-6 md:px-7 pb-4 sm:pb-6 pt-3.5 sm:pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+                    <div className="text-[11.5px] sm:text-xs text-[#C8CDD8]">
+                      <strong className="text-white font-medium">Screens:</strong>{" "}
+                      {proto.screensSummary}
+                    </div>
+                    <Link
+                      to={proto.href}
+                      className="shrink-0 min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-white group-hover:text-[#CD5E33] active:scale-[0.97] transition-all"
+                    >
+                      <span>Open live prototype</span>
+                      <ArrowRight
+                        size={15}
+                        className="shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+                      />
+                    </Link>
                   </div>
-                  <Link
-                    to={proto.href}
-                    className="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-white group-hover:text-[#CD5E33] transition-colors"
-                  >
-                    <span>Open live prototype</span>
-                    <ArrowRight
-                      size={15}
-                      className="transition-transform duration-200 group-hover:translate-x-1"
-                    />
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
+                </article>
+              );
+            })}
+          </div>
+        </ScrollReveal>
+
+        {/* Mobile Progress Pills (<768px only) */}
+        <div className="mt-2 flex md:hidden flex-col items-center gap-0.5">
+          <div className="flex items-center justify-center" role="tablist" aria-label="Prototype slide progress">
+            {FLAGSHIP_PROTOTYPES.map((proto, idx) => {
+              const active = idx === activeIdx;
+              return (
+                <button
+                  key={proto.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-label={`Jump to ${proto.title}`}
+                  onClick={() => scrollToProto(idx)}
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer active:scale-[0.94]"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-all duration-300 ${
+                      active ? "w-6 bg-[#CD5E33]" : "w-1.5 bg-white/25"
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+          <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#9CA3AF]">
+            0{activeIdx + 1} / 0{FLAGSHIP_PROTOTYPES.length} · Swipe prototypes →
+          </span>
         </div>
 
         {/* Sample-Data Disclosure Footer Strip */}
-        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#9CA3AF]">
-          <div className="flex items-center gap-2">
-            <ShieldCheck size={14} className="text-emerald-400 shrink-0" />
+        <div className="mt-7 md:mt-10 pt-5 md:pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-[#9CA3AF]">
+          <div className="flex items-start sm:items-center gap-2">
+            <ShieldCheck size={14} className="text-emerald-400 shrink-0 mt-0.5 sm:mt-0" />
             <span>
               All interactive prototypes run on synthetic sample data — never client production records.
             </span>
           </div>
-          <div className="flex items-center gap-4">
-            <Link to="/demos" className="text-[#CD5E33] hover:text-white underline underline-offset-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <Link
+              to="/demos"
+              className="min-h-[44px] inline-flex items-center text-[#CD5E33] hover:text-white active:scale-[0.97] underline underline-offset-4"
+            >
               See all 7 live demos
             </Link>
             <span aria-hidden="true">·</span>
-            <Link to="/contact" className="text-white hover:text-[#CD5E33] underline underline-offset-4">
+            <Link
+              to="/contact"
+              className="min-h-[44px] inline-flex items-center text-white hover:text-[#CD5E33] active:scale-[0.97] underline underline-offset-4"
+            >
               Request a prototype for your idea
             </Link>
           </div>

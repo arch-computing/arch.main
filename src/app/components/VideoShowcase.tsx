@@ -156,20 +156,20 @@ function LiveCard({
   const total = card.rows.length;
 
   return (
-    <div className="stage-card w-full max-w-[400px] rounded-2xl border border-white/12 bg-[#17120F]/70 backdrop-blur-md p-4 sm:p-5 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-      <div className="flex items-center justify-between gap-3 mb-3">
-        <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#F2B48A]">
+    <div className="stage-card w-full max-w-[400px] rounded-xl sm:rounded-2xl border border-white/12 bg-[#17120F]/70 backdrop-blur-md p-3 sm:p-5 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+      <div className="flex items-center justify-between gap-2.5 sm:gap-3 mb-2 sm:mb-3">
+        <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-[#F2B48A] truncate">
           {card.title}
         </span>
         {icons && (
-          <span className="flex items-center gap-1.5">
-            <MtnMomoIcon size={18} />
-            <AirtelMoneyIcon size={18} />
+          <span className="flex items-center gap-1.5 shrink-0">
+            <MtnMomoIcon size={17} />
+            <AirtelMoneyIcon size={17} />
           </span>
         )}
       </div>
 
-      <div className="h-[3px] rounded-full bg-white/10 overflow-hidden mb-3.5">
+      <div className="h-[3px] rounded-full bg-white/10 overflow-hidden mb-2 sm:mb-3.5">
         <motion.div
           className="h-full origin-left bg-gradient-to-r from-[#F2B48A] to-[#CD5E33]"
           initial={{ scaleX: reduceMotion ? 1 : 0 }}
@@ -182,26 +182,26 @@ function LiveCard({
         />
       </div>
 
-      <ul className="space-y-2">
+      <ul className="space-y-1.5 sm:space-y-2">
         {card.rows.map((row, i) => (
           <motion.li
             key={row.text}
             initial={reduceMotion ? false : { opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.45, delay: startAt + i * stepGap, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-center gap-2.5 text-[13px] text-white"
+            className="flex items-center gap-2 sm:gap-2.5 text-[12px] sm:text-[13px] text-white"
           >
             <motion.span
               initial={reduceMotion ? false : { scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: startAt + i * stepGap + 0.15, type: "spring", stiffness: 420, damping: 18 }}
-              className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#CD5E33]"
+              className="flex h-4 w-4 sm:h-[18px] sm:w-[18px] shrink-0 items-center justify-center rounded-full bg-[#CD5E33]"
             >
-              <Check size={11} strokeWidth={3} className="text-white" />
+              <Check size={10} strokeWidth={3} className="text-white" />
             </motion.span>
             <span className="min-w-0 flex-1 truncate">{row.text}</span>
             {row.meta && (
-              <span className="shrink-0 font-['JetBrains_Mono'] text-[11px] text-[#C9BDB3]">{row.meta}</span>
+              <span className="shrink-0 font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] text-[#C9BDB3]">{row.meta}</span>
             )}
           </motion.li>
         ))}
@@ -211,7 +211,7 @@ function LiveCard({
         initial={reduceMotion ? false : { opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: startAt + total * stepGap + 0.1, duration: 0.45 }}
-        className="mt-3.5 inline-flex items-center gap-2 rounded-full bg-[#CD5E33]/18 border border-[#CD5E33]/45 px-3 py-1 font-['JetBrains_Mono'] text-[11px] text-[#FFD9BF]"
+        className="mt-2 sm:mt-3.5 inline-flex items-center gap-2 rounded-full bg-[#CD5E33]/18 border border-[#CD5E33]/45 px-2.5 sm:px-3 py-0.5 sm:py-1 font-['JetBrains_Mono'] text-[10px] sm:text-[11px] text-[#FFD9BF]"
       >
         <span className="h-1.5 w-1.5 rounded-full bg-[#F2B48A]" />
         {card.result}
@@ -301,6 +301,7 @@ export const VideoShowcase = () => {
 
   const scene = SCENES[index];
   const isLogo = scene.kind === "logo";
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const select = (i: number) => {
     pause();
@@ -319,7 +320,24 @@ export const VideoShowcase = () => {
           className="video-player-outer"
           style={{ scale, borderRadius: rawRadius }}
         >
-          <div className="cinematic-stage">
+          <div
+            className="cinematic-stage"
+            onTouchStart={(e) => {
+              const t = e.touches[0];
+              if (t) touchStartRef.current = { x: t.clientX, y: t.clientY };
+            }}
+            onTouchEnd={(e) => {
+              const start = touchStartRef.current;
+              touchStartRef.current = null;
+              const t = e.changedTouches[0];
+              if (!start || !t) return;
+              const dx = t.clientX - start.x;
+              const dy = t.clientY - start.y;
+              if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+                select((index + (dx < 0 ? 1 : SCENES.length - 1)) % SCENES.length);
+              }
+            }}
+          >
             <StageWaves
               focus={isLogo ? 1 : 0}
               intensity={isLogo ? 1 : scene.kind === "video" ? 0.28 : 0.45}
@@ -336,22 +354,23 @@ export const VideoShowcase = () => {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0 z-[5] flex flex-col items-center justify-center px-6 text-center pointer-events-none select-none"
+                  className="absolute inset-0 z-[5] flex flex-col items-center justify-center px-5 pb-10 sm:pb-0 text-center pointer-events-none select-none"
                 >
                   <div className="stage-mark-glow" aria-hidden="true" />
                   <motion.img
                     src={BRAND_MARK_ON_DARK}
                     alt=""
+                    decoding="async"
                     initial={reduceMotion ? false : { opacity: 0, scale: 0.86, y: 8 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative h-[104px] w-[104px] sm:h-[136px] sm:w-[136px] drop-shadow-[0_10px_40px_rgba(205,94,51,0.35)]"
+                    className="relative h-[76px] w-[76px] sm:h-[136px] sm:w-[136px] drop-shadow-[0_10px_40px_rgba(205,94,51,0.35)]"
                   />
                   <motion.h3
                     initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.35, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative mt-6 text-[30px] sm:text-[44px] font-[450] tracking-[-0.03em] text-white"
+                    className="relative mt-3.5 sm:mt-6 text-[clamp(1.5rem,6vw,1.875rem)] sm:text-[44px] font-[450] tracking-[-0.03em] text-white"
                   >
                     Arch Computing
                   </motion.h3>
@@ -359,7 +378,7 @@ export const VideoShowcase = () => {
                     initial={reduceMotion ? false : { opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.6, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative mt-3 max-w-xl text-sm sm:text-base text-[#E8DDD3]"
+                    className="relative mt-2 sm:mt-3 max-w-xl text-[13px] sm:text-base text-[#E8DDD3]"
                   >
                     Systems, databases, storefronts and Aura AI — engineered to hand over clean.
                   </motion.p>
@@ -367,7 +386,7 @@ export const VideoShowcase = () => {
                     initial={reduceMotion ? false : { opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.9, duration: 0.9 }}
-                    className="relative mt-3 font-['JetBrains_Mono'] text-[11px] sm:text-xs uppercase tracking-[0.16em] text-[#F2B48A]"
+                    className="relative mt-2 sm:mt-3 font-['JetBrains_Mono'] text-[10px] sm:text-xs uppercase tracking-[0.15em] sm:tracking-[0.16em] text-[#F2B48A]"
                   >
                     Mukono &amp; Kampala · 100% source &amp; design ownership
                   </motion.p>
@@ -397,6 +416,7 @@ export const VideoShowcase = () => {
                     <img
                       src={scene.image}
                       alt=""
+                      decoding="async"
                       aria-hidden="true"
                       className="absolute inset-0 h-full w-full object-cover opacity-40 md:hidden"
                     />
@@ -405,27 +425,29 @@ export const VideoShowcase = () => {
                   {/* legibility scrim — warm ink, never a flat black box */}
                   <div className="stage-scrim" aria-hidden="true" />
 
-                  <div className="relative z-[2] flex h-full w-full items-end md:items-center justify-between gap-8 lg:gap-12 px-6 sm:px-12 lg:px-[6%] pb-24 md:pb-16 pt-10">
+                  <div className="relative z-[2] flex h-full w-full items-end md:items-center justify-between gap-6 lg:gap-12 px-4 sm:px-12 lg:px-[6%] pb-14 sm:pb-20 md:pb-16 pt-5 sm:pt-10">
                     <div
                       className={
                         scene.kind === "window"
-                          ? "w-full md:w-[42%] max-w-[450px] shrink-0 space-y-5"
-                          : "w-full max-w-[460px] space-y-5"
+                          ? "w-full md:w-[42%] max-w-[450px] shrink-0 space-y-2.5 sm:space-y-5"
+                          : "w-full max-w-[460px] space-y-2.5 sm:space-y-5"
                       }
                     >
                       <motion.div
                         initial={reduceMotion ? false : { opacity: 0, y: 14 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.12, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                        className="space-y-3"
+                        className="space-y-1.5 sm:space-y-3"
                       >
-                        <p className="font-['JetBrains_Mono'] text-[11px] sm:text-xs uppercase tracking-[0.16em] text-[#F2B48A]">
+                        <p className="font-['JetBrains_Mono'] text-[10px] sm:text-xs uppercase tracking-[0.15em] sm:tracking-[0.16em] text-[#F2B48A]">
                           {scene.eyebrow}
                         </p>
-                        <h3 className="text-[28px] sm:text-[40px] leading-[1.08] font-[450] tracking-[-0.03em] text-white">
+                        <h3 className="text-[clamp(1.35rem,5.4vw,1.75rem)] sm:text-[40px] leading-[1.08] font-[450] tracking-[-0.03em] text-white">
                           {scene.title}
                         </h3>
-                        <p className="text-sm sm:text-[15px] leading-relaxed text-[#E3D8CE]">{scene.body}</p>
+                        <p className="text-[12.5px] sm:text-[15px] leading-[1.42] sm:leading-relaxed text-[#E3D8CE] line-clamp-2 sm:line-clamp-none">
+                          {scene.body}
+                        </p>
                       </motion.div>
 
                       {scene.card && (
@@ -447,6 +469,7 @@ export const VideoShowcase = () => {
                           <img
                             src={scene.image}
                             alt={scene.imageAlt}
+                            decoding="async"
                             className="w-full h-full object-cover object-top"
                           />
                           {scene.chip && (
@@ -468,9 +491,9 @@ export const VideoShowcase = () => {
               )}
             </AnimatePresence>
 
-            {/* Scene ticks — click selects, mouse hover does nothing */}
+            {/* Scene ticks — 44x44px accessible touch hit areas wrapping sleek visual ticks */}
             <div
-              className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-white/10"
+              className="stage-tabs-pill absolute bottom-1.5 sm:bottom-3.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-0 px-1 rounded-full"
               role="tablist"
               aria-label="Showreel scene selector"
             >
@@ -484,23 +507,27 @@ export const VideoShowcase = () => {
                     aria-selected={active}
                     aria-label={`Preview scene ${sc.label}`}
                     onClick={() => select(i)}
-                    className={`relative h-1.5 rounded-full overflow-hidden transition-[width,background-color] duration-300 cursor-pointer ${
-                      active ? "w-10 bg-white/30" : "w-2.5 bg-white/30 hover:bg-white/60"
-                    }`}
+                    className="group relative z-10 min-w-[46px] min-h-[46px] h-[46px] px-1 flex items-center justify-center cursor-pointer active:scale-[0.94] focus-visible:outline-none"
                   >
-                    {active && isAutoPlaying && isInView && (
-                      <motion.span
-                        key={`tick-${sc.id}-${index}`}
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
-                        transition={{ duration: SCENE_MS / 1000, ease: "linear" }}
-                        className="absolute inset-0 origin-left bg-[#CD5E33]"
-                        aria-hidden="true"
-                      />
-                    )}
-                    {active && (!isAutoPlaying || !isInView) && (
-                      <span className="absolute inset-0 bg-[#CD5E33]" aria-hidden="true" />
-                    )}
+                    <span
+                      className={`relative block h-1.5 rounded-full overflow-hidden transition-[width,background-color] duration-300 ${
+                        active ? "w-7 sm:w-10 bg-white/30" : "w-2.5 bg-white/30 group-hover:bg-white/60"
+                      }`}
+                    >
+                      {active && isAutoPlaying && isInView && (
+                        <motion.span
+                          key={`tick-${sc.id}-${index}`}
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: 1 }}
+                          transition={{ duration: SCENE_MS / 1000, ease: "linear" }}
+                          className="absolute inset-0 origin-left bg-[#CD5E33]"
+                          aria-hidden="true"
+                        />
+                      )}
+                      {active && (!isAutoPlaying || !isInView) && (
+                        <span className="absolute inset-0 bg-[#CD5E33]" aria-hidden="true" />
+                      )}
+                    </span>
                   </button>
                 );
               })}

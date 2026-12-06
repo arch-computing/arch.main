@@ -141,18 +141,48 @@
   }
 }
 
+.stage-tabs-pill::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 28px;
+  transform: translateY(-50%);
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .stage-card {
+    background: rgba(23, 18, 15, 0.94);
+  }
+  .stage-tabs-pill::before {
+    background: rgba(18, 14, 11, 0.92);
+  }
+}
+
 @media (max-width: 768px) {
   .video-showcase-section {
-    padding: 12px 0 20px;
+    padding: 8px 0 16px;
   }
 
   .video-player-outer {
     width: calc(100% - 16px);
-    height: clamp(600px, 88svh, 760px);
-    border-radius: 24px;
+    height: clamp(460px, 68svh, 580px);
+    border-radius: 22px;
   }
 
   .stage-scrim {
-    background: linear-gradient(0deg, rgba(18, 14, 11, 0.94) 0%, rgba(18, 14, 11, 0.72) 48%, rgba(18, 14, 11, 0.2) 100%);
+    background: linear-gradient(
+      0deg,
+      rgba(18, 14, 11, 0.95) 0%,
+      rgba(18, 14, 11, 0.76) 52%,
+      rgba(18, 14, 11, 0.22) 100%
+    );
   }
 }

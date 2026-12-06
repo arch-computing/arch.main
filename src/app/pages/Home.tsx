@@ -57,6 +57,7 @@ export function Home() {
       <ScrollTypedStatement
         eyebrow="ARCH COMPUTING · UGANDA"
         text="Arch Computing is our digital engineering studio—turning tangled operations into fast, owned software."
+        className="!py-12 md:!py-28"
       />
       <QuickAnswerSection />
       <TrustSection />

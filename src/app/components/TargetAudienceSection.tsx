@@ -90,10 +90,13 @@ export function TargetAudienceSection() {
     const children = Array.from(el.children) as HTMLElement[];
     if (children.length === 0) return;
 
+    const refPoint = window.innerWidth < 640 ? left + el.clientWidth / 2 : left;
     let closest = 0;
     let closestDist = Infinity;
     children.forEach((child, idx) => {
-      const dist = Math.abs(child.offsetLeft - left);
+      const anchor =
+        window.innerWidth < 640 ? child.offsetLeft + child.offsetWidth / 2 : child.offsetLeft;
+      const dist = Math.abs(anchor - refPoint);
       if (dist < closestDist) {
         closestDist = dist;
         closest = idx;
@@ -114,7 +117,11 @@ export function TargetAudienceSection() {
     const clamped = Math.max(0, Math.min(SECTORS.length - 1, index));
     const child = el.children[clamped] as HTMLElement | undefined;
     if (child) {
-      el.scrollTo({ left: child.offsetLeft, behavior: "smooth" });
+      const targetLeft =
+        window.innerWidth < 640
+          ? child.offsetLeft - (el.clientWidth - child.offsetWidth) / 2
+          : child.offsetLeft;
+      el.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
       setActiveIndex(clamped);
       setCanPrev(clamped > 0);
       setCanNext(clamped < SECTORS.length - 1);
@@ -126,37 +133,37 @@ export function TargetAudienceSection() {
   };
 
   return (
-    <section className="py-20 md:py-28 bg-white border-t border-[rgba(18,19,23,0.08)]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <section className="py-12 md:py-28 bg-white border-t border-[rgba(18,19,23,0.08)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         {/* Header */}
-        <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+        <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-7 md:mb-10">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2.5 mb-4">
+            <div className="inline-flex items-center gap-2.5 mb-3 md:mb-4">
               <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 SECTORS WE SERVE
               </span>
             </div>
-            <h2 className="arch-display-lg text-[#121317]">
+            <h2 className="text-[clamp(1.75rem,5.2vw,3.5rem)] leading-[1.08] tracking-[-0.028em] font-[450] text-[#121317]">
               Built for organizations across Uganda and beyond.
             </h2>
           </div>
 
           <Link
             to="/use-cases"
-            className="w-fit px-5 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] active:scale-[0.98] border border-[rgba(18,19,23,0.09)] text-sm font-medium text-[#121317] inline-flex items-center gap-2 transition-all shrink-0"
+            className="w-fit min-h-[44px] px-5 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] active:scale-[0.97] border border-[rgba(18,19,23,0.09)] text-sm font-medium text-[#121317] inline-flex items-center gap-2 transition-all shrink-0"
           >
             <span>Explore all use cases</span>
-            <ArrowUpRight size={15} className="text-[#CD5E33]" />
+            <ArrowUpRight size={15} className="text-[#CD5E33] shrink-0" />
           </Link>
         </ScrollReveal>
 
         {/* Horizontal Snap Visual Carousel */}
-        <div className="relative">
+        <ScrollReveal y={20} className="relative">
           <div
             ref={trackRef}
             onScroll={syncScrollState}
-            className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-3 pr-6 sm:pr-8 scroll-smooth"
+            className="flex gap-3.5 sm:gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pr-8 scroll-smooth"
           >
             {SECTORS.map((sec) => {
               const Icon = sec.icon;
@@ -165,7 +172,7 @@ export function TargetAudienceSection() {
                 <Link
                   key={sec.id}
                   to={sec.href}
-                  className="group min-w-[86%] sm:min-w-[360px] lg:min-w-[390px] snap-start rounded-[28px] bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] overflow-hidden flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(18,19,23,0.06)] active:scale-[0.99]"
+                  className="group w-[84vw] max-w-[320px] sm:w-auto sm:max-w-none sm:min-w-[360px] lg:min-w-[390px] shrink-0 snap-center sm:snap-start rounded-2xl sm:rounded-[28px] bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] overflow-hidden flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(18,19,23,0.06)] active:scale-[0.98]"
                 >
                   <div>
                     {/* Upper Studio Visual Cover */}
@@ -173,6 +180,7 @@ export function TargetAudienceSection() {
                       <img
                         src={sec.image}
                         alt={sec.title}
+                        loading="lazy"
                         decoding="async"
                         className="w-full h-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                       />
@@ -182,17 +190,18 @@ export function TargetAudienceSection() {
                       />
                     </div>
 
-                    <div className="p-6 md:p-7">
-                      <div className="flex items-center justify-between gap-3 mb-4">
-                        <div className="inline-flex items-center gap-2">
+                    <div className="p-4 sm:p-6 md:p-7">
+                      <div className="flex items-center justify-between gap-2.5 mb-3 sm:mb-4">
+                        <div className="inline-flex items-center gap-2 min-w-0">
                           <Icon
-                            size={20}
+                            size={19}
                             strokeWidth={1.65}
                             style={{ color: t.accentHex }}
+                            className="shrink-0"
                             aria-hidden="true"
                           />
                           <span
-                            className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em]"
+                            className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.13em] sm:tracking-[0.14em] truncate"
                             style={{ color: t.accentDarkHex }}
                           >
                             {sec.eyebrow}
@@ -200,22 +209,22 @@ export function TargetAudienceSection() {
                         </div>
                         <ArrowUpRight
                           size={17}
-                          className="text-[#6B7280] group-hover:text-[#121317] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                          className="shrink-0 text-[#6B7280] group-hover:text-[#121317] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                         />
                       </div>
 
-                      <h3 className="text-xl font-[450] tracking-[-0.02em] text-[#121317] mb-2">
+                      <h3 className="text-[18px] sm:text-xl font-[450] tracking-[-0.02em] text-[#121317] mb-1.5 sm:mb-2">
                         {sec.title}
                       </h3>
-                      <p className="text-[14.5px] text-[#45474D] leading-relaxed">
+                      <p className="text-[13.5px] sm:text-[14.5px] text-[#45474D] leading-relaxed">
                         {sec.desc}
                       </p>
                     </div>
                   </div>
 
-                  <div className="px-6 md:px-7 py-4 border-t border-[rgba(18,19,23,0.07)] text-xs font-medium text-[#121317] flex items-center justify-between">
-                    <span>{sec.badge}</span>
-                    <span style={{ color: t.accentHex }} className="font-['JetBrains_Mono'] text-[11px]">
+                  <div className="px-4 sm:px-6 md:px-7 py-3.5 sm:py-4 border-t border-[rgba(18,19,23,0.07)] text-xs font-medium text-[#121317] flex items-center justify-between gap-2">
+                    <span className="truncate">{sec.badge}</span>
+                    <span style={{ color: t.accentHex }} className="font-['JetBrains_Mono'] text-[11px] shrink-0">
                       View setup
                     </span>
                   </div>
@@ -227,12 +236,12 @@ export function TargetAudienceSection() {
             className="hidden sm:block pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-white to-transparent"
             aria-hidden="true"
           />
-        </div>
+        </ScrollReveal>
 
-        {/* Antigravity Unified Capsule Controls + Progress Dots (Mobile & Desktop) */}
-        <div className="mt-6 flex items-center justify-between sm:justify-center gap-5">
+        {/* Antigravity Unified Capsule Controls + 44px Touch Progress Dots (Mobile & Desktop) */}
+        <div className="mt-4 sm:mt-6 flex flex-wrap items-center justify-center sm:justify-center gap-x-4 gap-y-2">
           {/* Interactive Progress Dots */}
-          <div className="flex items-center gap-2" role="tablist" aria-label="Select sector slide">
+          <div className="flex items-center" role="tablist" aria-label="Select sector slide">
             {SECTORS.map((sec, idx) => {
               const active = idx === activeIndex;
               return (
@@ -243,10 +252,14 @@ export function TargetAudienceSection() {
                   aria-selected={active}
                   aria-label={`Jump to ${sec.title}`}
                   onClick={() => scrollToIndex(idx)}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    active ? "w-6 bg-[#CD5E33]" : "w-1.5 bg-[#121317]/20 hover:bg-[#121317]/40"
-                  }`}
-                />
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer active:scale-[0.94]"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-all duration-300 ${
+                      active ? "w-6 bg-[#CD5E33]" : "w-1.5 bg-[#121317]/20"
+                    }`}
+                  />
+                </button>
               );
             })}
           </div>
@@ -258,7 +271,7 @@ export function TargetAudienceSection() {
               onClick={() => scrollByCard(-1)}
               disabled={!canPrev}
               aria-label="Scroll sectors left"
-              className="w-9 h-9 rounded-full flex items-center justify-center text-[#121317] hover:bg-white active:scale-95 disabled:opacity-35 disabled:pointer-events-none transition-all cursor-pointer"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-[#121317] hover:bg-white active:scale-[0.95] disabled:opacity-35 disabled:pointer-events-none transition-all cursor-pointer"
             >
               <ChevronLeft size={17} />
             </button>
@@ -268,7 +281,7 @@ export function TargetAudienceSection() {
               onClick={() => scrollByCard(1)}
               disabled={!canNext}
               aria-label="Scroll sectors right"
-              className="w-9 h-9 rounded-full flex items-center justify-center text-[#121317] hover:bg-white active:scale-95 disabled:opacity-35 disabled:pointer-events-none transition-all cursor-pointer"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-[#121317] hover:bg-white active:scale-[0.95] disabled:opacity-35 disabled:pointer-events-none transition-all cursor-pointer"
             >
               <ChevronRight size={17} />
             </button>

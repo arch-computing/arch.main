@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Compass, FileCheck2, Layers, MessageSquare } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { DomainThemeKey, getDomainTheme } from "../../data/domainThemes";
-import { ScrollReveal, ScrollStaggerGroup, ScrollStaggerItem } from "./ScrollMotion";
+import { ScrollReveal } from "./ScrollMotion";
 
 interface NextStep {
   num: string;
@@ -61,7 +61,7 @@ function StepIllustration({
 }) {
   return (
     <div
-      className="h-[148px] w-full rounded-2xl border border-[rgba(18,19,23,0.08)] overflow-hidden relative mb-5 p-4 flex items-center justify-center transition-colors duration-300"
+      className="h-[120px] sm:h-[148px] w-full rounded-2xl border border-[rgba(18,19,23,0.08)] overflow-hidden relative mb-3.5 sm:mb-5 p-3 sm:p-4 flex items-center justify-center transition-colors duration-300"
       style={{ backgroundColor: isActive ? softBgHex : "#F5F3EE" }}
       aria-hidden="true"
     >
@@ -176,24 +176,54 @@ export function WhatHappensNextSection({
   themeKey = "brand",
 }: WhatHappensNextProps) {
   const theme = getDomainTheme(themeKey);
+  const trackRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
+
+  const handleScroll = useCallback(() => {
+    const el = trackRef.current;
+    if (!el || window.innerWidth >= 768) return;
+    const center = el.scrollLeft + el.clientWidth / 2;
+    const children = Array.from(el.children) as HTMLElement[];
+    let best = 0;
+    let bestDist = Infinity;
+    children.forEach((child, idx) => {
+      const dist = Math.abs(child.offsetLeft + child.offsetWidth / 2 - center);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = idx;
+      }
+    });
+    setActiveIdx(best);
+  }, []);
+
+  const scrollToStep = (idx: number) => {
+    const clamped = Math.max(0, Math.min(DEFAULT_STEPS.length - 1, idx));
+    setActiveIdx(clamped);
+    const el = trackRef.current;
+    if (!el || window.innerWidth >= 768) return;
+    const child = el.children[clamped] as HTMLElement | undefined;
+    if (child) {
+      const left = child.offsetLeft - (el.clientWidth - child.offsetWidth) / 2;
+      el.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    }
+  };
 
   return (
     <section
-      className={`py-20 md:py-28 border-t border-[rgba(18,19,23,0.08)] ${
+      className={`py-12 md:py-28 border-t border-[rgba(18,19,23,0.08)] ${
         surface === "whisper" ? "bg-[#F8F9FC]" : "bg-white"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 md:mb-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6 mb-7 md:mb-14">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2.5 mb-4">
+            <div className="inline-flex items-center gap-2.5 mb-3 md:mb-4">
               <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 {eyebrow}
               </span>
             </div>
-            <h2 className="arch-display-lg text-[#121317]">
+            <h2 className="text-[clamp(1.75rem,5.2vw,3.5rem)] leading-[1.08] tracking-[-0.028em] font-[450] text-[#121317]">
               {title}
             </h2>
           </div>
@@ -204,21 +234,28 @@ export function WhatHappensNextSection({
         </ScrollReveal>
 
         {/* Interactive Architectural Onboarding Track */}
-        <div className="relative">
-          <ScrollStaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <ScrollReveal y={20} className="relative">
+          <div
+            ref={trackRef}
+            onScroll={handleScroll}
+            className="flex md:grid md:grid-cols-2 lg:grid-cols-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 md:gap-5 pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-smooth"
+          >
             {DEFAULT_STEPS.map((step, idx) => {
               const Icon = step.icon;
               const isActive = activeIdx === idx;
               return (
-                <ScrollStaggerItem key={step.num}>
+                <div
+                  key={step.num}
+                  className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink"
+                >
                   <button
                     type="button"
                     onMouseEnter={() => setActiveIdx(idx)}
                     onFocus={() => setActiveIdx(idx)}
-                    onClick={() => setActiveIdx(idx)}
-                    className={`group h-full w-full text-left relative rounded-[24px] border p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.99] cursor-pointer ${
+                    onClick={() => scrollToStep(idx)}
+                    className={`group h-full w-full text-left relative rounded-2xl sm:rounded-[24px] border p-4 sm:p-6 flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] cursor-pointer ${
                       isActive
-                        ? "bg-white border-[rgba(18,19,23,0.18)] -translate-y-0.5 shadow-[0_12px_32px_rgba(18,19,23,0.06)]"
+                        ? "bg-white border-[rgba(18,19,23,0.18)] md:-translate-y-0.5 shadow-[0_12px_32px_rgba(18,19,23,0.06)]"
                         : surface === "whisper"
                           ? "bg-white/80 border-[rgba(18,19,23,0.08)] hover:bg-white hover:border-[rgba(18,19,23,0.16)]"
                           : "bg-[#F8F9FC] border-[rgba(18,19,23,0.08)] hover:bg-white hover:border-[rgba(18,19,23,0.16)]"
@@ -234,7 +271,7 @@ export function WhatHappensNextSection({
                       />
 
                       {/* Step number + icon */}
-                      <div className="flex items-center justify-between gap-3 mb-3.5">
+                      <div className="flex items-center justify-between gap-3 mb-2.5 sm:mb-3.5">
                         <span
                           className="font-['JetBrains_Mono'] text-sm font-semibold tracking-tight transition-colors duration-300"
                           style={{ color: isActive ? theme.accentDarkHex : "#6B7280" }}
@@ -257,19 +294,19 @@ export function WhatHappensNextSection({
                         {step.pill}
                       </div>
 
-                      <h3 className="text-[17px] font-medium tracking-[-0.015em] text-[#121317] mb-2 leading-snug">
+                      <h3 className="text-[16.5px] sm:text-[17px] font-medium tracking-[-0.015em] text-[#121317] mb-1.5 sm:mb-2 leading-snug">
                         {step.title}
                       </h3>
 
-                      <p className="text-sm text-[#45474D] leading-relaxed mb-5">{step.desc}</p>
+                      <p className="text-[13.5px] sm:text-sm text-[#45474D] leading-relaxed mb-4 sm:mb-5">{step.desc}</p>
                     </div>
 
-                    <div className="pt-3.5 border-t border-[rgba(18,19,23,0.07)] flex items-center justify-between gap-2 w-full">
+                    <div className="pt-3 sm:pt-3.5 border-t border-[rgba(18,19,23,0.07)] flex items-center justify-between gap-2 w-full">
                       <span className="font-['JetBrains_Mono'] text-[11px] text-[#45474D]">
                         {step.outputLabel}
                       </span>
                       <span
-                        className="w-1.5 h-1.5 rounded-full transition-opacity duration-300"
+                        className="w-1.5 h-1.5 rounded-full shrink-0 transition-opacity duration-300"
                         style={{
                           backgroundColor: theme.accentHex,
                           opacity: isActive ? 1 : 0.25,
@@ -278,15 +315,45 @@ export function WhatHappensNextSection({
                       />
                     </div>
                   </button>
-                </ScrollStaggerItem>
+                </div>
               );
             })}
-          </ScrollStaggerGroup>
+          </div>
 
-          <p className="mt-8 text-center font-['JetBrains_Mono'] text-xs text-[#6B7280]">
+          {/* Mobile Progress Pills (<768px only) */}
+          <div className="mt-2 flex md:hidden flex-col items-center gap-0.5">
+            <div className="flex items-center justify-center" role="tablist" aria-label="Onboarding step progress">
+              {DEFAULT_STEPS.map((step, idx) => {
+                const active = idx === activeIdx;
+                return (
+                  <button
+                    key={step.num}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    aria-label={`Step ${step.num}: ${step.title}`}
+                    onClick={() => scrollToStep(idx)}
+                    className="min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer active:scale-[0.94]"
+                  >
+                    <span
+                      className={`block h-1.5 rounded-full transition-all duration-300 ${
+                        active ? "w-6" : "w-1.5 bg-[#121317]/20"
+                      }`}
+                      style={active ? { backgroundColor: theme.accentHex } : undefined}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+            <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#6B7280]">
+              0{activeIdx + 1} / 0{DEFAULT_STEPS.length} · Swipe build steps →
+            </span>
+          </div>
+
+          <p className="mt-5 md:mt-8 text-center font-['JetBrains_Mono'] text-[11px] sm:text-xs text-[#6B7280]">
             Operating on East Africa Time (EAT, UTC+3) · Mukono &amp; Kampala, Uganda · NDA available on request.
           </p>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );
