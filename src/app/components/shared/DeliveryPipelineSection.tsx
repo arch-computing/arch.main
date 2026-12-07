@@ -296,24 +296,24 @@ export function DeliveryPipelineSection({
     <section
       ref={sectionRef}
       id="delivery-process"
-      className={`py-12 md:py-24 border-t border-[rgba(18,19,23,0.08)] ${
+      className={`py-10 md:py-16 border-t border-[rgba(18,19,23,0.08)] ${
         surface === "whisper" ? "bg-[#F8F9FC]" : "bg-white"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         {/* Top Heading + Live Tour Toggle */}
-        <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 md:mb-12">
+        <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5 md:mb-8">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2.5 mb-3 md:mb-4">
+            <div className="inline-flex items-center gap-2.5 mb-2.5 md:mb-3">
               <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 {spec.eyebrow}
               </span>
             </div>
-            <h2 className="text-[clamp(1.75rem,5.2vw,2.625rem)] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-3 md:mb-4">
+            <h2 className="text-[clamp(1.75rem,4.5vw,2.5rem)] font-[450] tracking-[-0.025em] leading-[1.1] text-[#121317] mb-2">
               {spec.title}
             </h2>
-            <p className="text-[15px] md:text-[17px] text-[#374151] leading-[1.6]">
+            <p className="text-[14.5px] md:text-[16px] text-[#374151] leading-[1.55]">
               {spec.subtitle}
             </p>
           </div>
@@ -323,7 +323,7 @@ export function DeliveryPipelineSection({
         <ScrollReveal y={20}>
           <div
             {...hoverHandlers}
-            className="rounded-2xl sm:rounded-[28px] bg-white border border-[rgba(18,19,23,0.08)] p-4 sm:p-7 md:p-8 shadow-[0_1px_2px_rgba(18,19,23,0.03)] mb-8 md:mb-12"
+            className="rounded-2xl sm:rounded-[24px] bg-white border border-[rgba(18,19,23,0.08)] p-4 sm:p-6 md:p-7 shadow-[0_1px_2px_rgba(18,19,23,0.03)] mb-5 md:mb-7"
           >
             {/* Interactive 7-Stage Selector Rail + Continuous Progress Bar */}
             <div className="pb-4 sm:pb-6 border-b border-[rgba(18,19,23,0.08)] space-y-3">

@@ -301,7 +301,7 @@ export function SmartReportEngine() {
                 </span>
               </div>
 
-              <div className="bg-[#FAF7F2] aspect-[16/9] overflow-hidden">
+              <div className="bg-[#F5F1EA] aspect-[16/9] overflow-hidden">
                 <img
                   src="/images/showcase/control-room.jpg"
                   alt="Arch Smart Report Engine Reporting-Cycle Control Room with 207 learners across 19 cohorts"
@@ -506,7 +506,24 @@ export function SmartReportEngine() {
             label="Print templates carousel"
           />
 
-          <div className="mt-8 md:mt-10 rounded-2xl border border-[#CD5E33]/25 bg-[#FFF9F6] p-5 sm:p-6 md:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
+            {/* Print-Locked A4 Studio Visual Preview */}
+            <div className="rounded-2xl border border-[rgba(18,19,23,0.1)] overflow-hidden bg-[#F5F1EA] mb-5 sm:mb-6 shadow-[0_14px_38px_rgba(18,19,23,0.06)]">
+              <div className="px-4 py-2.5 bg-[#0D1F18] text-white flex items-center justify-between gap-2 text-[11px] font-['JetBrains_Mono']">
+                <span>LIVE SPECIMEN · PRIMARY EOT A4 + THEOLOGY RTL + PRE-PRINT QA</span>
+                <span className="text-emerald-300">9.8:1 WCAG AA CONTRAST</span>
+              </div>
+              <div className="aspect-[16/9] w-full overflow-hidden">
+                <img
+                  src="/images/showcase/report-cards.jpg"
+                  alt="Bilingual Primary EOT and Arabic Theology RTL A4 report card studio with SmartPreFlight QA"
+                  loading="eager"
+                  decoding="async"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+            </div>
+
+            <div className="mt-6 md:mt-8 rounded-2xl border border-[#CD5E33]/25 bg-[#FFF9F6] p-5 sm:p-6 md:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
             <div className="max-w-2xl">
               <div className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-[#CD5E33] font-semibold mb-1.5">
                 ACTIVE V2 ROADMAP · MULTI-TENANT + AURA AI

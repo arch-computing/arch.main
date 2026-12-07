@@ -162,11 +162,11 @@ export function InteractiveDemosSection() {
     <section
       ref={sectionRef}
       id="interactive-demos"
-      className="py-12 md:py-24 bg-white border-t border-[rgba(18,19,23,0.08)]"
+      className="py-10 md:py-16 bg-white border-t border-[rgba(18,19,23,0.08)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         {/* Section Header */}
-        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6 mb-7 md:mb-10">
+        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6 mb-5 md:mb-7">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 mb-2.5 md:mb-3">
               <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />

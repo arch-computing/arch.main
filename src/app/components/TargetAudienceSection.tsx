@@ -133,18 +133,18 @@ export function TargetAudienceSection() {
   };
 
   return (
-    <section className="py-12 md:py-28 bg-white border-t border-[rgba(18,19,23,0.08)]">
+    <section className="py-10 md:py-11 bg-white border-t border-[rgba(18,19,23,0.08)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         {/* Header */}
-        <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-7 md:mb-10">
+        <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-4 md:mb-5">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2.5 mb-3 md:mb-4">
+            <div className="inline-flex items-center gap-2.5 mb-2">
               <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 SECTORS WE SERVE
               </span>
             </div>
-            <h2 className="text-[clamp(1.75rem,5.2vw,3.5rem)] leading-[1.08] tracking-[-0.028em] font-[450] text-[#121317]">
+            <h2 className="text-[clamp(1.75rem,4.2vw,2.6rem)] leading-[1.08] tracking-[-0.028em] font-[450] text-[#121317]">
               Built for organizations across Uganda and beyond.
             </h2>
           </div>
@@ -158,12 +158,12 @@ export function TargetAudienceSection() {
           </Link>
         </ScrollReveal>
 
-        {/* Horizontal Snap Visual Carousel */}
+        {/* Horizontal Snap Visual Carousel — explicit width bounds prevent intrinsic img blow-up */}
         <ScrollReveal y={20} className="relative">
           <div
             ref={trackRef}
             onScroll={syncScrollState}
-            className="flex gap-3.5 sm:gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pr-8 scroll-smooth"
+            className="flex gap-3.5 sm:gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-2.5 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pr-8 scroll-smooth"
           >
             {SECTORS.map((sec) => {
               const Icon = sec.icon;
@@ -172,57 +172,57 @@ export function TargetAudienceSection() {
                 <Link
                   key={sec.id}
                   to={sec.href}
-                  className="group w-[84vw] max-w-[320px] sm:w-auto sm:max-w-none sm:min-w-[360px] lg:min-w-[390px] shrink-0 snap-center sm:snap-start rounded-2xl sm:rounded-[28px] bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] overflow-hidden flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(18,19,23,0.06)] active:scale-[0.98]"
+                  className="group w-[84vw] max-w-[320px] sm:w-[340px] md:w-[360px] lg:w-[384px] sm:max-w-[384px] shrink-0 snap-center sm:snap-start rounded-2xl sm:rounded-[24px] bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] overflow-hidden flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(18,19,23,0.06)] active:scale-[0.98]"
                 >
                   <div>
                     {/* Upper Studio Visual Cover */}
-                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[rgba(18,19,23,0.07)] bg-[#EFF2F7]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[rgba(18,19,23,0.08)] bg-[#0E131A]">
                       <img
                         src={sec.image}
                         alt={sec.title}
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                         className="w-full h-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                       />
                       <div
-                        className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/[0.06]"
+                        className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.08]"
                         aria-hidden="true"
                       />
                     </div>
 
-                    <div className="p-4 sm:p-6 md:p-7">
-                      <div className="flex items-center justify-between gap-2.5 mb-3 sm:mb-4">
+                    <div className="p-4 sm:p-5 md:p-5">
+                      <div className="flex items-center justify-between gap-2.5 mb-2 sm:mb-2.5">
                         <div className="inline-flex items-center gap-2 min-w-0">
                           <Icon
-                            size={19}
+                            size={18}
                             strokeWidth={1.65}
                             style={{ color: t.accentHex }}
                             className="shrink-0"
                             aria-hidden="true"
                           />
                           <span
-                            className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.13em] sm:tracking-[0.14em] truncate"
+                            className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.12em] truncate"
                             style={{ color: t.accentDarkHex }}
                           >
                             {sec.eyebrow}
                           </span>
                         </div>
                         <ArrowUpRight
-                          size={17}
+                          size={16}
                           className="shrink-0 text-[#6B7280] group-hover:text-[#121317] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                         />
                       </div>
 
-                      <h3 className="text-[18px] sm:text-xl font-[450] tracking-[-0.02em] text-[#121317] mb-1.5 sm:mb-2">
+                      <h3 className="text-[17px] sm:text-[18.5px] font-[500] tracking-[-0.02em] text-[#121317] mb-1.5">
                         {sec.title}
                       </h3>
-                      <p className="text-[13.5px] sm:text-[14.5px] text-[#45474D] leading-relaxed">
+                      <p className="text-[13.5px] sm:text-[14px] text-[#45474D] leading-[1.52] line-clamp-3">
                         {sec.desc}
                       </p>
                     </div>
                   </div>
 
-                  <div className="px-4 sm:px-6 md:px-7 py-3.5 sm:py-4 border-t border-[rgba(18,19,23,0.07)] text-xs font-medium text-[#121317] flex items-center justify-between gap-2">
+                  <div className="px-4 sm:px-5 py-3 border-t border-[rgba(18,19,23,0.07)] text-xs font-medium text-[#121317] flex items-center justify-between gap-2">
                     <span className="truncate">{sec.badge}</span>
                     <span style={{ color: t.accentHex }} className="font-['JetBrains_Mono'] text-[11px] shrink-0">
                       View setup
@@ -239,7 +239,7 @@ export function TargetAudienceSection() {
         </ScrollReveal>
 
         {/* Antigravity Unified Capsule Controls + 44px Touch Progress Dots (Mobile & Desktop) */}
-        <div className="mt-4 sm:mt-6 flex flex-wrap items-center justify-center sm:justify-center gap-x-4 gap-y-2">
+        <div className="mt-3 sm:mt-4 flex flex-wrap items-center justify-center sm:justify-center gap-x-4 gap-y-2">
           {/* Interactive Progress Dots */}
           <div className="flex items-center" role="tablist" aria-label="Select sector slide">
             {SECTORS.map((sec, idx) => {

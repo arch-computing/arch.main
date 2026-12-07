@@ -210,12 +210,12 @@ export function WhatHappensNextSection({
 
   return (
     <section
-      className={`py-12 md:py-28 border-t border-[rgba(18,19,23,0.08)] ${
+      className={`py-10 md:py-16 border-t border-[rgba(18,19,23,0.08)] ${
         surface === "whisper" ? "bg-[#F8F9FC]" : "bg-white"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
-        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6 mb-7 md:mb-14">
+        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6 mb-6 md:mb-8">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 mb-3 md:mb-4">
               <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />

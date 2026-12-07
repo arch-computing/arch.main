@@ -32,10 +32,10 @@ export function CTASection({
   const { whatsappHref, mailtoHref, phoneHref } = useContextualContactLinks(title);
 
   return (
-    <section className="py-12 md:py-24 bg-white border-t border-[rgba(18,19,23,0.08)]">
+    <section className="py-10 md:py-16 bg-white border-t border-[rgba(18,19,23,0.08)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         <ScrollReveal>
-          <div className="relative rounded-2xl sm:rounded-[28px] lg:rounded-[32px] bg-[#121317] text-white p-5 sm:p-8 md:p-14 lg:p-16 overflow-hidden border border-white/10 shadow-[0_28px_72px_rgba(18,19,23,0.18)]">
+          <div className="relative rounded-2xl sm:rounded-[28px] lg:rounded-[32px] bg-[#121317] text-white p-5 sm:p-8 md:p-10 lg:p-12 overflow-hidden border border-white/10 shadow-[0_28px_72px_rgba(18,19,23,0.18)]">
             {/* Domain-Tinted Ambient Glow + Subtle Contour Texture */}
             <div
               className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full opacity-30 blur-[100px]"

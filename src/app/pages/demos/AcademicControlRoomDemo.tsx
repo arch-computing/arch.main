@@ -24,8 +24,8 @@ import {
 import { CTASection } from "../../components/CTASection";
 import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
 
-type RoleView = "Teacher" | "Principal" | "Bursar";
-type WorkspaceTab = "marks" | "report";
+type RoleView = "Teacher" | "DOS" | "Principal" | "Bursar";
+type WorkspaceTab = "marks" | "report" | "rollcall";
 type TenantSectorKey = "primary" | "olevel" | "alevel";
 
 interface TenantPreset {
@@ -268,6 +268,7 @@ export function AcademicControlRoomDemo() {
   const [role, setRole] = useState<RoleView>("Teacher");
   const [activeTab, setActiveTab] = useState<WorkspaceTab>("marks");
   const [tenantKey, setTenantKey] = useState<TenantSectorKey>("primary");
+  const [examPhase, setExamPhase] = useState<"BOT" | "MOT" | "EOT">("EOT");
   const [aiScanVisible, setAiScanVisible] = useState(false);
   const [isOffline, setIsOffline] = useState(false);
   const [queuedChanges, setQueuedChanges] = useState<string[]>([]);
@@ -276,6 +277,14 @@ export function AcademicControlRoomDemo() {
   const [learners, setLearners] = useState<SyntheticLearner[]>(INITIAL_LEARNERS);
   const [selectedLearnerId, setSelectedLearnerId] = useState<string>(INITIAL_LEARNERS[0].id);
   const [cohortApproved, setCohortApproved] = useState(false);
+  const [dosVerified, setDosVerified] = useState(true);
+  const [attendanceMap, setAttendanceMap] = useState<Record<string, "Present" | "Absent" | "Late">>({
+    "L-01": "Present",
+    "L-02": "Late",
+    "L-03": "Present",
+    "L-04": "Absent",
+    "L-05": "Present",
+  });
   const tenant = TENANT_PRESETS[tenantKey];
 
   const selectedLearner =
@@ -523,31 +532,32 @@ export function AcademicControlRoomDemo() {
               <span className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#6B7280] mr-1">
                 ACTIVE ROLE:
               </span>
-              {(["Teacher", "Principal", "Bursar"] as RoleView[]).map((r) => {
+              {(["Teacher", "DOS", "Principal", "Bursar"] as RoleView[]).map((r) => {
                 const active = role === r;
                 return (
                   <button
                     key={r}
                     type="button"
                     onClick={() => setRole(r)}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-medium inline-flex items-center gap-1.5 border transition-colors ${
+                    className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-medium inline-flex items-center gap-1.5 border transition-colors cursor-pointer ${
                       active
                         ? "bg-[#121317] text-white border-[#121317]"
                         : "bg-[#F8F9FC] hover:bg-[#EFF2F7] text-[#45474D] border-[rgba(18,19,23,0.08)]"
                     }`}
                   >
                     {r === "Teacher" && <BookOpen size={13} />}
+                    {r === "DOS" && <ShieldCheck size={13} />}
                     {r === "Principal" && <UserCheck size={13} />}
                     {r === "Bursar" && <Wallet size={13} />}
-                    <span>{r}</span>
+                    <span>{r === "DOS" ? "Director of Studies" : r}</span>
                   </button>
                 );
               })}
             </div>
 
-            {/* Tab Toggle: Marks Grid vs Bilingual LTR/RTL Report Preview */}
+            {/* Tab Toggle: Marks Matrix vs Bilingual LTR/RTL Report Card vs Daily Roll Call */}
             <div
-              className="inline-flex p-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] w-fit"
+              className="inline-flex flex-wrap p-1 rounded-2xl sm:rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] w-fit gap-1"
               role="tablist"
               aria-label="Academic workspace view"
             >
@@ -556,28 +566,42 @@ export function AcademicControlRoomDemo() {
                 role="tab"
                 aria-selected={activeTab === "marks"}
                 onClick={() => setActiveTab("marks")}
-                className={`px-4 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                   activeTab === "marks"
                     ? "bg-[#121317] text-white"
                     : "text-[#45474D] hover:text-[#121317]"
                 }`}
               >
                 <Users size={13} />
-                <span>Marks Grid</span>
+                <span>Marks Matrix ({examPhase})</span>
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === "report"}
                 onClick={() => setActiveTab("report")}
-                className={`px-4 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                   activeTab === "report"
                     ? "bg-[#121317] text-white"
                     : "text-[#45474D] hover:text-[#121317]"
                 }`}
               >
                 <FileText size={13} />
-                <span>Bilingual LTR/RTL Report Preview</span>
+                <span>Bilingual LTR/RTL Report</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "rollcall"}
+                onClick={() => setActiveTab("rollcall")}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  activeTab === "rollcall"
+                    ? "bg-[#121317] text-white"
+                    : "text-[#45474D] hover:text-[#121317]"
+                }`}
+              >
+                <CheckCircle2 size={13} />
+                <span>Daily Roll Call</span>
               </button>
             </div>
           </div>
@@ -687,33 +711,49 @@ export function AcademicControlRoomDemo() {
                 <div className="text-xs sm:text-sm text-[#45474D]">
                   {role === "Teacher" && (
                     <span>
-                      <strong className="text-[#121317]">Teacher Scope:</strong> Edit Mathematics,
-                      English, Arabic, and Science scores directly below. Grades and class averages
-                      recalculate immediately; Bursar fee balances are hidden/locked.
+                      <strong className="text-[#121317]">Teacher Scope:</strong> Edit {tenant.subjects.join(", ")} marks or capture Daily Roll Call in local WA-SQLite storage. Bursar fees are hidden by PostgreSQL RLS.
+                    </span>
+                  )}
+                  {role === "DOS" && (
+                    <span>
+                      <strong className="text-[#121317]">Director of Studies (DOS) Scope:</strong> Audit BOT/MOT/EOT distributions, run Pre-Print QA anomaly checks, and lock broadsheet moderation before Principal seal.
                     </span>
                   )}
                   {role === "Principal" && (
                     <span>
-                      <strong className="text-[#121317]">Principal Scope:</strong> Inspect cohort
-                      performance across 19 active cohorts, audit teacher entries (read-only), and
-                      approve term report batches for bilingual PDF printing.
+                      <strong className="text-[#121317]">Principal Scope:</strong> Inspect all 19 cohorts across Secular &amp; Theology hubs and stamp term report batches for A4 batch printing.
                     </span>
                   )}
                   {role === "Bursar" && (
                     <span>
-                      <strong className="text-[#121317]">Bursar Scope:</strong> Reconcile MTN MoMo,
-                      Airtel Money, and Card fee references against learner balances. Academic
-                      subject marks remain locked to teachers.
+                      <strong className="text-[#121317]">Bursar Scope:</strong> Reconcile MTN MoMo, Airtel Money, and Card fee references against learner balances. Academic marks remain locked to teachers.
                     </span>
                   )}
                 </div>
               </div>
 
+              {role === "DOS" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = !dosVerified;
+                    setDosVerified(next);
+                    recordMutation(`DOS verification flag set to ${next ? "VERIFIED" : "REVIEW"}`);
+                  }}
+                  className={`px-4 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
+                    dosVerified ? "bg-[#0F4D25] text-white" : "bg-[#CD5E33] text-white"
+                  }`}
+                >
+                  <ShieldCheck size={14} />
+                  <span>{dosVerified ? "DOS Verification Locked" : "Verify Cohort Marks"}</span>
+                </button>
+              )}
+
               {role === "Principal" && (
                 <button
                   type="button"
                   onClick={handleApproveBatch}
-                  className={`px-4 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 shrink-0 transition-colors ${
+                  className={`px-4 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
                     cohortApproved
                       ? "bg-emerald-600 text-white"
                       : "bg-[#CD5E33] hover:bg-[#B54D25] text-white"
@@ -796,6 +836,32 @@ export function AcademicControlRoomDemo() {
                     </div>
                   </div>
 
+                  {/* Exam Phase Toggle + Interactive Table */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                    <div className="inline-flex items-center gap-1.5">
+                      <span className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.12em] text-[#57534E] mr-1">
+                        EXAM CYCLE:
+                      </span>
+                      {(["BOT", "MOT", "EOT"] as const).map((ph) => (
+                        <button
+                          key={ph}
+                          type="button"
+                          onClick={() => setExamPhase(ph)}
+                          className={`px-3 py-1 rounded-full font-['JetBrains_Mono'] text-xs font-medium border transition-colors cursor-pointer ${
+                            examPhase === ph
+                              ? "bg-[#0F4D25] text-white border-[#0F4D25]"
+                              : "bg-white text-[#45474D] border-[rgba(18,19,23,0.1)]"
+                          }`}
+                        >
+                          {ph}
+                        </button>
+                      ))}
+                    </div>
+                    <span className="font-['JetBrains_Mono'] text-[11px] text-[#0F4D25]">
+                      {dosVerified ? "✓ DOS Moderation Verified · 0 Anomalies" : "Moderation Draft"}
+                    </span>
+                  </div>
+
                   {/* Interactive Table */}
                   <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] overflow-hidden">
                     <div className="overflow-x-auto">
@@ -816,51 +882,59 @@ export function AcademicControlRoomDemo() {
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[rgba(18,19,23,0.06)] text-sm">
-                          {learners.map((learner) => {
-                            const grade = computeGrade(learner.math);
-                            const isSelected = learner.id === selectedLearnerId;
-                            return (
-                              <tr
-                                key={learner.id}
-                                className={
-                                  isSelected
-                                    ? "bg-[#FAF6F3]/60"
-                                    : "hover:bg-[#F8F9FC]/80 transition-colors"
-                                }
-                              >
-                                <td className="py-3.5 px-4">
-                                  <div className="font-medium text-[#121317]">
-                                    {learner.nameEn}
-                                  </div>
-                                  <div className="font-['JetBrains_Mono'] text-[11px] text-[#6B7280]">
-                                    {learner.regNo} · {tenant.cohort}
-                                  </div>
-                                </td>
+                                {learners.map((learner) => {
+                                    const phaseDelta = examPhase === "BOT" ? -4 : examPhase === "MOT" ? -2 : 0;
+                                    const mScore = clampScore(learner.math + phaseDelta);
+                                    const eScore = clampScore(learner.english + phaseDelta);
+                                    const aScore = clampScore(learner.arabic + phaseDelta);
+                                    const sScore = clampScore(learner.science + phaseDelta);
+                                    const grade = computeGrade(mScore);
+                                    const isSelected = learner.id === selectedLearnerId;
+                                    return (
+                                      <tr
+                                        key={learner.id}
+                                        className={
+                                          isSelected
+                                            ? "bg-[#FAF6F3]/60"
+                                            : "hover:bg-[#F8F9FC]/80 transition-colors"
+                                        }
+                                      >
+                                        <td className="py-3.5 px-4">
+                                          <div className="font-medium text-[#121317]">
+                                            {learner.nameEn}
+                                          </div>
+                                          <div className="font-['JetBrains_Mono'] text-[11px] text-[#6B7280]">
+                                            {learner.regNo} · {tenant.cohort}
+                                          </div>
+                                        </td>
 
-                                {(["math", "english", "arabic", "science"] as const).map(
-                                  (subj) => (
-                                    <td key={subj} className="py-3 px-3">
-                                      {role === "Teacher" ? (
-                                        <input
-                                          type="number"
-                                          min={0}
-                                          max={100}
-                                          aria-label={`${learner.nameEn} ${subj} mark`}
-                                          value={learner[subj]}
-                                          onChange={(e) =>
-                                            handleScoreChange(learner.id, subj, e.target.value)
+                                        {(["math", "english", "arabic", "science"] as const).map(
+                                          (subj) => {
+                                            const displayed = examPhase === "EOT" ? learner[subj] : clampScore(learner[subj] + phaseDelta);
+                                            return (
+                                              <td key={subj} className="py-3 px-3">
+                                                {role === "Teacher" && examPhase === "EOT" ? (
+                                                  <input
+                                                    type="number"
+                                                    min={0}
+                                                    max={100}
+                                                    aria-label={`${learner.nameEn} ${subj} mark`}
+                                                    value={displayed}
+                                                    onChange={(e) =>
+                                                      handleScoreChange(learner.id, subj, e.target.value)
+                                                    }
+                                                    className="w-20 px-2.5 py-1.5 rounded-lg bg-[#F8F9FC] border border-[rgba(18,19,23,0.14)] focus:border-[#CD5E33] focus:outline-none font-['JetBrains_Mono'] text-xs text-[#121317]"
+                                                  />
+                                                ) : (
+                                                  <span className="inline-flex items-center gap-1.5 font-['JetBrains_Mono'] text-xs text-[#45474D]">
+                                                    <Lock size={11} className="text-[#9AA3B0]" />
+                                                    {displayed}
+                                                  </span>
+                                                )}
+                                              </td>
+                                            );
                                           }
-                                          className="w-20 px-2.5 py-1.5 rounded-lg bg-[#F8F9FC] border border-[rgba(18,19,23,0.14)] focus:border-[#CD5E33] focus:outline-none font-['JetBrains_Mono'] text-xs text-[#121317]"
-                                        />
-                                      ) : (
-                                        <span className="inline-flex items-center gap-1.5 font-['JetBrains_Mono'] text-xs text-[#45474D]">
-                                          <Lock size={11} className="text-[#9AA3B0]" />
-                                          {learner[subj]}
-                                        </span>
-                                      )}
-                                    </td>
-                                  )
-                                )}
+                                        )}
 
                                 <td className="py-3 px-3">
                                   <span
@@ -949,7 +1023,7 @@ export function AcademicControlRoomDemo() {
                     </div>
                   )}
                 </motion.div>
-              ) : (
+              ) : activeTab === "report" ? (
                 <motion.div
                   key="bilingual-report"
                   initial={reduceMotion ? false : { opacity: 0, y: 6 }}
@@ -1058,36 +1132,46 @@ export function AcademicControlRoomDemo() {
                         </div>
                       </div>
 
-                      {/* Arabic RTL Table */}
-                      <div dir="rtl" className="rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] p-4 text-right">
-                        <div className="text-[11px] font-medium text-[#B54D25] mb-3">
-                          ملخص التقييم باللغة العربية (RTL)
-                        </div>
-                        <div className="space-y-2.5 text-sm">
-                          {[
-                            { label: "الرياضيات", score: selectedLearner.math },
-                            { label: "اللغة الإنجليزية", score: selectedLearner.english },
-                            { label: "اللغة العربية", score: selectedLearner.arabic },
-                            { label: "العلوم المتكاملة", score: selectedLearner.science },
-                          ].map((subj) => {
-                            const g = computeGrade(subj.score);
-                            return (
-                              <div
-                                key={subj.label}
-                                className="flex items-center justify-between gap-3 py-2 border-b border-[rgba(205,94,51,0.12)] last:border-none"
-                              >
-                                <span className="font-medium text-[#121317]">{subj.label}</span>
-                                <div className="flex items-center gap-2.5">
-                                  <span className="font-['JetBrains_Mono'] text-xs text-[#45474D]">
-                                    {toArabicIndic(subj.score)}٪
-                                  </span>
-                                  <span className="text-xs font-medium text-[#121317]">
-                                    {g.remarkAr}
-                                  </span>
-                                </div>
+                      {/* Gold + Emerald Bilingual Theology RTL Card (Matches Real TheologyMOTReport) */}
+                      <div dir="rtl" className="rounded-2xl bg-white p-1.5 border border-[rgba(18,19,23,0.08)] shadow-xs text-right">
+                        <div className="rounded-xl border-[3px] border-[#D6B14C] p-0.5">
+                          <div className="rounded-lg border-2 border-[#064E3B] bg-[#FFFEFA] p-4">
+                            <div
+                              className="rounded-lg px-4 py-2.5 text-center text-white mb-3 border-b-[3px] border-[#D6B14C]"
+                              style={{ background: "linear-gradient(90deg, #064E3B, #047857)" }}
+                            >
+                              <div className="text-sm font-bold">بطاقة التقرير الأكاديمي · الفصلي</div>
+                              <div className="text-[11px] text-[#FDE68A]">
+                                {tenant.schoolName} · التقييم باللغة العربية (RTL)
                               </div>
-                            );
-                          })}
+                            </div>
+                            <div className="space-y-2 text-sm">
+                              {[
+                                { label: "الرياضيات", score: selectedLearner.math },
+                                { label: "اللغة الإنجليزية", score: selectedLearner.english },
+                                { label: "اللغة العربية والتجويد", score: selectedLearner.arabic },
+                                { label: "العلوم المتكاملة", score: selectedLearner.science },
+                              ].map((subj) => {
+                                const g = computeGrade(subj.score);
+                                return (
+                                  <div
+                                    key={subj.label}
+                                    className="flex items-center justify-between gap-3 py-1.5 border-b border-[rgba(6,78,59,0.12)] last:border-none"
+                                  >
+                                    <span className="font-medium text-[#121317]">{subj.label}</span>
+                                    <div className="flex items-center gap-2.5">
+                                      <span className="font-['JetBrains_Mono'] text-xs text-[#065F46] font-semibold">
+                                        {toArabicIndic(subj.score)}٪
+                                      </span>
+                                      <span className="text-xs font-semibold text-[#064E3B]">
+                                        {g.remarkAr}
+                                      </span>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -1121,6 +1205,72 @@ export function AcademicControlRoomDemo() {
                           {cohortApproved ? "★ STAMPED · PRINCIPAL SIGNED" : "A4 PRINT-LOCKED DRAFT"}
                         </span>
                       </div>
+                    </div>
+                  </div>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="roll-call"
+                  initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+                  transition={{ duration: 0.18 }}
+                  className="space-y-4"
+                >
+                  <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] overflow-hidden">
+                    <div className="px-5 py-3.5 bg-[#FAF7F2] border-b border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <span className="text-sm font-semibold text-[#121317]">
+                          Daily Roll Call · {tenant.cohort}
+                        </span>
+                        <p className="text-xs text-[#57534E]">
+                          Present counts sync directly to End-of-Term A4 report cards via local WA-SQLite queue.
+                        </p>
+                      </div>
+                      <span className="font-['JetBrains_Mono'] text-xs text-[#0F4D25] font-semibold">
+                        Present: {Object.values(attendanceMap).filter((v) => v === "Present").length} / {learners.length}
+                      </span>
+                    </div>
+                    <div className="divide-y divide-[rgba(18,19,23,0.06)]">
+                      {learners.map((l) => {
+                        const status = attendanceMap[l.id] ?? "Present";
+                        return (
+                          <div
+                            key={l.id}
+                            className="px-5 py-3 flex flex-wrap items-center justify-between gap-3"
+                          >
+                            <div>
+                              <div className="text-sm font-medium text-[#121317]">{l.nameEn}</div>
+                              <div className="font-['JetBrains_Mono'] text-[11px] text-[#6B7280]">
+                                {l.regNo} · {tenant.cohort}
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                              {(["Present", "Late", "Absent"] as const).map((opt) => (
+                                <button
+                                  key={opt}
+                                  type="button"
+                                  onClick={() => {
+                                    setAttendanceMap((prev) => ({ ...prev, [l.id]: opt }));
+                                    recordMutation(`WA-SQLite PUT rollcall/${l.regNo}=${opt}`);
+                                  }}
+                                  className={`min-h-[36px] px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                                    status === opt
+                                      ? opt === "Present"
+                                        ? "bg-[#0F4D25] text-white"
+                                        : opt === "Late"
+                                        ? "bg-amber-600 text-white"
+                                        : "bg-rose-600 text-white"
+                                      : "bg-[#F8F9FC] text-[#45474D] border border-[rgba(18,19,23,0.08)]"
+                                  }`}
+                                >
+                                  {opt}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 </motion.div>

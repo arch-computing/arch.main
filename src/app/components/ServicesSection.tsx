@@ -138,38 +138,38 @@ export function ServicesSection() {
 
   const jumpToCapability = (idx: number) => {
     const el = trackRef.current;
-    if (!el) return;
     const clamped = Math.max(0, Math.min(CAPABILITIES.length - 1, idx));
+    setActiveIdx(clamped);
+    syncPillRail(clamped);
+    if (!el || window.innerWidth >= 768) return;
     const child = el.children[clamped] as HTMLElement | undefined;
     if (child) {
       const targetLeft = child.offsetLeft - (el.clientWidth - child.offsetWidth) / 2;
       el.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
-      setActiveIdx(clamped);
-      syncPillRail(clamped);
     }
   };
 
   return (
     <section
       id="services"
-      className="py-12 md:py-28 bg-white border-t border-[rgba(18,19,23,0.08)]"
+      className="py-10 md:py-10 bg-white border-t border-[rgba(18,19,23,0.08)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         {/* Top Editorial Intro (Antigravity Proportion) */}
-        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-8 mb-7 md:mb-16">
+        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-8 mb-5 md:mb-5">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2.5 mb-3 md:mb-4">
+            <div className="inline-flex items-center gap-2.5 mb-2">
               <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.15em] text-[#374151]">
                 EVERYTHING WE BUILD
               </span>
             </div>
 
-            <h2 className="text-[clamp(1.75rem,5.2vw,3.5rem)] leading-[1.08] tracking-[-0.028em] font-[450] text-[#121317] mb-3 md:mb-4">
+            <h2 className="text-[clamp(1.75rem,4.2vw,2.6rem)] leading-[1.08] tracking-[-0.028em] font-[450] text-[#121317] mb-1.5">
               Custom software for every part of your operation.
             </h2>
 
-            <p className="text-[15px] md:text-[18px] text-[#374151] leading-[1.6] max-w-2xl">
+            <p className="text-[14px] md:text-[15.5px] text-[#374151] leading-[1.5] max-w-2xl">
               One accountable engineering team for your workflows, databases, customer-facing web platforms, UI design, and automation — built cleanly without agency bloat.
             </p>
           </div>
@@ -191,12 +191,12 @@ export function ServicesSection() {
           </div>
         </ScrollReveal>
 
-        {/* Mobile Quick-Jump Index Pills (<768px only) */}
+        {/* Quick-Jump Capability Tabs (All viewports: single-screen tabbed inspection on md:+ AND pill rail on mobile!) */}
         <div
           ref={pillRailRef}
           role="tablist"
           aria-label="Quick-jump capability index"
-          className="flex md:hidden items-center gap-2 overflow-x-auto hide-scrollbar -mx-4 px-4 pb-3 mb-1"
+          className="flex items-center gap-2 overflow-x-auto hide-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-3 mb-2 md:mb-4"
         >
           {CAPABILITIES.map((cap, idx) => {
             const active = idx === activeIdx;
@@ -208,10 +208,10 @@ export function ServicesSection() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => jumpToCapability(idx)}
-                className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-medium shrink-0 inline-flex items-center gap-1.5 border transition-all active:scale-[0.97] cursor-pointer ${
+                className={`min-h-[44px] px-3.5 md:px-4 py-2 rounded-full text-xs md:text-[13px] font-medium shrink-0 inline-flex items-center gap-1.5 border transition-all active:scale-[0.97] cursor-pointer ${
                   active
                     ? "bg-[#121317] text-white border-[#121317] shadow-xs"
-                    : "bg-[#F8F9FC] text-[#374151] border-[rgba(18,19,23,0.08)]"
+                    : "bg-[#F8F9FC] hover:bg-[#EFF2F7] text-[#374151] border-[rgba(18,19,23,0.08)]"
                 }`}
               >
                 <span
@@ -226,22 +226,25 @@ export function ServicesSection() {
           })}
         </div>
 
-        {/* Mobile Touch-Snap Carousel (<768px) / Antigravity Split-Scroll Visual Rows (md:+) */}
+        {/* Mobile Touch-Snap Carousel (<768px) / Viewport-Fitted Interactive Split Stage (md:+) */}
         <ScrollReveal y={20}>
           <div
             ref={trackRef}
             onScroll={handleTrackScroll}
-            className="flex md:block overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-smooth md:divide-y md:divide-[rgba(18,19,23,0.07)] md:border-t md:border-b md:border-[rgba(18,19,23,0.07)]"
+            className="flex overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-smooth md:border-t md:border-b md:border-[rgba(18,19,23,0.08)] md:py-8"
           >
             {CAPABILITIES.map((cap, idx) => {
               const Icon = cap.Icon;
               const t = getDomainTheme(cap.themeKey);
               const reverseDesktop = idx % 2 === 1;
+              const isSelectedDesktop = idx === activeIdx;
 
               return (
                 <div
                   key={cap.num}
-                  className="w-[85vw] max-w-[332px] shrink-0 snap-center rounded-2xl border border-[rgba(18,19,23,0.09)] bg-white p-4 shadow-[0_10px_28px_rgba(18,19,23,0.05)] flex flex-col justify-between md:w-auto md:max-w-none md:shrink md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:py-16 md:grid md:grid-cols-1 lg:grid-cols-12 md:gap-10 lg:gap-14 md:items-center"
+                  className={`w-[85vw] max-w-[332px] shrink-0 snap-center rounded-2xl border border-[rgba(18,19,23,0.09)] bg-white p-4 shadow-[0_10px_28px_rgba(18,19,23,0.05)] flex flex-col justify-between md:w-full md:max-w-none md:shrink md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:grid-cols-1 lg:grid-cols-12 md:gap-8 lg:gap-12 md:items-center ${
+                    isSelectedDesktop ? "md:grid" : "md:hidden"
+                  }`}
                 >
                   {/* Copy Column */}
                   <div
@@ -250,7 +253,7 @@ export function ServicesSection() {
                     }`}
                   >
                     <div>
-                      <div className="flex items-center gap-2.5 md:gap-3 mb-2 md:mb-4">
+                      <div className="flex items-center gap-2.5 md:gap-3 mb-2 md:mb-3">
                         <Icon size={20} strokeWidth={1.65} style={{ color: t.accentHex }} aria-hidden="true" />
                         <span
                           className="font-['JetBrains_Mono'] text-xs font-medium tracking-wider"
@@ -260,15 +263,15 @@ export function ServicesSection() {
                         </span>
                       </div>
 
-                      <h3 className="text-[20px] md:text-[38px] font-[450] tracking-[-0.025em] leading-[1.15] md:leading-[1.1] text-[#121317] mb-2 md:mb-4">
+                      <h3 className="text-[20px] md:text-[32px] font-[450] tracking-[-0.025em] leading-[1.15] md:leading-[1.1] text-[#121317] mb-2 md:mb-3">
                         {cap.title}
                       </h3>
 
-                      <p className="text-[13.5px] md:text-[16.5px] text-[#45474D] leading-[1.54] md:leading-[1.65] mb-3.5 md:mb-6">
+                      <p className="text-[13.5px] md:text-[15.5px] text-[#45474D] leading-[1.54] md:leading-[1.6] mb-3.5 md:mb-5">
                         {cap.desc}
                       </p>
 
-                      <div className="flex flex-wrap gap-1.5 md:gap-2 mb-4 md:mb-7">
+                      <div className="flex flex-wrap gap-1.5 md:gap-2 mb-4 md:mb-6">
                         {cap.tags.map((tag) => (
                           <span
                             key={tag}
@@ -302,7 +305,7 @@ export function ServicesSection() {
                     <Link
                       to={cap.href}
                       style={{ "--bento-accent": t.accentHex } as CSSProperties}
-                      className={`group arch-bento-card block rounded-xl md:rounded-[32px] border overflow-hidden active:scale-[0.99] ${
+                      className={`group arch-bento-card block rounded-xl md:rounded-[28px] border overflow-hidden active:scale-[0.99] ${
                         cap.dark
                           ? "bg-[#0B0D14] border-white/12 shadow-[0_14px_34px_rgba(6,10,22,0.32)] md:shadow-[0_24px_60px_rgba(6,10,22,0.42)]"
                           : "bg-white border-[rgba(18,19,23,0.09)] shadow-[0_10px_28px_rgba(18,19,23,0.05)] md:shadow-[0_18px_48px_rgba(18,19,23,0.06)]"
@@ -314,6 +317,7 @@ export function ServicesSection() {
                         dark={cap.dark}
                         aspectClass="aspect-[16/10]"
                         framed
+                        priority
                       >
                         <div
                           className={`pointer-events-none absolute inset-0 ring-1 ring-inset transition-colors duration-300 ${
@@ -326,7 +330,7 @@ export function ServicesSection() {
                       </ParallaxMediaStage>
 
                       <div
-                        className={`px-3.5 py-2.5 sm:px-6 sm:py-4 flex items-center justify-between gap-2.5 border-t transition-colors duration-300 ${
+                        className={`px-3.5 py-2.5 sm:px-6 sm:py-3.5 flex items-center justify-between gap-2.5 border-t transition-colors duration-300 ${
                           cap.dark
                             ? "bg-[#14161F] group-hover:bg-[#191C27] border-white/10 text-white"
                             : "bg-[#F8F9FC] group-hover:bg-white border-[rgba(18,19,23,0.07)] text-[#121317]"

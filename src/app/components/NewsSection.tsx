@@ -64,7 +64,7 @@ export function NewsSection() {
   };
 
   return (
-    <section id="blog" className="py-12 md:py-28 bg-white border-t border-[rgba(18,19,23,0.08)]">
+    <section id="blog" className="py-10 md:py-16 bg-white border-t border-[rgba(18,19,23,0.08)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-7 md:mb-10">
           <div>
