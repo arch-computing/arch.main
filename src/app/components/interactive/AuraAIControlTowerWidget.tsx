@@ -212,7 +212,7 @@ export function AuraAIControlTowerWidget() {
           <button
             type="button"
             onClick={handleRunTrace}
-            className="w-full py-2.5 px-4 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-xs font-medium inline-flex items-center justify-center gap-2"
+            className="w-full py-2.5 px-4 rounded-full bg-[#B54D25] hover:bg-[#B54D25] text-white text-xs font-medium inline-flex items-center justify-center gap-2"
           >
             <Play size={13} />
             <span>Replay Execution &amp; Policy Trace</span>
@@ -251,7 +251,7 @@ export function AuraAIControlTowerWidget() {
             <div className="font-['JetBrains_Mono'] text-[10px] text-[#A1A6B3] uppercase mb-2">
               AUDITED TOOL PAYLOAD &amp; POLICY RESULT
             </div>
-            <pre className="font-['JetBrains_Mono'] text-[11.5px] text-[#E5E7EB] overflow-x-auto leading-relaxed">
+            <pre tabIndex={0} className="font-['JetBrains_Mono'] text-[11.5px] text-[#E5E7EB] overflow-x-auto leading-relaxed">
               {JSON.stringify(
                 {
                   ...wf.payload,

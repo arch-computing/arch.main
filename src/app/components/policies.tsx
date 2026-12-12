@@ -231,7 +231,7 @@ export function PolicySectionBlocks({
       )}
 
       {section.table && (
-        <div className="rounded-xl border border-[rgba(18,19,23,0.1)] overflow-x-auto bg-white">
+        <div tabIndex={0} className="rounded-xl border border-[rgba(18,19,23,0.1)] overflow-x-auto bg-white">
           <table className="w-full text-left border-collapse text-[13px]">
             <thead>
               <tr className="bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.1)] font-semibold text-[#121317]">

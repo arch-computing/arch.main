@@ -209,7 +209,7 @@ export function CommercialTrustSection({
                         aria-label={`Email Arch Computing about ${contextTopic}`}
                         className="min-h-[44px] inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white hover:bg-[#FAF6F3] ring-1 ring-inset ring-[rgba(18,19,23,0.1)] hover:ring-[rgba(205,94,51,0.38)] text-[#121317] active:scale-[0.97] transition-all"
                       >
-                        <Mail size={12} className="text-[#CD5E33]" aria-hidden="true" />
+                        <Mail size={12} className="text-[#B54D25]" aria-hidden="true" />
                         <span>Email</span>
                       </a>
                     </div>

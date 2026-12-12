@@ -54,7 +54,7 @@ export function WebCommercePreview() {
     >
       <div className="px-5 md:px-7 py-3.5 bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[11px] text-[#45474D]">
-          <Globe size={12} className="text-[#CD5E33]" />
+          <Globe size={12} className="text-[#B54D25]" />
           <span>storefront.arch-client.ug/checkout</span>
         </div>
         <div className="flex items-center gap-1.5">
@@ -189,7 +189,7 @@ export function WebCommercePreview() {
               setPaid(true);
             }}
             className={`w-full py-3 rounded-full text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors ${
-              paid ? "bg-emerald-600 text-white" : "bg-[#CD5E33] hover:bg-[#B54D25] text-white"
+              paid ? "bg-emerald-600 text-white" : "bg-[#B54D25] hover:bg-[#B54D25] text-white"
             }`}
           >
             <CheckCircle2 size={14} />

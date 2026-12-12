@@ -418,7 +418,7 @@ export function AcademicControlRoomDemo() {
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-2.5 mb-4">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(205,94,51,0.1)] border border-[rgba(205,94,51,0.24)] font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B54D25]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#CD5E33]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#B54D25]" />
                 VERIFIED SCHOOL SYSTEM ARCHITECTURE
               </span>
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] text-xs font-medium text-[#45474D]">
@@ -504,7 +504,7 @@ export function AcademicControlRoomDemo() {
                 }}
                 className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
                   isOffline
-                    ? "bg-[#CD5E33] border-[#CD5E33] text-white"
+                    ? "bg-[#B54D25] border-[#CD5E33] text-white"
                     : "bg-white/10 hover:bg-white/15 border-white/15 text-emerald-300"
                 }`}
               >
@@ -705,7 +705,7 @@ export function AcademicControlRoomDemo() {
           <div className="px-5 md:px-7 pt-4">
             <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] flex items-center justify-center text-[#CD5E33] shrink-0 mt-0.5">
+                <div className="w-8 h-8 rounded-xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] flex items-center justify-center text-[#B54D25] shrink-0 mt-0.5">
                   <ShieldCheck size={16} />
                 </div>
                 <div className="text-xs sm:text-sm text-[#45474D]">
@@ -741,7 +741,7 @@ export function AcademicControlRoomDemo() {
                     recordMutation(`DOS verification flag set to ${next ? "VERIFIED" : "REVIEW"}`);
                   }}
                   className={`px-4 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
-                    dosVerified ? "bg-[#0F4D25] text-white" : "bg-[#CD5E33] text-white"
+                    dosVerified ? "bg-[#0F4D25] text-white" : "bg-[#B54D25] text-white"
                   }`}
                 >
                   <ShieldCheck size={14} />
@@ -756,7 +756,7 @@ export function AcademicControlRoomDemo() {
                   className={`px-4 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
                     cohortApproved
                       ? "bg-emerald-600 text-white"
-                      : "bg-[#CD5E33] hover:bg-[#B54D25] text-white"
+                      : "bg-[#B54D25] hover:bg-[#B54D25] text-white"
                   }`}
                 >
                   <CheckCircle2 size={14} />
@@ -794,7 +794,7 @@ export function AcademicControlRoomDemo() {
                       <div className="text-2xl font-medium text-[#121317] mt-1">
                         {classAverageMath}%
                       </div>
-                      <div className="text-[11px] text-[#CD5E33] mt-0.5">
+                      <div className="text-[11px] text-[#B54D25] mt-0.5">
                         Auto-grade: {computeGrade(classAverageMath).code}
                       </div>
                     </div>
@@ -864,7 +864,7 @@ export function AcademicControlRoomDemo() {
 
                   {/* Interactive Table */}
                   <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] overflow-hidden">
-                    <div className="overflow-x-auto">
+                    <div tabIndex={0} className="overflow-x-auto">
                       <table className="w-full text-left border-collapse min-w-[780px]">
                         <thead>
                           <tr className="bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.12em] text-[#6B7280]">
@@ -961,7 +961,7 @@ export function AcademicControlRoomDemo() {
                                         <button
                                           type="button"
                                           onClick={() => handleVerifyFee(learner.id)}
-                                          className="px-2.5 py-1 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-[11px] font-medium inline-flex items-center gap-1"
+                                          className="px-2.5 py-1 rounded-full bg-[#B54D25] hover:bg-[#B54D25] text-white text-[11px] font-medium inline-flex items-center gap-1"
                                         >
                                           <CreditCard size={11} />
                                           <span>Verify</span>
@@ -1068,7 +1068,7 @@ export function AcademicControlRoomDemo() {
                     {/* Bilingual Header */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-6 border-b border-[rgba(18,19,23,0.1)]">
                       <div dir="ltr" className="text-left">
-                        <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#CD5E33] mb-1">
+                        <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#B54D25] mb-1">
                           SMART REPORT ENGINE · LTR ENGLISH STREAM
                         </div>
                         <h3 className="text-xl font-semibold text-[#121317]">
@@ -1081,7 +1081,7 @@ export function AcademicControlRoomDemo() {
                       </div>
 
                       <div dir="rtl" className="text-right">
-                        <div className="font-['JetBrains_Mono'] text-[10.5px] tracking-[0.06em] text-[#CD5E33] mb-1">
+                        <div className="font-['JetBrains_Mono'] text-[10.5px] tracking-[0.06em] text-[#B54D25] mb-1">
                           محرك التقارير الذكي · عرض ثنائي اللغة
                         </div>
                         <h3 className="text-xl font-semibold text-[#121317]">
@@ -1186,7 +1186,7 @@ export function AcademicControlRoomDemo() {
                         <span>·</span>
                         <span>
                           Overall Standing:{" "}
-                          <strong className="text-[#CD5E33]">
+                          <strong className="text-[#B54D25]">
                             {computeGrade(selectedAvg).code} ({computeGrade(selectedAvg).remarkEn})
                           </strong>
                         </span>
@@ -1300,7 +1300,7 @@ export function AcademicControlRoomDemo() {
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <Link
               to="/contact?service=Software%20%26%20Data%20Systems"
-              className="px-6 py-3.5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
+              className="px-6 py-3.5 rounded-full bg-[#B54D25] hover:bg-[#B54D25] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
             >
               <span>Scope This System</span>
               <ArrowRight size={15} />

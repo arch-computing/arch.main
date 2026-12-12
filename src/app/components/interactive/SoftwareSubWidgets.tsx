@@ -226,7 +226,7 @@ export function CustomSaaSWidget() {
                   onClick={() => setRole(r)}
                   className={`py-2 px-2.5 rounded-xl text-xs font-medium border transition-colors ${
                     role === r
-                      ? "bg-[#CD5E33] text-white border-[#CD5E33]"
+                      ? "bg-[#B54D25] text-white border-[#CD5E33]"
                       : "bg-[#F8F9FC] text-[#45474D] border-[rgba(18,19,23,0.08)] hover:bg-[#EFF2F7]"
                   }`}
                 >
@@ -252,7 +252,7 @@ export function CustomSaaSWidget() {
               ))}
               {roleData.blocked.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-xs text-[#6B7280]">
-                  <Lock size={13} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                  <Lock size={13} className="text-[#B54D25] shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -312,7 +312,7 @@ export function CustomSaaSWidget() {
                 </div>
               </div>
 
-              <pre className="font-['JetBrains_Mono'] text-[11.5px] leading-relaxed text-[#D1D5DB] bg-[#0B0C0F] rounded-xl p-4 border border-white/10 overflow-x-auto">
+              <pre tabIndex={0} className="font-['JetBrains_Mono'] text-[11.5px] leading-relaxed text-[#D1D5DB] bg-[#0B0C0F] rounded-xl p-4 border border-white/10 overflow-x-auto">
                 {JSON.stringify(
                   {
                     active_tenant: activeWorkspace.name,
@@ -470,7 +470,7 @@ export function InternalToolsWidget() {
             <div className="text-2xl font-semibold text-[#121317] mt-1">
               {pendingCount}
             </div>
-            <div className="text-xs text-[#CD5E33] mt-0.5">
+            <div className="text-xs text-[#B54D25] mt-0.5">
               {pendingCount === 0 ? "Queue cleared" : "Awaiting manager sign-off"}
             </div>
           </div>
@@ -488,7 +488,7 @@ export function InternalToolsWidget() {
           </div>
 
           <div className="rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] p-4">
-            <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#CD5E33]">
+            <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#B54D25]">
               Cleared Spend (UGX)
             </div>
             <div className="text-2xl font-semibold text-[#121317] mt-1">
@@ -550,7 +550,7 @@ export function InternalToolsWidget() {
               >
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-['JetBrains_Mono'] text-[11px] font-medium text-[#CD5E33]">
+                    <span className="font-['JetBrains_Mono'] text-[11px] font-medium text-[#B54D25]">
                       {item.id}
                     </span>
                     <span className="px-2 py-0.5 rounded-full bg-white border border-[rgba(18,19,23,0.08)] text-[11px] font-medium text-[#121317]">
@@ -574,7 +574,7 @@ export function InternalToolsWidget() {
                       className={`font-['JetBrains_Mono'] text-[10px] uppercase ${
                         item.status === "Approved"
                           ? "text-emerald-700"
-                          : "text-[#CD5E33]"
+                          : "text-[#B54D25]"
                       }`}
                     >
                       {item.status}
@@ -585,7 +585,7 @@ export function InternalToolsWidget() {
                     <button
                       type="button"
                       onClick={() => handleApprove(item.id)}
-                      className="px-4 py-2 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-xs font-medium transition-colors"
+                      className="px-4 py-2 rounded-full bg-[#B54D25] hover:bg-[#B54D25] text-white text-xs font-medium transition-colors"
                     >
                       Approve
                     </button>
@@ -731,7 +731,7 @@ export function PosInventoryWidget() {
           >
             {lowStockItems.length > 0 ? (
               <>
-                <AlertTriangle size={14} className="text-[#CD5E33] shrink-0" />
+                <AlertTriangle size={14} className="text-[#B54D25] shrink-0" />
                 <span>
                   Low-stock alert: {lowStockItems.length} SKU
                   {lowStockItems.length > 1 ? "s" : ""} at/below reorder point
@@ -763,14 +763,14 @@ export function PosInventoryWidget() {
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="inline-flex items-center gap-1 font-['JetBrains_Mono'] text-[11px] font-medium text-[#121317]">
-                      <Package size={12} className="text-[#CD5E33]" />
+                      <Package size={12} className="text-[#B54D25]" />
                       {item.sku}
                     </span>
                     <span className="font-['JetBrains_Mono'] text-[10.5px] text-[#6B7280]">
                       Reorder threshold: &le; {item.threshold}
                     </span>
                     {isLow && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#CD5E33] text-white font-['JetBrains_Mono'] text-[10px] font-semibold uppercase">
+                      <span className="px-2 py-0.5 rounded-full bg-[#B54D25] text-white font-['JetBrains_Mono'] text-[10px] font-semibold uppercase">
                         LOW STOCK ALERT
                       </span>
                     )}
@@ -990,7 +990,7 @@ export function ApiPaymentsWidget() {
           <button
             type="button"
             onClick={handleTriggerWebhook}
-            className="w-full px-5 py-3 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors"
+            className="w-full px-5 py-3 rounded-full bg-[#B54D25] hover:bg-[#B54D25] text-white text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors"
           >
             <Send size={13} />
             <span>Trigger Signed Webhook</span>
@@ -1016,7 +1016,7 @@ export function ApiPaymentsWidget() {
               </span>
             </div>
 
-            <motion.pre
+            <motion.pre tabIndex={0}
               key={rail + String(triggerCount) + String(verified)}
               initial={reduceMotion ? false : { opacity: 0.65 }}
               animate={{ opacity: 1 }}

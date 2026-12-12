@@ -236,7 +236,7 @@ export function Insights() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2.5 mb-5">
-                <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+                <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
                 <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                   RESOURCES · ENGINEERING INSIGHTS
                 </span>
@@ -255,7 +255,7 @@ export function Insights() {
               to="/resources/guides"
               className="w-fit px-5 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-sm font-medium text-[#121317] inline-flex items-center gap-2 shrink-0"
             >
-              <BookOpen size={14} className="text-[#CD5E33]" />
+              <BookOpen size={14} className="text-[#B54D25]" />
               <span>Implementation guides</span>
               <ArrowRight size={14} />
             </Link>
@@ -298,7 +298,7 @@ export function Insights() {
                 <button
                   type="button"
                   onClick={() => setSelectedArticle(featuredArticle)}
-                  className="px-6 py-3 min-h-[44px] rounded-full bg-[#CD5E33] hover:bg-[#B54D25] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center gap-2 transition-all"
+                  className="px-6 py-3 min-h-[44px] rounded-full bg-[#B54D25] hover:bg-[#B54D25] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center gap-2 transition-all"
                 >
                   <span>Read engineering note</span>
                   <ArrowRight size={15} className="shrink-0" />
@@ -378,7 +378,7 @@ export function Insights() {
 
                   <div className="p-6 md:p-7">
                     <div className="flex items-center gap-2.5 font-['JetBrains_Mono'] text-[11px] text-[#6B7280] mb-3">
-                      <span className="text-[#CD5E33] font-medium">
+                      <span className="text-[#B54D25] font-medium">
                         {article.category}
                       </span>
                       <span>·</span>
@@ -387,7 +387,7 @@ export function Insights() {
                       <span>{article.date}</span>
                     </div>
 
-                    <h3 className="text-lg font-[450] tracking-[-0.015em] text-[#121317] group-hover:text-[#CD5E33] transition-colors leading-snug mb-2.5">
+                    <h3 className="text-lg font-[450] tracking-[-0.015em] text-[#121317] group-hover:text-[#B54D25] transition-colors leading-snug mb-2.5">
                       {article.title}
                     </h3>
 
@@ -401,7 +401,7 @@ export function Insights() {
                   <span>Read note</span>
                   <ArrowRight
                     size={13}
-                    className="text-[#CD5E33] transition-transform group-hover:translate-x-1"
+                    className="text-[#B54D25] transition-transform group-hover:translate-x-1"
                   />
                 </div>
               </button>
@@ -425,7 +425,7 @@ export function Insights() {
           >
             {/* Top Bar */}
             <div className="sticky top-0 z-10 bg-white/70 backdrop-blur-xl backdrop-saturate-150 px-6 sm:px-8 py-4 border-b border-black/[0.06] flex items-center justify-between gap-4">
-              <div className="flex items-center gap-2.5 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.12em] text-[#CD5E33]">
+              <div className="flex items-center gap-2.5 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.12em] text-[#B54D25]">
                 <span>{selectedArticle.category}</span>
                 <span className="text-[#6B7280]">·</span>
                 <span className="text-[#6B7280] inline-flex items-center gap-1">
@@ -497,7 +497,7 @@ export function Insights() {
                     >
                       <CheckCircle2
                         size={15}
-                        className="text-[#CD5E33] shrink-0 mt-0.5"
+                        className="text-[#B54D25] shrink-0 mt-0.5"
                       />
                       <span>{item}</span>
                     </li>
@@ -522,7 +522,7 @@ export function Insights() {
                 <Link
                   to="/contact"
                   onClick={() => setSelectedArticle(null)}
-                  className="px-5 py-2 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-xs font-medium inline-flex items-center gap-1.5"
+                  className="px-5 py-2 rounded-full bg-[#B54D25] hover:bg-[#B54D25] text-white text-xs font-medium inline-flex items-center gap-1.5"
                 >
                   <span>Book a consultation</span>
                   <ArrowRight size={13} />

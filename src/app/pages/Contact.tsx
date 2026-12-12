@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
@@ -27,7 +27,15 @@ import { getMailtoHref, getPhoneHref, getWhatsAppHref } from "../utils/contactLi
 import { HeroAtmosphere } from "../components/shared/HeroAtmosphere";
 import { WhatsAppIcon } from "../components/shared/ChannelBrandIcons";
 import { EnquiryComposer } from "../components/shared/EnquiryComposer";
-import { FAQAccordionSection, FAQItem } from "../components/shared/FAQAccordionSection";
+import { LazySection } from "../components/shared/LazySection";
+import type { FAQItem } from "../components/shared/FAQAccordionSection";
+
+const WhatHappensNextSection = lazy(() =>
+  import("../components/shared/WhatHappensNextSection").then((m) => ({ default: m.WhatHappensNextSection }))
+);
+const FAQAccordionSection = lazy(() =>
+  import("../components/shared/FAQAccordionSection").then((m) => ({ default: m.FAQAccordionSection }))
+);
 
 type StepId = 1 | 2 | 3;
 
@@ -44,7 +52,7 @@ const CAPABILITY_OPTIONS: CapabilityOption[] = [
   {
     label: "Software & Data Systems",
     summary: "Operational portals, school/clinic systems, POS & custom ERPs.",
-    accentHex: "#CD5E33",
+    accentHex: "#B54D25",
     softBgHex: "#FAF6F3",
     borderRgba: "rgba(205, 94, 51, 0.35)",
     icon: Layers,
@@ -84,7 +92,7 @@ const CAPABILITY_OPTIONS: CapabilityOption[] = [
   {
     label: "Digital Ads, Motion & Content",
     summary: "Launch films, 9:16 paid social creatives & ongoing content management.",
-    accentHex: "#CD5E33",
+    accentHex: "#B54D25",
     softBgHex: "#FAF6F3",
     borderRgba: "rgba(205, 94, 51, 0.35)",
     icon: Film,
@@ -501,7 +509,7 @@ export function Contact() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2.5 mb-4 md:mb-5">
-              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 INTERACTIVE PROJECT SCOPING
               </span>
@@ -525,7 +533,7 @@ export function Contact() {
             {/* Left Column: Zero-Data Enquiry Composer */}
             <div className="lg:col-span-7 min-w-0 bg-white rounded-2xl sm:rounded-3xl border border-[rgba(18,19,23,0.08)] p-4 sm:p-8 md:p-9">
               <div className="pb-5 mb-6 border-b border-[rgba(18,19,23,0.08)]">
-                <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33]">
+                <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#B54D25]">
                   DIRECT ENQUIRY
                 </div>
                 <h2 className="text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mt-0.5">
@@ -642,7 +650,7 @@ export function Contact() {
 
               {/* Commercial Guarantees Card */}
               <div className="rounded-2xl sm:rounded-3xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] p-5 sm:p-7 md:p-8">
-                <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-2">
+                <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#B54D25] mb-2">
                   COMMERCIAL GUARANTEES
                 </div>
                 <h3 className="text-xl font-[450] tracking-[-0.02em] text-[#121317] mb-5">
@@ -657,7 +665,7 @@ export function Contact() {
                     >
                       <CheckCircle2
                         size={16}
-                        className="text-[#CD5E33] shrink-0 mt-0.5"
+                        className="text-[#B54D25] shrink-0 mt-0.5"
                       />
                       <span>{item}</span>
                     </li>
@@ -669,16 +677,20 @@ export function Contact() {
         </div>
       </section>
 
-      <WhatHappensNextSection surface="whisper" />
+      <LazySection minHeight="220px">
+        <WhatHappensNextSection surface="whisper" />
+      </LazySection>
 
       <div className="pb-8 md:pb-12 bg-white">
-        <FAQAccordionSection
-          eyebrow="CONSULTATION FAQ"
-          title="Before you reach out"
-          subtitle="Straightforward answers on how discovery calls, milestone payments, and handover work."
-          items={CONTACT_FAQS}
-          surface="white"
-        />
+        <LazySection minHeight="220px">
+          <FAQAccordionSection
+            eyebrow="CONSULTATION FAQ"
+            title="Before you reach out"
+            subtitle="Straightforward answers on how discovery calls, milestone payments, and handover work."
+            items={CONTACT_FAQS}
+            surface="white"
+          />
+        </LazySection>
       </div>
     </div>
   );

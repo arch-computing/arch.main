@@ -116,7 +116,7 @@ export function EcommerceStorefrontWidget() {
     >
       <div className="px-5 md:px-7 py-3.5 bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[11px] text-[#45474D]">
-          <ShoppingBag size={12} className="text-[#CD5E33]" />
+          <ShoppingBag size={12} className="text-[#B54D25]" />
           <span>shop.client-store.ug/catalog</span>
         </div>
         <div className="flex items-center gap-2.5">
@@ -147,7 +147,7 @@ export function EcommerceStorefrontWidget() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2.5">
-                      <span className="font-['JetBrains_Mono'] text-[10px] px-2 py-0.5 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] text-[#CD5E33]">
+                      <span className="font-['JetBrains_Mono'] text-[10px] px-2 py-0.5 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] text-[#B54D25]">
                         {product.tag}
                       </span>
                       <span className="font-['JetBrains_Mono'] text-[10px] text-[#6B7280]">
@@ -262,7 +262,7 @@ export function EcommerceStorefrontWidget() {
                     }}
                     className={`py-2 px-2 rounded-xl text-[11.5px] font-medium border inline-flex items-center justify-center gap-1.5 transition-colors ${
                       rail === option
-                        ? "bg-[#CD5E33] text-white border-[#CD5E33]"
+                        ? "bg-[#B54D25] text-white border-[#CD5E33]"
                         : "bg-[#1B1C22] text-[#D1D5DB] border-white/10 hover:border-white/25"
                     }`}
                   >
@@ -414,7 +414,7 @@ export function ClientPortalWidget() {
               }}
               className={`px-3.5 py-1.5 rounded-full font-['JetBrains_Mono'] text-[11px] font-medium transition-colors ${
                 role === r
-                  ? "bg-[#CD5E33] text-white"
+                  ? "bg-[#B54D25] text-white"
                   : "bg-white/10 text-[#D1D5DB] hover:bg-white/20"
               }`}
             >
@@ -633,7 +633,7 @@ export function PerformanceSeoWidget() {
     >
       <div className="px-5 md:px-7 py-4 bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex items-center gap-2 text-xs font-medium text-[#121317]">
-          <Gauge size={15} className="text-[#CD5E33]" />
+          <Gauge size={15} className="text-[#B54D25]" />
           <span>Bundle Budget, Core Web Vitals &amp; JSON-LD Inspector</span>
         </div>
 
@@ -692,7 +692,7 @@ export function PerformanceSeoWidget() {
           <div className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-4 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#121317]">
-                <Smartphone size={13} className="text-[#CD5E33]" />
+                <Smartphone size={13} className="text-[#B54D25]" />
                 <span>MOBILE VIEWPORT READINESS</span>
               </span>
               <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 font-['JetBrains_Mono'] text-[10px] text-emerald-700">
@@ -702,7 +702,7 @@ export function PerformanceSeoWidget() {
             <ul className="space-y-1.5">
               {spec.viewportChecks.map((check) => (
                 <li key={check} className="flex items-start gap-2 text-xs text-[#45474D]">
-                  <CheckCircle2 size={13} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                  <CheckCircle2 size={13} className="text-[#B54D25] shrink-0 mt-0.5" />
                   <span>{check}</span>
                 </li>
               ))}
@@ -727,7 +727,7 @@ export function PerformanceSeoWidget() {
                 <span>{copied ? "Copied" : "Copy"}</span>
               </button>
             </div>
-            <pre className="font-['JetBrains_Mono'] text-[11.5px] leading-relaxed text-[#D1D5DB] overflow-x-auto whitespace-pre">
+            <pre tabIndex={0} className="font-['JetBrains_Mono'] text-[11.5px] leading-relaxed text-[#D1D5DB] overflow-x-auto whitespace-pre">
               {jsonLdString}
             </pre>
           </div>

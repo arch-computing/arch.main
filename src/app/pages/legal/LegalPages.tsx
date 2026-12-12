@@ -32,7 +32,7 @@ function LegalDocumentPage({ docType }: { docType: PolicyType }) {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.09)] mb-4">
-                <ShieldCheck size={14} className="text-[#CD5E33]" />
+                <ShieldCheck size={14} className="text-[#B54D25]" />
                 <span className="font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.12em] text-[#121317]">
                   {doc.eyebrow}
                 </span>

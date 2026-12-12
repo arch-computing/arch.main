@@ -33,6 +33,14 @@ export default defineConfig({
 
   build: {
     cssCodeSplit: false,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "vendor-react": ["react", "react-dom", "react-router"],
+          "vendor-motion": ["motion"],
+        },
+      },
+    },
   },
 
   // File types to support raw imports. Never add .css, .tsx, or .ts files to this.

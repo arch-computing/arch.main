@@ -180,7 +180,7 @@ export const AntigravityHero = () => {
 
         {/* Architectural Telemetry Strip (Mobile Horizontal Touch-Snap + Desktop 3-Col Grid) */}
         <div className="w-full max-w-4xl mt-6 sm:mt-11">
-          <div className="flex sm:grid sm:grid-cols-3 gap-3 text-left overflow-x-auto sm:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0">
+          <div tabIndex={0} className="flex sm:grid sm:grid-cols-3 gap-3 text-left overflow-x-auto sm:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0">
             {/* Card 1 */}
             <Link
               to="/products/smart-report-engine"
@@ -202,7 +202,7 @@ export const AntigravityHero = () => {
                   <circle cx="46" cy="2" r="2" fill="#10B981" />
                 </svg>
               </div>
-              <div className="text-[14.5px] sm:text-[15px] font-medium text-[#121317] group-hover:text-[#CD5E33] transition-colors">
+              <div className="text-[14.5px] sm:text-[15px] font-medium text-[#121317] group-hover:text-[#B54D25] transition-colors">
                 Smart Report Engine v2
               </div>
               <div className="text-[12.5px] sm:text-[13px] text-[#4B5563] mt-0.5">
@@ -249,7 +249,7 @@ export const AntigravityHero = () => {
                   <circle cx="42" cy="4" r="2.2" fill="#CD5E33" />
                 </svg>
               </div>
-              <div className="text-[14.5px] sm:text-[15px] font-medium text-[#121317] group-hover:text-[#CD5E33] transition-colors">
+              <div className="text-[14.5px] sm:text-[15px] font-medium text-[#121317] group-hover:text-[#B54D25] transition-colors">
                 100% Source &amp; Design IP
               </div>
               <div className="text-[12.5px] sm:text-[13px] text-[#4B5563] mt-0.5">

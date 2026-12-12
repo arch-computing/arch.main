@@ -69,7 +69,7 @@ export function NewsSection() {
         <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-7 md:mb-10">
           <div>
             <div className="inline-flex items-center gap-2.5 mb-3 md:mb-4">
-              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 INSIGHTS &amp; GUIDES
               </span>
@@ -84,12 +84,12 @@ export function NewsSection() {
             className="w-fit min-h-[44px] px-5 py-2.5 rounded-full bg-white hover:bg-[#EFF2F7] active:scale-[0.97] border border-[rgba(18,19,23,0.1)] text-sm font-medium text-[#121317] inline-flex items-center gap-2 transition-all"
           >
             <span>All insights</span>
-            <ArrowRight size={14} className="text-[#CD5E33] shrink-0" />
+            <ArrowRight size={14} className="text-[#B54D25] shrink-0" />
           </Link>
         </ScrollReveal>
 
         <ScrollReveal y={20}>
-          <div
+          <div tabIndex={0}
             ref={trackRef}
             onScroll={handleScroll}
             className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 md:gap-6 pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-smooth"
@@ -120,11 +120,11 @@ export function NewsSection() {
                   <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] text-[#6B7280] mb-2.5 sm:mb-3">
-                        <span className="text-[#CD5E33] font-medium">{a.category}</span>
+                        <span className="text-[#B54D25] font-medium">{a.category}</span>
                         <span>·</span>
                         <span>{a.readTime}</span>
                       </div>
-                      <h3 className="text-[16.5px] sm:text-lg font-[450] tracking-[-0.015em] text-[#121317] group-hover:text-[#CD5E33] transition-colors leading-snug mb-2">
+                      <h3 className="text-[16.5px] sm:text-lg font-[450] tracking-[-0.015em] text-[#121317] group-hover:text-[#B54D25] transition-colors leading-snug mb-2">
                         {a.title}
                       </h3>
                       <p className="text-[13.5px] sm:text-sm text-[#45474D] leading-relaxed">{a.summary}</p>
@@ -132,7 +132,7 @@ export function NewsSection() {
 
                     <div className="pt-4 sm:pt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[#121317]">
                       <span>Read note</span>
-                      <ArrowRight size={13} className="text-[#CD5E33] transition-transform group-hover:translate-x-1" />
+                      <ArrowRight size={13} className="text-[#B54D25] transition-transform group-hover:translate-x-1" />
                     </div>
                   </div>
                 </Link>
@@ -158,7 +158,7 @@ export function NewsSection() {
                 >
                   <span
                     className={`block h-1.5 rounded-full transition-all duration-300 ${
-                      active ? "w-6 bg-[#CD5E33]" : "w-1.5 bg-[#121317]/20"
+                      active ? "w-6 bg-[#B54D25]" : "w-1.5 bg-[#121317]/20"
                     }`}
                   />
                 </button>

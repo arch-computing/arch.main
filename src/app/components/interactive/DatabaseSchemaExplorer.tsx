@@ -149,7 +149,7 @@ export function DatabaseSchemaExplorer() {
                 setRole(r);
               }}
               className={`px-3 py-1 rounded-full text-[11px] font-['JetBrains_Mono'] capitalize transition-all active:scale-[0.97] cursor-pointer ${
-                role === r ? "bg-[#CD5E33] text-white" : "bg-white/10 text-[#D1D5DB] hover:bg-white/20"
+                role === r ? "bg-[#B54D25] text-white" : "bg-white/10 text-[#D1D5DB] hover:bg-white/20"
               }`}
             >
               role: {r}
@@ -233,7 +233,7 @@ export function DatabaseSchemaExplorer() {
                 {policy.allowed ? (
                   <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
                 ) : (
-                  <Lock size={14} className="text-[#CD5E33] shrink-0" />
+                  <Lock size={14} className="text-[#B54D25] shrink-0" />
                 )}
                 RLS CHECK FOR ROLE {role.toUpperCase()}: {policy.access}
               </span>

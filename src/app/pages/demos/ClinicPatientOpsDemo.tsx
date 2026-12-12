@@ -427,7 +427,7 @@ export function ClinicPatientOpsDemo() {
                     onClick={() => setRole("reception")}
                     className={`px-3.5 py-2.5 rounded-xl text-xs font-medium inline-flex items-center gap-2 cursor-pointer transition-all ${
                       role === "reception"
-                        ? "bg-[#CD5E33] text-white"
+                        ? "bg-[#B54D25] text-white"
                         : "text-[#C7CBD6] hover:text-white"
                     }`}
                   >
@@ -442,7 +442,7 @@ export function ClinicPatientOpsDemo() {
                     onClick={() => setRole("clinician")}
                     className={`px-3.5 py-2.5 rounded-xl text-xs font-medium inline-flex items-center gap-2 cursor-pointer transition-all ${
                       role === "clinician"
-                        ? "bg-[#CD5E33] text-white"
+                        ? "bg-[#B54D25] text-white"
                         : "text-[#C7CBD6] hover:text-white"
                     }`}
                   >
@@ -617,7 +617,7 @@ export function ClinicPatientOpsDemo() {
                 {role === "reception" ? (
                   <div className="rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-6 space-y-4 shadow-xs">
                     <div className="flex items-center gap-2.5">
-                      <UserPlus size={18} className="text-[#CD5E33]" />
+                      <UserPlus size={18} className="text-[#B54D25]" />
                       <h2 className="text-lg font-medium text-[#121317]">Register Walk-In Patient</h2>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -674,7 +674,7 @@ export function ClinicPatientOpsDemo() {
                       )}
                       <button
                         type="submit"
-                        className="w-full py-3 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-sm font-medium cursor-pointer transition-colors"
+                        className="w-full py-3 rounded-full bg-[#B54D25] hover:bg-[#B54D25] text-white text-sm font-medium cursor-pointer transition-colors"
                       >
                         Assign Ticket &amp; Check In
                       </button>
@@ -767,7 +767,7 @@ export function ClinicPatientOpsDemo() {
               <div className="lg:col-span-7 rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <Clock size={16} className="text-[#CD5E33]" />
+                    <Clock size={16} className="text-[#B54D25]" />
                     <h2 className="text-lg font-medium">Live Outpatient Triage Queue</h2>
                   </div>
                   <div className="flex gap-1.5">
@@ -802,7 +802,7 @@ export function ClinicPatientOpsDemo() {
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
                             <div className="flex items-center gap-2 mb-1">
-                              <span className="font-['JetBrains_Mono'] text-xs font-semibold text-[#CD5E33]">
+                              <span className="font-['JetBrains_Mono'] text-xs font-semibold text-[#B54D25]">
                                 {patient.ticket}
                               </span>
                               <span className="text-sm font-semibold text-[#121317]">{patient.fullName}</span>

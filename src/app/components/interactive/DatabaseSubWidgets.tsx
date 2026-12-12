@@ -219,7 +219,7 @@ export function PostgresArchitectureWidget() {
           <button
             type="button"
             onClick={() => setSimRunCount((c) => c + 1)}
-            className="px-3.5 py-1.5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+            className="px-3.5 py-1.5 rounded-full bg-[#B54D25] hover:bg-[#B54D25] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
           >
             <Play size={12} />
             <span>Simulate</span>
@@ -242,7 +242,7 @@ export function PostgresArchitectureWidget() {
                   <div className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-3.5 flex items-center justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <GitBranch size={13} className="text-[#CD5E33]" />
+                        <GitBranch size={13} className="text-[#B54D25]" />
                         <span className="font-['JetBrains_Mono'] text-xs font-semibold text-[#121317]">
                           {tbl.name}
                         </span>
@@ -257,7 +257,7 @@ export function PostgresArchitectureWidget() {
                   </div>
                   {idx < spec.tables.length - 1 && (
                     <div className="flex items-center justify-center">
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] font-['JetBrains_Mono'] text-[10px] text-[#CD5E33]">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] font-['JetBrains_Mono'] text-[10px] text-[#B54D25]">
                         JOIN {tbl.linkType}
                       </span>
                     </div>
@@ -281,7 +281,7 @@ export function PostgresArchitectureWidget() {
             <div className="h-2.5 w-full rounded-full bg-white border border-[rgba(18,19,23,0.08)] overflow-hidden mb-3">
               <div
                 className={`h-full rounded-full transition-all duration-300 ${
-                  btreeEnabled ? "bg-[#CD5E33]" : "bg-[#121317]"
+                  btreeEnabled ? "bg-[#B54D25]" : "bg-[#121317]"
                 }`}
                 style={{ width: `${barPercent}%` }}
               />
@@ -304,7 +304,7 @@ export function PostgresArchitectureWidget() {
 
         {/* Right: SQL Join View & Sample Joined Output */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="rounded-2xl bg-[#121317] text-[#F8F9FC] p-5 overflow-x-auto">
+          <div tabIndex={0} className="rounded-2xl bg-[#121317] text-[#F8F9FC] p-5 overflow-x-auto">
             <div className="flex items-center justify-between gap-2 mb-3">
               <span className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#A1A6B3]">
                 PARAMETERIZED RELATIONAL QUERY
@@ -329,7 +329,7 @@ export function PostgresArchitectureWidget() {
               </span>
             </div>
 
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[rgba(18,19,23,0.08)]">
@@ -563,7 +563,7 @@ export function LegacyMigrationWidget() {
               >
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
-                    active ? "bg-[#CD5E33]" : "bg-[#9CA3AF]"
+                    active ? "bg-[#B54D25]" : "bg-[#9CA3AF]"
                   }`}
                 />
                 <span>{key}</span>
@@ -614,7 +614,7 @@ export function LegacyMigrationWidget() {
                 >
                   <div className="flex items-center justify-between text-[#6B7280]">
                     <span>row #{r.row}</span>
-                    <span className={!r.id || r.id === "pending" ? "text-[#CD5E33] font-semibold" : ""}>
+                    <span className={!r.id || r.id === "pending" ? "text-[#B54D25] font-semibold" : ""}>
                       id: {r.id ? `"${r.id}"` : "<EMPTY>"}
                     </span>
                   </div>
@@ -666,7 +666,7 @@ export function LegacyMigrationWidget() {
               <button
                 type="button"
                 onClick={handleRunValidation}
-                className="px-4 py-2 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-xs font-medium inline-flex items-center gap-1.5"
+                className="px-4 py-2 rounded-full bg-[#B54D25] hover:bg-[#B54D25] text-white text-xs font-medium inline-flex items-center gap-1.5"
               >
                 <Play size={12} />
                 <span>Run Validation Pass</span>
@@ -711,7 +711,7 @@ export function LegacyMigrationWidget() {
 
               <div className="mt-4 pt-3 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-2 font-['JetBrains_Mono'] text-[10.5px] text-[#45474D]">
                 <span>Constraints: NOT NULL · UNIQUE(admission_no) · CHECK(E.164)</span>
-                <span className="text-[#CD5E33] font-medium">Ready for COPY / INSERT</span>
+                <span className="text-[#B54D25] font-medium">Ready for COPY / INSERT</span>
               </div>
             </>
           )}
@@ -867,7 +867,7 @@ export function CloudDevopsWidget() {
           <div className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5">
             <div className="flex items-center justify-between gap-2 mb-3">
               <span className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#6B7280] inline-flex items-center gap-1.5">
-                <HardDrive size={13} className="text-[#CD5E33]" />
+                <HardDrive size={13} className="text-[#B54D25]" />
                 AUTOMATED BACKUP SNAPSHOT TIMELINE
               </span>
               <span className="font-['JetBrains_Mono'] text-[10px] text-[#45474D]">
@@ -920,7 +920,7 @@ export function CloudDevopsWidget() {
             <div className="rounded-xl bg-white border border-[rgba(18,19,23,0.08)] p-3.5 font-['JetBrains_Mono'] text-[11px] space-y-1">
               <div className="flex items-center justify-between text-[#121317]">
                 <span>Size: {activeSnap.size}</span>
-                <span className="text-[#CD5E33]">{activeSnap.checksum}</span>
+                <span className="text-[#B54D25]">{activeSnap.checksum}</span>
               </div>
               <div className="text-[#45474D]">Restore SLA: {activeSnap.restoreTarget}</div>
             </div>
@@ -930,7 +930,7 @@ export function CloudDevopsWidget() {
           <div className="rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] p-5">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
               <div className="flex items-center gap-2">
-                <Lock size={15} className="text-[#CD5E33]" />
+                <Lock size={15} className="text-[#B54D25]" />
                 <span className="font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#121317]">
                   SSL / TLS CERTIFICATE CHECK
                 </span>
@@ -940,7 +940,7 @@ export function CloudDevopsWidget() {
                 onClick={handleSslRecheck}
                 className="px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.12)] hover:border-[#121317] text-[#121317] text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
               >
-                <RefreshCw size={12} className={sslVerifying ? "animate-spin text-[#CD5E33]" : ""} />
+                <RefreshCw size={12} className={sslVerifying ? "animate-spin text-[#B54D25]" : ""} />
                 <span>{sslVerifying ? "Checking..." : "Verify SSL"}</span>
               </button>
             </div>
@@ -1013,7 +1013,7 @@ export function CloudDevopsWidget() {
                     className="px-3.5 py-2.5 rounded-xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.06)] flex items-center justify-between gap-2"
                   >
                     <span className="text-xs font-medium text-[#121317] inline-flex items-center gap-2">
-                      <ShieldCheck size={14} className="text-[#CD5E33]" />
+                      <ShieldCheck size={14} className="text-[#B54D25]" />
                       {chk.label}
                     </span>
                     <span className="font-['JetBrains_Mono'] text-[11px] font-semibold text-emerald-700">

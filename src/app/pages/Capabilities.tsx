@@ -89,7 +89,7 @@ export function Capabilities() {
         <div className="relative z-10 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
           <ScrollReveal y={18} className="max-w-4xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.13em] text-[#45474D] mb-4 md:mb-6 max-w-full">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#CD5E33] shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#B54D25] shrink-0" />
             <span className="truncate">CAPABILITIES · 3 YEARS OF ENGINEERING EXPERIENCE</span>
           </div>
 
@@ -128,7 +128,7 @@ export function Capabilities() {
           <div className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] text-[#6B7280] mb-3.5 sm:mb-4">
             JUMP TO A CAPABILITY
           </div>
-          <div
+          <div tabIndex={0}
             ref={capabilityCarousel.trackRef}
             onScroll={capabilityCarousel.onScroll}
             className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-3.5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0"

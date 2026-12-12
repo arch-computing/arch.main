@@ -34,6 +34,8 @@ export function HeroCanvas({ paused = false }: { paused?: boolean }) {
     let isVisible = true;
     let width = 0;
     let height = 0;
+    let lastFrameTime = 0;
+    let cachedGrad: CanvasGradient | null = null;
 
     const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false };
 
@@ -58,35 +60,29 @@ export function HeroCanvas({ paused = false }: { paused?: boolean }) {
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    resize();
-
-    const startTime = performance.now();
-
-    const drawFrame = (now: number) => {
-      if (!isVisible) {
-        rafId = 0;
-        return;
-      }
-      rafId = window.requestAnimationFrame(drawFrame);
-
-      const t = pausedRef.current ? startTime : now;
-      ctx.clearRect(0, 0, width, height);
-
-      // Smooth pointer interpolation
-      if (pointer.active) {
-        pointer.x += (pointer.tx - pointer.x) * 0.08;
-        pointer.y += (pointer.ty - pointer.y) * 0.08;
-      }
-
-      // Silk gradient across canvas viewport matching warm apricot/terracotta palette
       const grad = ctx.createLinearGradient(0, 0, width, 0);
       grad.addColorStop(0, "rgba(255, 255, 255, 0.06)");
       grad.addColorStop(0.22, "rgba(255, 204, 154, 0.88)");
       grad.addColorStop(0.5, "rgba(236, 154, 96, 0.82)");
       grad.addColorStop(0.78, "rgba(205, 94, 51, 0.56)");
       grad.addColorStop(1, "rgba(255, 255, 255, 0.06)");
+      cachedGrad = grad;
+    };
+
+    resize();
+
+    const startTime = performance.now();
+
+    const renderOnce = (now: number) => {
+      const t = pausedRef.current ? startTime : now;
+      ctx.clearRect(0, 0, width, height);
+
+      if (pointer.active) {
+        pointer.x += (pointer.tx - pointer.x) * 0.08;
+        pointer.y += (pointer.ty - pointer.y) * 0.08;
+      }
+
+      const grad = cachedGrad || "rgba(236, 154, 96, 0.7)";
 
       const stepX = width < 640 ? 22 : 18;
       const startX = -stepX;
@@ -155,11 +151,32 @@ export function HeroCanvas({ paused = false }: { paused?: boolean }) {
       }
     };
 
+    const drawFrame = (now: number) => {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
+      rafId = window.requestAnimationFrame(drawFrame);
+      const minInterval = width < 640 ? 45 : 32;
+      if (now - lastFrameTime < minInterval) return;
+      lastFrameTime = now;
+      renderOnce(now);
+    };
+
+    const initTimer = window.setTimeout(() => {
+      if (isVisible) renderOnce(startTime);
+    }, 800);
+
+    let loopReady = false;
     const startLoop = () => {
-      if (isVisible && rafId === 0) {
+      if (loopReady && isVisible && rafId === 0) {
         rafId = window.requestAnimationFrame(drawFrame);
       }
     };
+    const delayTimer = window.setTimeout(() => {
+      loopReady = true;
+      startLoop();
+    }, 2200);
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -202,6 +219,8 @@ export function HeroCanvas({ paused = false }: { paused?: boolean }) {
     startLoop();
 
     return () => {
+      window.clearTimeout(initTimer);
+      window.clearTimeout(delayTimer);
       if (rafId !== 0) window.cancelAnimationFrame(rafId);
       observer.disconnect();
       window.removeEventListener("resize", resize);

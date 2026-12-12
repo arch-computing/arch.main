@@ -159,7 +159,7 @@ export function ServicesSection() {
         <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-8 mb-5 md:mb-5">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2.5 mb-2">
-              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.15em] text-[#374151]">
                 EVERYTHING WE BUILD
               </span>
@@ -192,7 +192,7 @@ export function ServicesSection() {
         </ScrollReveal>
 
         {/* Quick-Jump Capability Tabs (All viewports: single-screen tabbed inspection on md:+ AND pill rail on mobile!) */}
-        <div
+        <div tabIndex={0}
           ref={pillRailRef}
           role="tablist"
           aria-label="Quick-jump capability index"
@@ -228,7 +228,7 @@ export function ServicesSection() {
 
         {/* Mobile Touch-Snap Carousel (<768px) / Viewport-Fitted Interactive Split Stage (md:+) */}
         <ScrollReveal y={20}>
-          <div
+          <div tabIndex={0}
             ref={trackRef}
             onScroll={handleTrackScroll}
             className="flex overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-smooth md:border-t md:border-b md:border-[rgba(18,19,23,0.08)] md:py-8"
@@ -346,7 +346,7 @@ export function ServicesSection() {
                         <span
                           className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center border shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:translate-x-0.5 ${
                             cap.dark
-                              ? "bg-white/10 border-white/15 text-white group-hover:bg-[#CD5E33] group-hover:border-[#CD5E33]"
+                              ? "bg-white/10 border-white/15 text-white group-hover:bg-[#B54D25] group-hover:border-[#CD5E33]"
                               : "bg-white border-[rgba(18,19,23,0.1)] text-[#121317] shadow-xs group-hover:bg-[#121317] group-hover:border-[#121317] group-hover:text-white"
                           }`}
                           aria-hidden="true"
@@ -379,7 +379,7 @@ export function ServicesSection() {
                 >
                   <span
                     className={`block h-1.5 rounded-full transition-all duration-300 ${
-                      active ? "w-6 bg-[#CD5E33]" : "w-1.5 bg-[#121317]/20"
+                      active ? "w-6 bg-[#B54D25]" : "w-1.5 bg-[#121317]/20"
                     }`}
                   />
                 </button>

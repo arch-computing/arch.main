@@ -16,10 +16,10 @@ export function QuickAnswerSection() {
         <ScrollReveal>
           <div className="rounded-2xl sm:rounded-[28px] bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] p-4 sm:p-6 lg:p-10">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 sm:mb-3">
-              <div className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#CD5E33]">
+              <div className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#B54D25]">
                 QUICK ANSWER · WHAT ARCH COMPUTING DOES
               </div>
-              <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
+              <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-[#B54D25]">
                 UGANDA &amp; REMOTE WORLDWIDE
               </span>
             </div>

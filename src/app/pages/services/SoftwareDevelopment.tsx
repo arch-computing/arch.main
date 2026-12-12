@@ -1,6 +1,12 @@
+import { lazy, Suspense } from "react";
 import { GitBranch, ShieldCheck, WifiOff } from "lucide-react";
 import { ServicePageTemplate, ServicePageConfig } from "../../components/shared/ServicePageTemplate";
-import { SoftwareArchitectureSim } from "../../components/interactive/SoftwareArchitectureSim";
+
+const SoftwareArchitectureSim = lazy(() =>
+  import("../../components/interactive/SoftwareArchitectureSim").then((m) => ({
+    default: m.SoftwareArchitectureSim,
+  }))
+);
 
 const SOFTWARE_CONFIG: ServicePageConfig = {
   themeKey: "brand",
@@ -19,7 +25,7 @@ const SOFTWARE_CONFIG: ServicePageConfig = {
         description:
           "Teachers, bursars, cashiers, and directors see only what their job requires — enforced consistently across both UI routes and database policies.",
         icon: ShieldCheck,
-        accentHex: "#CD5E33",
+        accentHex: "#B54D25",
         spotlightRgba: "rgba(205, 94, 51, 0.28)",
         bgStart: "#140D0A",
         bgEnd: "#241611",
@@ -97,7 +103,7 @@ const SOFTWARE_CONFIG: ServicePageConfig = {
         <span className="font-medium text-[#121317]">
           Smart Report Engine &amp; Academic Control Room
         </span>
-        <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] text-[#CD5E33]">
+        <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] text-[#B54D25]">
           1 SYSTEM IN PRODUCTION · 207 LEARNERS
         </span>
       </div>
@@ -110,7 +116,11 @@ const SOFTWARE_CONFIG: ServicePageConfig = {
     title: "Test role permissions, offline queuing, and live API sync.",
     subtitle:
       "Switch between Teacher, Finance, and Admin permissions below, simulate an intermittent internet drop, and inspect the exact idempotent JSON payload queued to PostgreSQL.",
-    widget: <SoftwareArchitectureSim />,
+    widget: (
+      <Suspense fallback={<div className="min-h-[320px]" />}>
+        <SoftwareArchitectureSim />
+      </Suspense>
+    ),
   },
   whoItIsFor: [
     "Ugandan schools and training institutions replacing paper registers and manual mark sheets.",

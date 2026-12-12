@@ -195,7 +195,7 @@ function LiveCard({
               initial={reduceMotion ? false : { scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: startAt + i * stepGap + 0.15, type: "spring", stiffness: 420, damping: 18 }}
-              className="flex h-4 w-4 sm:h-[18px] sm:w-[18px] shrink-0 items-center justify-center rounded-full bg-[#CD5E33]"
+              className="flex h-4 w-4 sm:h-[18px] sm:w-[18px] shrink-0 items-center justify-center rounded-full bg-[#B54D25]"
             >
               <Check size={10} strokeWidth={3} className="text-white" />
             </motion.span>
@@ -520,12 +520,12 @@ export const VideoShowcase = () => {
                           initial={{ scaleX: 0 }}
                           animate={{ scaleX: 1 }}
                           transition={{ duration: SCENE_MS / 1000, ease: "linear" }}
-                          className="absolute inset-0 origin-left bg-[#CD5E33]"
+                          className="absolute inset-0 origin-left bg-[#B54D25]"
                           aria-hidden="true"
                         />
                       )}
                       {active && (!isAutoPlaying || !isInView) && (
-                        <span className="absolute inset-0 bg-[#CD5E33]" aria-hidden="true" />
+                        <span className="absolute inset-0 bg-[#B54D25]" aria-hidden="true" />
                       )}
                     </span>
                   </button>

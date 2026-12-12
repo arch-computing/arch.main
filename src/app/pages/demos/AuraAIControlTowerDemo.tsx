@@ -463,7 +463,7 @@ export function AuraAIControlTowerDemo() {
         <div className="relative z-10 px-6 md:px-12 max-w-7xl mx-auto">
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-1.5 text-xs text-[#6B7280] mb-6"
+          className="flex flex-wrap items-center gap-1.5 text-xs text-[#9CA3AF] mb-6"
         >
           <Link to="/" className="hover:text-[#121317] transition-colors">
             Home
@@ -478,7 +478,7 @@ export function AuraAIControlTowerDemo() {
 
         <div className="flex flex-wrap items-center gap-2.5 mb-5">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#45474D]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#CD5E33]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#B54D25]" />
             AURA AI · CONTROL TOWER SANDBOX
           </span>
           <span className="inline-flex items-center px-3 py-1 rounded-full bg-[rgba(205,94,51,0.1)] border border-[rgba(205,94,51,0.22)] font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B54D25]">
@@ -686,7 +686,7 @@ export function AuraAIControlTowerDemo() {
                             aria-label={policy.label}
                             onClick={() => handleTogglePolicy(policy.key)}
                             className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-all hover:opacity-90 ${
-                              enabled ? "bg-[#CD5E33]" : "bg-white/20"
+                              enabled ? "bg-[#B54D25]" : "bg-white/20"
                             }`}
                           >
                             <span
@@ -714,7 +714,7 @@ export function AuraAIControlTowerDemo() {
                 <button
                   type="button"
                   onClick={handleRunTrace}
-                  className="w-full py-3 px-5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors shadow-lg shadow-[#CD5E33]/20"
+                  className="w-full py-3 px-5 rounded-full bg-[#B54D25] hover:bg-[#B54D25] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors shadow-lg shadow-[#CD5E33]/20"
                 >
                   <Play size={15} />
                   <span>{isTracing ? "Tracing 4 Execution Nodes..." : "Run Orchestration Trace"}</span>
@@ -795,7 +795,7 @@ export function AuraAIControlTowerDemo() {
                       SCHEMA VALIDATED · ZERO UNBOUNDED WRITES
                     </span>
                   </div>
-                  <pre className="p-4 md:p-5 font-['JetBrains_Mono'] text-[11.5px] leading-relaxed text-[#E5E7EB] overflow-x-auto max-h-[340px]">
+                  <pre tabIndex={0} className="p-4 md:p-5 font-['JetBrains_Mono'] text-[11.5px] leading-relaxed text-[#E5E7EB] overflow-x-auto max-h-[340px]">
                     {JSON.stringify(livePayload, null, 2)}
                   </pre>
                 </div>
@@ -886,7 +886,7 @@ export function AuraAIControlTowerDemo() {
                                 <button
                                   type="button"
                                   onClick={() => handleQueueDecision(item, "Approve & Dispatch")}
-                                  className="px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+                                  className="px-3.5 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-500 text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
                                 >
                                   <UserCheck size={13} />
                                   <span>Approve &amp; Dispatch</span>
@@ -935,7 +935,7 @@ export function AuraAIControlTowerDemo() {
                         <div className="font-['JetBrains_Mono'] text-xs text-[#8E94A4] mb-1">
                           NO DECISIONS LOGGED YET
                         </div>
-                        <p className="text-xs text-[#6B7280] max-w-xs">
+                        <p className="text-xs text-[#9CA3AF] max-w-xs">
                           Click &ldquo;Approve &amp; Dispatch&rdquo; or &ldquo;Escalate to Founder&rdquo; on any pending item to record an audited entry.
                         </p>
                       </div>
@@ -988,7 +988,7 @@ export function AuraAIControlTowerDemo() {
           {/* Warm Architecture & Delivery Note */}
           <div className="rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-2xl space-y-1.5">
-              <div className="font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#CD5E33]">
+              <div className="font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B54D25]">
                 ARCH COMPUTING · AURA AI (BETA) SPRINT MODEL
               </div>
               <p className="text-sm md:text-[15px] text-[#121317] leading-relaxed">

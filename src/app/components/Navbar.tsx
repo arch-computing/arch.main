@@ -402,7 +402,7 @@ export function Navbar() {
                             <span
                               className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
                                 isOpen
-                                  ? "bg-[#FAF6F3] text-[#CD5E33]"
+                                  ? "bg-[#FAF6F3] text-[#B54D25]"
                                   : "bg-[rgba(18,19,23,0.04)] text-[#45474D]"
                               }`}
                             >
@@ -442,7 +442,7 @@ export function Navbar() {
                                   className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] text-[13px] font-medium text-[#121317] active:scale-[0.97] transition-all"
                                 >
                                   <span>{menu.ctaLabel}</span>
-                                  <ArrowUpRight size={14} className="text-[#CD5E33]" />
+                                  <ArrowUpRight size={14} className="text-[#B54D25]" />
                                 </a>
 
                                 <div className="space-y-3">
@@ -557,7 +557,7 @@ export function Navbar() {
                       aria-label={`Call ${BRAND.name} at ${BRAND.phoneDisplay}`}
                       className="min-h-[44px] px-3.5 rounded-full bg-[#FAF6F3] hover:bg-[#F3ECE6] border border-[rgba(205,94,51,0.22)] text-[#121317] font-medium text-[13px] flex items-center justify-center gap-2 active:scale-[0.97] transition-all"
                     >
-                      <Phone size={15} className="text-[#CD5E33] shrink-0" />
+                      <Phone size={15} className="text-[#B54D25] shrink-0" />
                       <span>Phone</span>
                     </a>
                   </div>
@@ -658,7 +658,7 @@ export function Navbar() {
                     <ChevronDown
                       size={14}
                       className={`transition-transform duration-200 ${
-                        activeDropdown === key ? "rotate-180 text-[#CD5E33]" : "opacity-60"
+                        activeDropdown === key ? "rotate-180 text-[#B54D25]" : "opacity-60"
                       }`}
                     />
                   </button>

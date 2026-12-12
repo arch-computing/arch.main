@@ -169,7 +169,7 @@ export function InteractiveDemosSection() {
         <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6 mb-5 md:mb-7">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 mb-2.5 md:mb-3">
-              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 INTERACTIVE PROTOTYPE PREVIEWS
               </span>
@@ -181,7 +181,7 @@ export function InteractiveDemosSection() {
 
           <Link
             to="/demos"
-            className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 sm:py-3 rounded-full bg-[#121317] hover:bg-[#CD5E33] active:scale-[0.97] text-white text-sm font-medium w-fit transition-all"
+            className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 sm:py-3 rounded-full bg-[#121317] hover:bg-[#B54D25] active:scale-[0.97] text-white text-sm font-medium w-fit transition-all"
           >
             <span>Launch full-screen sandboxes</span>
             <ArrowRight size={15} className="shrink-0" />
@@ -190,7 +190,7 @@ export function InteractiveDemosSection() {
 
         {/* Role & Prototype Selector Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4 sm:mb-6">
-          <div
+          <div tabIndex={0}
             className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto hide-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 w-[calc(100%+2rem)] sm:w-auto"
             role="tablist"
             aria-label="Interactive software previews"
@@ -324,7 +324,7 @@ export function InteractiveDemosSection() {
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                       <Link
                         to="/demos/academic-control-room"
-                        className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-[#CD5E33] hover:text-[#121317] active:scale-[0.97]"
+                        className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-[#B54D25] hover:text-[#121317] active:scale-[0.97]"
                       >
                         <span>Open full-screen Academic sandbox</span>
                         <ArrowRight size={14} />
@@ -427,7 +427,7 @@ export function InteractiveDemosSection() {
                 >
                   <div className="lg:col-span-5 space-y-4 sm:space-y-5">
                     <div>
-                      <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#CD5E33] mb-1.5">
+                      <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#B54D25] mb-1.5">
                         WEB, POS &amp; MOBILE MONEY ARCHITECTURE
                       </div>
                       <h3 className="text-lg sm:text-xl font-medium text-[#121317] mb-1.5 sm:mb-2">
@@ -552,7 +552,7 @@ export function InteractiveDemosSection() {
                           className={`min-h-[44px] px-5 py-2.5 rounded-full text-xs font-medium inline-flex items-center gap-2 transition-all active:scale-[0.97] cursor-pointer ${pulseClass("commerce-settle")} ${
                             paymentSettled
                               ? "bg-emerald-600 text-white"
-                              : "bg-[#CD5E33] hover:bg-[#B54D25] text-white"
+                              : "bg-[#B54D25] hover:bg-[#B54D25] text-white"
                           }`}
                         >
                           {payRail === "MTN MoMo" ? (
@@ -582,7 +582,7 @@ export function InteractiveDemosSection() {
                 >
                   <div className="lg:col-span-5 space-y-4 sm:space-y-5">
                     <div>
-                      <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#CD5E33] mb-1.5">
+                      <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#B54D25] mb-1.5">
                         AURA AI (BETA) · 1–2 WEEK SPRINTS
                       </div>
                       <h3 className="text-lg sm:text-xl font-medium text-[#121317] mb-1.5 sm:mb-2">
@@ -636,7 +636,7 @@ export function InteractiveDemosSection() {
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                       <Link
                         to="/demos/aura-ai-control-tower"
-                        className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-[#CD5E33] hover:text-[#121317] active:scale-[0.97]"
+                        className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium text-[#B54D25] hover:text-[#121317] active:scale-[0.97]"
                       >
                         <span>Open full-screen Control Tower sandbox</span>
                         <ArrowRight size={14} />

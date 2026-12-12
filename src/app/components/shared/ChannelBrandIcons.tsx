@@ -183,7 +183,7 @@ export function DirectChannelPills({
         aria-label={`Email Arch Computing about ${contextTopic} (${BRAND.contactEmail})`}
         title={`Open email app with ${contextTopic} template`}
       >
-        <Mail size={14} className="text-[#CD5E33] shrink-0" aria-hidden="true" />
+        <Mail size={14} className="text-[#B54D25] shrink-0" aria-hidden="true" />
         <span>{BRAND.contactEmail}</span>
       </a>
       <a

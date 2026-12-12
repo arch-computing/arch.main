@@ -1,4 +1,4 @@
-import { ReactNode, useState } from "react";
+import { lazy, ReactNode, Suspense, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import {
   ArrowRight,
@@ -11,30 +11,61 @@ import {
 } from "lucide-react";
 import { BRAND } from "../../brand";
 import { DomainThemeKey, getDomainTheme } from "../../data/domainThemes";
-import { HeroAtmosphere } from "./HeroAtmosphere";
-import { FloatingPillNav, FloatingNavItem } from "./FloatingPillNav";
+const HeroAtmosphere = lazy(() =>
+  import("./HeroAtmosphere").then((m) => ({ default: m.HeroAtmosphere }))
+);
+import type { FloatingNavItem } from "./FloatingPillNav";
+
+const FloatingPillNav = lazy(() =>
+  import("./FloatingPillNav").then((m) => ({ default: m.FloatingPillNav }))
+);
 import { InlineCTABanner, InlineCTABannerProps } from "./InlineCTABanner";
-import { DeliveryPipelineSection, DeliveryPresetKey } from "./DeliveryPipelineSection";
+import type { DeliveryPresetKey } from "./DeliveryPipelineSection";
 import { PaymentRailsStrip, WhatsAppIcon } from "./ChannelBrandIcons";
 import { useContextualContactLinks } from "../../utils/contactLinks";
-import { CommercialTrustSection } from "./CommercialTrustSection";
-import { FAQAccordionSection, FAQItem } from "./FAQAccordionSection";
-import { RelatedInsightsSection } from "./RelatedInsightsSection";
-import { OperationalHighlightsSection } from "./OperationalHighlightsSection";
-import { SandboxSpotlightSection, SandboxSpotlightConfig } from "./SandboxSpotlightSection";
-import {
-  InteractiveFeatureCards,
-  InteractiveFeatureCardItem,
-  MobileSnapDots,
-  useMobileSnapCarousel,
-} from "./InteractiveFeatureCards";
-import { RelevantStoriesSection, RelevantStoryItem } from "./RelevantStoriesSection";
-import { WhatHappensNextSection } from "./WhatHappensNextSection";
-import { CTASection, CTASectionProps } from "../CTASection";
+import type { FAQItem } from "./FAQAccordionSection";
+import type { SandboxSpotlightConfig } from "./SandboxSpotlightSection";
+import type { InteractiveFeatureCardItem } from "./InteractiveFeatureCards";
+import { MobileSnapDots, useMobileSnapCarousel } from "./InteractiveFeatureCards";
+
+const InteractiveFeatureCards = lazy(() =>
+  import("./InteractiveFeatureCards").then((m) => ({ default: m.InteractiveFeatureCards }))
+);
+import type { RelevantStoryItem } from "./RelevantStoriesSection";
+import type { CTASectionProps } from "../CTASection";
+import { LazySection } from "./LazySection";
 import {
   ParallaxMediaStage,
   ScrollReveal,
 } from "./ScrollMotion";
+
+const DeliveryPipelineSection = lazy(() =>
+  import("./DeliveryPipelineSection").then((m) => ({ default: m.DeliveryPipelineSection }))
+);
+const CommercialTrustSection = lazy(() =>
+  import("./CommercialTrustSection").then((m) => ({ default: m.CommercialTrustSection }))
+);
+const FAQAccordionSection = lazy(() =>
+  import("./FAQAccordionSection").then((m) => ({ default: m.FAQAccordionSection }))
+);
+const RelatedInsightsSection = lazy(() =>
+  import("./RelatedInsightsSection").then((m) => ({ default: m.RelatedInsightsSection }))
+);
+const OperationalHighlightsSection = lazy(() =>
+  import("./OperationalHighlightsSection").then((m) => ({ default: m.OperationalHighlightsSection }))
+);
+const SandboxSpotlightSection = lazy(() =>
+  import("./SandboxSpotlightSection").then((m) => ({ default: m.SandboxSpotlightSection }))
+);
+const RelevantStoriesSection = lazy(() =>
+  import("./RelevantStoriesSection").then((m) => ({ default: m.RelevantStoriesSection }))
+);
+const WhatHappensNextSection = lazy(() =>
+  import("./WhatHappensNextSection").then((m) => ({ default: m.WhatHappensNextSection }))
+);
+const CTASection = lazy(() =>
+  import("../CTASection").then((m) => ({ default: m.CTASection }))
+);
 
 const DOMAIN_STAGE_MEDIA: Record<
   DomainThemeKey,
@@ -281,7 +312,9 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
     <div className="bg-white text-[#121317] overflow-x-clip">
       {/* 1. Architectural Hero Section */}
       <section id="overview" className="relative overflow-hidden pt-24 sm:pt-28 md:pt-36 pb-10 md:pb-16">
-        <HeroAtmosphere variant={themeKey} />
+        <Suspense fallback={null}>
+          <HeroAtmosphere variant={themeKey} />
+        </Suspense>
         <div className="relative z-10 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
         {config.breadcrumbs && config.breadcrumbs.length > 0 && (
           <nav
@@ -304,7 +337,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 md:gap-12 items-center">
-          <ScrollReveal y={18} className={config.heroVisual ? "lg:col-span-7" : "lg:col-span-9"}>
+          <div className={config.heroVisual ? "lg:col-span-7" : "lg:col-span-9"}>
             <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-4 md:mb-6">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] text-[#45474D]">
                 <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: theme.accentHex }} />
@@ -355,17 +388,17 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
                 <ArrowUpRight size={15} className="text-[#45474D] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
-          </ScrollReveal>
+          </div>
 
           {config.heroVisual && (
-            <ScrollReveal delay={0.08} y={24} className="lg:col-span-5">
+            <div className="lg:col-span-5">
               {config.heroVisual}
-            </ScrollReveal>
+            </div>
           )}
         </div>
 
         {/* Quick Answer Bar */}
-        <ScrollReveal y={20} className="mt-8 md:mt-14">
+        <div className="mt-8 md:mt-14">
           <div
             className="rounded-2xl p-4 sm:p-6 md:p-8 border"
             style={{
@@ -383,52 +416,60 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
               {config.quickAnswer}
             </p>
           </div>
-        </ScrollReveal>
+        </div>
 
         {/* Bespoke Studio Visual Stage (for dedicated sub-service & sector pages) */}
         {showAtmosphereStage && (
-          <div className="mt-7 md:mt-10 space-y-2.5 sm:space-y-3 group arch-bento-card rounded-2xl sm:rounded-[28px] md:rounded-[32px]">
-            <ParallaxMediaStage
-              src={stageMedia.src}
-              alt={`${config.title} — ${stageMedia.badge}`}
-              aspectClass="aspect-[16/9] sm:aspect-[16/7]"
-              dark={themeKey === "ai" || themeKey === "retail" || themeKey === "ads"}
-            />
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
-              <span className="w-fit inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#121317] shadow-2xs">
-                <span
-                  className="w-1.5 h-1.5 rounded-full shrink-0"
-                  style={{ backgroundColor: theme.accentHex }}
-                />
-                {stageMedia.badge}
-              </span>
-              <span className="text-xs font-medium text-[#45474D]">
-                {stageMedia.caption}
-              </span>
+          <LazySection minHeight="220px" rootMargin="-120px 0px">
+            <div className="mt-7 md:mt-10 space-y-2.5 sm:space-y-3 group arch-bento-card rounded-2xl sm:rounded-[28px] md:rounded-[32px]">
+              <ParallaxMediaStage
+                priority
+                src={stageMedia.src}
+                alt={`${config.title} — ${stageMedia.badge}`}
+                aspectClass="aspect-[16/9] sm:aspect-[16/7]"
+                dark={themeKey === "ai" || themeKey === "retail" || themeKey === "ads"}
+              />
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+                <span className="w-fit inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#121317] shadow-2xs">
+                  <span
+                    className="w-1.5 h-1.5 rounded-full shrink-0"
+                    style={{ backgroundColor: theme.accentHex }}
+                  />
+                  {stageMedia.badge}
+                </span>
+                <span className="text-xs font-medium text-[#45474D]">
+                  {stageMedia.caption}
+                </span>
+              </div>
             </div>
-          </div>
+          </LazySection>
         )}
         </div>
       </section>
 
       {/* Optional Aristek-Inspired Floating Section Anchor Nav */}
       {config.showSectionNav && (
-        <FloatingPillNav items={sectionNavItems} mode="anchors" themeKey={themeKey} />
+        <LazySection minHeight="0px" rootMargin="-40px 0px">
+          <FloatingPillNav items={sectionNavItems} mode="anchors" themeKey={themeKey} />
+        </LazySection>
       )}
 
       {/* Optional Antigravity 3D Interactive Feature Pillars */}
       {config.featureShowcase && (
-        <InteractiveFeatureCards
-          eyebrow={config.featureShowcase.eyebrow}
-          title={config.featureShowcase.title}
-          subtitle={config.featureShowcase.subtitle}
-          cards={config.featureShowcase.cards}
-          surface="whisper"
-        />
+        <LazySection minHeight="280px" rootMargin="-20px 0px">
+          <InteractiveFeatureCards
+            eyebrow={config.featureShowcase.eyebrow}
+            title={config.featureShowcase.title}
+            subtitle={config.featureShowcase.subtitle}
+            cards={config.featureShowcase.cards}
+            surface="whisper"
+          />
+        </LazySection>
       )}
 
       {/* Optional Interactive Architecture / Product Proof Stage */}
       {config.interactiveProof && (
+        <LazySection minHeight="280px">
         <section
           id="interactive-proof"
           className={`py-12 md:py-24 overflow-x-clip border-t border-[rgba(18,19,23,0.08)] ${
@@ -454,6 +495,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
             <ScrollReveal delay={0.08}>{config.interactiveProof.widget}</ScrollReveal>
           </div>
         </section>
+        </LazySection>
       )}
 
       {/* Optional Bespoke Domain Editorial Showcase (Design Monograph / Ads Reel Gallery) */}
@@ -517,7 +559,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
           </div>
 
           <div className="lg:col-span-7 min-w-0">
-            <div
+            <div tabIndex={0}
               ref={problemsCarousel.trackRef}
               onScroll={problemsCarousel.onScroll}
               className="flex md:block gap-3.5 md:space-y-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
@@ -587,7 +629,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
             </h2>
           </ScrollReveal>
 
-          <div
+          <div tabIndex={0}
             ref={deliverablesCarousel.trackRef}
             onScroll={deliverablesCarousel.onScroll}
             className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-3.5 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
@@ -640,7 +682,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
                 </div>
               </ScrollReveal>
 
-              <div
+              <div tabIndex={0}
                 ref={subServicesCarousel.trackRef}
                 onScroll={subServicesCarousel.onScroll}
                 className="flex md:grid md:grid-cols-2 gap-3.5 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
@@ -733,6 +775,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
 
       {/* 4. Optional Verified Production Proof */}
       {config.proofHighlight && (
+        <LazySection minHeight="260px">
         <section id="proof" className="py-12 md:py-24 overflow-x-clip bg-[#121317] text-[#F8F9FC]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-7 md:gap-10 items-center">
             <ScrollReveal className={config.proofHighlight.image ? "lg:col-span-6" : "lg:col-span-10"}>
@@ -777,9 +820,11 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
             )}
           </div>
         </section>
+        </LazySection>
       )}
 
       {/* 5. Pricing & Engagement Models */}
+      <LazySection minHeight="260px">
       <section id="pricing" className="py-12 md:py-24 overflow-x-clip bg-white border-t border-[rgba(18,19,23,0.08)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 space-y-9 md:space-y-12">
           <ScrollReveal className="max-w-5xl mx-auto rounded-2xl sm:rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 sm:p-8 md:p-12">
@@ -830,7 +875,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
               </h3>
             </ScrollReveal>
 
-            <div
+            <div tabIndex={0}
               ref={engagementCarousel.trackRef}
               onScroll={engagementCarousel.onScroll}
               className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-3.5 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
@@ -874,52 +919,73 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
           </div>
         </div>
       </section>
+      </LazySection>
 
       {/* 6. Contextualized Delivery Pipeline & Commercial Guarantees */}
       {showDelivery && (
-        <DeliveryPipelineSection
-          surface="whisper"
-          preset={config.deliveryPreset ?? "software"}
-          themeKey={themeKey}
-        />
+        <LazySection minHeight="240px">
+          <DeliveryPipelineSection
+            surface="whisper"
+            preset={config.deliveryPreset ?? "software"}
+            themeKey={themeKey}
+          />
+        </LazySection>
       )}
       {showCommercial && (
-        <CommercialTrustSection surface={showDelivery ? "white" : "whisper"} themeKey={themeKey} />
+        <LazySection minHeight="240px">
+          <CommercialTrustSection surface={showDelivery ? "white" : "whisper"} themeKey={themeKey} />
+        </LazySection>
       )}
 
       {/* 7. Varied Closing Knowledge / Stories / Outcomes / Sandbox / FAQs Module */}
       {closingMode === "faqs" && (
-        <FAQAccordionSection items={config.faqs} surface="whisper" />
+        <LazySection minHeight="240px">
+          <FAQAccordionSection items={config.faqs} surface="whisper" />
+        </LazySection>
       )}
       {closingMode === "stories" && (
-        <RelevantStoriesSection
-          themeKey={themeKey}
-          stories={config.relevantStories}
-          surface="whisper"
-        />
+        <LazySection minHeight="240px">
+          <RelevantStoriesSection
+            themeKey={themeKey}
+            stories={config.relevantStories}
+            surface="whisper"
+          />
+        </LazySection>
       )}
       {closingMode === "insights" && (
-        <RelatedInsightsSection themeKey={themeKey} surface="whisper" />
+        <LazySection minHeight="240px">
+          <RelatedInsightsSection themeKey={themeKey} surface="whisper" />
+        </LazySection>
       )}
       {closingMode === "highlights" && (
-        <OperationalHighlightsSection themeKey={themeKey} surface="whisper" />
+        <LazySection minHeight="240px">
+          <OperationalHighlightsSection themeKey={themeKey} surface="whisper" />
+        </LazySection>
       )}
       {closingMode === "sandbox" && config.sandboxSpotlight ? (
-        <SandboxSpotlightSection
-          config={config.sandboxSpotlight}
-          themeKey={themeKey}
-          surface="whisper"
-        />
+        <LazySection minHeight="240px">
+          <SandboxSpotlightSection
+            config={config.sandboxSpotlight}
+            themeKey={themeKey}
+            surface="whisper"
+          />
+        </LazySection>
       ) : closingMode === "sandbox" ? (
-        <FAQAccordionSection items={config.faqs} surface="whisper" />
+        <LazySection minHeight="240px">
+          <FAQAccordionSection items={config.faqs} surface="whisper" />
+        </LazySection>
       ) : null}
 
       {showNext && (
-        <WhatHappensNextSection surface="white" themeKey={themeKey} />
+        <LazySection minHeight="220px">
+          <WhatHappensNextSection surface="white" themeKey={themeKey} />
+        </LazySection>
       )}
 
       {/* 8. Tailored Final Portal CTA */}
-      <CTASection themeKey={themeKey} {...config.ctaConfig} />
+      <LazySection minHeight="220px">
+        <CTASection themeKey={themeKey} {...config.ctaConfig} />
+      </LazySection>
     </div>
   );
 }

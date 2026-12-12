@@ -8,7 +8,7 @@ export function NotFound() {
       <HeroAtmosphere variant="brand" />
       <div className="relative z-10 max-w-3xl mx-auto text-center">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[rgba(18,19,23,0.09)] mb-6">
-          <span className="w-2 h-2 rounded-full bg-[#CD5E33]" />
+          <span className="w-2 h-2 rounded-full bg-[#B54D25]" />
           <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#121317]">
             404 · PAGE NOT FOUND
           </span>
@@ -44,7 +44,7 @@ export function NotFound() {
             to="/capabilities"
             className="rounded-2xl bg-white/90 hover:bg-white border border-[rgba(18,19,23,0.09)] p-4 transition-all hover:-translate-y-0.5"
           >
-            <Layers size={17} className="text-[#CD5E33] mb-2" />
+            <Layers size={17} className="text-[#B54D25] mb-2" />
             <div className="text-sm font-semibold text-[#121317]">Capabilities</div>
             <div className="text-xs text-[#6B7280] mt-0.5">Software, Web, AI, Data &amp; Design</div>
           </Link>

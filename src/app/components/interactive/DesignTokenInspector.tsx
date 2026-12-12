@@ -96,7 +96,7 @@ export function DesignTokenInspector() {
           className={`lg:col-span-7 rounded-2xl border border-[rgba(18,19,23,0.1)] p-6 transition-colors ${s.bg}`}
         >
           <div className={`rounded-xl p-5 border border-[rgba(18,19,23,0.08)] ${s.card}`}>
-            <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.14em] text-[#CD5E33] mb-2">
+            <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.14em] text-[#B54D25] mb-2">
               COMPONENT PREVIEW · SURFACE {s.hex}
             </div>
             <h4 className={`text-xl font-[450] tracking-[-0.02em] mb-2 ${s.text}`}>
@@ -107,7 +107,7 @@ export function DesignTokenInspector() {
             </p>
             <div className="flex flex-wrap items-center gap-2.5">
               <span
-                className={`px-5 py-2.5 bg-[#CD5E33] text-white text-xs font-medium inline-flex items-center ${
+                className={`px-5 py-2.5 bg-[#B54D25] text-white text-xs font-medium inline-flex items-center ${
                   pillRadius ? "rounded-full" : "rounded-xl"
                 }`}
               >

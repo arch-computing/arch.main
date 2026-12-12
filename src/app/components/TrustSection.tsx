@@ -198,7 +198,7 @@ export function TrustSection() {
           >
             {/* Tabs Bar */}
             <div className="flex items-center justify-between gap-3 p-2 sm:p-2.5 bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)]">
-              <div className="flex items-center gap-1.5 overflow-x-auto hide-scrollbar min-w-0">
+              <div tabIndex={0} className="flex items-center gap-1.5 overflow-x-auto hide-scrollbar min-w-0">
                 {SHOWCASE_SCREENS.map((screen, idx) => {
                   const Icon = screen.icon;
                   const isActive = activeTab === idx;
@@ -262,7 +262,7 @@ export function TrustSection() {
                           initial={{ scaleX: 0 }}
                           animate={{ scaleX: 1 }}
                           transition={{ duration: 5.2, ease: "linear" }}
-                          className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#CD5E33]"
+                          className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#B54D25]"
                           aria-hidden="true"
                         />
                       )}
@@ -327,7 +327,7 @@ export function TrustSection() {
                         <div className="space-y-1.5 md:space-y-2 mb-3.5 md:mb-5">
                           {activeScreen.specs.map((spec) => (
                             <div key={spec} className="flex items-start gap-2 text-[13px] sm:text-sm text-[#121317]">
-                              <CheckCircle2 size={15} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                              <CheckCircle2 size={15} className="text-[#B54D25] shrink-0 mt-0.5" />
                               <span>{spec}</span>
                             </div>
                           ))}

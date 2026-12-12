@@ -53,7 +53,7 @@ export function MobileSnapDots({
   count,
   activeIndex,
   onSelect,
-  accentHex = "#CD5E33",
+  accentHex = "#B54D25",
   label = "Carousel navigation",
   breakpointClass = "md:hidden",
   dark = false,
@@ -351,7 +351,7 @@ export function InteractiveFeatureCards({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         <div className="max-w-3xl mb-7 md:mb-12">
           <div className="inline-flex items-center gap-2.5 mb-2.5 md:mb-3">
-            <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+            <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
             <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
               {eyebrow}
             </span>
@@ -367,6 +367,7 @@ export function InteractiveFeatureCards({
         <div
           ref={trackRef}
           onScroll={onScroll}
+          tabIndex={0}
           className="arch-feature-cards-grid"
           onMouseEnter={() => {
             setPointerInside(true);
@@ -460,7 +461,7 @@ export function InteractiveFeatureCards({
           count={cards.length}
           activeIndex={activeIndex}
           onSelect={scrollToIndex}
-          accentHex={cards[0]?.accentHex ?? "#CD5E33"}
+          accentHex={cards[0]?.accentHex ?? "#B54D25"}
           label="Feature pillars carousel"
         />
       </div>

@@ -32,7 +32,7 @@ export function FAQAccordionSection({
       <div className="max-w-4xl mx-auto px-5 sm:px-6 md:px-12">
         <div className="mb-6 md:mb-8">
           <div className="inline-flex items-center gap-2.5 mb-2.5">
-            <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+            <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
             <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
               {eyebrow}
             </span>
@@ -58,7 +58,7 @@ export function FAQAccordionSection({
                   aria-expanded={isOpen}
                   className="w-full min-h-[44px] flex items-center justify-between gap-4 sm:gap-6 text-left group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] focus-visible:ring-offset-4 cursor-pointer"
                 >
-                  <span className="text-[15.5px] md:text-[17.5px] font-[450] tracking-[-0.015em] text-[#121317] group-hover:text-[#CD5E33] transition-colors leading-snug">
+                  <span className="text-[15.5px] md:text-[17.5px] font-[450] tracking-[-0.015em] text-[#121317] group-hover:text-[#B54D25] transition-colors leading-snug">
                     {item.q}
                   </span>
                   <span

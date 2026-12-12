@@ -6,7 +6,7 @@ import { cn } from "./utils";
 
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
-    <div
+    <div tabIndex={0}
       data-slot="table-container"
       className="relative w-full overflow-x-auto"
     >

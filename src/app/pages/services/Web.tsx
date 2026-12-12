@@ -33,7 +33,7 @@ const WEB_CONFIG: ServicePageConfig = {
         description:
           "Clean multi-rail payment flows with instant Mobile Money prompt feedback, HMAC-signed webhook verification, and inventory-linked order state.",
         icon: CreditCard,
-        accentHex: "#CD5E33",
+        accentHex: "#B54D25",
         spotlightRgba: "rgba(205, 94, 51, 0.28)",
         bgStart: "#150D0A",
         bgEnd: "#261712",
@@ -88,7 +88,7 @@ const WEB_CONFIG: ServicePageConfig = {
       <WebCommerceVisual />
       <div className="pt-3 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#45474D]">
         <span className="font-medium text-[#121317]">Mobile-First Web &amp; Commerce</span>
-        <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] text-[#CD5E33]">
+        <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] text-[#B54D25]">
           MOMO &amp; CARD READY · 2–4 WEEKS
         </span>
       </div>

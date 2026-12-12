@@ -128,8 +128,8 @@ export function OurPrototypesSection() {
         <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6 mb-6 md:mb-8">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2.5 mb-2">
-              <span className="h-[2px] w-6 bg-[#CD5E33]" aria-hidden="true" />
-              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#CD5E33]">
+              <span className="h-[2px] w-6 bg-[#B54D25]" aria-hidden="true" />
+              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#B54D25]">
                 OUR WORKING PROTOTYPES
               </span>
             </div>
@@ -152,7 +152,7 @@ export function OurPrototypesSection() {
 
         {/* Mobile Touch-Snap Carousel (<768px) / Compact 2x2 Desktop Viewport Grid (md:+) */}
         <ScrollReveal y={20}>
-          <div
+          <div tabIndex={0}
             ref={trackRef}
             onScroll={handleScroll}
             className="flex md:grid md:grid-cols-2 lg:grid-cols-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 md:gap-4 pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-smooth"
@@ -249,7 +249,7 @@ export function OurPrototypesSection() {
                 >
                   <span
                     className={`block h-1.5 rounded-full transition-all duration-300 ${
-                      active ? "w-6 bg-[#CD5E33]" : "w-1.5 bg-white/25"
+                      active ? "w-6 bg-[#B54D25]" : "w-1.5 bg-white/25"
                     }`}
                   />
                 </button>

@@ -1,14 +1,23 @@
+import { lazy, Suspense } from "react";
 import { Outlet, useRouteError, useSearchParams } from "react-router";
 import { AnimatePresence } from "motion/react";
 import { RotateCw, ArrowLeft } from "lucide-react";
 import { BRAND_LOGO } from "../brand";
 import { Navbar } from "./Navbar";
-import { Footer } from "./Footer";
 import { ScrollToTop } from "./ScrollToTop";
-import { FloatingScrollButton } from "./FloatingScrollButton";
-import { FloatingWhatsAppButton } from "./shared/FloatingWhatsAppButton";
 import { RouteMeta } from "./shared/RouteMeta";
-import { ContactSection } from "./ContactSection";
+
+const Footer = lazy(() => import("./Footer").then((m) => ({ default: m.Footer })));
+const FloatingScrollButton = lazy(() =>
+  import("./FloatingScrollButton").then((m) => ({ default: m.FloatingScrollButton }))
+);
+const FloatingWhatsAppButton = lazy(() =>
+  import("./shared/FloatingWhatsAppButton").then((m) => ({ default: m.FloatingWhatsAppButton }))
+);
+
+const ContactSection = lazy(() =>
+  import("./ContactSection").then((m) => ({ default: m.ContactSection }))
+);
 
 export function Root() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -32,12 +41,18 @@ export function Root() {
       <main className="flex-1 flex flex-col">
         <Outlet />
       </main>
-      <Footer />
-      <FloatingScrollButton />
-      <FloatingWhatsAppButton />
+      <Suspense fallback={null}>
+        <Footer />
+        <FloatingScrollButton />
+        <FloatingWhatsAppButton />
+      </Suspense>
 
       <AnimatePresence>
-        {isContactOpen && <ContactSection onClose={closeContact} />}
+        {isContactOpen && (
+          <Suspense fallback={null}>
+            <ContactSection onClose={closeContact} />
+          </Suspense>
+        )}
       </AnimatePresence>
     </div>
   );
@@ -60,7 +75,7 @@ export function RouteErrorBoundary() {
           <img src={BRAND_LOGO} alt="" width={28} height={28} className="w-7 h-7 object-contain" />
         </div>
         <div className="space-y-2">
-          <p className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
+          <p className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#B54D25]">
             ARCH COMPUTING
           </p>
           <h1 className="text-2xl font-medium tracking-[-0.02em] text-[#14110F]">
@@ -77,7 +92,7 @@ export function RouteErrorBoundary() {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#14110F] hover:bg-[#CD5E33] text-white text-sm font-medium transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#14110F] hover:bg-[#B54D25] text-white text-sm font-medium transition-colors cursor-pointer"
           >
             <RotateCw size={15} />
             <span>Reload Page</span>

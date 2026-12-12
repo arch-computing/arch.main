@@ -472,7 +472,7 @@ export function CommercePosMomoDemo() {
             <div className="max-w-3xl">
               <div className="flex flex-wrap items-center gap-2.5 mb-4">
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-xs border border-[#CD5E33]/50 text-[#F4A282] font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.12em]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#CD5E33]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#B54D25]" />
                   TWO-SIDED MARKETPLACE + POS &amp; MOMO ESCROW
                 </span>
                 <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/10 backdrop-blur-xs text-xs font-medium text-slate-200">
@@ -525,7 +525,7 @@ export function CommercePosMomoDemo() {
                     onClick={() => setRole(r)}
                     className={`px-3.5 py-2 rounded-full text-xs font-medium inline-flex items-center gap-2 cursor-pointer transition-all ${
                       active
-                        ? "bg-[#CD5E33] text-white"
+                        ? "bg-[#B54D25] text-white"
                         : "bg-white/10 text-[#C6CBD5] hover:bg-white/15 hover:text-white"
                     }`}
                   >
@@ -615,7 +615,7 @@ export function CommercePosMomoDemo() {
                               />
                               <div className="absolute inset-x-0 top-0 p-2.5 flex items-center justify-between gap-1 bg-gradient-to-b from-black/45 to-transparent">
                                 {item.isFlashDeal ? (
-                                  <span className="px-2 py-0.5 rounded-full bg-[#CD5E33] text-white font-['JetBrains_Mono'] text-[9.5px] font-bold">
+                                  <span className="px-2 py-0.5 rounded-full bg-[#B54D25] text-white font-['JetBrains_Mono'] text-[9.5px] font-bold">
                                     FLASH DEAL · -15%
                                   </span>
                                 ) : (
@@ -690,7 +690,7 @@ export function CommercePosMomoDemo() {
                               type="button"
                               disabled={outOfStock}
                               onClick={() => handleAddToBasket(item.sku)}
-                              className="px-3 py-1.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] disabled:opacity-40 text-white text-xs font-semibold transition-colors cursor-pointer"
+                              className="px-3 py-1.5 rounded-full bg-[#121317] hover:bg-[#B54D25] disabled:opacity-40 text-white text-xs font-semibold transition-colors cursor-pointer"
                             >
                               {inBasketQty > 0 ? `+ Add (${inBasketQty})` : "+ Add to Cart"}
                             </button>
@@ -706,7 +706,7 @@ export function CommercePosMomoDemo() {
                   <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.1)] p-5 md:p-6 space-y-5">
                     <div className="flex items-center justify-between border-b border-[rgba(18,19,23,0.08)] pb-4">
                       <div>
-                        <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#CD5E33]">
+                        <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#B54D25]">
                           2. ACTIVE CART &amp; ESCROW CHECKOUT
                         </div>
                         <h3 className="text-lg font-medium text-[#121317] mt-0.5">
@@ -790,7 +790,7 @@ export function CommercePosMomoDemo() {
                             setCouponApplied(true);
                           }
                         }}
-                        className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-[#CD5E33] text-white text-xs font-medium cursor-pointer transition-colors"
+                        className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-[#B54D25] text-white text-xs font-medium cursor-pointer transition-colors"
                       >
                         {couponApplied ? "✓ -10% Applied" : "Apply"}
                       </button>
@@ -846,7 +846,7 @@ export function CommercePosMomoDemo() {
                           />
                         </div>
                         {inputNotice && (
-                          <div className="text-[11px] text-[#CD5E33]">{inputNotice}</div>
+                          <div className="text-[11px] text-[#B54D25]">{inputNotice}</div>
                         )}
                       </div>
                     </div>
@@ -868,7 +868,7 @@ export function CommercePosMomoDemo() {
                         type="button"
                         disabled={basketRows.length === 0}
                         onClick={handleRequestPaymentPush}
-                        className="w-full py-3.5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] disabled:opacity-40 text-white text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer transition-all"
+                        className="w-full py-3.5 rounded-full bg-[#B54D25] hover:bg-[#B54D25] disabled:opacity-40 text-white text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer transition-all"
                       >
                         <Receipt size={15} />
                         <span>Trigger {payRail} Push &amp; Escrow Order</span>
@@ -952,7 +952,7 @@ export function CommercePosMomoDemo() {
                     <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-wider text-[#6B7280]">
                       LOW-STOCK ALERTS
                     </div>
-                    <div className={`text-xl font-semibold mt-1 ${lowStockCount > 0 ? "text-[#CD5E33]" : "text-emerald-700"}`}>
+                    <div className={`text-xl font-semibold mt-1 ${lowStockCount > 0 ? "text-[#B54D25]" : "text-emerald-700"}`}>
                       {lowStockCount} SKUs
                     </div>
                   </div>
@@ -1003,14 +1003,14 @@ export function CommercePosMomoDemo() {
                   </div>
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#121317] text-white px-5 py-2.5 text-xs font-semibold hover:bg-[#CD5E33] cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#121317] text-white px-5 py-2.5 text-xs font-semibold hover:bg-[#B54D25] cursor-pointer transition-colors"
                   >
                     <Sparkles size={13} /> Publish SKU
                   </button>
                 </form>
 
                 {/* Stock Audit Table */}
-                <div className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] overflow-x-auto">
+                <div tabIndex={0} className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10.5px] uppercase text-[#6B7280]">
@@ -1032,7 +1032,7 @@ export function CommercePosMomoDemo() {
                           <td className="py-3 px-4 font-['JetBrains_Mono'] text-xs">
                             {item.stock} units{" "}
                             {item.stock <= item.reorderAt && (
-                              <AlertTriangle size={12} className="inline text-[#CD5E33]" />
+                              <AlertTriangle size={12} className="inline text-[#B54D25]" />
                             )}
                           </td>
                           <td className="py-3 px-4 text-right font-['JetBrains_Mono'] text-xs font-semibold">
@@ -1042,7 +1042,7 @@ export function CommercePosMomoDemo() {
                             <button
                               type="button"
                               onClick={() => handleRestockSku(item.sku)}
-                              className="px-3 py-1 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-xs cursor-pointer transition-colors"
+                              className="px-3 py-1 rounded-full bg-[#121317] hover:bg-[#B54D25] text-white text-xs cursor-pointer transition-colors"
                             >
                               +10 units
                             </button>

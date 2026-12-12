@@ -363,7 +363,7 @@ function getUseCaseMedia(item: UseCaseCard): string {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           <ScrollReveal y={18} className="max-w-3xl">
             <div className="inline-flex items-center gap-2.5 mb-4 md:mb-5">
-              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 USE CASES &amp; SECTORS
               </span>
@@ -393,7 +393,7 @@ function getUseCaseMedia(item: UseCaseCard): string {
       {/* Sector Cards Grid */}
       <section className="py-10 md:py-16 overflow-x-clip bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
-          <div
+          <div tabIndex={0}
             ref={casesCarousel.trackRef}
             onScroll={casesCarousel.onScroll}
             className="flex md:grid md:grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"

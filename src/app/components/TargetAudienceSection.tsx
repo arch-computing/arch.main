@@ -139,7 +139,7 @@ export function TargetAudienceSection() {
         <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-4 md:mb-5">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 mb-2">
-              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 SECTORS WE SERVE
               </span>
@@ -154,13 +154,13 @@ export function TargetAudienceSection() {
             className="w-fit min-h-[44px] px-5 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] active:scale-[0.97] border border-[rgba(18,19,23,0.09)] text-sm font-medium text-[#121317] inline-flex items-center gap-2 transition-all shrink-0"
           >
             <span>Explore all use cases</span>
-            <ArrowUpRight size={15} className="text-[#CD5E33] shrink-0" />
+            <ArrowUpRight size={15} className="text-[#B54D25] shrink-0" />
           </Link>
         </ScrollReveal>
 
         {/* Horizontal Snap Visual Carousel — explicit width bounds prevent intrinsic img blow-up */}
         <ScrollReveal y={20} className="relative">
-          <div
+          <div tabIndex={0}
             ref={trackRef}
             onScroll={syncScrollState}
             className="flex gap-3.5 sm:gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-2.5 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pr-8 scroll-smooth"
@@ -256,7 +256,7 @@ export function TargetAudienceSection() {
                 >
                   <span
                     className={`block h-1.5 rounded-full transition-all duration-300 ${
-                      active ? "w-6 bg-[#CD5E33]" : "w-1.5 bg-[#121317]/20"
+                      active ? "w-6 bg-[#B54D25]" : "w-1.5 bg-[#121317]/20"
                     }`}
                   />
                 </button>

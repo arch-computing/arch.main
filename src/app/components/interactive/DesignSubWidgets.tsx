@@ -144,7 +144,7 @@ export function ProductUiUxWidget() {
             }}
             className={`px-3.5 py-1.5 rounded-full font-['JetBrains_Mono'] text-[11px] font-medium border transition-colors ${
               !isWireframe
-                ? "bg-[#CD5E33] text-[#FFFFFF] border-[#CD5E33]"
+                ? "bg-[#B54D25] text-[#FFFFFF] border-[#CD5E33]"
                 : "bg-[#FFFFFF] text-[#45474D] border-[rgba(18,19,23,0.12)] hover:border-[#CD5E33]"
             }`}
           >
@@ -196,7 +196,7 @@ export function ProductUiUxWidget() {
             {isWireframe ? "STRUCTURAL HIERARCHY" : "PRODUCTION INTERFACE"} ·{" "}
             {isMobile ? "390PX SINGLE-COLUMN" : "1440PX SPLIT DENSITY"}
           </span>
-          <span className="font-['JetBrains_Mono'] text-[11px] text-[#CD5E33]">
+          <span className="font-['JetBrains_Mono'] text-[11px] text-[#B54D25]">
             Click any item to test task-first status flow
           </span>
         </div>
@@ -224,7 +224,7 @@ export function ProductUiUxWidget() {
               <div className="flex items-center gap-2.5 min-w-0">
                 <span
                   className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-                    isWireframe ? "border border-[#121317] bg-transparent" : "bg-[#CD5E33]"
+                    isWireframe ? "border border-[#121317] bg-transparent" : "bg-[#B54D25]"
                   }`}
                 />
                 <span
@@ -239,7 +239,7 @@ export function ProductUiUxWidget() {
                 className={`px-2.5 py-0.5 rounded-full font-['JetBrains_Mono'] text-[10px] shrink-0 ${
                   isWireframe
                     ? "border border-dashed border-[rgba(18,19,23,0.3)] text-[#45474D]"
-                    : "bg-[#CD5E33] text-[#FFFFFF]"
+                    : "bg-[#B54D25] text-[#FFFFFF]"
                 }`}
               >
                 {pendingCount} pending
@@ -351,7 +351,7 @@ export function ProductUiUxWidget() {
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#CD5E33]">
+                    <span className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#B54D25]">
                       {isWireframe ? "DETAIL_PANEL" : "Selected Task"}
                     </span>
                     <span className="font-['JetBrains_Mono'] text-[10px] text-[#45474D]">
@@ -386,8 +386,8 @@ export function ProductUiUxWidget() {
                     isWireframe
                       ? "border border-[#121317] bg-[#FFFFFF] text-[#121317] hover:bg-[#FAF6F3]"
                       : activeRow.status === "Pending Review"
-                      ? "bg-[#CD5E33] text-[#FFFFFF] hover:bg-[#121317]"
-                      : "bg-[#121317] text-[#FFFFFF] hover:bg-[#CD5E33]"
+                      ? "bg-[#B54D25] text-[#FFFFFF] hover:bg-[#121317]"
+                      : "bg-[#121317] text-[#FFFFFF] hover:bg-[#B54D25]"
                   }`}
                 >
                   {activeRow.status === "Pending Review" ? (
@@ -474,7 +474,7 @@ export function DesignSystemsWidget() {
       {/* State Playground Header */}
       <div className="px-5 md:px-7 py-4 bg-[#FAF6F3] border-b border-[rgba(205,94,51,0.18)] flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-xs font-medium text-[#121317]">
-          <MousePointerClick size={14} className="text-[#CD5E33]" />
+          <MousePointerClick size={14} className="text-[#B54D25]" />
           <span>COMPONENT STATE PLAYGROUND</span>
         </div>
 
@@ -506,7 +506,7 @@ export function DesignSystemsWidget() {
           <div className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-4 flex items-start gap-3">
             <Layers size={16} className="text-[#CD5E33] shrink-0 mt-0.5" />
             <div>
-              <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.12em] text-[#CD5E33]">
+              <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.12em] text-[#B54D25]">
                 ACTIVE STATE: {activeState}
               </div>
               <p className="text-xs text-[#45474D] mt-1 leading-relaxed">
@@ -526,12 +526,12 @@ export function DesignSystemsWidget() {
                 disabled={isDisabled}
                 className={`px-5 py-2.5 rounded-full text-xs font-medium transition-all hover:brightness-95 ${
                   isDisabled
-                    ? "bg-[#CD5E33] text-[#FFFFFF] opacity-45 cursor-not-allowed"
+                    ? "bg-[#B54D25] text-[#FFFFFF] opacity-45 cursor-not-allowed"
                     : isHover
                     ? "bg-[#121317] text-[#FFFFFF] -translate-y-0.5 shadow-md"
                     : isFocus
-                    ? "bg-[#CD5E33] text-[#FFFFFF] ring-3 ring-[#CD5E33]/35 ring-offset-2 ring-offset-[#FFFFFF]"
-                    : "bg-[#CD5E33] text-[#FFFFFF]"
+                    ? "bg-[#B54D25] text-[#FFFFFF] ring-3 ring-[#CD5E33]/35 ring-offset-2 ring-offset-[#FFFFFF]"
+                    : "bg-[#B54D25] text-[#FFFFFF]"
                 }`}
               >
                 Primary Action
@@ -544,7 +544,7 @@ export function DesignSystemsWidget() {
                   isDisabled
                     ? "bg-[#121317] text-[#FFFFFF] opacity-45 cursor-not-allowed"
                     : isHover
-                    ? "bg-[#CD5E33] text-[#FFFFFF] -translate-y-0.5 shadow-md"
+                    ? "bg-[#B54D25] text-[#FFFFFF] -translate-y-0.5 shadow-md"
                     : isFocus
                     ? "bg-[#121317] text-[#FFFFFF] ring-3 ring-[#121317]/30 ring-offset-2 ring-offset-[#FFFFFF]"
                     : "bg-[#121317] text-[#FFFFFF]"
@@ -585,7 +585,7 @@ export function DesignSystemsWidget() {
                       isDisabled
                         ? "bg-[#F8F9FC] text-[#45474D] border-[rgba(18,19,23,0.1)] opacity-45"
                         : isHover
-                        ? "bg-[#FAF6F3] text-[#CD5E33] border-[#CD5E33]"
+                        ? "bg-[#FAF6F3] text-[#B54D25] border-[#CD5E33]"
                         : isFocus
                         ? "bg-[#FFFFFF] text-[#121317] border-[#121317] ring-2 ring-[#CD5E33]/40 ring-offset-2"
                         : i === 0
@@ -609,10 +609,10 @@ export function DesignSystemsWidget() {
                     isDisabled
                       ? "bg-[#F8F9FC] text-[#45474D] opacity-45"
                       : isFocus
-                      ? "bg-[#FAF6F3] text-[#CD5E33] ring-2 ring-[#CD5E33]/40 ring-offset-2"
+                      ? "bg-[#FAF6F3] text-[#B54D25] ring-2 ring-[#CD5E33]/40 ring-offset-2"
                       : isHover
-                      ? "bg-[#CD5E33] text-[#FFFFFF]"
-                      : "bg-[#FAF6F3] text-[#CD5E33] border border-[rgba(205,94,51,0.28)]"
+                      ? "bg-[#B54D25] text-[#FFFFFF]"
+                      : "bg-[#FAF6F3] text-[#B54D25] border border-[rgba(205,94,51,0.28)]"
                   }`}
                 >
                   <Sparkles size={11} />
@@ -654,7 +654,7 @@ export function DesignSystemsWidget() {
                     : "bg-[#FAF6F3] border-[rgba(205,94,51,0.25)]"
                 }`}
               >
-                <AlertCircle size={16} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                <AlertCircle size={16} className="text-[#B54D25] shrink-0 mt-0.5" />
                 <div className="text-xs text-[#121317] leading-relaxed">
                   <span className="font-medium">Action Notice:</span> Milestone review requires
                   stakeholder sign-off before engineering handoff.
@@ -692,7 +692,7 @@ export function DesignSystemsWidget() {
                   onClick={() => setTokenTab("spacing")}
                   className={`px-3 py-1 rounded-full font-['JetBrains_Mono'] text-[10.5px] transition-colors ${
                     tokenTab === "spacing"
-                      ? "bg-[#CD5E33] text-[#FFFFFF]"
+                      ? "bg-[#B54D25] text-[#FFFFFF]"
                       : "bg-white/10 text-[#E5E7EB] hover:bg-white/20"
                   }`}
                 >
@@ -703,7 +703,7 @@ export function DesignSystemsWidget() {
                   onClick={() => setTokenTab("typography")}
                   className={`px-3 py-1 rounded-full font-['JetBrains_Mono'] text-[10.5px] transition-colors ${
                     tokenTab === "typography"
-                      ? "bg-[#CD5E33] text-[#FFFFFF]"
+                      ? "bg-[#B54D25] text-[#FFFFFF]"
                       : "bg-white/10 text-[#E5E7EB] hover:bg-white/20"
                   }`}
                 >
@@ -716,18 +716,18 @@ export function DesignSystemsWidget() {
                 onClick={copyTokens}
                 className="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10.5px] font-['JetBrains_Mono'] inline-flex items-center gap-1.5 transition-colors"
               >
-                {copied ? <Check size={12} className="text-[#CD5E33]" /> : <Copy size={12} />}
+                {copied ? <Check size={12} className="text-[#B54D25]" /> : <Copy size={12} />}
                 <span>{copied ? "Copied" : "Copy Tokens"}</span>
               </button>
             </div>
 
-            <pre className="font-['JetBrains_Mono'] text-xs text-[#F8F9FC] leading-relaxed whitespace-pre-wrap overflow-x-auto">
+            <pre tabIndex={0} className="font-['JetBrains_Mono'] text-xs text-[#F8F9FC] leading-relaxed whitespace-pre-wrap overflow-x-auto">
               {activeSnippet}
             </pre>
 
             {/* Quick Scale Reference */}
             <div className="mt-6 pt-5 border-t border-white/10 space-y-2.5">
-              <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.14em] text-[#CD5E33]">
+              <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.14em] text-[#B54D25]">
                 VERIFIED PALETTE SWATCHES
               </div>
               <div className="grid grid-cols-5 gap-2">
@@ -889,7 +889,7 @@ export function AdsMotionContentWidget() {
               }}
               className={`px-3 py-1.5 rounded-full font-['JetBrains_Mono'] text-[11px] font-medium border transition-colors ${
                 formatIdx === idx
-                  ? "bg-[#CD5E33] text-white border-[#CD5E33]"
+                  ? "bg-[#B54D25] text-white border-[#CD5E33]"
                   : "bg-white/5 text-[#D1D5DB] border-white/10 hover:bg-white/15"
               }`}
             >

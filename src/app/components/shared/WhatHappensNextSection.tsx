@@ -235,7 +235,7 @@ export function WhatHappensNextSection({
 
         {/* Interactive Architectural Onboarding Track */}
         <ScrollReveal y={20} className="relative">
-          <div
+          <div tabIndex={0}
             ref={trackRef}
             onScroll={handleScroll}
             className="flex md:grid md:grid-cols-2 lg:grid-cols-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 md:gap-5 pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-smooth"

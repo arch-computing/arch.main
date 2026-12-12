@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, useState } from "react";
 import { Link } from "react-router";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import {
@@ -16,10 +16,18 @@ import {
 } from "lucide-react";
 import { WorkShowcase } from "../../components/WorkShowcase";
 import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
-import { DeliveryPipelineSection } from "../../components/shared/DeliveryPipelineSection";
-import { WhatHappensNextSection } from "../../components/shared/WhatHappensNextSection";
-import { CTASection } from "../../components/CTASection";
+import { LazySection } from "../../components/shared/LazySection";
 import { ScrollReveal } from "../../components/shared/ScrollMotion";
+
+const DeliveryPipelineSection = lazy(() =>
+  import("../../components/shared/DeliveryPipelineSection").then((m) => ({ default: m.DeliveryPipelineSection }))
+);
+const WhatHappensNextSection = lazy(() =>
+  import("../../components/shared/WhatHappensNextSection").then((m) => ({ default: m.WhatHappensNextSection }))
+);
+const CTASection = lazy(() =>
+  import("../../components/CTASection").then((m) => ({ default: m.CTASection }))
+);
 
 interface ArchitectureLayer {
   id: string;
@@ -162,9 +170,9 @@ export function CaseStudies() {
       <section className="relative overflow-hidden pt-28 md:pt-36 pb-14 md:pb-20 bg-white">
         <HeroAtmosphere variant="brand" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
-          <ScrollReveal y={18} className="max-w-3xl">
+          <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2.5 mb-5">
-              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 ENGINEERING SHOWCASE
               </span>
@@ -181,7 +189,7 @@ export function CaseStudies() {
             <div className="flex flex-wrap items-center gap-3.5">
               <Link
                 to="/products/smart-report-engine"
-                className="px-6 py-3.5 rounded-full bg-[#CD5E33] hover:bg-[#121317] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                className="px-6 py-3.5 rounded-full bg-[#B54D25] hover:bg-[#121317] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
               >
                 <Play size={14} className="fill-current" />
                 <span>Explore Smart Report Engine</span>
@@ -189,7 +197,7 @@ export function CaseStudies() {
               </Link>
               <Link
                 to="/demos/academic-control-room"
-                className="px-6 py-3.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                className="px-6 py-3.5 rounded-full bg-[#121317] hover:bg-[#B54D25] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
               >
                 <span>Launch Interactive Sandbox</span>
                 <ArrowRight size={15} />
@@ -199,7 +207,7 @@ export function CaseStudies() {
                 <span>2–4 weeks standard · 1–2 weeks Aura AI (Beta)</span>
               </div>
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
 
@@ -211,7 +219,7 @@ export function CaseStudies() {
           <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 md:mb-12">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2.5 mb-4">
-                <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+                <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
                 <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                   SYSTEM ARCHITECTURE &amp; OFFLINE-SYNC EXPLORER
                 </span>
@@ -226,7 +234,7 @@ export function CaseStudies() {
 
             <Link
               to="/demos/academic-control-room"
-              className="w-fit px-5 py-3 min-h-[44px] rounded-full bg-[#121317] hover:bg-[#CD5E33] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center gap-2 transition-all shrink-0"
+              className="w-fit px-5 py-3 min-h-[44px] rounded-full bg-[#121317] hover:bg-[#B54D25] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center gap-2 transition-all shrink-0"
             >
               <span>Test Offline Sync in Live Sandbox</span>
               <ArrowUpRight size={15} className="shrink-0" />
@@ -297,9 +305,9 @@ export function CaseStudies() {
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                       <div className="inline-flex items-center gap-3">
-                        <ActiveIcon size={24} strokeWidth={1.65} className="text-[#CD5E33] shrink-0" />
+                        <ActiveIcon size={24} strokeWidth={1.65} className="text-[#B54D25] shrink-0" />
                         <div>
-                          <div className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#CD5E33]">
+                          <div className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#B54D25]">
                             {activeLayer.badge}
                           </div>
                           <h3 className="text-xl sm:text-2xl font-[450] tracking-[-0.02em] text-[#121317]">
@@ -309,7 +317,7 @@ export function CaseStudies() {
                       </div>
 
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[11px] text-[#45474D]">
-                        <Layers size={12} className="text-[#CD5E33]" />
+                        <Layers size={12} className="text-[#B54D25]" />
                         <span>{activeLayer.shortLabel}</span>
                       </span>
                     </div>
@@ -324,7 +332,7 @@ export function CaseStudies() {
                           key={guarantee}
                           className="flex items-start gap-2.5 text-sm text-[#121317]"
                         >
-                          <CheckCircle2 size={16} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                          <CheckCircle2 size={16} className="text-[#B54D25] shrink-0 mt-0.5" />
                           <span>{guarantee}</span>
                         </li>
                       ))}
@@ -373,16 +381,16 @@ export function CaseStudies() {
 
                   <div className="mt-6 pt-5 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-4">
                     <div className="inline-flex items-center gap-2 text-xs text-[#45474D]">
-                      <ShieldCheck size={15} className="text-[#CD5E33] shrink-0" />
+                      <ShieldCheck size={15} className="text-[#B54D25] shrink-0" />
                       <span>{activeLayer.verifiedStat}</span>
                     </div>
 
                     <Link
                       to="/demos/academic-control-room"
-                      className="inline-flex items-center gap-2 text-sm font-medium text-[#121317] hover:text-[#CD5E33] transition-colors"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-[#121317] hover:text-[#B54D25] transition-colors"
                     >
                       <span>Try in Academic Control Room</span>
-                      <ArrowUpRight size={15} className="text-[#CD5E33]" />
+                      <ArrowUpRight size={15} className="text-[#B54D25]" />
                     </Link>
                   </div>
                 </motion.div>
@@ -392,18 +400,24 @@ export function CaseStudies() {
         </div>
       </section>
 
-      <DeliveryPipelineSection surface="whisper" />
-      <WhatHappensNextSection surface="white" />
-      <CTASection
-        themeKey="education"
-        eyebrow="SIMILAR ARCHITECTURE"
-        title="Want production-grade operations built for your organization?"
-        subtitle="Bring us your operational workflow—we engineer offline-resilient, role-scoped software in 2–4 weeks with Mobile Money or Card milestones and 100% Source Code ownership."
-        primaryLabel="Scope a Similar System"
-        primaryHref="/contact"
-        secondaryLabel="Launch Academic Sandbox"
-        secondaryHref="/demos/academic-control-room"
-      />
+      <LazySection minHeight="240px">
+        <DeliveryPipelineSection surface="whisper" />
+      </LazySection>
+      <LazySection minHeight="220px">
+        <WhatHappensNextSection surface="white" />
+      </LazySection>
+      <LazySection minHeight="220px">
+        <CTASection
+          themeKey="education"
+          eyebrow="SIMILAR ARCHITECTURE"
+          title="Want production-grade operations built for your organization?"
+          subtitle="Bring us your operational workflow—we engineer offline-resilient, role-scoped software in 2–4 weeks with Mobile Money or Card milestones and 100% Source Code ownership."
+          primaryLabel="Scope a Similar System"
+          primaryHref="/contact"
+          secondaryLabel="Launch Academic Sandbox"
+          secondaryHref="/demos/academic-control-room"
+        />
+      </LazySection>
     </div>
   );
 }

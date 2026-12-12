@@ -10,12 +10,12 @@ export function WebCommerceVisual({ compact = false }: { compact?: boolean }) {
       {/* Top browser bar */}
       <div className="flex items-center justify-between pb-2.5 border-b border-[rgba(18,19,23,0.07)]">
         <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-[#CD5E33]" />
+          <span className="w-2 h-2 rounded-full bg-[#B54D25]" />
           <span className="w-2 h-2 rounded-full bg-[#CDD4DC]" />
           <span className="w-2 h-2 rounded-full bg-[#CDD4DC]" />
         </div>
         <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.07)] font-['JetBrains_Mono'] text-[10px] text-[#45474D]">
-          <Globe size={10} className="text-[#CD5E33]" />
+          <Globe size={10} className="text-[#B54D25]" />
           <span>store.arch-client.ug</span>
         </div>
       </div>
@@ -34,7 +34,7 @@ export function WebCommerceVisual({ compact = false }: { compact?: boolean }) {
           }`}
         >
           <div>
-            <div className="font-['JetBrains_Mono'] text-[9px] uppercase tracking-[0.14em] text-[#CD5E33] mb-1">
+            <div className="font-['JetBrains_Mono'] text-[9px] uppercase tracking-[0.14em] text-[#B54D25] mb-1">
               MOBILE-FIRST PORTAL
             </div>
             <div className="text-xs font-medium text-[#121317] leading-snug">
@@ -68,11 +68,11 @@ export function WebCommerceVisual({ compact = false }: { compact?: boolean }) {
           >
             <div className="px-2 py-1 rounded-md bg-white border border-[rgba(18,19,23,0.08)] text-[10px] font-medium text-[#121317] flex items-center justify-between gap-1 whitespace-nowrap">
               <span>MTN MoMo</span>
-              <Check size={10} className="text-[#CD5E33] shrink-0" />
+              <Check size={10} className="text-[#B54D25] shrink-0" />
             </div>
             <div className="px-2 py-1 rounded-md bg-white border border-[rgba(18,19,23,0.08)] text-[10px] font-medium text-[#121317] flex items-center justify-between gap-1 whitespace-nowrap">
               <span>Airtel / Card</span>
-              <Check size={10} className="text-[#CD5E33] shrink-0" />
+              <Check size={10} className="text-[#B54D25] shrink-0" />
             </div>
           </div>
         </div>
@@ -152,7 +152,7 @@ export function ArchAIVisual({ compact = false }: { compact?: boolean }) {
       {/* Footer */}
       <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[10px] font-['JetBrains_Mono'] text-[#A1A6B3]">
         <span>HUMAN HANDOFF GUARDRAILS</span>
-        <span className="text-[#CD5E33]">1–2 WEEKS</span>
+        <span className="text-[#E87A4F]">1–2 WEEKS</span>
       </div>
     </div>
   );
@@ -170,7 +170,7 @@ export function DesignSystemVisual({ compact = false }: { compact?: boolean }) {
         <span className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.14em] text-[#45474D]">
           DESIGN SYSTEM TOKENS
         </span>
-        <span className="font-['JetBrains_Mono'] text-[10px] text-[#CD5E33] font-medium">
+        <span className="font-['JetBrains_Mono'] text-[10px] text-[#B54D25] font-medium">
           SOURCE FILES
         </span>
       </div>
@@ -191,7 +191,7 @@ export function DesignSystemVisual({ compact = false }: { compact?: boolean }) {
           <div className="font-['JetBrains_Mono'] text-[9px] text-[#6B7280] uppercase">Palette</div>
           <div className="grid grid-cols-4 gap-1.5 my-1.5">
             <span className="h-6 rounded-md bg-[#121317]" title="#121317" />
-            <span className="h-6 rounded-md bg-[#CD5E33]" title="#CD5E33" />
+            <span className="h-6 rounded-md bg-[#B54D25]" title="#CD5E33" />
             <span className="h-6 rounded-md bg-[#F8F9FC] border border-[rgba(18,19,23,0.12)]" title="#F8F9FC" />
             <span className="h-6 rounded-md bg-white border border-[rgba(18,19,23,0.12)]" title="#FFFFFF" />
           </div>

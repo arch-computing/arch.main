@@ -124,7 +124,7 @@ export function OperationalHighlightsSection({
           </h2>
         </div>
 
-        <div
+        <div tabIndex={0}
           ref={trackRef}
           onScroll={onScroll}
           className="flex md:grid md:grid-cols-3 gap-3.5 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"

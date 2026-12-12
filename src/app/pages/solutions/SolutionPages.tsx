@@ -135,7 +135,7 @@ function EducationSolutionWidget() {
       </div>
 
       {/* Role Workflow Tabs */}
-      <div
+      <div tabIndex={0}
         className="px-4 sm:px-6 pt-4 sm:pt-5 pb-3 border-b border-[rgba(18,19,23,0.08)] flex sm:flex-wrap overflow-x-auto sm:overflow-visible gap-2 hide-scrollbar"
         style={{ backgroundColor: theme.softBgHex }}
       >
@@ -583,7 +583,7 @@ function RetailSmesSolutionWidget() {
             <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D]">
               SELECT BRANCH LEDGER
             </span>
-            <div className="flex sm:flex-wrap overflow-x-auto sm:overflow-visible gap-1.5 hide-scrollbar max-w-full">
+            <div tabIndex={0} className="flex sm:flex-wrap overflow-x-auto sm:overflow-visible gap-1.5 hide-scrollbar max-w-full">
               {(Object.keys(INITIAL_STOCK) as BranchKey[]).map((key) => (
                 <button
                   key={key}
@@ -1234,7 +1234,7 @@ function ProfessionalServicesSolutionWidget() {
       </div>
 
       <div className="p-4 sm:p-6 md:p-8 space-y-5">
-        <div className="flex sm:flex-wrap overflow-x-auto sm:overflow-visible gap-2 hide-scrollbar">
+        <div tabIndex={0} className="flex sm:flex-wrap overflow-x-auto sm:overflow-visible gap-2 hide-scrollbar">
           {[
             { id: "intake", label: "01. Client Matter Intake" },
             { id: "aura-triage", label: "02. Aura AI (Beta) Qualification" },
@@ -1311,7 +1311,7 @@ function ProfessionalServicesSolutionWidget() {
                 <button
                   type="button"
                   onClick={() => setApprovedByPartner((v) => !v)}
-                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] active:scale-[0.97] text-white text-xs font-medium transition-all"
+                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#121317] hover:bg-[#B54D25] active:scale-[0.97] text-white text-xs font-medium transition-all"
                 >
                   {approvedByPartner
                     ? "Reset Partner Approval Gate"

@@ -1,20 +1,54 @@
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { AntigravityHero } from "../components/AntigravityHero";
-import { VideoShowcase } from "../components/VideoShowcase";
-import { OrbitalDock } from "../components/video-showcase/OrbitalDock";
-import { ScrollTypedStatement } from "../components/shared/ScrollMotion";
-import { QuickAnswerSection } from "../components/QuickAnswerSection";
-import { TrustSection } from "../components/TrustSection";
-import { ServicesSection } from "../components/ServicesSection";
-import { OurPrototypesSection } from "../components/shared/OurPrototypesSection";
-import { InteractiveDemosSection } from "../components/shared/InteractiveDemosSection";
-import { DeliveryPipelineSection } from "../components/shared/DeliveryPipelineSection";
-import { TargetAudienceSection } from "../components/TargetAudienceSection";
-import { CommercialTrustSection } from "../components/shared/CommercialTrustSection";
-import { AuraAISection } from "../components/AuraAISection";
-import { FAQAccordionSection, FAQItem } from "../components/shared/FAQAccordionSection";
-import { NewsSection } from "../components/NewsSection";
-import { WhatHappensNextSection } from "../components/shared/WhatHappensNextSection";
-import { CTASection } from "../components/CTASection";
+import type { FAQItem } from "../components/shared/FAQAccordionSection";
+
+const VideoShowcase = lazy(() => import("../components/VideoShowcase").then((m) => ({ default: m.VideoShowcase })));
+const OrbitalDock = lazy(() => import("../components/video-showcase/OrbitalDock").then((m) => ({ default: m.OrbitalDock })));
+const ScrollTypedStatement = lazy(() => import("../components/shared/ScrollMotion").then((m) => ({ default: m.ScrollTypedStatement })));
+const QuickAnswerSection = lazy(() => import("../components/QuickAnswerSection").then((m) => ({ default: m.QuickAnswerSection })));
+const TrustSection = lazy(() => import("../components/TrustSection").then((m) => ({ default: m.TrustSection })));
+const ServicesSection = lazy(() => import("../components/ServicesSection").then((m) => ({ default: m.ServicesSection })));
+const OurPrototypesSection = lazy(() => import("../components/shared/OurPrototypesSection").then((m) => ({ default: m.OurPrototypesSection })));
+const InteractiveDemosSection = lazy(() => import("../components/shared/InteractiveDemosSection").then((m) => ({ default: m.InteractiveDemosSection })));
+const DeliveryPipelineSection = lazy(() => import("../components/shared/DeliveryPipelineSection").then((m) => ({ default: m.DeliveryPipelineSection })));
+const TargetAudienceSection = lazy(() => import("../components/TargetAudienceSection").then((m) => ({ default: m.TargetAudienceSection })));
+const CommercialTrustSection = lazy(() => import("../components/shared/CommercialTrustSection").then((m) => ({ default: m.CommercialTrustSection })));
+const AuraAISection = lazy(() => import("../components/AuraAISection").then((m) => ({ default: m.AuraAISection })));
+const FAQAccordionSection = lazy(() => import("../components/shared/FAQAccordionSection").then((m) => ({ default: m.FAQAccordionSection })));
+const NewsSection = lazy(() => import("../components/NewsSection").then((m) => ({ default: m.NewsSection })));
+const WhatHappensNextSection = lazy(() => import("../components/shared/WhatHappensNextSection").then((m) => ({ default: m.WhatHappensNextSection })));
+const CTASection = lazy(() => import("../components/CTASection").then((m) => ({ default: m.CTASection })));
+
+function LazySection({ children, minHeight = "120px" }: { children: ReactNode; minHeight?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || visible) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "120px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [visible]);
+
+  return (
+    <div ref={ref} style={visible ? undefined : { minHeight }}>
+      {visible ? <Suspense fallback={<div style={{ minHeight }} />}>{children}</Suspense> : null}
+    </div>
+  );
+}
 
 const HOME_FAQS: FAQItem[] = [
   {
@@ -27,15 +61,11 @@ const HOME_FAQS: FAQItem[] = [
   },
   {
     q: "How do payments and milestones work?",
-    a: "Projects are structured into clear written milestones. We accept Mobile Money (MTN MoMo and Airtel Money) and Card. After kick-off, you inspect working progress at each stage before releasing the next milestone payment.",
+    a: "We agree on clear, written milestones before writing code. Payments are accepted via Mobile Money (MTN MoMo and Airtel Money) or Card, and upon full payment, 100% of the Source Code and Design Files are handed over to you.",
   },
   {
-    q: "Who owns the source code and design files?",
-    a: "You do. Upon full payment, 100% of the Source Code and Design Files are handed over directly to your organization so you can host, extend, and operate your software with zero vendor lock-in.",
-  },
-  {
-    q: "Can we see real systems Arch Computing has already built?",
-    a: "Yes. Above on this page and in our Case Studies section, you can inspect our live Ugandan school management and bilingual PDF reporting engine—currently used by over 20 teachers and 19 active staff, managing 207 enrolled learners and 1,600+ marks records.",
+    q: "Can we test your work before committing?",
+    a: "Yes. Visit our Interactive Demos hub to inspect live prototypes including Smart Report Engine v2, Aura AI Control Tower, and Commerce POS & MoMo—or book a discovery call to walk through relevant systems.",
   },
   {
     q: "Do you work with Ugandan businesses as well as international or remote teams?",
@@ -51,26 +81,28 @@ export function Home() {
   return (
     <div className="flex flex-col bg-white overflow-x-clip">
       <AntigravityHero />
-      <VideoShowcase />
-      <OrbitalDock />
-      <ScrollTypedStatement
-        eyebrow="ARCH COMPUTING · UGANDA"
-        text="Arch Computing is our digital engineering studio—turning tangled operations into fast, owned software."
-        className="!py-12 md:!py-28"
-      />
-      <QuickAnswerSection />
-      <TrustSection />
-      <ServicesSection />
-      <OurPrototypesSection />
-      <InteractiveDemosSection />
-      <DeliveryPipelineSection surface="whisper" />
-      <TargetAudienceSection />
-      <CommercialTrustSection surface="whisper" />
-      <AuraAISection />
-      <FAQAccordionSection items={HOME_FAQS} surface="whisper" />
-      <NewsSection />
-      <WhatHappensNextSection surface="whisper" />
-      <CTASection />
+      <LazySection minHeight="320px"><VideoShowcase /></LazySection>
+      <LazySection minHeight="220px"><OrbitalDock /></LazySection>
+      <LazySection minHeight="180px">
+        <ScrollTypedStatement
+          eyebrow="ARCH COMPUTING · UGANDA"
+          text="Arch Computing is our digital engineering studio—turning tangled operations into fast, owned software."
+          className="!py-12 md:!py-28"
+        />
+      </LazySection>
+      <LazySection minHeight="240px"><QuickAnswerSection /></LazySection>
+      <LazySection minHeight="240px"><TrustSection /></LazySection>
+      <LazySection minHeight="320px"><ServicesSection /></LazySection>
+      <LazySection minHeight="280px"><OurPrototypesSection /></LazySection>
+      <LazySection minHeight="320px"><InteractiveDemosSection /></LazySection>
+      <LazySection minHeight="280px"><DeliveryPipelineSection surface="whisper" /></LazySection>
+      <LazySection minHeight="280px"><TargetAudienceSection /></LazySection>
+      <LazySection minHeight="280px"><CommercialTrustSection surface="whisper" /></LazySection>
+      <LazySection minHeight="320px"><AuraAISection /></LazySection>
+      <LazySection minHeight="240px"><FAQAccordionSection items={HOME_FAQS} surface="whisper" /></LazySection>
+      <LazySection minHeight="240px"><NewsSection /></LazySection>
+      <LazySection minHeight="240px"><WhatHappensNextSection surface="whisper" /></LazySection>
+      <LazySection minHeight="220px"><CTASection /></LazySection>
     </div>
   );
 }

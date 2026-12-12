@@ -33,7 +33,7 @@ const AURA_AI_CONFIG: ServicePageConfig = {
         description:
           "Financial ledger matches, edge-case replies, and low-confidence intents pause cleanly inside an operator review queue for human confirmation.",
         icon: UserCheck,
-        accentHex: "#CD5E33",
+        accentHex: "#B54D25",
         spotlightRgba: "rgba(205, 94, 51, 0.28)",
         bgStart: "#160D0A",
         bgEnd: "#261712",
@@ -100,7 +100,7 @@ const AURA_AI_CONFIG: ServicePageConfig = {
       <ArchAIVisual />
       <div className="pt-3 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#45474D]">
         <span className="font-medium text-[#121317]">Aura AI · Orchestration &amp; Control Tower (Beta)</span>
-        <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] text-[#CD5E33]">
+        <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] text-[#B54D25]">
           BETA · HUMAN-GATED SPRINTS
         </span>
       </div>

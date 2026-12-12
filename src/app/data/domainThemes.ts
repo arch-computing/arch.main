@@ -24,7 +24,7 @@ export const DOMAIN_THEMES: Record<DomainThemeKey, DomainTheme> = {
   brand: {
     key: "brand",
     label: "Software Engineering",
-    accentHex: "#CD5E33",
+    accentHex: "#B54D25",
     accentDarkHex: "#A84620",
     softBgHex: "#FAF6F3",
     softBorderRgba: "rgba(205, 94, 51, 0.24)",
@@ -80,7 +80,7 @@ export const DOMAIN_THEMES: Record<DomainThemeKey, DomainTheme> = {
   healthcare: {
     key: "healthcare",
     label: "Clinics & Healthcare",
-    accentHex: "#0F9D76",
+    accentHex: "#0B7A5C",
     accentDarkHex: "#0B7A5B",
     softBgHex: "#ECFDF5",
     softBorderRgba: "rgba(15, 157, 118, 0.24)",
@@ -88,7 +88,7 @@ export const DOMAIN_THEMES: Record<DomainThemeKey, DomainTheme> = {
   retail: {
     key: "retail",
     label: "Retail, POS & SMEs",
-    accentHex: "#059669",
+    accentHex: "#047857",
     accentDarkHex: "#047857",
     softBgHex: "#ECFDF5",
     softBorderRgba: "rgba(5, 150, 105, 0.22)",

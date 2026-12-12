@@ -247,7 +247,7 @@ export function DemosHub() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 items-end">
           <div className="lg:col-span-8">
             <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] mb-4 md:mb-5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#CD5E33] shrink-0" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#B54D25] shrink-0" />
               <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] text-[#45474D]">
                 INTERACTIVE ENGINEERING SANDBOXES
               </span>
@@ -294,7 +294,7 @@ export function DemosHub() {
             </div>
             <Link
               to="/demos/academic-control-room"
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] active:scale-[0.97] text-white text-xs sm:text-sm font-medium w-full sm:w-fit transition-all"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#B54D25] hover:bg-[#B54D25] active:scale-[0.97] text-white text-xs sm:text-sm font-medium w-full sm:w-fit transition-all"
             >
               <span>Launch Academic Sandbox</span>
               <ArrowRight size={15} className="shrink-0" />
@@ -328,7 +328,7 @@ export function DemosHub() {
               </p>
             </div>
 
-            <div
+            <div tabIndex={0}
               className="flex md:flex-wrap overflow-x-auto md:overflow-visible gap-2 -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-1 md:pb-0 hide-scrollbar"
               role="tablist"
               aria-label="Filter demo prototypes by category"
@@ -356,7 +356,7 @@ export function DemosHub() {
           </div>
 
           {/* Cards Grid / Mobile Touch-Snap Carousel */}
-          <div
+          <div tabIndex={0}
             ref={demosCarousel.trackRef}
             onScroll={demosCarousel.onScroll}
             className="flex md:grid md:grid-cols-1 lg:grid-cols-2 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
@@ -439,7 +439,7 @@ export function DemosHub() {
                             >
                               <CheckCircle2
                                 size={15}
-                                className="text-[#CD5E33] shrink-0 mt-0.5"
+                                className="text-[#B54D25] shrink-0 mt-0.5"
                               />
                               <span>{point}</span>
                             </li>
@@ -465,7 +465,7 @@ export function DemosHub() {
                     <div className="pt-4 sm:pt-5 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
                       <Link
                         to={proto.launchHref}
-                        className="w-full sm:w-auto min-h-[44px] px-5 py-3 rounded-full bg-[#121317] hover:bg-[#CD5E33] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
+                        className="w-full sm:w-auto min-h-[44px] px-5 py-3 rounded-full bg-[#121317] hover:bg-[#B54D25] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
                       >
                         <span>Launch Interactive Demo</span>
                         <ArrowRight size={15} />
@@ -485,7 +485,7 @@ export function DemosHub() {
                         className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] active:scale-[0.97] border border-[rgba(18,19,23,0.08)] text-[#121317] text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-all"
                       >
                         <span>Scope similar build</span>
-                        <ArrowUpRight size={14} className="text-[#CD5E33]" />
+                        <ArrowUpRight size={14} className="text-[#B54D25]" />
                       </Link>
                     </div>
                   </motion.article>
@@ -505,13 +505,13 @@ export function DemosHub() {
       {/* Why Arch Engineering Sandboxes */}
       <section className="py-12 md:py-20 overflow-x-clip bg-white border-t border-[rgba(18,19,23,0.08)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
-          <div
+          <div tabIndex={0}
             ref={pillarsCarousel.trackRef}
             onScroll={pillarsCarousel.onScroll}
             className="flex md:grid md:grid-cols-3 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
           >
             <div className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none rounded-2xl sm:rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 sm:p-6 transition-all duration-300 md:hover:-translate-y-0.5 hover:bg-white">
-              <Layers size={22} strokeWidth={1.65} className="text-[#CD5E33] mb-3.5 sm:mb-4" />
+              <Layers size={22} strokeWidth={1.65} className="text-[#B54D25] mb-3.5 sm:mb-4" />
               <h3 className="text-lg font-medium text-[#121317] mb-2">
                 Click-through clarity upfront
               </h3>
@@ -533,7 +533,7 @@ export function DemosHub() {
             </div>
 
             <div className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none rounded-2xl sm:rounded-3xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] p-5 sm:p-6 transition-all duration-300 md:hover:-translate-y-0.5">
-              <Code2 size={22} strokeWidth={1.65} className="text-[#CD5E33] mb-3.5 sm:mb-4" />
+              <Code2 size={22} strokeWidth={1.65} className="text-[#B54D25] mb-3.5 sm:mb-4" />
               <h3 className="text-lg font-medium text-[#121317] mb-2">
                 100% Source Code &amp; Design ownership
               </h3>

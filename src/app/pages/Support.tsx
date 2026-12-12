@@ -360,7 +360,7 @@ export function Support() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2.5 mb-4 md:mb-5">
-              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 CLIENT CONTINUITY · SUPPORT
               </span>
@@ -390,7 +390,7 @@ export function Support() {
                 href={getPhoneHref()}
                 className="min-h-[46px] px-5 py-3.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] active:scale-[0.97] border border-[rgba(18,19,23,0.1)] text-[#121317] text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
               >
-                <Phone size={15} className="text-[#CD5E33]" />
+                <Phone size={15} className="text-[#B54D25]" />
                 <span>Call {BRAND.phoneDisplay}</span>
               </a>
 
@@ -404,7 +404,7 @@ export function Support() {
             </div>
 
             <div className="mt-6 md:mt-8 inline-flex items-center gap-2 text-xs font-['JetBrains_Mono'] text-[#6B7280]">
-              <MapPin size={14} className="text-[#CD5E33] shrink-0" />
+              <MapPin size={14} className="text-[#B54D25] shrink-0" />
               <span>Kampala &amp; Mukono, Uganda · Serving local and remote teams</span>
             </div>
           </div>
@@ -418,7 +418,7 @@ export function Support() {
             <div
               ref={channelsCarousel.trackRef}
               onScroll={channelsCarousel.onScroll}
-              className="flex md:grid md:grid-cols-2 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
+              tabIndex={0} className="flex md:grid md:grid-cols-2 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
             >
               {SUPPORT_CHANNELS.map((ch) => {
                 const Icon = ch.icon;
@@ -432,7 +432,7 @@ export function Support() {
                         <Icon
                           size={22}
                           strokeWidth={1.75}
-                          className={ch.accent ? "text-[#CD5E33]" : "text-emerald-600"}
+                          className={ch.accent ? "text-[#B54D25]" : "text-emerald-600"}
                         />
                         <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-[#6B7280]">
                           {ch.eyebrow}
@@ -453,7 +453,7 @@ export function Support() {
                       rel={ch.external ? "noopener noreferrer" : undefined}
                       className={`w-full sm:w-fit min-h-[44px] px-6 py-3 rounded-full text-sm font-medium inline-flex items-center justify-center gap-2 active:scale-[0.97] transition-all ${
                         ch.accent
-                          ? "bg-[#CD5E33] hover:bg-[#B54D25] text-white"
+                          ? "bg-[#B54D25] hover:bg-[#B54D25] text-white"
                           : "bg-[#121317] hover:bg-[#2F3034] text-white"
                       }`}
                     >
@@ -474,7 +474,7 @@ export function Support() {
 
           <div className="mb-7 md:mb-10">
             <div className="inline-flex items-center gap-2.5 mb-2.5 sm:mb-3">
-              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 HOW CONTINUITY WORKS
               </span>
@@ -487,7 +487,7 @@ export function Support() {
           <div
             ref={pillarsCarousel.trackRef}
             onScroll={pillarsCarousel.onScroll}
-            className="flex lg:grid lg:grid-cols-3 gap-3.5 lg:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 pb-2 lg:pb-0"
+            tabIndex={0} className="flex lg:grid lg:grid-cols-3 gap-3.5 lg:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 pb-2 lg:pb-0"
           >
             {CONTINUITY_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
@@ -498,8 +498,8 @@ export function Support() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4 sm:mb-6">
-                      <Icon size={22} strokeWidth={1.75} className="text-[#CD5E33]" />
-                      <span className="font-['JetBrains_Mono'] text-xs font-medium text-[#CD5E33]">
+                      <Icon size={22} strokeWidth={1.75} className="text-[#B54D25]" />
+                      <span className="font-['JetBrains_Mono'] text-xs font-medium text-[#B54D25]">
                         {pillar.num}
                       </span>
                     </div>
@@ -515,7 +515,7 @@ export function Support() {
                   <ul className="space-y-2 sm:space-y-2.5 pt-4 sm:pt-5 border-t border-[rgba(18,19,23,0.08)]">
                     {pillar.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-2.5 text-xs text-[#45474D]">
-                        <CheckCircle2 size={14} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                        <CheckCircle2 size={14} className="text-[#B54D25] shrink-0 mt-0.5" />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -539,7 +539,7 @@ export function Support() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           <div className="max-w-2xl mb-7 md:mb-10">
             <div className="inline-flex items-center gap-2.5 mb-2.5 sm:mb-3">
-              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 POST-LAUNCH SLA &amp; CONTINUITY SELECTOR
               </span>
@@ -552,7 +552,7 @@ export function Support() {
             </p>
           </div>
 
-          <div
+          <div tabIndex={0}
             className="flex sm:grid sm:grid-cols-3 gap-2.5 sm:gap-3 overflow-x-auto sm:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0 mb-6 sm:mb-8"
             role="tablist"
             aria-label="Post-launch continuity tracks"
@@ -573,12 +573,16 @@ export function Support() {
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3 mb-1.5 sm:mb-2">
-                    <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
+                    <span
+                      className={`font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] ${
+                        isSelected ? "text-[#E87A4F]" : "text-[#B54D25]"
+                      }`}
+                    >
                       {track.windowLabel}
                     </span>
                     <span
                       className={`w-2 h-2 rounded-full shrink-0 ${
-                        isSelected ? "bg-[#CD5E33]" : "bg-[rgba(18,19,23,0.16)]"
+                        isSelected ? "bg-[#B54D25]" : "bg-[rgba(18,19,23,0.16)]"
                       }`}
                     />
                   </div>
@@ -601,7 +605,7 @@ export function Support() {
             >
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 pb-5 sm:pb-7 mb-5 sm:mb-7 border-b border-[rgba(18,19,23,0.08)]">
                 <div className="max-w-2xl">
-                  <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-[#CD5E33] mb-2">
+                  <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-[#B54D25] mb-2">
                     <span>{activeTrack.label}</span>
                     <span aria-hidden="true">·</span>
                     <span>{activeTrack.windowLabel}</span>
@@ -619,25 +623,25 @@ export function Support() {
                   className="w-full sm:w-fit shrink-0 px-5 py-3 min-h-[44px] rounded-full bg-[#121317] hover:bg-[#2F3034] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
                 >
                   <span>Discuss {activeTrack.label}</span>
-                  <ArrowRight size={14} className="text-[#CD5E33] shrink-0" />
+                  <ArrowRight size={14} className="text-[#B54D25] shrink-0" />
                 </Link>
               </div>
 
               <div
                 ref={trackDetailsCarousel.trackRef}
                 onScroll={trackDetailsCarousel.onScroll}
-                className="flex lg:grid lg:grid-cols-3 gap-3.5 lg:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-1 px-1 pb-2 lg:pb-0"
+                tabIndex={0} className="flex lg:grid lg:grid-cols-3 gap-3.5 lg:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-1 px-1 pb-2 lg:pb-0"
               >
                 {/* Exact Inclusions */}
                 <div className="w-[80vw] max-w-[296px] shrink-0 snap-center lg:w-auto lg:max-w-none bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.16)] transition-colors p-5 sm:p-6">
                   <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D] mb-4">
-                    <ShieldCheck size={14} className="text-[#CD5E33]" />
+                    <ShieldCheck size={14} className="text-[#B54D25]" />
                     <span>EXACT INCLUSIONS</span>
                   </div>
                   <ul className="space-y-2.5 sm:space-y-3">
                     {activeTrack.inclusions.map((inc) => (
                       <li key={inc} className="flex items-start gap-2.5 text-[13.5px] sm:text-sm text-[#45474D] leading-[1.55]">
-                        <CheckCircle2 size={15} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                        <CheckCircle2 size={15} className="text-[#B54D25] shrink-0 mt-0.5" />
                         <span>{inc}</span>
                       </li>
                     ))}
@@ -647,13 +651,13 @@ export function Support() {
                 {/* Response Workflow */}
                 <div className="w-[80vw] max-w-[296px] shrink-0 snap-center lg:w-auto lg:max-w-none bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.16)] transition-colors p-5 sm:p-6">
                   <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D] mb-4">
-                    <Clock size={14} className="text-[#CD5E33]" />
+                    <Clock size={14} className="text-[#B54D25]" />
                     <span>RESPONSE WORKFLOW</span>
                   </div>
                   <div className="space-y-3.5 sm:space-y-4">
                     {activeTrack.responseWorkflow.map((item, idx) => (
                       <div key={item.step} className="flex items-start gap-3">
-                        <span className="w-6 h-6 rounded-lg bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] font-['JetBrains_Mono'] text-[11px] font-medium text-[#CD5E33] flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-6 h-6 rounded-lg bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] font-['JetBrains_Mono'] text-[11px] font-medium text-[#B54D25] flex items-center justify-center shrink-0 mt-0.5">
                           {idx + 1}
                         </span>
                         <div>
@@ -673,7 +677,7 @@ export function Support() {
                 <div className="w-[80vw] max-w-[296px] shrink-0 snap-center lg:w-auto lg:max-w-none bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] p-5 sm:p-6 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D] mb-4">
-                      <CreditCard size={14} className="text-[#CD5E33]" />
+                      <CreditCard size={14} className="text-[#B54D25]" />
                       <span>BILLING STRUCTURE</span>
                     </div>
                     <p className="text-sm text-[#121317] font-[450] leading-[1.55] mb-4">
@@ -710,7 +714,7 @@ export function Support() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           <div className="max-w-2xl mb-7 md:mb-10">
             <div className="inline-flex items-center gap-2.5 mb-2.5 sm:mb-3">
-              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 SUPPORT ISSUE TRIAGE HELPER
               </span>
@@ -750,7 +754,7 @@ export function Support() {
                           <span className="text-[12.5px] sm:text-sm font-medium leading-snug">{item.id}</span>
                           <Icon
                             size={15}
-                            className={`shrink-0 ${active ? "text-[#CD5E33]" : "text-[#45474D]"}`}
+                            className={`shrink-0 ${active ? "text-[#B54D25]" : "text-[#45474D]"}`}
                           />
                         </div>
                         <p
@@ -783,7 +787,7 @@ export function Support() {
                         className={`min-h-[48px] text-left rounded-2xl border p-3 sm:p-4 active:scale-[0.97] transition-all cursor-pointer ${
                           active
                             ? isBlocking
-                              ? "bg-[#CD5E33] border-[#CD5E33] text-white"
+                              ? "bg-[#B54D25] border-[#CD5E33] text-white"
                               : "bg-[#121317] border-[#121317] text-white"
                             : "bg-[#F8F9FC] hover:bg-white border-[rgba(18,19,23,0.08)] text-[#121317]"
                         }`}
@@ -793,7 +797,7 @@ export function Support() {
                           {isBlocking && (
                             <AlertTriangle
                               size={15}
-                              className={`shrink-0 ${active ? "text-white" : "text-[#CD5E33]"}`}
+                              className={`shrink-0 ${active ? "text-white" : "text-[#B54D25]"}`}
                             />
                           )}
                         </div>
@@ -832,13 +836,13 @@ export function Support() {
             <div className="lg:col-span-5 bg-[#121317] text-white rounded-2xl sm:rounded-3xl border border-[rgba(18,19,23,0.12)] p-5 sm:p-6 md:p-8 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-3 mb-4">
-                  <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
+                  <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#E87A4F]">
                     SUPPORT MESSAGE PREVIEW
                   </span>
                   <span
                     className={`px-2.5 py-1 rounded-full font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.1em] ${
                       severity === "Blocking Staff"
-                        ? "bg-[#CD5E33]/20 text-[#FCA585] border border-[#CD5E33]/40"
+                        ? "bg-[#B54D25]/20 text-[#FCA585] border border-[#CD5E33]/40"
                         : "bg-white/10 text-white/80"
                     }`}
                   >
@@ -856,7 +860,7 @@ export function Support() {
                   href={whatsappTicketHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full min-h-[48px] px-5 py-3.5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
+                  className="w-full min-h-[48px] px-5 py-3.5 rounded-full bg-[#B54D25] hover:bg-[#B54D25] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
                 >
                   <MessageSquare size={16} />
                   <span>Open in WhatsApp</span>
@@ -871,7 +875,7 @@ export function Support() {
                   >
                     {copiedTicket ? (
                       <>
-                        <Check size={14} className="text-[#CD5E33]" />
+                        <Check size={14} className="text-[#B54D25]" />
                         <span>Copied</span>
                       </>
                     ) : (
@@ -886,7 +890,7 @@ export function Support() {
                     href={mailtoTicketHref}
                     className="min-h-[44px] px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 active:scale-[0.97] border border-white/15 text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all"
                   >
-                    <Mail size={14} className="text-[#CD5E33]" />
+                    <Mail size={14} className="text-[#B54D25]" />
                     <span>Email</span>
                   </a>
 
@@ -894,7 +898,7 @@ export function Support() {
                     href={TEL_HREF}
                     className="min-h-[44px] px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 active:scale-[0.97] border border-white/15 text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all"
                   >
-                    <Phone size={14} className="text-[#CD5E33]" />
+                    <Phone size={14} className="text-[#B54D25]" />
                     <span>Call</span>
                   </a>
                 </div>
@@ -919,7 +923,7 @@ export function Support() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-7 md:mb-10">
             <div>
               <div className="inline-flex items-center gap-2.5 mb-2.5 sm:mb-3">
-                <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+                <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
                 <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                   SELF-SERVE RESOURCES
                 </span>
@@ -934,14 +938,14 @@ export function Support() {
               className="w-fit min-h-[44px] px-5 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] active:scale-[0.97] border border-[rgba(18,19,23,0.1)] text-sm font-medium text-[#121317] inline-flex items-center gap-2 transition-all"
             >
               <span>Request a change sprint</span>
-              <ArrowRight size={14} className="text-[#CD5E33]" />
+              <ArrowRight size={14} className="text-[#B54D25]" />
             </Link>
           </div>
 
           <div
             ref={quickLinksCarousel.trackRef}
             onScroll={quickLinksCarousel.onScroll}
-            className="flex md:grid md:grid-cols-3 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
+            tabIndex={0} className="flex md:grid md:grid-cols-3 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
           >
             {QUICK_LINKS.map((item) => {
               const Icon = item.icon;
@@ -953,13 +957,13 @@ export function Support() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4 sm:mb-6">
-                      <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-[#CD5E33] font-medium">
+                      <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-[#B54D25] font-medium">
                         {item.eyebrow}
                       </span>
                       <Icon size={20} strokeWidth={1.65} className="text-[#121317]" />
                     </div>
 
-                    <h3 className="text-lg sm:text-xl font-[450] tracking-[-0.015em] text-[#121317] group-hover:text-[#CD5E33] transition-colors mb-2 sm:mb-2.5">
+                    <h3 className="text-lg sm:text-xl font-[450] tracking-[-0.015em] text-[#121317] group-hover:text-[#B54D25] transition-colors mb-2 sm:mb-2.5">
                       {item.title}
                     </h3>
                     <p className="text-[13.5px] sm:text-sm text-[#45474D] leading-[1.6] mb-5 sm:mb-6">
@@ -969,7 +973,7 @@ export function Support() {
 
                   <div className="inline-flex items-center gap-1.5 min-h-[44px] -my-2 text-xs font-medium text-[#121317]">
                     <span>{item.cta}</span>
-                    <ArrowRight size={13} className="text-[#CD5E33] transition-transform group-hover:translate-x-1" />
+                    <ArrowRight size={13} className="text-[#B54D25] transition-transform group-hover:translate-x-1" />
                   </div>
                 </Link>
               );

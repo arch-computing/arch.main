@@ -235,7 +235,7 @@ export function FAQs() {
         <HeroAtmosphere variant="brand" />
         <div className="relative z-10 max-w-4xl mx-auto px-6 md:px-12">
           <div className="inline-flex items-center gap-2.5 mb-5">
-            <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+            <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
             <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
               RESOURCES · FAQS
             </span>
@@ -255,15 +255,15 @@ export function FAQs() {
               to="/demos"
               className="px-4 py-2 rounded-full bg-[#FAF6F3] hover:bg-white border border-[rgba(205,94,51,0.28)] text-xs sm:text-[13px] font-medium text-[#121317] inline-flex items-center gap-2 transition-colors"
             >
-              <Play size={13} className="text-[#CD5E33]" />
+              <Play size={13} className="text-[#B54D25]" />
               <span>Test interactive /demos sandboxes</span>
-              <ArrowRight size={13} className="text-[#CD5E33]" />
+              <ArrowRight size={13} className="text-[#B54D25]" />
             </Link>
             <Link
               to="/capabilities"
               className="px-4 py-2 rounded-full bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.1)] text-xs sm:text-[13px] font-medium text-[#121317] inline-flex items-center gap-2 transition-colors"
             >
-              <Layers size={13} className="text-[#CD5E33]" />
+              <Layers size={13} className="text-[#B54D25]" />
               <span>Explore /capabilities</span>
               <ArrowRight size={13} className="text-[#45474D]" />
             </Link>
@@ -273,7 +273,7 @@ export function FAQs() {
           <div className="relative mb-6">
             <Search
               size={18}
-              className="absolute left-5 top-1/2 -translate-y-1/2 text-[#6B7280] pointer-events-none"
+              className="absolute left-5 top-1/2 -translate-y-1/2 text-[#4B5563] pointer-events-none"
             />
             <input
               type="text"
@@ -281,7 +281,7 @@ export function FAQs() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search timelines, unbundled services, MoMo, Aura AI guardrails, /demos..."
               aria-label="Search frequently asked questions"
-              className="w-full rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.1)] focus:border-[#CD5E33] focus:bg-white focus:outline-none py-3.5 pl-12 pr-12 text-[15px] text-[#121317] placeholder:text-[#6B7280] transition-colors"
+              className="w-full rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.1)] focus:border-[#CD5E33] focus:bg-white focus:outline-none py-3.5 pl-12 pr-12 text-[15px] text-[#121317] placeholder:text-[#4B5563] transition-colors"
             />
             {searchQuery && (
               <button
@@ -323,7 +323,7 @@ export function FAQs() {
               })}
             </div>
 
-            <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.12em] text-[#6B7280]">
+            <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.12em] text-[#4B5563]">
               {filteredFaqs.length} OF {BUYER_FAQS.length} QUESTIONS
             </span>
           </div>
@@ -348,10 +348,10 @@ export function FAQs() {
                       className="w-full flex items-start justify-between gap-6 text-left group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CD5E33] focus-visible:ring-offset-4 cursor-pointer"
                     >
                       <div>
-                        <span className="block font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33] mb-1.5">
+                        <span className="block font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#B54D25] mb-1.5">
                           {item.category}
                         </span>
-                        <span className="text-[17px] md:text-[19px] font-[450] tracking-[-0.015em] text-[#121317] group-hover:text-[#CD5E33] transition-colors leading-snug block">
+                        <span className="text-[17px] md:text-[19px] font-[450] tracking-[-0.015em] text-[#121317] group-hover:text-[#B54D25] transition-colors leading-snug block">
                           {item.q}
                         </span>
                       </div>
@@ -388,7 +388,7 @@ export function FAQs() {
                                     className="px-3.5 py-1.5 rounded-full bg-[#F8F9FC] hover:bg-[#FAF6F3] border border-[rgba(18,19,23,0.08)] text-xs font-medium text-[#121317] inline-flex items-center gap-1.5 transition-colors"
                                   >
                                     <span>{link.label}</span>
-                                    <ArrowRight size={12} className="text-[#CD5E33]" />
+                                    <ArrowRight size={12} className="text-[#B54D25]" />
                                   </Link>
                                 ))}
                               </div>
@@ -396,17 +396,17 @@ export function FAQs() {
                               <button
                                 type="button"
                                 onClick={() => handleCopyLink(item.id)}
-                                aria-label={`Copy shareable link to ${item.q}`}
+                                aria-label={`Copy link #${item.id} to ${item.q}`}
                                 className="px-3 py-1.5 rounded-full bg-white hover:bg-[#F8F9FC] border border-[rgba(18,19,23,0.1)] font-['JetBrains_Mono'] text-[11px] text-[#45474D] hover:text-[#121317] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                               >
                                 {isCopied ? (
                                   <>
-                                    <Check size={12} className="text-[#CD5E33]" />
+                                    <Check size={12} className="text-[#B54D25]" />
                                     <span>Copied #{item.id}</span>
                                   </>
                                 ) : (
                                   <>
-                                    <Link2 size={12} className="text-[#CD5E33]" />
+                                    <Link2 size={12} className="text-[#B54D25]" />
                                     <span>Copy link #{item.id}</span>
                                   </>
                                 )}
@@ -445,7 +445,7 @@ export function FAQs() {
           <div className="mt-12 rounded-3xl bg-[#FAF6F3] border border-[rgba(18,19,23,0.08)] p-6 md:p-8 flex flex-col gap-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div>
-                <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33] block mb-1.5">
+                <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#B54D25] block mb-1.5">
                   STILL HAVE A SPECIFIC QUESTION?
                 </span>
                 <p className="text-base font-[450] text-[#121317]">
@@ -481,29 +481,29 @@ export function FAQs() {
                   className="px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-[#45474D] hover:text-[#121317] inline-flex items-center gap-1.5"
                 >
                   <span>Support hub</span>
-                  <ArrowRight size={13} className="text-[#CD5E33]" />
+                  <ArrowRight size={13} className="text-[#B54D25]" />
                 </Link>
               </div>
             </div>
 
             <div className="pt-5 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-3 text-xs text-[#45474D]">
-              <span className="font-['JetBrains_Mono'] uppercase tracking-[0.12em] text-[11px] text-[#6B7280]">
+              <span className="font-['JetBrains_Mono'] uppercase tracking-[0.12em] text-[11px] text-[#4B5563]">
                 QUICK NEXT STEPS
               </span>
               <div className="flex flex-wrap items-center gap-4">
                 <Link
                   to="/demos"
-                  className="font-medium text-[#121317] hover:text-[#CD5E33] inline-flex items-center gap-1.5 transition-colors"
+                  className="font-medium text-[#121317] hover:text-[#B54D25] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>Try /demos interactive sandboxes</span>
-                  <ArrowRight size={13} className="text-[#CD5E33]" />
+                  <ArrowRight size={13} className="text-[#B54D25]" />
                 </Link>
                 <Link
                   to="/capabilities"
-                  className="font-medium text-[#121317] hover:text-[#CD5E33] inline-flex items-center gap-1.5 transition-colors"
+                  className="font-medium text-[#121317] hover:text-[#B54D25] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>Browse /capabilities &amp; unbundled services</span>
-                  <ArrowRight size={13} className="text-[#CD5E33]" />
+                  <ArrowRight size={13} className="text-[#B54D25]" />
                 </Link>
               </div>
             </div>

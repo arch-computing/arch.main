@@ -190,7 +190,7 @@ export function SoftwareArchitectureSim() {
               ))}
               {info.restricted.map((item) => (
                 <div key={item} className="flex items-start gap-2 text-xs text-[#6B7280]">
-                  <Lock size={12} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                  <Lock size={12} className="text-[#B54D25] shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -208,7 +208,7 @@ export function SoftwareArchitectureSim() {
             <button
               type="button"
               onClick={handleSync}
-              className="px-4 py-2 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-xs font-medium inline-flex items-center gap-1.5"
+              className="px-4 py-2 rounded-full bg-[#B54D25] hover:bg-[#B54D25] text-white text-xs font-medium inline-flex items-center gap-1.5"
             >
               <RefreshCw size={12} />
               <span>{syncedNotice ? "Flushed to DB ✓" : "Sync Queued Edits"}</span>
@@ -229,7 +229,7 @@ export function SoftwareArchitectureSim() {
               </span>
             </div>
 
-            <motion.pre
+            <motion.pre tabIndex={0}
               key={role + String(queueCount) + String(syncedNotice)}
               initial={reduceMotion ? false : { opacity: 0.6 }}
               animate={{ opacity: 1 }}

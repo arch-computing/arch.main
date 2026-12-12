@@ -47,7 +47,7 @@ const DESIGN_CONFIG: ServicePageConfig = {
         description:
           "Named spacing scales, light/whisper/obsidian surface polarity, and complete editable Design Files handed over directly upon final payment.",
         icon: Layers,
-        accentHex: "#CD5E33",
+        accentHex: "#B54D25",
         spotlightRgba: "rgba(205, 94, 51, 0.28)",
         bgStart: "#140D0A",
         bgEnd: "#261712",

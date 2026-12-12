@@ -231,7 +231,7 @@ export function AgenticWorkflowsWidget() {
           <button
             type="button"
             onClick={() => handleReplay(scenario)}
-            className="px-4 py-2 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-xs font-medium inline-flex items-center gap-2 transition-colors"
+            className="px-4 py-2 rounded-full bg-[#B54D25] hover:bg-[#B54D25] text-white text-xs font-medium inline-flex items-center gap-2 transition-colors"
           >
             <RotateCcw size={13} />
             <span>Replay Steps</span>
@@ -302,7 +302,7 @@ export function AgenticWorkflowsWidget() {
                 0 SCHEMA ERRORS
               </span>
             </div>
-            <pre className="font-['JetBrains_Mono'] text-[11.5px] text-[#E5E7EB] overflow-x-auto leading-relaxed">
+            <pre tabIndex={0} className="font-['JetBrains_Mono'] text-[11.5px] text-[#E5E7EB] overflow-x-auto leading-relaxed">
               {JSON.stringify(
                 {
                   ...current.validatedOutput,
@@ -492,7 +492,7 @@ export function RagKnowledgeWidget() {
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#CD5E33] font-semibold">
+                    <span className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#B54D25] font-semibold">
                       {item.mode === "READ_ONLY_SQL" ? "SQL VIEW QUERY" : "PRIVATE DOC RAG"}
                     </span>
                     <span className="font-['JetBrains_Mono'] text-[10px] text-[#6B7280]">
@@ -535,7 +535,7 @@ export function RagKnowledgeWidget() {
                 READ_ONLY_VIEW
               </span>
             </div>
-            <pre className="font-['JetBrains_Mono'] text-[11.5px] text-[#E5E7EB] overflow-x-auto leading-relaxed">
+            <pre tabIndex={0} className="font-['JetBrains_Mono'] text-[11.5px] text-[#E5E7EB] overflow-x-auto leading-relaxed">
               {current.sqlOrSnippet}
             </pre>
           </div>
@@ -543,7 +543,7 @@ export function RagKnowledgeWidget() {
           {/* Grounded Response Card */}
           <div className="rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-['JetBrains_Mono'] text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#CD5E33]">
+              <span className="inline-flex items-center gap-1.5 font-['JetBrains_Mono'] text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#B54D25]">
                 <FileSearch size={13} />
                 <span>GROUNDED RESPONSE</span>
               </span>
@@ -760,7 +760,7 @@ export function WhatsappTriageWidget() {
                   className={`px-3.5 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${
                     replyApproved
                       ? "bg-emerald-600 text-white"
-                      : "bg-[#CD5E33] hover:bg-[#B54D25] text-white"
+                      : "bg-[#B54D25] hover:bg-[#B54D25] text-white"
                   }`}
                 >
                   {replyApproved ? <CheckCircle2 size={13} /> : <Send size={13} />}
@@ -782,7 +782,7 @@ export function WhatsappTriageWidget() {
                 SCHEMA VALID
               </span>
             </div>
-            <pre className="font-['JetBrains_Mono'] text-[11.5px] text-[#E5E7EB] overflow-x-auto leading-relaxed">
+            <pre tabIndex={0} className="font-['JetBrains_Mono'] text-[11.5px] text-[#E5E7EB] overflow-x-auto leading-relaxed">
               {JSON.stringify(
                 {
                   ...current.extractedLead,
@@ -795,7 +795,7 @@ export function WhatsappTriageWidget() {
           </div>
 
           <div className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-4 flex items-start gap-3">
-            <ShieldCheck size={16} className="text-[#CD5E33] shrink-0 mt-0.5" />
+            <ShieldCheck size={16} className="text-[#B54D25] shrink-0 mt-0.5" />
             <p className="text-xs text-[#45474D] leading-relaxed">
               Every inbound WhatsApp message is classified against your approved catalog and routed with structured fields — preventing silent hallucinations or unapproved discounts.
             </p>

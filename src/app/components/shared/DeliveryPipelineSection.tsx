@@ -336,7 +336,7 @@ export function DeliveryPipelineSection({
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 />
               </div>
-              <div
+              <div tabIndex={0}
                 ref={railRef}
                 role="tablist"
                 aria-label="Delivery stages"
@@ -491,7 +491,7 @@ export function DeliveryPipelineSection({
             </p>
           </div>
 
-          <div className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 md:gap-0 pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 md:rounded-[24px] md:bg-white md:border md:border-[rgba(18,19,23,0.08)] md:divide-x md:divide-[rgba(18,19,23,0.08)]">
+          <div tabIndex={0} className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 md:gap-0 pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 md:rounded-[24px] md:bg-white md:border md:border-[rgba(18,19,23,0.08)] md:divide-x md:divide-[rgba(18,19,23,0.08)]">
             {CADENCE_ITEMS.map((item) => {
               const Icon = item.icon;
               return (

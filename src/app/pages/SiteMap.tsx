@@ -116,7 +116,7 @@ export function SiteMap() {
 
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF7F2] border border-[rgba(18,19,23,0.08)] mb-4">
-              <Compass size={13} className="text-[#CD5E33]" />
+              <Compass size={13} className="text-[#B54D25]" />
               <span className="font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#121317]">
                 ARCHITECTURE INDEX · {totalRoutes} ACTIVE ROUTES
               </span>
@@ -139,7 +139,7 @@ export function SiteMap() {
               className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-6 flex flex-col justify-between"
             >
               <div>
-                <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#CD5E33] font-semibold mb-1">
+                <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#B54D25] font-semibold mb-1">
                   {group.tag}
                 </div>
                 <h2 className="text-xl font-medium text-[#121317] mb-4 pb-3 border-b border-[rgba(18,19,23,0.08)]">
@@ -157,7 +157,7 @@ export function SiteMap() {
                         </span>
                         <ArrowRight
                           size={13}
-                          className="shrink-0 text-[#CD5E33] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all"
+                          className="shrink-0 text-[#B54D25] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all"
                         />
                       </Link>
                       {item.note && (

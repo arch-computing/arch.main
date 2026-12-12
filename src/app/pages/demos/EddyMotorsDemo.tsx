@@ -114,7 +114,7 @@ const FAULT_PRESETS: FaultPreset[] = [
     code: "P0302 · ENGINE MISFIRE",
     title: "Engine Shaking + Cylinder 2 Misfire / Engine Tuning",
     severity: "Limp to Wantoni",
-    severityColor: "#D97706",
+    severityColor: "#B45309",
     diagnosis:
       "Primary ignition coil resistance spike on Cylinder #2 causing rough idle under acceleration. Safe for short low-RPM drive (<8 km) to Wantoni Engine Bay #01 or mobile roadside coil swap.",
     partsLine: "Genuine Denso Ignition Coil #2 + Spark Plug Set",
@@ -339,7 +339,7 @@ export function EddyMotorsDemo() {
                     onClick={() => setRole(r)}
                     className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       role === r
-                        ? "bg-[#EA580C] text-white shadow-sm"
+                        ? "bg-[#C2410C] text-white shadow-sm"
                         : "text-slate-200 hover:text-white"
                     }`}
                   >
@@ -374,14 +374,14 @@ export function EddyMotorsDemo() {
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
                 <div>
-                  <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#EA580C] font-semibold">
+                  <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#C2410C] font-semibold">
                     WANTONI MUKONO WORKSHOP &amp; NATIONWIDE DISPATCH
                   </div>
                   <h2 className="text-xl md:text-2xl font-semibold text-[#0F141A]">
                     Select a Workshop Specialty or Run AI OBD2 Fault Triage
                   </h2>
                 </div>
-                <span className="font-['JetBrains_Mono'] text-xs text-slate-500">
+                <span className="font-['JetBrains_Mono'] text-xs text-slate-600">
                   Click any card to pre-load estimate
                 </span>
               </div>
@@ -401,7 +401,7 @@ export function EddyMotorsDemo() {
                       }}
                       className={`group text-left rounded-3xl overflow-hidden bg-white border transition-all duration-300 cursor-pointer flex flex-col justify-between ${
                         active
-                          ? "border-[#EA580C] ring-2 ring-[#EA580C]/20 shadow-lg"
+                          ? "border-[#C2410C] ring-2 ring-[#C2410C]/20 shadow-lg"
                           : "border-slate-200 hover:border-slate-300 hover:shadow-md"
                       }`}
                     >
@@ -429,7 +429,7 @@ export function EddyMotorsDemo() {
                           <p className="text-xs text-slate-600 leading-relaxed">{spec.summary}</p>
                         </div>
                       </div>
-                      <div className="px-4 pb-4 pt-1 font-['JetBrains_Mono'] text-[11px] font-semibold text-[#EA580C]">
+                      <div className="px-4 pb-4 pt-1 font-['JetBrains_Mono'] text-[11px] font-semibold text-[#C2410C]">
                         {active ? "✓ Loaded in AI Quote" : "Select Service →"}
                       </div>
                     </button>
@@ -444,7 +444,7 @@ export function EddyMotorsDemo() {
                 <div className="rounded-3xl bg-white border border-slate-200 p-6 md:p-7 space-y-6 shadow-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <Cpu size={18} className="text-[#EA580C]" />
+                      <Cpu size={18} className="text-[#C2410C]" />
                       <h2 className="text-xl font-semibold text-[#0F141A]">
                         1. AI Symptom, OBD2 &amp; Service Triage
                       </h2>
@@ -526,7 +526,7 @@ export function EddyMotorsDemo() {
                     <button
                       type="button"
                       onClick={runAiTriage}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#EA580C] hover:bg-[#DC4E07] text-white px-5 py-2.5 text-xs font-semibold transition-colors cursor-pointer shrink-0"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C2410C] hover:bg-[#DC4E07] text-white px-5 py-2.5 text-xs font-semibold transition-colors cursor-pointer shrink-0"
                     >
                       <Sparkles size={14} />
                       <span>Analyze Fault</span>
@@ -552,7 +552,7 @@ export function EddyMotorsDemo() {
                           onClick={() => setDispatchMode(mode)}
                           className={`p-3 rounded-xl border text-left text-xs font-medium transition-colors cursor-pointer ${
                             dispatchMode === mode
-                              ? "border-[#EA580C] bg-orange-50 text-[#0F141A]"
+                              ? "border-[#C2410C] bg-orange-50 text-[#0F141A]"
                               : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-[#0F141A]"
                           }`}
                         >
@@ -577,7 +577,7 @@ export function EddyMotorsDemo() {
                     </div>
                     <p className="text-sm text-slate-700 mb-4">{extraFindingText}</p>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <span className="text-xs text-slate-500">
+                      <span className="text-xs text-slate-600">
                         Zero extra work proceeds unless you explicitly tap Approve below.
                       </span>
                       <button
@@ -664,7 +664,7 @@ export function EddyMotorsDemo() {
                   <button
                     type="button"
                     onClick={dispatchBookingToHq}
-                    className="w-full py-3.5 rounded-full bg-[#EA580C] hover:bg-[#F97316] text-white font-semibold text-sm transition-colors cursor-pointer"
+                    className="w-full py-3.5 rounded-full bg-[#C2410C] hover:bg-[#F97316] text-white font-semibold text-sm transition-colors cursor-pointer"
                   >
                     {bookingConfirmed
                       ? "✓ Dispatched to Eddy Motors HQ & Mobile Van"
@@ -687,7 +687,7 @@ export function EddyMotorsDemo() {
             <div className="lg:col-span-7 rounded-3xl bg-white border border-slate-200 p-6 md:p-7 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#EA580C]">
+                  <div className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#C2410C]">
                     ACTIVE ROADSIDE JOB · VAN #02
                   </div>
                   <h2 className="text-xl font-semibold text-[#0F141A]">
@@ -743,7 +743,7 @@ export function EddyMotorsDemo() {
                   <button
                     type="button"
                     onClick={() => setFindingSubmitted(true)}
-                    className="px-4 py-2 rounded-full bg-[#0F141A] hover:bg-[#EA580C] transition-colors text-white text-xs font-semibold cursor-pointer"
+                    className="px-4 py-2 rounded-full bg-[#0F141A] hover:bg-[#C2410C] transition-colors text-white text-xs font-semibold cursor-pointer"
                   >
                     Send Finding for Driver Approval
                   </button>
@@ -791,21 +791,21 @@ export function EddyMotorsDemo() {
           <div className="space-y-8">
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
               <div className="rounded-2xl bg-white border border-slate-200 p-5">
-                <div className="font-['JetBrains_Mono'] text-[10.5px] text-slate-500 uppercase">
+                <div className="font-['JetBrains_Mono'] text-[10.5px] text-slate-600 uppercase">
                   WANTONI BAYS OCCUPIED
                 </div>
                 <div className="text-2xl font-bold mt-1">3 / 4 Bays</div>
                 <div className="text-xs text-emerald-700 mt-1">Kampala–Jinja Rd Garage</div>
               </div>
               <div className="rounded-2xl bg-white border border-slate-200 p-5">
-                <div className="font-['JetBrains_Mono'] text-[10.5px] text-slate-500 uppercase">
+                <div className="font-['JetBrains_Mono'] text-[10.5px] text-slate-600 uppercase">
                   MOBILE VANS ACTIVE
                 </div>
                 <div className="text-2xl font-bold mt-1">2 Units</div>
                 <div className="text-xs text-slate-600 mt-1">Kampala &amp; Jinja Corridor</div>
               </div>
               <div className="rounded-2xl bg-white border border-slate-200 p-5">
-                <div className="font-['JetBrains_Mono'] text-[10.5px] text-slate-500 uppercase">
+                <div className="font-['JetBrains_Mono'] text-[10.5px] text-slate-600 uppercase">
                   ESCROW HELD TODAY
                 </div>
                 <div className="text-2xl font-bold mt-1 font-['JetBrains_Mono']">
@@ -814,10 +814,10 @@ export function EddyMotorsDemo() {
                 <div className="text-xs text-slate-600 mt-1">MTN MoMo + Airtel + Card</div>
               </div>
               <div className="rounded-2xl bg-white border border-slate-200 p-5">
-                <div className="font-['JetBrains_Mono'] text-[10.5px] text-slate-500 uppercase">
+                <div className="font-['JetBrains_Mono'] text-[10.5px] text-slate-600 uppercase">
                   AVERAGE RESCUE ETA
                 </div>
-                <div className="text-2xl font-bold mt-1 text-[#EA580C]">24 mins</div>
+                <div className="text-2xl font-bold mt-1 text-[#C2410C]">24 mins</div>
                 <div className="text-xs text-slate-600 mt-1">Mukono &amp; Greater Kampala</div>
               </div>
             </div>
@@ -825,7 +825,7 @@ export function EddyMotorsDemo() {
             <div className="rounded-3xl bg-white border border-slate-200 overflow-hidden">
               <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <Wrench size={17} className="text-[#EA580C]" />
+                  <Wrench size={17} className="text-[#C2410C]" />
                   <h2 className="text-lg font-semibold">
                     Wantoni, Mukono Workshop Bays &amp; Nationwide Rescue Fleet
                   </h2>
@@ -840,7 +840,7 @@ export function EddyMotorsDemo() {
                   >
                     <div className="flex items-center gap-3">
                       {b.bay.includes("Mobile") ? (
-                        <Truck size={18} className="text-[#EA580C] shrink-0" />
+                        <Truck size={18} className="text-[#C2410C] shrink-0" />
                       ) : (
                         <Car size={18} className="text-slate-700 shrink-0" />
                       )}

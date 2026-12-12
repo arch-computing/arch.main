@@ -45,7 +45,7 @@ const DATABASE_CONFIG: ServicePageConfig = {
         description:
           "We clean phone formats, deduplicate legacy workbooks, verify row-by-row totals on staging, and hand over full SQL migration scripts.",
         icon: RefreshCw,
-        accentHex: "#CD5E33",
+        accentHex: "#B54D25",
         spotlightRgba: "rgba(205, 94, 51, 0.28)",
         bgStart: "#150D0A",
         bgEnd: "#261712",
@@ -95,7 +95,7 @@ const DATABASE_CONFIG: ServicePageConfig = {
       </div>
       <div className="pt-3 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#45474D]">
         <span className="font-medium text-[#121317]">Live Marks &amp; Cohort Data Pipeline</span>
-        <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] text-[#CD5E33]">
+        <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] text-[#B54D25]">
           1,600+ RECORDS · 19 ACTIVE COHORTS
         </span>
       </div>

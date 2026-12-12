@@ -187,7 +187,7 @@ export function Guides() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2.5 mb-5">
-                <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+                <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
                 <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                   RESOURCES · IMPLEMENTATION GUIDES
                 </span>
@@ -226,12 +226,12 @@ export function Guides() {
                     {/* Warm Header Strip */}
                     <div className="bg-[#FAF6F3] px-7 py-5 border-b border-[rgba(18,19,23,0.06)] flex items-center justify-between gap-4">
                       <div className="flex items-center gap-3">
-                        <Icon size={20} strokeWidth={1.65} className="text-[#CD5E33] shrink-0" />
+                        <Icon size={20} strokeWidth={1.65} className="text-[#B54D25] shrink-0" />
                         <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.12em] text-[#45474D]">
                           {guide.category}
                         </span>
                       </div>
-                      <span className="font-['JetBrains_Mono'] text-xs font-medium text-[#CD5E33]">
+                      <span className="font-['JetBrains_Mono'] text-xs font-medium text-[#B54D25]">
                         {guide.num}
                       </span>
                     </div>
@@ -288,7 +288,7 @@ export function Guides() {
               <div className="flex flex-col gap-2.5 pt-4 border-t border-white/10">
                 <Link
                   to="/contact"
-                  className="w-full py-3 px-5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-sm font-medium inline-flex items-center justify-between"
+                  className="w-full py-3 px-5 rounded-full bg-[#B54D25] hover:bg-[#B54D25] text-white text-sm font-medium inline-flex items-center justify-between"
                 >
                   <span>Book a consultation</span>
                   <ArrowRight size={15} />
@@ -399,7 +399,7 @@ export function Guides() {
                         <span
                           className={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center shrink-0 border transition-colors ${
                             checked
-                              ? "bg-[#CD5E33] border-[#CD5E33] text-white"
+                              ? "bg-[#B54D25] border-[#CD5E33] text-white"
                               : "bg-white border-[rgba(18,19,23,0.2)] text-transparent"
                           }`}
                         >
@@ -432,7 +432,7 @@ export function Guides() {
                     >
                       <CheckCircle2
                         size={15}
-                        className="text-[#CD5E33] shrink-0 mt-0.5"
+                        className="text-[#B54D25] shrink-0 mt-0.5"
                       />
                       <span>{takeaway}</span>
                     </li>
@@ -450,7 +450,7 @@ export function Guides() {
                 <Link
                   to="/contact"
                   onClick={() => setSelectedGuide(null)}
-                  className="px-5 py-2.5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-full bg-[#B54D25] hover:bg-[#B54D25] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-2"
                 >
                   <span>Discuss your scope</span>
                   <ArrowRight size={14} />

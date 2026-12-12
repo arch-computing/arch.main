@@ -232,7 +232,7 @@ export function About() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           <ScrollReveal y={18} className="max-w-4xl mb-8 md:mb-14">
             <div className="inline-flex items-center gap-2.5 mb-4 md:mb-5">
-              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 ABOUT ARCH COMPUTING
               </span>
@@ -249,7 +249,7 @@ export function About() {
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
               <Link
                 to="/demos"
-                className="min-h-[46px] px-6 py-3.5 rounded-full bg-[#CD5E33] hover:bg-[#121317] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
+                className="min-h-[46px] px-6 py-3.5 rounded-full bg-[#B54D25] hover:bg-[#121317] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
               >
                 <Play size={14} className="fill-current" />
                 <span>Explore Live Sandboxes</span>
@@ -257,7 +257,7 @@ export function About() {
               </Link>
               <Link
                 to="/capabilities"
-                className="min-h-[46px] px-6 py-3.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
+                className="min-h-[46px] px-6 py-3.5 rounded-full bg-[#121317] hover:bg-[#B54D25] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
               >
                 <Layers size={15} />
                 <span>Inspect Unbundled Capabilities</span>
@@ -275,7 +275,7 @@ export function About() {
             />
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
               <span className="w-fit inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#121317] shadow-2xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#CD5E33] shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#B54D25] shrink-0" />
                 MUKONO &amp; KAMPALA · FOUNDER-LED STUDIO
               </span>
               <span className="text-xs font-medium text-[#45474D]">
@@ -314,7 +314,7 @@ export function About() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 md:gap-10 lg:gap-12 items-start">
             <ScrollReveal className="lg:col-span-5">
               <div className="inline-flex items-center gap-2.5 mb-3 md:mb-4">
-                <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+                <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
                 <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                   UGANDA-FIRST ENGINEERING
                 </span>
@@ -348,7 +348,7 @@ export function About() {
             </ScrollReveal>
 
             <div className="lg:col-span-7 min-w-0">
-              <div
+              <div tabIndex={0}
                 ref={pillarsCarousel.trackRef}
                 onScroll={pillarsCarousel.onScroll}
                 className="flex md:grid md:grid-cols-1 gap-3.5 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
@@ -360,7 +360,7 @@ export function About() {
                       key={pillar.title}
                       className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none bg-white rounded-2xl sm:rounded-3xl border border-[rgba(18,19,23,0.08)] p-5 sm:p-7 flex flex-col sm:flex-row gap-4 sm:gap-5 items-start"
                     >
-                      <Icon size={24} strokeWidth={1.75} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                      <Icon size={24} strokeWidth={1.75} className="text-[#B54D25] shrink-0 mt-0.5" />
                       <div>
                         <h3 className="text-lg sm:text-xl font-[450] tracking-[-0.015em] text-[#121317] mb-1.5 sm:mb-2">
                           {pillar.title}
@@ -389,7 +389,7 @@ export function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           <ScrollReveal className="max-w-2xl mb-7 md:mb-14">
             <div className="inline-flex items-center gap-2.5 mb-3 md:mb-4">
-              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 ENGINEERING PRINCIPLES
               </span>
@@ -399,7 +399,7 @@ export function About() {
             </h2>
           </ScrollReveal>
 
-          <div
+          <div tabIndex={0}
             ref={principlesCarousel.trackRef}
             onScroll={principlesCarousel.onScroll}
             className="flex md:grid md:grid-cols-2 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
@@ -409,7 +409,7 @@ export function About() {
                 key={principle.num}
                 className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none h-auto md:h-full rounded-2xl sm:rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 sm:p-7 md:p-9"
               >
-                <div className="font-['JetBrains_Mono'] text-xs font-medium text-[#CD5E33] mb-3 sm:mb-4">
+                <div className="font-['JetBrains_Mono'] text-xs font-medium text-[#B54D25] mb-3 sm:mb-4">
                   {principle.num}
                 </div>
                 <h3 className="text-lg sm:text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-2 sm:mb-3">
@@ -437,7 +437,7 @@ export function About() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-8 border-b border-[rgba(18,19,23,0.08)]">
               <div className="max-w-2xl">
                 <div className="inline-flex items-center gap-2.5 mb-3 sm:mb-4">
-                  <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+                  <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
                   <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                     100% IP &amp; SOURCE HANDOVER VERIFICATION
                   </span>
@@ -451,14 +451,14 @@ export function About() {
               </div>
 
               <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.25)] font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.12em] text-[#121317] w-fit shrink-0 max-w-full">
-                <ShieldCheck size={14} className="text-[#CD5E33] shrink-0" />
+                <ShieldCheck size={14} className="text-[#B54D25] shrink-0" />
                 <span className="truncate">4 / 4 ARTIFACTS INCLUDED · ZERO LOCK-IN</span>
               </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 pt-6 sm:pt-8 items-stretch">
               {/* 4 Toggleable Handover Artifacts */}
-              <div
+              <div tabIndex={0}
                 className="lg:col-span-5 flex lg:flex-col gap-2.5 lg:gap-3 overflow-x-auto lg:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-1 px-1 pb-1 lg:pb-0"
                 role="tablist"
                 aria-label="Handover Artifacts"
@@ -497,7 +497,7 @@ export function About() {
                         <CheckCircle2
                           size={16}
                           className={`shrink-0 ${
-                            isActive ? "text-[#CD5E33]" : "text-emerald-600"
+                            isActive ? "text-[#B54D25]" : "text-emerald-600"
                           }`}
                         />
                       </div>
@@ -521,9 +521,9 @@ export function About() {
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-3 mb-4 sm:mb-5">
                         <div className="flex items-center gap-3">
-                          <ActiveArtifactIcon size={24} strokeWidth={1.65} className="text-[#CD5E33] shrink-0" />
+                          <ActiveArtifactIcon size={24} strokeWidth={1.65} className="text-[#B54D25] shrink-0" />
                           <div>
-                            <div className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#CD5E33]">
+                            <div className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#B54D25]">
                               HANDOVER ARTIFACT {activeArtifact.num}
                             </div>
                             <h3 className="text-lg sm:text-xl font-[450] tracking-[-0.015em] text-[#121317]">
@@ -549,14 +549,14 @@ export function About() {
                           >
                             <CheckCircle2
                               size={16}
-                              className="text-[#CD5E33] shrink-0 mt-0.5"
+                              className="text-[#B54D25] shrink-0 mt-0.5"
                             />
                             <span>{item}</span>
                           </li>
                         ))}
                       </ul>
 
-                      <div className="rounded-xl sm:rounded-2xl bg-[#121317] text-white p-4 sm:p-5 border border-white/10 overflow-x-auto">
+                      <div tabIndex={0} className="rounded-xl sm:rounded-2xl bg-[#121317] text-white p-4 sm:p-5 border border-white/10 overflow-x-auto">
                         <div className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-2.5 sm:mb-3">
                           {activeArtifact.manifestPreview.label}
                         </div>
@@ -578,17 +578,17 @@ export function About() {
                       <div className="flex flex-wrap items-center gap-3 shrink-0">
                         <Link
                           to="/demos"
-                          className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-medium text-[#121317] hover:text-[#CD5E33] active:scale-[0.97] transition-all"
+                          className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-medium text-[#121317] hover:text-[#B54D25] active:scale-[0.97] transition-all"
                         >
                           <span>Explore Live Sandboxes</span>
-                          <ArrowUpRight size={14} className="text-[#CD5E33]" />
+                          <ArrowUpRight size={14} className="text-[#B54D25]" />
                         </Link>
                         <Link
                           to="/capabilities"
-                          className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-medium text-[#121317] hover:text-[#CD5E33] active:scale-[0.97] transition-all"
+                          className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-medium text-[#121317] hover:text-[#B54D25] active:scale-[0.97] transition-all"
                         >
                           <span>Inspect Unbundled Capabilities</span>
-                          <ArrowRight size={14} className="text-[#CD5E33]" />
+                          <ArrowRight size={14} className="text-[#B54D25]" />
                         </Link>
                       </div>
                     </div>
@@ -623,14 +623,14 @@ export function About() {
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 shrink-0">
                 <Link
                   to="/demos"
-                  className="w-full sm:w-fit min-h-[46px] px-5 py-3.5 rounded-full bg-[#CD5E33] hover:bg-[#121317] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
+                  className="w-full sm:w-fit min-h-[46px] px-5 py-3.5 rounded-full bg-[#B54D25] hover:bg-[#121317] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
                 >
                   <span>Explore Live Sandboxes</span>
                   <ArrowUpRight size={15} />
                 </Link>
                 <Link
                   to="/resources/case-studies"
-                  className="w-full sm:w-fit min-h-[46px] px-6 py-3.5 rounded-full bg-[#121317] hover:bg-[#CD5E33] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
+                  className="w-full sm:w-fit min-h-[46px] px-6 py-3.5 rounded-full bg-[#121317] hover:bg-[#B54D25] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
                 >
                   <span>Inspect 5 live modules</span>
                   <ArrowUpRight size={15} />
@@ -656,20 +656,20 @@ export function About() {
 
             <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-xs text-[#6B7280]">
               <div className="inline-flex items-center gap-2">
-                <ShieldCheck size={15} className="text-[#CD5E33] shrink-0" />
+                <ShieldCheck size={15} className="text-[#B54D25] shrink-0" />
                 <span>All production figures verified directly from live deployment</span>
               </div>
               <div className="flex flex-wrap items-center gap-4 sm:gap-5">
                 <Link
                   to="/capabilities"
-                  className="min-h-[44px] inline-flex items-center gap-1.5 font-medium text-[#121317] hover:text-[#CD5E33] active:scale-[0.97]"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 font-medium text-[#121317] hover:text-[#B54D25] active:scale-[0.97]"
                 >
                   <span>Inspect Unbundled Capabilities</span>
                   <ArrowRight size={13} />
                 </Link>
                 <Link
                   to="/contact"
-                  className="min-h-[44px] inline-flex items-center gap-1.5 font-medium text-[#121317] hover:text-[#CD5E33] active:scale-[0.97]"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 font-medium text-[#121317] hover:text-[#B54D25] active:scale-[0.97]"
                 >
                   <span>Start a consultation</span>
                   <ArrowRight size={13} />

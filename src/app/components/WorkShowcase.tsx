@@ -249,7 +249,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
                 <div className="inline-flex items-center gap-2.5 mb-4">
-                  <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+                  <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
                   <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                     PRODUCTION CASE STUDY
                   </span>
@@ -264,7 +264,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                 className="w-fit px-5 py-2.5 rounded-full bg-white hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-sm font-medium text-[#121317] inline-flex items-center gap-2 shrink-0"
               >
                 <span>Inspect full breakdown</span>
-                <ArrowRight size={14} className="text-[#CD5E33]" />
+                <ArrowRight size={14} className="text-[#B54D25]" />
               </Link>
             </div>
           ) : (
@@ -285,7 +285,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
               </div>
 
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] text-xs text-[#121317] shrink-0 w-fit">
-                <Shield size={14} className="text-[#CD5E33] shrink-0" />
+                <Shield size={14} className="text-[#B54D25] shrink-0" />
                 <span>Institution name omitted for client privacy</span>
               </div>
             </div>
@@ -315,7 +315,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
           >
             {/* Screen Selector Tabs */}
             <div className="flex items-center justify-between gap-3 p-3 md:p-4 bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)]">
-              <div className="flex items-center gap-1.5 overflow-x-auto hide-scrollbar min-w-0">
+              <div tabIndex={0} className="flex items-center gap-1.5 overflow-x-auto hide-scrollbar min-w-0">
                 {SCHOOL_SCREENS.map((screen, idx) => {
                   const Icon = screen.icon;
                   const isActive = activeIndex === idx;
@@ -377,7 +377,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                           initial={{ scaleX: 0 }}
                           animate={{ scaleX: 1 }}
                           transition={{ duration: 5.2, ease: "linear" }}
-                          className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#CD5E33]"
+                          className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#B54D25]"
                           aria-hidden="true"
                         />
                       )}
@@ -438,7 +438,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                       <div className="space-y-2.5 pt-5 border-t border-[rgba(18,19,23,0.08)]">
                         {activeScreen.highlights.map((item) => (
                           <div key={item} className="flex items-start gap-2.5 text-sm text-[#121317]">
-                            <CheckCircle2 size={16} className="text-[#CD5E33] shrink-0 mt-0.5" />
+                            <CheckCircle2 size={16} className="text-[#B54D25] shrink-0 mt-0.5" />
                             <span>{item}</span>
                           </div>
                         ))}
@@ -500,7 +500,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
           {/* Challenge -> Architecture -> Verified Outcomes Breakdown */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
             <div className="bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] p-7">
-              <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-3">
+              <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#B54D25] mb-3">
                 01 · THE CHALLENGE
               </div>
               <h3 className="text-xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
@@ -512,7 +512,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
             </div>
 
             <div className="bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] p-7">
-              <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-3">
+              <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#B54D25] mb-3">
                 02 · THE ARCHITECTURE
               </div>
               <h3 className="text-xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
@@ -524,7 +524,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
             </div>
 
             <div className="bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] p-7">
-              <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-3">
+              <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#B54D25] mb-3">
                 03 · VERIFIED OUTCOMES
               </div>
               <h3 className="text-xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
@@ -532,15 +532,15 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
               </h3>
               <ul className="space-y-2.5 text-[15px] text-[#45474D]">
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 size={16} className="text-[#CD5E33] shrink-0 mt-1" />
+                  <CheckCircle2 size={16} className="text-[#B54D25] shrink-0 mt-1" />
                   <span>1 production system running across 19 active cohorts and 207 enrolled learners</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 size={16} className="text-[#CD5E33] shrink-0 mt-1" />
+                  <CheckCircle2 size={16} className="text-[#B54D25] shrink-0 mt-1" />
                   <span>Used by over 20 teachers and 19 active staff with role-scoped access</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 size={16} className="text-[#CD5E33] shrink-0 mt-1" />
+                  <CheckCircle2 size={16} className="text-[#B54D25] shrink-0 mt-1" />
                   <span>1,600+ marks records logged into the live pipeline with one-click bilingual PDF output</span>
                 </li>
               </ul>
@@ -551,7 +551,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
           <div className="bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] p-5 md:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#6B7280] mr-2 flex items-center gap-1.5">
-                <Database size={13} className="text-[#CD5E33]" />
+                <Database size={13} className="text-[#B54D25]" />
                 Stack:
               </span>
               {ARCHITECTURE_STACK.map((tech) => (
@@ -565,7 +565,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
             </div>
 
             <div className="flex items-center gap-2 text-xs text-[#6B7280] shrink-0">
-              <WifiOff size={14} className="text-[#CD5E33] shrink-0" />
+              <WifiOff size={14} className="text-[#B54D25] shrink-0" />
               <span>Offline-resilient architecture · Client school identity kept confidential</span>
             </div>
           </div>
@@ -577,7 +577,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-2xl mb-12 md:mb-14">
             <div className="inline-flex items-center gap-2.5 mb-4">
-              <span className="w-5 h-px bg-[#CD5E33]" aria-hidden="true" />
+              <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 LABS &amp; ACTIVE DEVELOPMENT
               </span>
@@ -601,7 +601,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                       <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.12em] text-[#B54D25]">
-                        <Sparkles size={12} className="text-[#CD5E33]" />
+                        <Sparkles size={12} className="text-[#B54D25]" />
                         {lab.status}
                       </span>
                       <span className="font-['JetBrains_Mono'] text-xs text-[#45474D] px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.08)]">
@@ -642,10 +642,10 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                   <div className="pt-5 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-4">
                     <Link
                       to={lab.ctaHref}
-                      className="inline-flex items-center gap-2 text-sm font-medium text-[#121317] hover:text-[#CD5E33]"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-[#121317] hover:text-[#B54D25]"
                     >
                       <span>{lab.ctaLabel}</span>
-                      <ArrowUpRight size={15} className="text-[#CD5E33]" />
+                      <ArrowUpRight size={15} className="text-[#B54D25]" />
                     </Link>
 
                     <Link

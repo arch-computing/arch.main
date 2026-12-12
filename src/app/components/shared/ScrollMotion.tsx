@@ -171,7 +171,7 @@ export function ParallaxMediaStage({
   const retryTimerRef = useRef<number | null>(null);
   const reduceMotion = useReducedMotion();
   const isMobile = useIsCompactMobile();
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(priority);
   const [hasError, setHasError] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
 

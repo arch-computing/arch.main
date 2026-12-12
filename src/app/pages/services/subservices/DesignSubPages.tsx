@@ -103,7 +103,7 @@ const PRODUCT_UI_UX_CONFIG: ServicePageConfig = {
         description:
           "Clickable prototypes paired with empty, loading, and validation states — built with 3 years of engineering experience.",
         icon: MousePointerClick,
-        accentHex: "#CD5E33",
+        accentHex: "#B54D25",
         bgStart: "#140E0A",
         bgEnd: "#261812",
         pattern: "token-prism",
@@ -144,11 +144,11 @@ const PRODUCT_UI_UX_CONFIG: ServicePageConfig = {
   heroVisual: (
     <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 md:p-6 space-y-4">
       <div className="flex items-center justify-between">
-        <span className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
+        <span className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#B54D25]">
           <LayoutGrid size={14} />
           <span>SPRINT BLUEPRINT</span>
         </span>
-        <span className="px-2.5 py-1 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.25)] font-['JetBrains_Mono'] text-[10px] text-[#CD5E33]">
+        <span className="px-2.5 py-1 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.25)] font-['JetBrains_Mono'] text-[10px] text-[#B54D25]">
           1–3 WEEKS
         </span>
       </div>
@@ -381,7 +381,7 @@ const DESIGN_SYSTEMS_CONFIG: ServicePageConfig = {
   heroVisual: (
     <div className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 md:p-6 space-y-4">
       <div className="flex items-center justify-between">
-        <span className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
+        <span className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#B54D25]">
           <Layers size={14} />
           <span>TOKEN ARCHITECTURE</span>
         </span>
@@ -409,10 +409,10 @@ const DESIGN_SYSTEMS_CONFIG: ServicePageConfig = {
 
       <div className="rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] px-4 py-3 flex items-center justify-between gap-2 text-xs">
         <span className="inline-flex items-center gap-2 font-medium text-[#121317]">
-          <Sparkles size={14} className="text-[#CD5E33]" />
+          <Sparkles size={14} className="text-[#B54D25]" />
           <span>Editable Library &amp; Token Specs</span>
         </span>
-        <span className="font-['JetBrains_Mono'] text-[10.5px] text-[#CD5E33]">
+        <span className="font-['JetBrains_Mono'] text-[10.5px] text-[#B54D25]">
           FULL OWNERSHIP
         </span>
       </div>
@@ -600,7 +600,7 @@ const ADS_MOTION_CONTENT_CONFIG: ServicePageConfig = {
         description:
           "Scroll-stopping Instagram Reels, TikTok, and Meta Ads crafted around 3-second visual hooks and WhatsApp/checkout conversion prompts.",
         icon: Video,
-        accentHex: "#CD5E33",
+        accentHex: "#B54D25",
         bgStart: "#150D09",
         bgEnd: "#261710",
         pattern: "viewport-grid",

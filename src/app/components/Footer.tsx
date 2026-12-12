@@ -147,7 +147,7 @@ export function Footer() {
 
                 <div className="space-y-2.5 text-[13px] min-w-0">
                   <div className="flex items-start sm:items-center gap-2 text-xs text-[#9C938B]">
-                    <MapPin size={13.5} className="text-[#CD5E33] shrink-0 mt-0.5 sm:mt-0" />
+                    <MapPin size={13.5} className="text-[#B54D25] shrink-0 mt-0.5 sm:mt-0" />
                     <span>Mukono &amp; Kampala, Uganda · EAT (UTC+3)</span>
                   </div>
 
@@ -155,10 +155,9 @@ export function Footer() {
                   <div className="flex flex-col divide-y divide-[#FFF8F3]/[0.07] border-y border-[#FFF8F3]/[0.07] md:divide-y-0 md:border-y-0 md:gap-1.5 min-w-0">
                     <a
                       href={mailtoHref}
-                      aria-label={`Email Arch Computing about ${contextTopic}`}
                       className="flex items-center gap-2.5 min-h-[44px] md:min-h-0 md:py-0.5 text-[#EFE7DF] hover:text-[#F2B48A] transition-colors w-full md:w-fit min-w-0"
                     >
-                      <Mail size={14} className="text-[#CD5E33] shrink-0" />
+                      <Mail size={14} className="text-[#B54D25] shrink-0" />
                       <span className="truncate">{BRAND.contactEmail}</span>
                     </a>
 
@@ -168,7 +167,7 @@ export function Footer() {
                         aria-label={`Call Arch Computing at ${phoneDisplay}`}
                         className="flex items-center gap-2 min-h-[44px] md:min-h-0 md:py-0.5 text-[#EFE7DF] hover:text-[#F2B48A] transition-colors min-w-0"
                       >
-                        <Phone size={14} className="text-[#CD5E33] shrink-0" />
+                        <Phone size={14} className="text-[#B54D25] shrink-0" />
                         <span className="truncate">{phoneDisplay}</span>
                       </a>
 
@@ -261,7 +260,7 @@ export function Footer() {
                               to={link.href}
                               className={`arch-footer-desktop-link relative inline-flex items-center gap-1 w-fit md:whitespace-nowrap transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-[1.5px] after:w-0 after:transition-all after:duration-300 ${
                                 link.highlight
-                                  ? "text-[#F2B48A] hover:text-[#FFF8F3] font-medium after:bg-[#CD5E33]"
+                                  ? "text-[#F2B48A] hover:text-[#FFF8F3] font-medium after:bg-[#B54D25]"
                                   : "text-[#CFC7BE] hover:text-[#FFF8F3] after:bg-[#F2B48A]"
                               }`}
                             >
