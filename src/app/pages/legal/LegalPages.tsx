@@ -3,7 +3,6 @@ import { ChevronRight, ShieldCheck } from "lucide-react";
 import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
 import {
   LEGAL_DOCUMENTS,
-  openCookieSettings,
   PolicySectionBlocks,
   type PolicyType,
 } from "../../components/policies";
@@ -70,15 +69,6 @@ function LegalDocumentPage({ docType }: { docType: PolicyType }) {
                 </Link>
               );
             })}
-            {docType === "cookies" && (
-              <button
-                type="button"
-                onClick={openCookieSettings}
-                className="px-4 py-2 rounded-full text-xs font-medium bg-[#FFF3EE] hover:bg-[#FDE5DA] border border-[rgba(205,94,51,0.32)] text-[#9A3E1B] transition-colors cursor-pointer"
-              >
-                Open Cookie Preference Drawer
-              </button>
-            )}
           </div>
         </div>
       </section>

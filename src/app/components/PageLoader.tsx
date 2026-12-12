@@ -1,22 +1,20 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { BRAND, BRAND_LOGO } from "../brand";
+import { BRAND_LOGO } from "../brand";
+
+let hasShownLoaderThisLoad = false;
 
 export function PageLoader() {
   const [isLoading, setIsLoading] = useState(true);
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    // Check if user has already visited in this session
-    const hasVisited = sessionStorage.getItem(BRAND.sessionKey);
-    
-    if (hasVisited) {
+    if (hasShownLoaderThisLoad) {
       setIsLoading(false);
       return;
     }
 
-    // Set visited flag
-    sessionStorage.setItem(BRAND.sessionKey, "true");
+    hasShownLoaderThisLoad = true;
 
     // Total duration should not exceed 2 seconds
     const timer = setTimeout(() => {

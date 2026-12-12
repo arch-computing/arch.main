@@ -18,7 +18,6 @@ import { getPhoneHref, getWhatsAppHref } from "../../utils/contactLinks";
 import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
 import { WhatsAppIcon } from "../../components/shared/ChannelBrandIcons";
 import { CTASection } from "../../components/CTASection";
-import { StayInSyncSection } from "../../components/shared/StayInSyncSection";
 
 interface GuideItem {
   id: string;
@@ -462,7 +461,6 @@ export function Guides() {
         </div>
       )}
 
-      <StayInSyncSection surface="whisper" />
       <CTASection />
     </div>
   );

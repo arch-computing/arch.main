@@ -13,7 +13,6 @@ import { CommercialTrustSection } from "../components/shared/CommercialTrustSect
 import { AuraAISection } from "../components/AuraAISection";
 import { FAQAccordionSection, FAQItem } from "../components/shared/FAQAccordionSection";
 import { NewsSection } from "../components/NewsSection";
-import { StayInSyncSection } from "../components/shared/StayInSyncSection";
 import { WhatHappensNextSection } from "../components/shared/WhatHappensNextSection";
 import { CTASection } from "../components/CTASection";
 
@@ -70,7 +69,6 @@ export function Home() {
       <AuraAISection />
       <FAQAccordionSection items={HOME_FAQS} surface="whisper" />
       <NewsSection />
-      <StayInSyncSection />
       <WhatHappensNextSection surface="whisper" />
       <CTASection />
     </div>

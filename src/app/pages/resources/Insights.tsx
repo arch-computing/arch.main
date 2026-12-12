@@ -3,7 +3,6 @@ import { Link } from "react-router";
 import { ArrowRight, BookOpen, Calendar, CheckCircle2, Clock, X } from "lucide-react";
 import { CTASection } from "../../components/CTASection";
 import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
-import { StayInSyncSection } from "../../components/shared/StayInSyncSection";
 
 type InsightCategory = "All" | "Engineering" | "Architecture" | "Aura AI (Beta)";
 
@@ -534,7 +533,6 @@ export function Insights() {
         </div>
       )}
 
-      <StayInSyncSection surface="whisper" />
       <CTASection />
     </div>
   );

@@ -8,7 +8,6 @@ import { WhatsAppIcon } from "./shared/ChannelBrandIcons";
 import PolicyModal from "./PolicyModal";
 import {
   OPEN_POLICY_MODAL_EVENT,
-  openCookieSettings,
   PrivacyPolicyContent,
   CookiePolicyContent,
   TermsContent,
@@ -333,13 +332,6 @@ export function Footer() {
                   className="min-h-[44px] md:min-h-0 inline-flex items-center text-[#CFC7BE] hover:text-[#F2B48A] transition-colors cursor-pointer"
                 >
                   Cookie Policy
-                </button>
-                <button
-                  type="button"
-                  onClick={openCookieSettings}
-                  className="min-h-[44px] md:min-h-0 inline-flex items-center text-[#CFC7BE] hover:text-[#F2B48A] transition-colors cursor-pointer"
-                >
-                  Cookie Settings
                 </button>
                 <Link
                   to="/site-map"

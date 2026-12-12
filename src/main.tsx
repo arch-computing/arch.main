@@ -3,12 +3,13 @@
   import App from "./app/App.tsx";
   import "./styles/index.css";
 
-  // Guard against stale Vite chunk/CSS preloads across Vercel deployments
+  // Guard against stale Vite chunk/CSS preloads across deployments without browser storage
   window.addEventListener("vite:preloadError", (event) => {
     event.preventDefault();
-    if (!sessionStorage.getItem("arch_chunk_reload_v1")) {
-      sessionStorage.setItem("arch_chunk_reload_v1", "1");
-      window.location.reload();
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("_r")) {
+      url.searchParams.set("_r", "1");
+      window.location.replace(url.toString());
     }
   });
 

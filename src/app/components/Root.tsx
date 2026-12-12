@@ -7,7 +7,6 @@ import { Footer } from "./Footer";
 import { ScrollToTop } from "./ScrollToTop";
 import { FloatingScrollButton } from "./FloatingScrollButton";
 import { FloatingWhatsAppButton } from "./shared/FloatingWhatsAppButton";
-import { CookieConsentBanner } from "./shared/CookieConsentBanner";
 import { RouteMeta } from "./shared/RouteMeta";
 import { ContactSection } from "./ContactSection";
 
@@ -36,7 +35,6 @@ export function Root() {
       <Footer />
       <FloatingScrollButton />
       <FloatingWhatsAppButton />
-      <CookieConsentBanner />
 
       <AnimatePresence>
         {isContactOpen && <ContactSection onClose={closeContact} />}
