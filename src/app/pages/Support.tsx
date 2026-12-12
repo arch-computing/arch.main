@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { BRAND } from "../brand";
 import { getMailtoHref, getPhoneHref, getWhatsAppHref } from "../utils/contactLinks";
+import { buildMailtoUrl, buildWhatsAppUrl, sanitizeText, TEL_HREF } from "../utils/enquiry";
 import { HeroAtmosphere } from "../components/shared/HeroAtmosphere";
 import { WhatsAppIcon } from "../components/shared/ChannelBrandIcons";
 import { FAQAccordionSection, FAQItem } from "../components/shared/FAQAccordionSection";
@@ -324,20 +325,25 @@ export function Support() {
   );
 
   const formattedTicket = useMemo(() => {
-    const cleanSummary = summary.trim() || "[Describe affected screen, workflow, or goal]";
-    return [
-      "ARCH COMPUTING · SUPPORT TRIAGE PACKET",
+    const cleanSummary = sanitizeText(summary, 900) || "[Describe affected screen, workflow, or goal]";
+    const raw = [
+      "ARCH COMPUTING · SUPPORT MESSAGE",
       `Issue Type: ${issueType}`,
       `Severity: ${severity}`,
       `Continuity Context: ${activeTrack.label} (${activeTrack.windowLabel})`,
       `Summary: ${cleanSummary}`,
-      "Preferred Channel: WhatsApp (+256 762 336 559) / archcomputing3@gmail.com",
     ].join("\n");
+    return sanitizeText(raw, 1500);
   }, [issueType, severity, activeTrack, summary]);
 
   const whatsappTicketHref = useMemo(
-    () => `${BRAND.whatsappUrl}?text=${encodeURIComponent(formattedTicket)}`,
+    () => buildWhatsAppUrl(formattedTicket),
     [formattedTicket]
+  );
+
+  const mailtoTicketHref = useMemo(
+    () => buildMailtoUrl(`Support — ${issueType} (${severity})`, formattedTicket),
+    [issueType, severity, formattedTicket]
   );
 
   const handleCopyTicket = () => {
@@ -827,7 +833,7 @@ export function Support() {
               <div>
                 <div className="flex items-center justify-between gap-3 mb-4">
                   <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#CD5E33]">
-                    FORMATTED TICKET PACKET
+                    SUPPORT MESSAGE PREVIEW
                   </span>
                   <span
                     className={`px-2.5 py-1 rounded-full font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.1em] ${
@@ -845,7 +851,7 @@ export function Support() {
                 </pre>
               </div>
 
-              <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
+              <div className="space-y-3">
                 <a
                   href={whatsappTicketHref}
                   target="_blank"
@@ -853,27 +859,54 @@ export function Support() {
                   className="w-full min-h-[48px] px-5 py-3.5 rounded-full bg-[#CD5E33] hover:bg-[#B54D25] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
                 >
                   <MessageSquare size={16} />
-                  <span>Open Triage Ticket via WhatsApp</span>
+                  <span>Open in WhatsApp</span>
                   <ArrowUpRight size={15} />
                 </a>
 
-                <button
-                  type="button"
-                  onClick={handleCopyTicket}
-                  className="w-full min-h-[48px] px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/15 active:scale-[0.97] border border-white/15 text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
-                >
-                  {copiedTicket ? (
-                    <>
-                      <Check size={15} className="text-[#CD5E33]" />
-                      <span>Copied Ticket Packet</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={15} />
-                      <span>Copy Ticket Packet</span>
-                    </>
-                  )}
-                </button>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyTicket}
+                    className="min-h-[44px] px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 active:scale-[0.97] border border-white/15 text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                  >
+                    {copiedTicket ? (
+                      <>
+                        <Check size={14} className="text-[#CD5E33]" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={14} />
+                        <span>Copy message</span>
+                      </>
+                    )}
+                  </button>
+
+                  <a
+                    href={mailtoTicketHref}
+                    className="min-h-[44px] px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 active:scale-[0.97] border border-white/15 text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all"
+                  >
+                    <Mail size={14} className="text-[#CD5E33]" />
+                    <span>Email</span>
+                  </a>
+
+                  <a
+                    href={TEL_HREF}
+                    className="min-h-[44px] px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 active:scale-[0.97] border border-white/15 text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all"
+                  >
+                    <Phone size={14} className="text-[#CD5E33]" />
+                    <span>Call</span>
+                  </a>
+                </div>
+
+                <div className="pt-2 space-y-1 text-[11px] text-white/70 leading-relaxed">
+                  <p>
+                    Nothing is sent from this page. Tapping the button opens WhatsApp with your message ready; you choose whether to send it.
+                  </p>
+                  <p>
+                    Please don&apos;t send ID numbers, passwords or payment details in your first message.
+                  </p>
+                </div>
               </div>
             </div>
           </div>

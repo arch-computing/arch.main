@@ -1,3 +1,4 @@
 # PROGRESS
 2026-12-12T17:36:41+03:00 | S1 | tag pre-infra-2026-12-12 + branch phase3/launch-infra created; docs/FACTS.md derived from repo (CHARTER/STATE/FACTS/REPORT-009 absent)
 2026-12-12 | T1 | Recorded read-only recon (52 active routes, storage/cookie audit, zero fetch/XHR, external Google Fonts, OG/meta gaps) in docs/reports/REPORT-020.md.
+2026-12-12 | T2 | Replaced Contact wizard, modal, and Support triage packet with zero-data EnquiryComposer and sanitized WhatsApp/mailto/tel/copy actions.
