@@ -5,3 +5,8 @@
 - LEGAL REVIEW REQUIRED BEFORE LAUNCH.
 - Founder question: PDPO registration status.
 - Founder question: message retention period for enquiries [NEEDS-FOUNDER].
+
+## Legal & Founder Review Flags (T4)
+- **LEGAL REVIEW REQUIRED BEFORE LAUNCH**
+- **Founder Question:** `PDPO registration status` (not mentioned on the site)
+- **Founder Question:** Retention window for enquiry messages (`[NEEDS-FOUNDER]` in Privacy Policy)

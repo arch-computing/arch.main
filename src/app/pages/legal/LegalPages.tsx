@@ -96,7 +96,7 @@ function LegalDocumentPage({ docType }: { docType: PolicyType }) {
 
               <div className="pt-4 border-t border-[rgba(18,19,23,0.08)] space-y-2">
                 <div className="font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.12em] text-[#4B5563]">
-                  DIRECT COMPLIANCE CONTACT
+                  DIRECT CONTACT
                 </div>
                 <a
                   href={getMailtoHref(doc.title, `${doc.title} Inquiry`)}
@@ -109,14 +109,6 @@ function LegalDocumentPage({ docType }: { docType: PolicyType }) {
                   className="block text-xs text-[#374151] hover:text-[#121317] transition-colors"
                 >
                   {BRAND.phoneDisplay}
-                </a>
-                <a
-                  href="https://www.pdpo.go.ug"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block text-xs font-medium text-[#B54D25] hover:underline pt-1"
-                >
-                  PDPO Uganda Portal (pdpo.go.ug) ↗
                 </a>
               </div>
             </div>

@@ -3,3 +3,4 @@
 2026-12-12 | T1 | Recorded read-only recon (52 active routes, storage/cookie audit, zero fetch/XHR, external Google Fonts, OG/meta gaps) in docs/reports/REPORT-020.md.
 2026-12-12 | T2 | Replaced Contact wizard, modal, and Support triage packet with zero-data EnquiryComposer and sanitized WhatsApp/mailto/tel/copy actions.
 2026-12-12 | T3 | Removed StayInSyncSection newsletter, CookieConsentBanner, and all localStorage/sessionStorage/document.cookie usage across src/.
+2026-12-12 | T4 | Rewrote Privacy, Terms, and Cookies policies for zero-data reality and FACTS.md; flagged LEGAL REVIEW REQUIRED BEFORE LAUNCH and PDPO registration status in docs/STATE.md.
