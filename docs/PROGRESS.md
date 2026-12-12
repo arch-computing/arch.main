@@ -6,3 +6,4 @@
 2026-12-12 | T4 | Rewrote Privacy, Terms, and Cookies policies for zero-data reality and FACTS.md; flagged LEGAL REVIEW REQUIRED BEFORE LAUNCH and PDPO registration status in docs/STATE.md.
 2026-12-12 | T5 | Configured Cloudflare Pages (_redirects, _headers with security headers + CSP-Report-Only + X-Robots-Tag noindex, robots.txt, index.html noindex & no external fonts), wrote DEPLOY.md and LAUNCH_SWITCH.md, and deployed preview to https://preview.arch-computing.pages.dev.
 2026-12-12 | T6 | Added single-source SEO (SITE_URL, per-route title/description/canonical/OG/Twitter), 7 1200x630 OG images (40-51 KB each), and FACTS-only Organization & ProfessionalService JSON-LD.
+2026-12-12 | T7 | Deleted src/utils/supabaseClient.ts, utils/supabase/info.tsx, supabase/ (3 files), uninstalled @supabase/supabase-js (8 packages removed), and verified clean vite build.
