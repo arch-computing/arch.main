@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   z-index: 100;
-  height: calc(68px + env(safe-area-inset-top, 0px));
+  height: calc(60px + env(safe-area-inset-top, 0px));
   padding-top: env(safe-area-inset-top, 0px);
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(16px) saturate(150%);
@@ -331,10 +331,57 @@
   background: #2F3034;
 }
 
+/* Custom 2-line architectural animated menu trigger (replaces static 3-line hamburger) */
+.arch-menu-trigger {
+  position: relative;
+  width: 20px;
+  height: 14px;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.arch-menu-bar {
+  display: block;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: #121317;
+  transform-origin: center;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease;
+}
+
+.arch-menu-bar--top {
+  width: 20px;
+}
+
+.arch-menu-bar--bottom {
+  width: 14px;
+}
+
+.arch-menu-trigger.is-open .arch-menu-bar--top {
+  width: 18px;
+  transform: translate3d(0, 6px, 0) rotate(45deg);
+}
+
+.arch-menu-trigger.is-open .arch-menu-bar--bottom {
+  width: 18px;
+  transform: translate3d(0, -6px, 0) rotate(-45deg);
+}
+
 .navbar-mobile-contact {
-  min-height: 44px;
-  height: 44px;
-  padding: 0 15px;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.navbar-mobile-contact-pill {
+  height: 36px;
+  padding: 0 14px;
   border-radius: 9999px;
   background: #121317;
   color: #FFFFFF;
@@ -345,7 +392,7 @@
   align-items: center;
   justify-content: center;
   white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 12px rgba(18, 19, 23, 0.14);
+  box-shadow: 0 2px 10px rgba(18, 19, 23, 0.12);
 }
 
 /* Portal-rendered Mobile Full-Viewport Drawer (z-[9990]) */
@@ -402,11 +449,23 @@
 }
 
 .mobile-nav-topbar-inner {
-  height: 68px;
+  height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .mobile-nav-portal {
+    inset: 16px auto 16px 16px;
+    width: min(460px, calc(100vw - 32px));
+    height: calc(100dvh - 32px);
+    border-radius: 24px;
+    border: 1px solid rgba(18, 19, 23, 0.1);
+    box-shadow: 0 28px 80px rgba(18, 19, 23, 0.22);
+    overflow: hidden;
+  }
 }
 
 .mobile-nav-close-btn {
@@ -483,7 +542,7 @@
     font-size: 14px;
   }
 
-  .navbar-mobile-contact {
+  .navbar-mobile-contact-pill {
     padding: 0 12px;
     font-size: 12.5px;
   }

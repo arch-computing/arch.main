@@ -261,7 +261,7 @@ export function TrustSection() {
                           key={`prog-${activeTab}`}
                           initial={{ scaleX: 0 }}
                           animate={{ scaleX: 1 }}
-                          transition={{ duration: 5.2, ease: "linear" }}
+                          transition={{ duration: 5.2, ease: [0.22, 1, 0.36, 1] }}
                           className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#B54D25]"
                           aria-hidden="true"
                         />

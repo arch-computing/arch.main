@@ -83,7 +83,7 @@ export function EnquiryComposer({ defaultNeed, compact = false }: Props) {
     guard(e);
   };
 
-  const gap = compact ? "space-y-3.5" : "space-y-5";
+  const gap = compact ? "space-y-3" : "space-y-4 sm:space-y-5";
 
   return (
     <form onSubmit={onSubmit} noValidate className={gap} aria-label="Start an enquiry">
@@ -210,40 +210,43 @@ export function EnquiryComposer({ defaultNeed, compact = false }: Props) {
         send it.
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+      <div className="space-y-2.5 sm:space-y-0 sm:flex sm:flex-wrap sm:gap-3">
         <a
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           onClick={guard}
-          className={`${actionBase} bg-[#121317] hover:bg-[#2F3034] text-white`}
+          className={`${actionBase} w-full sm:w-auto bg-[#121317] hover:bg-[#2F3034] text-white`}
         >
           <WhatsAppIcon size={17} />
           <span>Open WhatsApp with this message</span>
         </a>
-        <button
-          type="button"
-          onClick={handleCopy}
-          className={`${actionBase} bg-white hover:bg-[#F8F9FC] border border-[rgba(18,19,23,0.18)] text-[#121317]`}
-        >
-          {copied ? <Check size={16} /> : <Copy size={16} />}
-          <span aria-live="polite">{copied ? "Message copied" : "Copy message"}</span>
-        </button>
-        <a
-          href={mailtoUrl}
-          onClick={guard}
-          className={`${actionBase} bg-white hover:bg-[#F8F9FC] border border-[rgba(18,19,23,0.18)] text-[#121317]`}
-        >
-          <Mail size={16} />
-          <span>Email instead</span>
-        </a>
-        <a
-          href={TEL_HREF}
-          className={`${actionBase} bg-white hover:bg-[#F8F9FC] border border-[rgba(18,19,23,0.18)] text-[#121317]`}
-        >
-          <Phone size={16} />
-          <span>Call {BRAND.phoneDisplay}</span>
-        </a>
+        <div className="grid grid-cols-3 sm:contents gap-2">
+          <button
+            type="button"
+            onClick={handleCopy}
+            className={`${actionBase} px-3 sm:px-5 text-xs sm:text-sm bg-white hover:bg-[#F8F9FC] border border-[rgba(18,19,23,0.16)] text-[#121317]`}
+          >
+            {copied ? <Check size={15} /> : <Copy size={15} />}
+            <span aria-live="polite" className="truncate">{copied ? "Copied" : "Copy"}</span>
+          </button>
+          <a
+            href={mailtoUrl}
+            onClick={guard}
+            className={`${actionBase} px-3 sm:px-5 text-xs sm:text-sm bg-white hover:bg-[#F8F9FC] border border-[rgba(18,19,23,0.16)] text-[#121317]`}
+          >
+            <Mail size={15} />
+            <span>Email</span>
+          </a>
+          <a
+            href={TEL_HREF}
+            className={`${actionBase} px-3 sm:px-5 text-xs sm:text-sm bg-white hover:bg-[#F8F9FC] border border-[rgba(18,19,23,0.16)] text-[#121317]`}
+          >
+            <Phone size={15} />
+            <span className="sm:hidden">Call</span>
+            <span className="hidden sm:inline">Call {BRAND.phoneDisplay}</span>
+          </a>
+        </div>
       </div>
     </form>
   );

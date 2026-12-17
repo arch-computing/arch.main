@@ -243,8 +243,8 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
   return (
     <div className="bg-white">
       {/* SECTION 1: LIVE PRODUCTION CASE STUDY */}
-      <section className={`${showIntro ? "py-20 md:py-28" : "py-12 md:py-16"} bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]`}>
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <section className={`${showIntro ? "py-10 md:py-16 lg:py-28" : "py-8 md:py-12 lg:py-16"} bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)] overflow-x-clip`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           {showIntro ? (
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
@@ -292,17 +292,17 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
           )}
 
           {/* Verified Production Metrics */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 mb-6 md:mb-8">
             {VERIFIED_METRICS.map((metric) => (
               <div
                 key={metric.label}
-                className="bg-white rounded-2xl p-5 md:p-6 border border-[rgba(18,19,23,0.08)]"
+                className="bg-white rounded-2xl p-4 sm:p-5 md:p-6 border border-[rgba(18,19,23,0.08)]"
               >
-                <div className="text-2xl sm:text-3xl font-[500] text-[#121317] tracking-[-0.02em] mb-1">
+                <div className="text-xl sm:text-3xl font-[500] text-[#121317] tracking-[-0.02em] mb-1">
                   {metric.value}
                 </div>
-                <div className="text-sm font-medium text-[#121317]">{metric.label}</div>
-                <div className="text-xs text-[#6B7280] mt-0.5">{metric.detail}</div>
+                <div className="text-[13px] sm:text-sm font-medium text-[#121317]">{metric.label}</div>
+                <div className="text-[11.5px] sm:text-xs text-[#6B7280] mt-0.5">{metric.detail}</div>
               </div>
             ))}
           </div>
@@ -354,8 +354,8 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
             </div>
 
             {/* Active Screenshot + Detail */}
-            <div className="p-5 md:p-8 lg:p-10">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="p-4 sm:p-5 md:p-7 lg:p-10">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-8 items-center">
                 <div className="lg:col-span-8">
                   <div className="rounded-2xl overflow-hidden border border-[rgba(18,19,23,0.12)] bg-[#121317]">
                     <div className="relative bg-[#121317] px-4 py-2.5 flex items-center justify-between border-b border-white/10">
@@ -376,7 +376,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                           key={`work-prog-${activeIndex}`}
                           initial={{ scaleX: 0 }}
                           animate={{ scaleX: 1 }}
-                          transition={{ duration: 5.2, ease: "linear" }}
+                          transition={{ duration: 5.2, ease: [0.22, 1, 0.36, 1] }}
                           className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#B54D25]"
                           aria-hidden="true"
                         />
@@ -415,7 +415,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                   </div>
                 </div>
 
-                <div className="lg:col-span-4 flex flex-col justify-between min-h-[340px] lg:min-h-[385px]">
+                <div className="lg:col-span-4 flex flex-col justify-between min-h-0 lg:min-h-[385px]">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={`work-meta-${activeScreen.id}`}
@@ -448,17 +448,17 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                 </div>
               </div>
 
-              {/* 5-Thumbnail Quick Strip (all 5 real screenshots visible together) */}
-              <div className="mt-8 pt-6 border-t border-[rgba(18,19,23,0.08)]">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.13em] text-[#4B5563]">
+              {/* 5-Thumbnail Quick Strip (Mobile/Tablet Horizontal Snap Rail -> Desktop 5-Col Grid) */}
+              <div className="mt-5 sm:mt-8 pt-4 sm:pt-6 border-t border-[rgba(18,19,23,0.08)]">
+                <div className="flex items-center justify-between mb-2.5 sm:mb-3">
+                  <span className="font-['JetBrains_Mono'] text-[11px] sm:text-xs font-medium uppercase tracking-[0.13em] text-[#4B5563]">
                     ALL 5 PRODUCTION MODULES
                   </span>
                   <span className="text-xs font-medium text-[#4B5563]">
-                    Select any screen to inspect
+                    Tap to inspect
                   </span>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                <div tabIndex={0} className="flex lg:grid lg:grid-cols-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory hide-scrollbar gap-2.5 sm:gap-3 -mx-1 px-1 pb-1 lg:mx-0 lg:px-0 lg:pb-0">
                   {SCHOOL_SCREENS.map((screen, idx) => {
                     const isActive = activeIndex === idx;
                     return (
@@ -466,7 +466,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                         key={screen.id}
                         type="button"
                         onClick={() => handleSelectScreen(idx)}
-                        className={`group text-left rounded-2xl overflow-hidden border transition-all p-1.5 ${
+                        className={`w-[42vw] max-w-[168px] shrink-0 snap-start lg:w-auto lg:max-w-none group text-left rounded-xl sm:rounded-2xl overflow-hidden border transition-all p-1.5 cursor-pointer active:scale-[0.98] ${
                           isActive
                             ? "border-[#CD5E33] bg-[#FAF6F3]"
                             : "border-[rgba(18,19,23,0.08)] bg-[#F8F9FC] hover:border-[rgba(18,19,23,0.2)]"
@@ -497,50 +497,50 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
             </div>
           </div>
 
-          {/* Challenge -> Architecture -> Verified Outcomes Breakdown */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
-            <div className="bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] p-7">
-              <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#B54D25] mb-3">
+          {/* Challenge -> Architecture -> Verified Outcomes Breakdown (Mobile Snap Rail -> Tablet/Desktop 3-Col) */}
+          <div tabIndex={0} className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3 md:gap-5 -mx-4 px-4 md:mx-0 md:px-0 pb-2 md:pb-0 mb-6 md:mb-8 scroll-pl-4">
+            <div className="w-[82vw] max-w-[310px] shrink-0 snap-start md:w-auto md:max-w-none bg-white rounded-2xl md:rounded-3xl border border-[rgba(18,19,23,0.08)] p-5 md:p-6 lg:p-7">
+              <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#B54D25] mb-2.5 sm:mb-3">
                 01 · THE CHALLENGE
               </div>
-              <h3 className="text-xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
+              <h3 className="text-[18px] lg:text-xl font-[450] tracking-[-0.02em] text-[#121317] mb-2 sm:mb-3">
                 Dual-curriculum bottlenecks &amp; fragile connectivity
               </h3>
-              <p className="text-[15px] text-[#45474D] leading-relaxed">
+              <p className="text-[13.5px] lg:text-[15px] text-[#45474D] leading-[1.52]">
                 End-of-term reporting across secular and theology streams relied on fragmented spreadsheets and manual document formatting. Teachers needed reliable marks entry that wouldn’t lose work when campus internet dropped, while leadership needed real-time visibility across 19 cohorts.
               </p>
             </div>
 
-            <div className="bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] p-7">
-              <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#B54D25] mb-3">
+            <div className="w-[82vw] max-w-[310px] shrink-0 snap-start md:w-auto md:max-w-none bg-white rounded-2xl md:rounded-3xl border border-[rgba(18,19,23,0.08)] p-5 md:p-6 lg:p-7">
+              <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#B54D25] mb-2.5 sm:mb-3">
                 02 · THE ARCHITECTURE
               </div>
-              <h3 className="text-xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
+              <h3 className="text-[18px] lg:text-xl font-[450] tracking-[-0.02em] text-[#121317] mb-2 sm:mb-3">
                 Offline-first React, Supabase &amp; bilingual PDF engine
               </h3>
-              <p className="text-[15px] text-[#45474D] leading-relaxed">
+              <p className="text-[13.5px] lg:text-[15px] text-[#45474D] leading-[1.52]">
                 We engineered a React + Supabase platform backed by IndexedDB offline synchronization so marks and attendance queue safely on device and sync when online. A dedicated client-side bilingual PDF engine composes English LTR and Arabic RTL report cards cleanly in batches.
               </p>
             </div>
 
-            <div className="bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] p-7">
-              <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#B54D25] mb-3">
+            <div className="w-[82vw] max-w-[310px] shrink-0 snap-start md:w-auto md:max-w-none bg-white rounded-2xl md:rounded-3xl border border-[rgba(18,19,23,0.08)] p-5 md:p-6 lg:p-7">
+              <div className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#B54D25] mb-2.5 sm:mb-3">
                 03 · VERIFIED OUTCOMES
               </div>
-              <h3 className="text-xl font-[450] tracking-[-0.02em] text-[#121317] mb-3">
+              <h3 className="text-[18px] lg:text-xl font-[450] tracking-[-0.02em] text-[#121317] mb-2 sm:mb-3">
                 Daily adoption across teachers &amp; administration
               </h3>
-              <ul className="space-y-2.5 text-[15px] text-[#45474D]">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 size={16} className="text-[#B54D25] shrink-0 mt-1" />
+              <ul className="space-y-2 text-[13.5px] lg:text-[15px] text-[#45474D]">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 size={15} className="text-[#B54D25] shrink-0 mt-1" />
                   <span>1 production system running across 19 active cohorts and 207 enrolled learners</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 size={16} className="text-[#B54D25] shrink-0 mt-1" />
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 size={15} className="text-[#B54D25] shrink-0 mt-1" />
                   <span>Used by over 20 teachers and 19 active staff with role-scoped access</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 size={16} className="text-[#B54D25] shrink-0 mt-1" />
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 size={15} className="text-[#B54D25] shrink-0 mt-1" />
                   <span>1,600+ marks records logged into the live pipeline with one-click bilingual PDF output</span>
                 </li>
               </ul>
@@ -573,34 +573,34 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
       </section>
 
       {/* SECTION 2: LABS & ACTIVE DEVELOPMENT */}
-      <section className="py-20 md:py-28 bg-white border-t border-[rgba(18,19,23,0.08)]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-2xl mb-12 md:mb-14">
-            <div className="inline-flex items-center gap-2.5 mb-4">
+      <section className="py-10 md:py-16 lg:py-28 bg-white border-t border-[rgba(18,19,23,0.08)] overflow-x-clip">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+          <div className="max-w-2xl mb-6 md:mb-10 lg:mb-14">
+            <div className="inline-flex items-center gap-2.5 mb-3 sm:mb-4">
               <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 LABS &amp; ACTIVE DEVELOPMENT
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-[42px] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-4">
+            <h2 className="text-[clamp(1.6rem,5.8vw,2.625rem)] sm:text-4xl md:text-[42px] font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-3 sm:mb-4">
               Internal tools &amp; reusable templates we’re actively building.
             </h2>
-            <p className="text-base md:text-[17px] text-[#45474D] leading-[1.6]">
+            <p className="text-[14.5px] sm:text-base md:text-[17px] text-[#45474D] leading-[1.55]">
               We keep a strict line between live client production and R&amp;D. Alongside client engagements, our team develops reusable automation and Ugandan SME foundations so new builds launch faster.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div tabIndex={0} className="flex md:grid md:grid-cols-2 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 md:gap-6 -mx-4 px-4 md:mx-0 md:px-0 pb-2 md:pb-0 scroll-pl-4">
             {LABS_INITIATIVES.map((lab) => {
               const Icon = lab.icon;
               return (
                 <article
                   key={lab.id}
-                  className="rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-7 md:p-9 flex flex-col justify-between"
+                  className="w-[84vw] max-w-[324px] shrink-0 snap-start md:w-auto md:max-w-none rounded-2xl md:rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 md:p-7 lg:p-9 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.12em] text-[#B54D25]">
+                    <div className="flex flex-wrap items-center justify-between gap-2.5 mb-4 md:mb-6">
+                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.12em] text-[#B54D25]">
                         <Sparkles size={12} className="text-[#B54D25]" />
                         {lab.status}
                       </span>
@@ -609,29 +609,29 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-3.5 mb-4">
-                      <div className="w-11 h-11 rounded-2xl bg-[#121317] text-white flex items-center justify-center shrink-0">
-                        <Icon size={20} strokeWidth={1.7} />
+                    <div className="flex items-center gap-3 mb-3 md:mb-4">
+                      <div className="w-10 h-10 md:w-11 md:h-11 rounded-xl md:rounded-2xl bg-[#121317] text-white flex items-center justify-center shrink-0">
+                        <Icon size={19} strokeWidth={1.7} />
                       </div>
-                      <h3 className="text-2xl font-[450] tracking-[-0.02em] text-[#121317]">
+                      <h3 className="text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317]">
                         {lab.title}
                       </h3>
                     </div>
 
-                    <p className="text-[15px] text-[#45474D] leading-relaxed mb-7">
+                    <p className="text-[14px] md:text-[15px] text-[#45474D] leading-[1.52] mb-5 md:mb-7">
                       {lab.summary}
                     </p>
 
-                    <div className="space-y-4 mb-8">
+                    <div className="space-y-3 md:space-y-4 mb-5 md:mb-8">
                       {lab.capabilities.map((cap) => (
                         <div
                           key={cap.name}
-                          className="bg-white rounded-2xl border border-[rgba(18,19,23,0.07)] p-4"
+                          className="bg-white rounded-xl md:rounded-2xl border border-[rgba(18,19,23,0.07)] p-3.5 md:p-4"
                         >
                           <div className="text-sm font-medium text-[#121317] mb-1">
                             {cap.name}
                           </div>
-                          <p className="text-[13.5px] text-[#45474D] leading-relaxed">
+                          <p className="text-[13px] md:text-[13.5px] text-[#45474D] leading-[1.5]">
                             {cap.desc}
                           </p>
                         </div>
@@ -639,10 +639,10 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                     </div>
                   </div>
 
-                  <div className="pt-5 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-4">
+                  <div className="pt-4 md:pt-5 border-t border-[rgba(18,19,23,0.08)] flex flex-wrap items-center justify-between gap-3">
                     <Link
                       to={lab.ctaHref}
-                      className="inline-flex items-center gap-2 text-sm font-medium text-[#121317] hover:text-[#B54D25]"
+                      className="min-h-[44px] inline-flex items-center gap-2 text-sm font-medium text-[#121317] hover:text-[#B54D25] active:scale-[0.97] transition-all"
                     >
                       <span>{lab.ctaLabel}</span>
                       <ArrowUpRight size={15} className="text-[#B54D25]" />
@@ -650,7 +650,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
 
                     <Link
                       to="/contact"
-                      className="px-4 py-2 rounded-full bg-white hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-xs font-medium text-[#121317]"
+                      className="min-h-[44px] inline-flex items-center px-4 py-2 rounded-full bg-white hover:bg-[#EFF2F7] active:scale-[0.97] border border-[rgba(18,19,23,0.1)] text-xs font-medium text-[#121317] transition-all"
                     >
                       Request early access
                     </Link>

@@ -51,12 +51,12 @@
 
 .hero-orbit-slow {
   transform-origin: 500px 500px;
-  animation: hero-orbit-spin 85s linear infinite;
+  animation: hero-orbit-spin 85s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .hero-orbit-reverse {
   transform-origin: 500px 500px;
-  animation: hero-orbit-spin-rev 110s linear infinite;
+  animation: hero-orbit-spin-rev 110s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @keyframes hero-orbit-spin {
@@ -267,62 +267,68 @@
   transform: scale(0.97);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1023px) and (min-width: 768px) {
   .antigravity-hero {
     min-height: auto;
-    padding: calc(68px + env(safe-area-inset-top, 0px) + 0.875rem) 1rem 4.25rem;
-  }
-
-  .hero-nav {
-    justify-content: flex-start;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    gap: 0.4rem;
-    margin-bottom: 0.75rem;
-    padding: 0 1.25rem 0.2rem 0.125rem;
-    font-size: 0.67rem;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
-  }
-
-  .hero-nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .hero-nav-item {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    background: rgba(248, 249, 252, 0.92);
-    border: 1px solid rgba(18, 19, 23, 0.08);
-    padding: 0 13px;
+    padding: calc(60px + env(safe-area-inset-top, 0px) + 2.5rem) 1.5rem 3.25rem;
   }
 
   .hero-divider {
-    margin-bottom: 1.125rem;
+    margin-bottom: 1.5rem;
   }
 
   .hero-headline {
-    font-size: clamp(2.05rem, 1.3rem + 4.4vw, 3.05rem);
-    max-width: 14ch;
+    font-size: clamp(2.75rem, 5.4vw, 3.65rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .antigravity-hero {
+    min-height: auto;
+    padding: calc(60px + env(safe-area-inset-top, 0px) + 1rem) 1rem 2.25rem;
+  }
+
+  .hero-content {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .hero-nav,
+  .hero-divider {
+    display: none;
+  }
+
+  .hero-headline {
+    font-size: clamp(2rem, 8.8vw, 2.65rem);
+    line-height: 1.07;
+    max-width: 15ch;
+    text-align: left;
   }
 
   .hero-typewriter-box {
-    margin-top: 0.9rem;
+    margin: 0.75rem 0 0;
+    justify-items: start;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    text-align: left;
   }
 
   .hero-actions {
     width: 100%;
-    flex-direction: column;
-    gap: 0.625rem;
-    margin-top: 1.35rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    margin-top: 1.15rem;
   }
 
   .hero-cta {
-    width: 100%;
-    max-width: 340px;
+    flex: 1 1 148px;
     min-height: 46px;
+    padding: 0 1.125rem;
+    font-size: 0.875rem;
   }
 }

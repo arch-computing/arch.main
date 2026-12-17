@@ -400,7 +400,7 @@ export function SmartReportEngine() {
                 key={`bar-${activeIdx}`}
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 5.4, ease: "linear" }}
+                transition={{ duration: 5.4, ease: [0.22, 1, 0.36, 1] }}
                 className="h-[2px] bg-[#B54D25] origin-left"
               />
             )}

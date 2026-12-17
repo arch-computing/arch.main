@@ -358,7 +358,7 @@ function getUseCaseMedia(item: UseCaseCard): string {
   return (
     <div className="min-h-screen bg-white text-[#121317] overflow-x-clip">
       {/* Architectural Hero */}
-      <section className="relative overflow-hidden pt-24 sm:pt-28 md:pt-36 pb-6 md:pb-12 bg-white">
+      <section className="relative overflow-hidden pt-20 sm:pt-24 md:pt-28 lg:pt-36 pb-6 md:pb-12 bg-white">
         <HeroAtmosphere variant="brand" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           <ScrollReveal y={18} className="max-w-3xl">
@@ -391,12 +391,12 @@ function getUseCaseMedia(item: UseCaseCard): string {
       />
 
       {/* Sector Cards Grid */}
-      <section className="py-10 md:py-16 overflow-x-clip bg-white">
+      <section className="py-8 md:py-14 lg:py-16 overflow-x-clip bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           <div tabIndex={0}
             ref={casesCarousel.trackRef}
             onScroll={casesCarousel.onScroll}
-            className="flex md:grid md:grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
+            className="flex md:grid md:grid-cols-2 gap-3.5 md:gap-5 lg:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0 scroll-pl-4"
           >
             {visibleCases.map((item) => {
               const Icon = item.icon;
@@ -406,7 +406,7 @@ function getUseCaseMedia(item: UseCaseCard): string {
               return (
                 <article
                   key={item.id}
-                  className="group w-[86vw] max-w-[340px] shrink-0 snap-center md:w-auto md:max-w-none h-auto md:h-full rounded-2xl sm:rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.2)] overflow-hidden flex flex-col justify-between transition-all duration-300 md:hover:-translate-y-0.5 md:hover:shadow-[0_14px_34px_rgba(18,19,23,0.06)]"
+                  className="group w-[82vw] max-w-[316px] shrink-0 snap-start md:w-auto md:max-w-none h-auto md:h-full rounded-2xl sm:rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.2)] overflow-hidden flex flex-col justify-between transition-all duration-300 md:hover:-translate-y-0.5 md:hover:shadow-[0_14px_34px_rgba(18,19,23,0.06)]"
                 >
                   <div>
                     <div className="aspect-[16/8] w-full overflow-hidden bg-[#EFF2F7] border-b border-[rgba(18,19,23,0.07)]">

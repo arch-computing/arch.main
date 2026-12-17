@@ -64,9 +64,9 @@ export function NewsSection() {
   };
 
   return (
-    <section id="blog" className="py-10 md:py-16 bg-white border-t border-[rgba(18,19,23,0.08)]">
+    <section id="blog" className="py-8 md:py-16 bg-white border-t border-[rgba(18,19,23,0.08)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
-        <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-7 md:mb-10">
+        <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-6 mb-5 md:mb-10">
           <div>
             <div className="inline-flex items-center gap-2.5 mb-3 md:mb-4">
               <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
@@ -92,18 +92,18 @@ export function NewsSection() {
           <div tabIndex={0}
             ref={trackRef}
             onScroll={handleScroll}
-            className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 md:gap-6 pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-smooth"
+            className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3 md:gap-6 pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-pl-4 scroll-smooth"
           >
             {ARTICLES.map((a) => (
               <div
                 key={a.id}
-                className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink h-auto md:h-full"
+                className="w-[82vw] max-w-[308px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink h-auto md:h-full"
               >
                 <Link
                   to="/resources/insights"
                   className="group h-full bg-white rounded-2xl sm:rounded-3xl border border-[rgba(18,19,23,0.08)] overflow-hidden flex flex-col hover:border-[rgba(18,19,23,0.18)] hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(18,19,23,0.05)] active:scale-[0.98] transition-all duration-300"
                 >
-                  <div className="relative aspect-[16/10] bg-[#121317] overflow-hidden border-b border-[rgba(18,19,23,0.06)]">
+                  <div className="relative aspect-[16/10] bg-[#151820] overflow-hidden border-b border-[rgba(18,19,23,0.06)]">
                     <img
                       src={a.image}
                       alt={a.title}
@@ -112,22 +112,22 @@ export function NewsSection() {
                       decoding="async"
                     />
                     <div
-                      className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/[0.06]"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121317]/25 via-transparent to-transparent ring-1 ring-inset ring-black/[0.06]"
                       aria-hidden="true"
                     />
                   </div>
 
                   <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] text-[#6B7280] mb-2.5 sm:mb-3">
+                      <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] text-[#6B7280] mb-2 sm:mb-3 truncate">
                         <span className="text-[#B54D25] font-medium">{a.category}</span>
                         <span>·</span>
                         <span>{a.readTime}</span>
                       </div>
-                      <h3 className="text-[16.5px] sm:text-lg font-[450] tracking-[-0.015em] text-[#121317] group-hover:text-[#B54D25] transition-colors leading-snug mb-2">
+                      <h3 className="text-[16.5px] sm:text-lg font-[450] tracking-[-0.015em] text-[#121317] group-hover:text-[#B54D25] transition-colors leading-snug mb-1.5 sm:mb-2 line-clamp-2">
                         {a.title}
                       </h3>
-                      <p className="text-[13.5px] sm:text-sm text-[#45474D] leading-relaxed">{a.summary}</p>
+                      <p className="text-[13.5px] sm:text-sm text-[#45474D] leading-[1.5] line-clamp-2 sm:line-clamp-3">{a.summary}</p>
                     </div>
 
                     <div className="pt-4 sm:pt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[#121317]">
@@ -142,32 +142,27 @@ export function NewsSection() {
         </ScrollReveal>
 
         {/* Mobile Progress Pills (<768px only) */}
-        <div className="mt-2 flex md:hidden flex-col items-center gap-0.5">
-          <div className="flex items-center justify-center" role="tablist" aria-label="Insights slide progress">
-            {ARTICLES.map((a, idx) => {
-              const active = idx === activeIdx;
-              return (
-                <button
-                  key={a.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  aria-label={`Jump to ${a.category} note`}
-                  onClick={() => scrollToArticle(idx)}
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer active:scale-[0.94]"
-                >
-                  <span
-                    className={`block h-1.5 rounded-full transition-all duration-300 ${
-                      active ? "w-6 bg-[#B54D25]" : "w-1.5 bg-[#121317]/20"
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </div>
-          <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#6B7280]">
-            0{activeIdx + 1} / 0{ARTICLES.length} · Swipe notes →
-          </span>
+        <div className="mt-1.5 flex md:hidden items-center justify-center" role="tablist" aria-label="Insights slide progress">
+          {ARTICLES.map((a, idx) => {
+            const active = idx === activeIdx;
+            return (
+              <button
+                key={a.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-label={`Jump to ${a.category} note`}
+                onClick={() => scrollToArticle(idx)}
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer active:scale-[0.94]"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                    active ? "w-6 bg-[#B54D25]" : "w-1.5 bg-[#121317]/20"
+                  }`}
+                />
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

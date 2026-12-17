@@ -10,20 +10,20 @@ const SNAPSHOT_STATS = [
 
 export function QuickAnswerSection() {
   return (
-    <section className="py-12 md:py-24 bg-white border-t border-[rgba(18,19,23,0.06)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 space-y-5 sm:space-y-8">
+    <section className="py-8 sm:py-10 md:py-16 lg:py-24 bg-white border-t border-[rgba(18,19,23,0.06)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 space-y-4 sm:space-y-6 lg:space-y-8">
         {/* Architectural Quick Answer Container */}
         <ScrollReveal>
-          <div className="rounded-2xl sm:rounded-[28px] bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] p-4 sm:p-6 lg:p-10">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 sm:mb-3">
+          <div className="rounded-2xl sm:rounded-[24px] lg:rounded-[28px] bg-[#FAF6F3] border border-[rgba(205,94,51,0.18)] p-4 sm:p-6 lg:p-10">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2 sm:mb-3">
               <div className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#B54D25]">
                 QUICK ANSWER · WHAT ARCH COMPUTING DOES
               </div>
-              <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-[#B54D25]">
+              <span className="hidden sm:inline font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-[#B54D25]">
                 UGANDA &amp; REMOTE WORLDWIDE
               </span>
             </div>
-            <p className="text-[14.5px] sm:text-[16px] md:text-[18px] text-[#121317] leading-[1.6] md:leading-[1.68] max-w-5xl font-normal">
+            <p className="text-[14.5px] sm:text-[16px] md:text-[17px] lg:text-[18px] text-[#121317] leading-[1.55] md:leading-[1.68] max-w-5xl font-normal">
               Arch Computing is a Ugandan software engineering studio based in Kampala and Mukono, backed by{" "}
               <strong className="font-medium">3 years of engineering experience</strong>. We design and build custom
               operational software, school and enterprise databases, high-speed websites and e-commerce stores, product
@@ -50,12 +50,12 @@ export function QuickAnswerSection() {
           </div>
         </ScrollReveal>
 
-        {/* Compact 2-Column Bento Micro-Grid on Mobile -> 4-Column on Desktop */}
-        <ScrollStaggerGroup className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 md:gap-5">
+        {/* Compact 2-Column Bento Micro-Grid on Mobile -> 4-Column on Tablet & Desktop */}
+        <ScrollStaggerGroup className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 md:gap-4 lg:gap-5">
           {SNAPSHOT_STATS.map((stat) => (
             <ScrollStaggerItem
               key={stat.label}
-              className="rounded-2xl sm:rounded-[28px] bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] hover:bg-white hover:border-[rgba(18,19,23,0.16)] md:hover:-translate-y-0.5 md:hover:shadow-[0_8px_24px_rgba(18,19,23,0.04)] transition-all duration-200 p-4 sm:p-6 flex flex-col justify-between"
+              className="rounded-2xl sm:rounded-[22px] lg:rounded-[28px] bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] hover:bg-white hover:border-[rgba(18,19,23,0.16)] md:hover:-translate-y-0.5 md:hover:shadow-[0_8px_24px_rgba(18,19,23,0.04)] transition-all duration-200 p-3.5 sm:p-5 lg:p-6 flex flex-col justify-between"
             >
               <div className="text-[clamp(1.375rem,5.5vw,2.25rem)] font-[450] tracking-[-0.03em] leading-none text-[#121317] mb-2">
                 {stat.value}

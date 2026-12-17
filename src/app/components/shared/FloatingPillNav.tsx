@@ -73,7 +73,7 @@ export function FloatingPillNav({
   };
 
   return (
-    <div className="sticky top-[74px] sm:top-[80px] z-30 pointer-events-none w-full max-w-full min-w-0 px-2.5 sm:px-6 my-2 flex justify-center">
+    <div className="sticky top-[66px] lg:top-[80px] z-30 pointer-events-none w-full max-w-full min-w-0 px-3 sm:px-6 my-2 flex justify-center">
       <nav
         aria-label={mode === "filter" ? "Category filter navigation" : "Section navigation"}
         className="pointer-events-auto min-w-0 max-w-[calc(100vw-20px)] sm:max-w-[calc(100vw-48px)] inline-flex items-center gap-1 sm:gap-1.5 p-1 sm:px-2.5 sm:py-1.5 rounded-full bg-white supports-[backdrop-filter:blur(1px)]:bg-white/68 supports-[backdrop-filter:blur(1px)]:backdrop-blur-xl supports-[backdrop-filter:blur(1px)]:backdrop-saturate-150 border border-black/[0.07] shadow-[0_8px_30px_rgba(18,19,23,0.06),inset_0_1px_0_rgba(255,255,255,0.85)] overflow-x-auto overscroll-x-contain snap-x hide-scrollbar"

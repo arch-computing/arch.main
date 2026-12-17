@@ -661,7 +661,7 @@ export function CommercePosMomoDemo() {
                                   {item.rating} ({item.reviews})
                                 </span>
                                 <span className="text-emerald-700 font-medium truncate">
-                                  ✓ {item.sellerName}
+                                  {item.sellerName}
                                 </span>
                               </div>
                               <div className="text-sm font-semibold text-[#121317] leading-snug line-clamp-2 min-h-[2.5rem]">
@@ -792,7 +792,7 @@ export function CommercePosMomoDemo() {
                         }}
                         className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-[#B54D25] text-white text-xs font-medium cursor-pointer transition-colors"
                       >
-                        {couponApplied ? "✓ -10% Applied" : "Apply"}
+                        {couponApplied ? "-10% Applied" : "Apply"}
                       </button>
                     </div>
 
@@ -1009,46 +1009,102 @@ export function CommercePosMomoDemo() {
                   </button>
                 </form>
 
-                {/* Stock Audit Table */}
-                <div tabIndex={0} className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] overflow-x-auto">
+                {/* Stock Audit: Stacked Cards on Mobile (<768px) + Clean Hairline Table on md:+ */}
+                <div className="md:hidden space-y-2.5">
+                  {skus.map((item) => {
+                    const lowStock = item.stock <= item.reorderAt;
+                    return (
+                      <div
+                        key={item.sku}
+                        className="rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] p-3.5 flex flex-col gap-3"
+                      >
+                        <div className="flex items-center justify-between gap-3">
+                          <div className="flex items-center gap-3 min-w-0">
+                            <img src={item.image} alt={item.name} className="w-10 h-10 rounded-lg object-cover shrink-0" />
+                            <div className="min-w-0">
+                              <div className="text-sm font-medium text-[#121317] truncate">{item.name}</div>
+                              <div className="text-xs text-[#4B5563] truncate">{item.sellerName}</div>
+                            </div>
+                          </div>
+                          <span
+                            className={`shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-medium ${
+                              lowStock
+                                ? "bg-amber-50 text-amber-800 border border-amber-200"
+                                : "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                            }`}
+                          >
+                            {lowStock ? "Low" : "Healthy"}
+                          </span>
+                        </div>
+                        <div className="pt-2.5 border-t border-[rgba(18,19,23,0.06)] flex items-center justify-between gap-2">
+                          <div className="font-['JetBrains_Mono'] text-xs tabular-nums text-[#121317]">
+                            <span className="font-semibold">{formatUgx(item.unitPriceUgx)}</span>
+                            <span className="text-[#4B5563]"> · {item.stock.toLocaleString()} units</span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => handleRestockSku(item.sku)}
+                            className="min-h-[44px] px-4 py-2 rounded-full bg-[#121317] hover:bg-[#B54D25] active:scale-[0.97] text-white text-xs font-medium cursor-pointer transition-all"
+                          >
+                            +10 units
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div tabIndex={0} className="hidden md:block rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10.5px] uppercase text-[#6B7280]">
-                        <th className="py-3 px-4">Product</th>
-                        <th className="py-3 px-4">Seller</th>
-                        <th className="py-3 px-4">Stock</th>
-                        <th className="py-3 px-4 text-right">Unit Price</th>
-                        <th className="py-3 px-4 text-right">Restock</th>
+                      <tr className="border-b border-[rgba(18,19,23,0.09)] font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.1em] text-[#4B5563]">
+                        <th className="py-3.5 px-4 font-medium">Product</th>
+                        <th className="py-3.5 px-4 font-medium">Seller</th>
+                        <th className="py-3.5 px-4 font-medium">Status</th>
+                        <th className="py-3.5 px-4 text-right font-medium">Stock</th>
+                        <th className="py-3.5 px-4 text-right font-medium">Unit Price</th>
+                        <th className="py-3.5 px-4 text-right font-medium">Restock</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[rgba(18,19,23,0.06)] text-sm">
-                      {skus.map((item) => (
-                        <tr key={item.sku}>
-                          <td className="py-3 px-4 flex items-center gap-3 font-medium">
-                            <img src={item.image} alt={item.name} className="w-9 h-9 rounded-lg object-cover" />
-                            <span>{item.name}</span>
-                          </td>
-                          <td className="py-3 px-4 text-xs text-[#6B7280]">{item.sellerName}</td>
-                          <td className="py-3 px-4 font-['JetBrains_Mono'] text-xs">
-                            {item.stock} units{" "}
-                            {item.stock <= item.reorderAt && (
-                              <AlertTriangle size={12} className="inline text-[#B54D25]" />
-                            )}
-                          </td>
-                          <td className="py-3 px-4 text-right font-['JetBrains_Mono'] text-xs font-semibold">
-                            {formatUgx(item.unitPriceUgx)}
-                          </td>
-                          <td className="py-3 px-4 text-right">
-                            <button
-                              type="button"
-                              onClick={() => handleRestockSku(item.sku)}
-                              className="px-3 py-1 rounded-full bg-[#121317] hover:bg-[#B54D25] text-white text-xs cursor-pointer transition-colors"
-                            >
-                              +10 units
-                            </button>
-                          </td>
-                        </tr>
-                      ))}
+                      {skus.map((item) => {
+                        const lowStock = item.stock <= item.reorderAt;
+                        return (
+                          <tr key={item.sku} className="hover:bg-[#F8F9FC]/70 transition-colors">
+                            <td className="py-3 px-4 flex items-center gap-3 font-medium text-[#121317]">
+                              <img src={item.image} alt={item.name} className="w-9 h-9 rounded-lg object-cover shrink-0" />
+                              <span>{item.name}</span>
+                            </td>
+                            <td className="py-3 px-4 text-xs text-[#4B5563]">{item.sellerName}</td>
+                            <td className="py-3 px-4">
+                              <span
+                                className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium ${
+                                  lowStock
+                                    ? "bg-amber-50 text-amber-800 border border-amber-200"
+                                    : "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                                }`}
+                              >
+                                {lowStock ? "Low" : "Healthy"}
+                              </span>
+                            </td>
+                            <td className="py-3 px-4 text-right font-['JetBrains_Mono'] text-xs tabular-nums text-[#121317]">
+                              {item.stock.toLocaleString()}
+                            </td>
+                            <td className="py-3 px-4 text-right font-['JetBrains_Mono'] text-xs tabular-nums font-semibold text-[#121317]">
+                              {formatUgx(item.unitPriceUgx)}
+                            </td>
+                            <td className="py-3 px-4 text-right">
+                              <button
+                                type="button"
+                                onClick={() => handleRestockSku(item.sku)}
+                                className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-[#121317] hover:bg-[#B54D25] active:scale-[0.97] text-white text-xs font-medium cursor-pointer transition-all"
+                              >
+                                +10 units
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>

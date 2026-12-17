@@ -167,43 +167,44 @@ export function CaseStudies() {
   return (
     <div className="min-h-screen bg-white text-[#121317]">
       {/* Page Hero */}
-      <section className="relative overflow-hidden pt-28 md:pt-36 pb-14 md:pb-20 bg-white">
+      <section className="relative overflow-hidden pt-20 sm:pt-24 md:pt-28 lg:pt-36 pb-8 md:pb-14 lg:pb-20 bg-white">
         <HeroAtmosphere variant="brand" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2.5 mb-5">
+            <div className="inline-flex items-center gap-2.5 mb-3.5 md:mb-5">
               <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 ENGINEERING SHOWCASE
               </span>
             </div>
 
-            <h1 className="arch-display-xl text-4xl sm:text-5xl md:text-[58px] text-[#121317] mb-5">
+            <h1 className="arch-display-xl text-[clamp(1.85rem,6.8vw,3.625rem)] sm:text-5xl md:text-[58px] leading-[1.08] text-[#121317] mb-3.5 md:mb-5">
               Verified systems in production, and what we’re building next.
             </h1>
 
-            <p className="text-base md:text-[18px] text-[#45474D] leading-[1.65] max-w-2xl mb-8">
+            <p className="text-[14.5px] sm:text-base md:text-[18px] text-[#45474D] leading-[1.55] md:leading-[1.65] max-w-2xl mb-6 md:mb-8">
               We don’t pad our portfolio with fictional case studies or inflated numbers. Inspect the real modules of our live Ugandan school platform alongside our internal Labs tools in active development.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
               <Link
                 to="/products/smart-report-engine"
-                className="px-6 py-3.5 rounded-full bg-[#B54D25] hover:bg-[#121317] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                className="min-h-[46px] px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#B54D25] hover:bg-[#121317] active:scale-[0.97] text-white text-[13.5px] sm:text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all"
               >
-                <Play size={14} className="fill-current" />
-                <span>Explore Smart Report Engine</span>
-                <ArrowUpRight size={15} />
+                <Play size={13} className="fill-current shrink-0" />
+                <span className="sm:hidden">Report Engine</span>
+                <span className="hidden sm:inline">Explore Smart Report Engine</span>
+                <ArrowUpRight size={14} className="shrink-0" />
               </Link>
               <Link
                 to="/demos/academic-control-room"
-                className="px-6 py-3.5 rounded-full bg-[#121317] hover:bg-[#B54D25] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                className="arch-cta-secondary min-h-[46px] px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-[13.5px] sm:text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap active:scale-[0.97] transition-all"
               >
-                <span>Launch Interactive Sandbox</span>
-                <ArrowRight size={15} />
+                <span>Launch Sandbox</span>
+                <ArrowRight size={14} className="shrink-0" />
               </Link>
-              <div className="inline-flex items-center gap-2 text-xs text-[#45474D] pt-1 sm:pt-0">
-                <CheckCircle2 size={15} className="text-[#CD5E33]" />
+              <div className="w-full sm:w-auto inline-flex items-center gap-2 text-xs text-[#45474D] pt-1 sm:pt-0">
+                <CheckCircle2 size={15} className="text-[#B54D25] shrink-0" />
                 <span>2–4 weeks standard · 1–2 weeks Aura AI (Beta)</span>
               </div>
             </div>
@@ -214,20 +215,20 @@ export function CaseStudies() {
       <WorkShowcase showIntro={false} />
 
       {/* System Architecture & Offline-Sync Explorer */}
-      <section className="py-20 md:py-28 bg-[#FAF6F3] border-t border-[rgba(205,94,51,0.18)]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 md:mb-12">
+      <section className="py-10 md:py-16 lg:py-28 bg-[#FAF6F3] border-t border-[rgba(205,94,51,0.18)] overflow-x-clip">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+          <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 md:gap-6 mb-6 md:mb-10 lg:mb-12">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2.5 mb-4">
+              <div className="inline-flex items-center gap-2.5 mb-3 md:mb-4">
                 <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
                 <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                   SYSTEM ARCHITECTURE &amp; OFFLINE-SYNC EXPLORER
                 </span>
               </div>
-              <h2 className="arch-display-lg text-3xl sm:text-4xl md:text-[42px] text-[#121317] mb-3">
+              <h2 className="arch-display-lg text-[clamp(1.6rem,5.8vw,2.625rem)] sm:text-4xl md:text-[42px] text-[#121317] mb-2.5 md:mb-3">
                 How records survive drops, reconcile cleanly, and print in two scripts.
               </h2>
-              <p className="text-base md:text-[17px] text-[#45474D] leading-[1.6]">
+              <p className="text-[14.5px] sm:text-base md:text-[17px] text-[#45474D] leading-[1.55]">
                 Inspect the three core layers powering our Smart Report Engine &amp; Academic Control Room in live Ugandan production—engineered for real campus connectivity without sacrificing data integrity.
               </p>
             </div>
@@ -241,10 +242,11 @@ export function CaseStudies() {
             </Link>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Layer Selector */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
+            {/* Layer Selector (Mobile Horizontal Snap Rail -> Tablet 3-Col -> Desktop Vertical) */}
             <div
-              className="lg:col-span-5 flex flex-col gap-3.5"
+              tabIndex={0}
+              className="lg:col-span-5 flex md:grid md:grid-cols-3 lg:flex lg:flex-col gap-2.5 lg:gap-3.5 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-1 md:pb-0 scroll-pl-4"
               role="tablist"
               aria-label="System Architecture Layers"
             >
@@ -258,29 +260,29 @@ export function CaseStudies() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveLayerId(layer.id)}
-                    className={`text-left rounded-3xl p-6 border transition-all cursor-pointer ${
+                    className={`w-[74vw] max-w-[268px] shrink-0 snap-start md:w-auto md:max-w-none text-left rounded-2xl lg:rounded-3xl p-4 lg:p-6 border active:scale-[0.97] transition-all cursor-pointer ${
                       isSelected
                         ? "bg-[#121317] text-white border-[#121317] shadow-[0_14px_34px_rgba(18,19,23,0.12)]"
                         : "bg-white text-[#121317] border-[rgba(18,19,23,0.08)] hover:border-[#CD5E33]/50"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-3 mb-3">
+                    <div className="flex items-center justify-between gap-3 mb-2 lg:mb-3">
                       <span
-                        className={`font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] ${
-                          isSelected ? "text-[#CD5E33]" : "text-[#45474D]"
+                        className={`font-['JetBrains_Mono'] text-[10.5px] lg:text-[11px] font-medium uppercase tracking-[0.14em] ${
+                          isSelected ? "text-[#E87A4F]" : "text-[#45474D]"
                         }`}
                       >
                         LAYER {layer.code}
                       </span>
-                      <LayerIcon size={20} strokeWidth={1.65} className="text-[#CD5E33]" />
+                      <LayerIcon size={18} strokeWidth={1.65} className={isSelected ? "text-[#E87A4F]" : "text-[#B54D25]"} />
                     </div>
 
-                    <div className="text-lg sm:text-xl font-[450] tracking-[-0.015em] mb-1.5">
+                    <div className="text-[15.5px] lg:text-xl font-[450] tracking-[-0.015em] mb-1 lg:mb-1.5">
                       {layer.title}
                     </div>
                     <p
-                      className={`text-sm leading-relaxed ${
-                        isSelected ? "text-[#B8BCC6]" : "text-[#45474D]"
+                      className={`text-[12.5px] lg:text-sm leading-relaxed line-clamp-2 lg:line-clamp-none ${
+                        isSelected ? "text-[#C8CDD8]" : "text-[#45474D]"
                       }`}
                     >
                       {layer.headline}

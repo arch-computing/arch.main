@@ -133,10 +133,10 @@ export function TargetAudienceSection() {
   };
 
   return (
-    <section className="py-10 md:py-11 bg-white border-t border-[rgba(18,19,23,0.08)]">
+    <section className="py-8 md:py-11 bg-white border-t border-[rgba(18,19,23,0.08)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         {/* Header */}
-        <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-4 md:mb-5">
+        <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-6 mb-4 md:mb-5">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 mb-2">
               <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
@@ -163,7 +163,7 @@ export function TargetAudienceSection() {
           <div tabIndex={0}
             ref={trackRef}
             onScroll={syncScrollState}
-            className="flex gap-3.5 sm:gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-2.5 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pr-8 scroll-smooth"
+            className="flex gap-3 sm:gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pr-8 scroll-pl-4 scroll-smooth"
           >
             {SECTORS.map((sec) => {
               const Icon = sec.icon;
@@ -172,11 +172,11 @@ export function TargetAudienceSection() {
                 <Link
                   key={sec.id}
                   to={sec.href}
-                  className="group w-[84vw] max-w-[320px] sm:w-[340px] md:w-[360px] lg:w-[384px] sm:max-w-[384px] shrink-0 snap-center sm:snap-start rounded-2xl sm:rounded-[24px] bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] overflow-hidden flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(18,19,23,0.06)] active:scale-[0.98]"
+                  className="group w-[82vw] max-w-[308px] sm:w-[330px] md:w-[348px] lg:w-[384px] sm:max-w-[384px] shrink-0 snap-start rounded-2xl sm:rounded-[24px] bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] overflow-hidden flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(18,19,23,0.06)] active:scale-[0.98]"
                 >
                   <div>
                     {/* Upper Studio Visual Cover */}
-                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[rgba(18,19,23,0.08)] bg-[#0E131A]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[rgba(18,19,23,0.08)] bg-[#151820]">
                       <img
                         src={sec.image}
                         alt={sec.title}
@@ -185,16 +185,16 @@ export function TargetAudienceSection() {
                         className="w-full h-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                       />
                       <div
-                        className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.08]"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121317]/35 via-transparent to-transparent ring-1 ring-inset ring-white/[0.08]"
                         aria-hidden="true"
                       />
                     </div>
 
-                    <div className="p-4 sm:p-5 md:p-5">
-                      <div className="flex items-center justify-between gap-2.5 mb-2 sm:mb-2.5">
+                    <div className="p-4 sm:p-5">
+                      <div className="flex items-center justify-between gap-2.5 mb-2">
                         <div className="inline-flex items-center gap-2 min-w-0">
                           <Icon
-                            size={18}
+                            size={17}
                             strokeWidth={1.65}
                             style={{ color: t.accentHex }}
                             className="shrink-0"
@@ -213,10 +213,10 @@ export function TargetAudienceSection() {
                         />
                       </div>
 
-                      <h3 className="text-[17px] sm:text-[18.5px] font-[500] tracking-[-0.02em] text-[#121317] mb-1.5">
+                      <h3 className="text-[17px] sm:text-[18.5px] font-[500] tracking-[-0.02em] text-[#121317] mb-1.5 line-clamp-2">
                         {sec.title}
                       </h3>
-                      <p className="text-[13.5px] sm:text-[14px] text-[#45474D] leading-[1.52] line-clamp-3">
+                      <p className="text-[13.5px] sm:text-[14px] text-[#45474D] leading-[1.5] line-clamp-2 sm:line-clamp-3">
                         {sec.desc}
                       </p>
                     </div>

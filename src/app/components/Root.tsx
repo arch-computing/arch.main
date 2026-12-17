@@ -8,11 +8,8 @@ import { ScrollToTop } from "./ScrollToTop";
 import { RouteMeta } from "./shared/RouteMeta";
 
 const Footer = lazy(() => import("./Footer").then((m) => ({ default: m.Footer })));
-const FloatingScrollButton = lazy(() =>
-  import("./FloatingScrollButton").then((m) => ({ default: m.FloatingScrollButton }))
-);
-const FloatingWhatsAppButton = lazy(() =>
-  import("./shared/FloatingWhatsAppButton").then((m) => ({ default: m.FloatingWhatsAppButton }))
+const FloatingQuickActions = lazy(() =>
+  import("./shared/FloatingQuickActions").then((m) => ({ default: m.FloatingQuickActions }))
 );
 
 const ContactSection = lazy(() =>
@@ -43,8 +40,7 @@ export function Root() {
       </main>
       <Suspense fallback={null}>
         <Footer />
-        <FloatingScrollButton />
-        <FloatingWhatsAppButton />
+        <FloatingQuickActions />
       </Suspense>
 
       <AnimatePresence>

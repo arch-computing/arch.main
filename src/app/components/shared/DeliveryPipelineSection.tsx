@@ -296,7 +296,7 @@ export function DeliveryPipelineSection({
     <section
       ref={sectionRef}
       id="delivery-process"
-      className={`py-10 md:py-16 border-t border-[rgba(18,19,23,0.08)] ${
+      className={`py-8 md:py-16 border-t border-[rgba(18,19,23,0.08)] ${
         surface === "whisper" ? "bg-[#F8F9FC]" : "bg-white"
       }`}
     >
@@ -398,18 +398,18 @@ export function DeliveryPipelineSection({
             </div>
 
             {/* Active Stage Spotlight Panel */}
-            <div className="pt-5 md:pt-7 overflow-hidden min-h-[495px] min-[375px]:min-h-[375px] sm:min-h-[240px] lg:min-h-[168px]">
+            <div className="pt-4 md:pt-6 lg:pt-7 overflow-hidden min-h-[260px] sm:min-h-[210px] lg:min-h-[168px]">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={`${preset}-${activeStage.num}`}
                   role="tabpanel"
-                  initial={reduceMotion ? false : { opacity: 0, x: direction * 24, scale: 0.99 }}
+                  initial={reduceMotion ? false : { opacity: 0, x: direction * 18, scale: 0.99 }}
                   animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 18, scale: 0.99 }}
-                  transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center"
+                  exit={reduceMotion ? undefined : { opacity: 0, x: -direction * 14, scale: 0.99 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-center"
                 >
-                  <div className="lg:col-span-5">
+                  <div className="md:col-span-5">
                     <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1.5 sm:mb-2">
                       <span
                         className="font-['JetBrains_Mono'] text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em]"
@@ -444,7 +444,7 @@ export function DeliveryPipelineSection({
                     </div>
                   </div>
 
-                  <div className="lg:col-span-7 grid grid-cols-2 gap-2.5 sm:gap-3">
+                  <div className="md:col-span-7 grid grid-cols-2 gap-2.5 sm:gap-3">
                     {activeStage.bullets.map((bullet, bIdx) => (
                       <motion.div
                         key={bullet}
@@ -491,13 +491,13 @@ export function DeliveryPipelineSection({
             </p>
           </div>
 
-          <div tabIndex={0} className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 md:gap-0 pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 md:rounded-[24px] md:bg-white md:border md:border-[rgba(18,19,23,0.08)] md:divide-x md:divide-[rgba(18,19,23,0.08)]">
+          <div tabIndex={0} className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3 md:gap-0 pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-pl-4 md:rounded-[24px] md:bg-white md:border md:border-[rgba(18,19,23,0.08)] md:divide-x md:divide-[rgba(18,19,23,0.08)]">
             {CADENCE_ITEMS.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.num}
-                  className="w-[84vw] max-w-[310px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink rounded-2xl md:rounded-none bg-white md:bg-transparent border border-[rgba(18,19,23,0.08)] md:border-0 p-4 sm:p-6 md:p-7 flex flex-col justify-between"
+                  className="w-[82vw] max-w-[304px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink rounded-2xl md:rounded-none bg-white md:bg-transparent border border-[rgba(18,19,23,0.08)] md:border-0 p-4 sm:p-5 md:p-6 lg:p-7 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-5">

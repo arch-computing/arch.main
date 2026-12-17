@@ -181,23 +181,23 @@ export function Guides() {
   return (
     <div className="flex flex-col bg-white overflow-x-clip">
       {/* Header */}
-      <section className="relative overflow-hidden pt-28 md:pt-36 pb-14 md:pb-20 bg-white">
+      <section className="relative overflow-hidden pt-20 sm:pt-24 md:pt-28 lg:pt-36 pb-8 md:pb-14 lg:pb-20 bg-white">
         <HeroAtmosphere variant="design" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 lg:gap-8">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2.5 mb-5">
+              <div className="inline-flex items-center gap-2.5 mb-3 md:mb-5">
                 <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
                 <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                   RESOURCES · IMPLEMENTATION GUIDES
                 </span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl md:text-[56px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-5">
+              <h1 className="text-[clamp(1.85rem,6.8vw,3.5rem)] sm:text-5xl md:text-[56px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-3.5 md:mb-5">
                 Practical guides for planning your software system
               </h1>
 
-              <p className="text-base sm:text-lg text-[#45474D] leading-[1.6] max-w-2xl">
+              <p className="text-[14.5px] sm:text-lg text-[#45474D] leading-[1.55] max-w-2xl">
                 Field-tested checklists for Ugandan businesses, schools, and remote teams—covering data cleanup, milestone payments, Source Code ownership, and Aura AI (Beta) workflows.
               </p>
             </div>
@@ -211,59 +211,62 @@ export function Guides() {
         </div>
       </section>
 
-      {/* Editorial Guides Grid */}
-      <section className="py-16 md:py-24 bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Editorial Guides Grid (Mobile Horizontal Snap Rail -> Tablet 2-Col -> Desktop 3-Col) */}
+      <section className="py-10 md:py-16 lg:py-24 bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+          <div
+            tabIndex={0}
+            className="flex md:grid md:grid-cols-2 lg:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 md:gap-6 -mx-4 px-4 md:mx-0 md:px-0 pb-2 md:pb-0 scroll-pl-4"
+          >
             {GUIDES.map((guide) => {
               const Icon = guide.icon;
               return (
                 <article
                   key={guide.id}
-                  className="bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] transition-colors overflow-hidden flex flex-col justify-between"
+                  className="w-[82vw] max-w-[308px] shrink-0 snap-start md:w-auto md:max-w-none bg-white rounded-2xl md:rounded-3xl border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] transition-colors overflow-hidden flex flex-col justify-between"
                 >
                   <div>
                     {/* Warm Header Strip */}
-                    <div className="bg-[#FAF6F3] px-7 py-5 border-b border-[rgba(18,19,23,0.06)] flex items-center justify-between gap-4">
-                      <div className="flex items-center gap-3">
-                        <Icon size={20} strokeWidth={1.65} className="text-[#B54D25] shrink-0" />
-                        <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.12em] text-[#45474D]">
+                    <div className="bg-[#FAF6F3] px-5 md:px-7 py-4 md:py-5 border-b border-[rgba(18,19,23,0.06)] flex items-center justify-between gap-4">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <Icon size={19} strokeWidth={1.65} className="text-[#B54D25] shrink-0" />
+                        <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.12em] text-[#45474D] truncate">
                           {guide.category}
                         </span>
                       </div>
-                      <span className="font-['JetBrains_Mono'] text-xs font-medium text-[#B54D25]">
+                      <span className="font-['JetBrains_Mono'] text-xs font-medium text-[#B54D25] shrink-0">
                         {guide.num}
                       </span>
                     </div>
 
                     {/* Body */}
-                    <div className="p-7">
-                      <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] text-[#6B7280] mb-3">
+                    <div className="p-5 md:p-7">
+                      <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] text-[#4B5563] mb-2.5">
                         <Clock size={12} />
                         <span>{guide.readTime}</span>
                         <span>·</span>
                         <span>{guide.checklist.length} steps</span>
                       </div>
 
-                      <h2 className="text-xl font-[450] tracking-[-0.015em] leading-snug text-[#121317] mb-3">
+                      <h2 className="text-[18px] md:text-xl font-[450] tracking-[-0.015em] leading-snug text-[#121317] mb-2.5 line-clamp-2">
                         {guide.title}
                       </h2>
 
-                      <p className="text-sm text-[#45474D] leading-[1.65]">
+                      <p className="text-[13.5px] md:text-sm text-[#45474D] leading-[1.55] line-clamp-3 md:line-clamp-none">
                         {guide.summary}
                       </p>
                     </div>
                   </div>
 
                   {/* Footer Action */}
-                  <div className="px-7 pb-7 pt-2">
+                  <div className="px-5 md:px-7 pb-5 md:pb-7 pt-2">
                     <button
                       type="button"
                       onClick={() => setSelectedGuide(guide)}
-                      className="w-full py-3 px-5 min-h-[44px] rounded-full bg-[#121317] hover:bg-[#2F3034] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center justify-between transition-all"
+                      className="w-full py-3 px-5 min-h-[44px] rounded-full bg-[#121317] hover:bg-[#2F3034] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-between transition-all cursor-pointer"
                     >
                       <span>Open guide &amp; checklist</span>
-                      <ArrowRight size={15} className="text-[#CD5E33] shrink-0" />
+                      <ArrowRight size={15} className="text-[#E87A4F] shrink-0" />
                     </button>
                   </div>
                 </article>
@@ -271,16 +274,16 @@ export function Guides() {
             })}
 
             {/* Companion Commercial Summary Card */}
-            <div className="bg-[#121317] text-white rounded-3xl border border-white/10 p-7 flex flex-col justify-between">
+            <div className="w-[82vw] max-w-[308px] shrink-0 snap-start md:w-auto md:max-w-none bg-[#121317] text-white rounded-2xl md:rounded-3xl border border-white/10 p-5 md:p-7 flex flex-col justify-between">
               <div>
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[11px] font-['JetBrains_Mono'] uppercase tracking-[0.14em] text-[#F8F9FC] mb-6">
-                  <CreditCard size={12} className="text-[#CD5E33]" />
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1A1C22] text-[11px] font-['JetBrains_Mono'] uppercase tracking-[0.14em] text-[#F8F9FC] mb-5">
+                  <CreditCard size={12} className="text-[#E87A4F]" />
                   <span>READY TO SCOPE</span>
                 </span>
-                <h2 className="text-2xl font-[450] tracking-[-0.02em] leading-snug mb-3">
+                <h2 className="text-xl md:text-2xl font-[450] tracking-[-0.02em] leading-snug mb-2.5">
                   Want us to walk through your spreadsheets or workflow live?
                 </h2>
-                <p className="text-sm text-[#A1A6B3] leading-[1.65] mb-6">
+                <p className="text-[13.5px] md:text-sm text-[#C8CDD8] leading-[1.55] mb-5">
                   Bring your notes to a short consultation. We map your architecture, milestones (2–4 weeks standard, 1–2 weeks automation), and Mobile Money or Card schedule upfront.
                 </p>
               </div>
@@ -288,7 +291,7 @@ export function Guides() {
               <div className="flex flex-col gap-2.5 pt-4 border-t border-white/10">
                 <Link
                   to="/contact"
-                  className="w-full py-3 px-5 rounded-full bg-[#B54D25] hover:bg-[#B54D25] text-white text-sm font-medium inline-flex items-center justify-between"
+                  className="w-full min-h-[44px] py-3 px-5 rounded-full bg-[#B54D25] hover:bg-[#9E3F1C] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-between transition-all"
                 >
                   <span>Book a consultation</span>
                   <ArrowRight size={15} />
@@ -297,7 +300,7 @@ export function Guides() {
                   href={getWhatsAppHref("/resources/guides")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 px-5 rounded-full bg-white/10 hover:bg-white/15 text-white text-sm font-medium inline-flex items-center justify-between"
+                  className="w-full min-h-[44px] py-3 px-5 rounded-full bg-[#1A1C22] hover:bg-[#23262F] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-between transition-all"
                 >
                   <span className="inline-flex items-center gap-2">
                     <WhatsAppIcon size={16} />
@@ -307,7 +310,7 @@ export function Guides() {
                 </a>
                 <a
                   href={getPhoneHref()}
-                  className="w-full py-2.5 px-5 rounded-full bg-white/5 hover:bg-white/12 text-[#A1A6B3] hover:text-white text-xs font-medium inline-flex items-center justify-between transition-colors"
+                  className="w-full min-h-[44px] py-2.5 px-5 rounded-full bg-[#1A1C22]/70 hover:bg-[#23262F] text-[#C8CDD8] hover:text-white text-xs font-medium inline-flex items-center justify-between transition-colors"
                 >
                   <span>Call {BRAND.phoneDisplay} directly</span>
                   <ArrowRight size={14} />
@@ -353,7 +356,7 @@ export function Guides() {
                 type="button"
                 onClick={() => setSelectedGuide(null)}
                 aria-label="Close guide"
-                className="w-9 h-9 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.08)] flex items-center justify-center text-[#121317] shrink-0"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] active:scale-[0.95] border border-[rgba(18,19,23,0.08)] flex items-center justify-center text-[#121317] shrink-0 cursor-pointer transition-all"
               >
                 <X size={16} />
               </button>

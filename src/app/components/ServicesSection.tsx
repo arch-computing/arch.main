@@ -152,7 +152,7 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="py-10 md:py-10 bg-white border-t border-[rgba(18,19,23,0.08)]"
+      className="py-8 md:py-10 bg-white border-t border-[rgba(18,19,23,0.08)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         {/* Top Editorial Intro (Antigravity Proportion) */}
@@ -231,7 +231,7 @@ export function ServicesSection() {
           <div tabIndex={0}
             ref={trackRef}
             onScroll={handleTrackScroll}
-            className="flex overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-smooth md:border-t md:border-b md:border-[rgba(18,19,23,0.08)] md:py-8"
+            className="flex overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3 pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-pl-4 scroll-smooth md:border-t md:border-b md:border-[rgba(18,19,23,0.08)] md:py-7 lg:py-8"
           >
             {CAPABILITIES.map((cap, idx) => {
               const Icon = cap.Icon;
@@ -242,13 +242,13 @@ export function ServicesSection() {
               return (
                 <div
                   key={cap.num}
-                  className={`w-[85vw] max-w-[332px] shrink-0 snap-center rounded-2xl border border-[rgba(18,19,23,0.09)] bg-white p-4 shadow-[0_10px_28px_rgba(18,19,23,0.05)] flex flex-col justify-between md:w-full md:max-w-none md:shrink md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:grid-cols-1 lg:grid-cols-12 md:gap-8 lg:gap-12 md:items-center ${
+                  className={`w-[82vw] max-w-[316px] shrink-0 snap-start rounded-2xl border border-[rgba(18,19,23,0.09)] bg-white p-4 shadow-[0_8px_24px_rgba(18,19,23,0.05)] flex flex-col justify-between md:w-full md:max-w-none md:shrink md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:grid-cols-12 md:gap-6 lg:gap-12 md:items-center ${
                     isSelectedDesktop ? "md:grid" : "md:hidden"
                   }`}
                 >
                   {/* Copy Column */}
                   <div
-                    className={`order-2 flex-1 flex flex-col justify-between md:block lg:col-span-5 ${
+                    className={`order-2 flex-1 flex flex-col justify-between md:block md:col-span-5 ${
                       reverseDesktop ? "lg:order-2" : "lg:order-1"
                     }`}
                   >
@@ -263,11 +263,11 @@ export function ServicesSection() {
                         </span>
                       </div>
 
-                      <h3 className="text-[20px] md:text-[32px] font-[450] tracking-[-0.025em] leading-[1.15] md:leading-[1.1] text-[#121317] mb-2 md:mb-3">
+                      <h3 className="text-[19px] md:text-[26px] lg:text-[32px] font-[450] tracking-[-0.025em] leading-[1.15] md:leading-[1.1] text-[#121317] mb-2 md:mb-3 line-clamp-2">
                         {cap.title}
                       </h3>
 
-                      <p className="text-[13.5px] md:text-[15.5px] text-[#45474D] leading-[1.54] md:leading-[1.6] mb-3.5 md:mb-5">
+                      <p className="text-[13.5px] md:text-[14.5px] lg:text-[15.5px] text-[#45474D] leading-[1.52] md:leading-[1.6] mb-3.5 md:mb-5 line-clamp-3 md:line-clamp-none">
                         {cap.desc}
                       </p>
 
@@ -298,17 +298,17 @@ export function ServicesSection() {
 
                   {/* Cohesive Studio Frame with Dedicated Bottom Chrome & Elevated Hover Physics */}
                   <div
-                    className={`order-1 mb-3.5 md:mb-0 lg:col-span-7 ${
+                    className={`order-1 mb-3.5 md:mb-0 md:col-span-7 ${
                       reverseDesktop ? "lg:order-1" : "lg:order-2"
                     }`}
                   >
                     <Link
                       to={cap.href}
                       style={{ "--bento-accent": t.accentHex } as CSSProperties}
-                      className={`group arch-bento-card block rounded-xl md:rounded-[28px] border overflow-hidden active:scale-[0.99] ${
+                      className={`group arch-bento-card block rounded-xl md:rounded-[24px] lg:rounded-[28px] border overflow-hidden active:scale-[0.985] ${
                         cap.dark
-                          ? "bg-[#0B0D14] border-white/12 shadow-[0_14px_34px_rgba(6,10,22,0.32)] md:shadow-[0_24px_60px_rgba(6,10,22,0.42)]"
-                          : "bg-white border-[rgba(18,19,23,0.09)] shadow-[0_10px_28px_rgba(18,19,23,0.05)] md:shadow-[0_18px_48px_rgba(18,19,23,0.06)]"
+                          ? "bg-[#161922] border-white/12 shadow-[0_14px_34px_rgba(6,10,22,0.28)] md:shadow-[0_24px_60px_rgba(6,10,22,0.36)]"
+                          : "bg-white border-[rgba(18,19,23,0.09)] shadow-[0_8px_24px_rgba(18,19,23,0.05)] md:shadow-[0_18px_48px_rgba(18,19,23,0.06)]"
                       }`}
                     >
                       <ParallaxMediaStage
@@ -362,33 +362,28 @@ export function ServicesSection() {
           </div>
         </ScrollReveal>
 
-        {/* Mobile Active Dot Indicator & Swipe Counter (<768px only) */}
-        <div className="mt-2 flex md:hidden flex-col items-center gap-1">
-          <div className="flex items-center justify-center" role="tablist" aria-label="Capability slide progress">
-            {CAPABILITIES.map((cap, idx) => {
-              const active = idx === activeIdx;
-              return (
-                <button
-                  key={cap.num}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  aria-label={`View capability ${cap.num}: ${cap.title}`}
-                  onClick={() => jumpToCapability(idx)}
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer active:scale-[0.94]"
-                >
-                  <span
-                    className={`block h-1.5 rounded-full transition-all duration-300 ${
-                      active ? "w-6 bg-[#B54D25]" : "w-1.5 bg-[#121317]/20"
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </div>
-          <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#6B7280]">
-            0{activeIdx + 1} / 0{CAPABILITIES.length} · Swipe capabilities →
-          </span>
+        {/* Mobile Active Dot Indicator (<768px only) */}
+        <div className="mt-1.5 flex md:hidden items-center justify-center" role="tablist" aria-label="Capability slide progress">
+          {CAPABILITIES.map((cap, idx) => {
+            const active = idx === activeIdx;
+            return (
+              <button
+                key={cap.num}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-label={`View capability ${cap.num}: ${cap.title}`}
+                onClick={() => jumpToCapability(idx)}
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer active:scale-[0.94]"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                    active ? "w-6 bg-[#B54D25]" : "w-1.5 bg-[#121317]/20"
+                  }`}
+                />
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

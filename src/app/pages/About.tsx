@@ -227,41 +227,41 @@ export function About() {
   return (
     <div className="min-h-screen bg-white text-[#121317] overflow-x-clip">
       {/* 1. Hero Section */}
-      <section className="relative overflow-hidden pt-24 sm:pt-28 md:pt-36 pb-12 md:pb-24 bg-white">
+      <section className="relative overflow-hidden pt-20 sm:pt-24 md:pt-28 lg:pt-36 pb-8 md:pb-14 lg:pb-24 bg-white">
         <HeroAtmosphere variant="brand" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
-          <ScrollReveal y={18} className="max-w-4xl mb-8 md:mb-14">
-            <div className="inline-flex items-center gap-2.5 mb-4 md:mb-5">
+          <ScrollReveal y={18} className="max-w-4xl mb-6 md:mb-10 lg:mb-14">
+            <div className="inline-flex items-center gap-2.5 mb-3 md:mb-5">
               <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 ABOUT ARCH COMPUTING
               </span>
             </div>
 
-            <h1 className="arch-display-xl text-[clamp(1.85rem,6.8vw,3.625rem)] sm:text-5xl md:text-[58px] leading-[1.08] break-words text-[#121317] mb-4 md:mb-6">
+            <h1 className="arch-display-xl text-[clamp(1.85rem,6.8vw,3.625rem)] sm:text-5xl md:text-[58px] leading-[1.08] break-words text-[#121317] mb-3.5 md:mb-6">
               Ugandan engineering studio built on clear systems and full client ownership.
             </h1>
 
-            <p className="text-[15px] sm:text-base md:text-[18px] text-[#45474D] leading-[1.6] md:leading-[1.65] max-w-3xl mb-6 md:mb-8">
+            <p className="text-[14.5px] sm:text-base md:text-[18px] text-[#45474D] leading-[1.55] md:leading-[1.65] max-w-3xl mb-5 md:mb-8">
               Arch Computing is a founder-led engineering team operating out of Mukono and Kampala, Uganda. With 3 years of engineering experience, we build custom web platforms, operational databases, and practical automation systems for Ugandan, East African, and remote teams—with honest timelines and zero lock-in.
             </p>
 
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
               <Link
                 to="/demos"
-                className="min-h-[46px] px-6 py-3.5 rounded-full bg-[#B54D25] hover:bg-[#121317] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
+                className="min-h-[46px] px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#B54D25] hover:bg-[#121317] active:scale-[0.97] text-white text-[13.5px] sm:text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all"
               >
-                <Play size={14} className="fill-current" />
-                <span>Explore Live Sandboxes</span>
-                <ArrowUpRight size={15} />
+                <Play size={13} className="fill-current shrink-0" />
+                <span>Live Sandboxes</span>
+                <ArrowUpRight size={14} className="shrink-0" />
               </Link>
               <Link
                 to="/capabilities"
-                className="min-h-[46px] px-6 py-3.5 rounded-full bg-[#121317] hover:bg-[#B54D25] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
+                className="arch-cta-secondary min-h-[46px] px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-[13.5px] sm:text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap active:scale-[0.97] transition-all"
               >
-                <Layers size={15} />
-                <span>Inspect Unbundled Capabilities</span>
-                <ArrowRight size={15} />
+                <Layers size={14} className="shrink-0" />
+                <span>Capabilities</span>
+                <ArrowRight size={14} className="shrink-0" />
               </Link>
             </div>
           </ScrollReveal>
@@ -309,35 +309,35 @@ export function About() {
       </section>
 
       {/* 2. Uganda-First Engineering Approach */}
-      <section className="py-12 md:py-28 overflow-x-clip bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
+      <section className="py-8 md:py-14 lg:py-28 overflow-x-clip bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 md:gap-10 lg:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-start">
             <ScrollReveal className="lg:col-span-5">
-              <div className="inline-flex items-center gap-2.5 mb-3 md:mb-4">
+              <div className="inline-flex items-center gap-2.5 mb-2.5 md:mb-4">
                 <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
                 <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                   UGANDA-FIRST ENGINEERING
                 </span>
               </div>
 
-              <h2 className="arch-display-lg text-[clamp(1.6rem,5.8vw,2.25rem)] sm:text-4xl text-[#121317] mb-3.5 md:mb-4 break-words">
+              <h2 className="arch-display-lg text-[clamp(1.6rem,5.8vw,2.25rem)] sm:text-4xl text-[#121317] mb-3 md:mb-4 break-words">
                 Designed from Mukono &amp; Kampala for real operating conditions.
               </h2>
 
-              <p className="text-[15px] sm:text-base text-[#45474D] leading-[1.6] md:leading-[1.65] mb-6 md:mb-8">
+              <p className="text-[14.5px] sm:text-base text-[#45474D] leading-[1.55] md:leading-[1.65] mb-5 md:mb-8">
                 Many software agencies build for fast fibre connections and Western card-only billing, then hand clients tools that stall in everyday Ugandan operations. We engineer from the ground up for how teams here actually work—and those same resilient habits serve remote international teams just as well.
               </p>
 
               {/* Obsidian Location & Direct Access Card */}
               <div className="rounded-2xl sm:rounded-3xl bg-[#121317] text-white p-5 sm:p-7 border border-white/10">
-                <div className="flex items-center gap-2 text-[#CD5E33] font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] mb-2.5 sm:mb-3">
+                <div className="flex items-center gap-2 text-[#E87A4F] font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] mb-2.5 sm:mb-3">
                   <MapPin size={14} />
                   <span>ROOTED IN UGANDA</span>
                 </div>
                 <div className="text-lg sm:text-xl font-[450] tracking-tight text-white mb-1">
                   Mukono &amp; Kampala, Uganda
                 </div>
-                <p className="text-sm text-[#A1A6B3] leading-relaxed mb-4 sm:mb-5">
+                <p className="text-sm text-[#C8CDD8] leading-relaxed mb-4 sm:mb-5">
                   Serving Ugandan businesses, East African organizations, and remote teams worldwide.
                 </p>
 
@@ -351,21 +351,21 @@ export function About() {
               <div tabIndex={0}
                 ref={pillarsCarousel.trackRef}
                 onScroll={pillarsCarousel.onScroll}
-                className="flex md:grid md:grid-cols-1 gap-3.5 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
+                className="flex md:grid md:grid-cols-3 lg:grid-cols-1 gap-3 md:gap-4 lg:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0 scroll-pl-4"
               >
                 {UGANDA_PILLARS.map((pillar) => {
                   const Icon = pillar.icon;
                   return (
                     <div
                       key={pillar.title}
-                      className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none bg-white rounded-2xl sm:rounded-3xl border border-[rgba(18,19,23,0.08)] p-5 sm:p-7 flex flex-col sm:flex-row gap-4 sm:gap-5 items-start"
+                      className="w-[82vw] max-w-[308px] shrink-0 snap-start md:w-auto md:max-w-none bg-white rounded-2xl sm:rounded-3xl border border-[rgba(18,19,23,0.08)] p-4 sm:p-5 lg:p-7 flex flex-col lg:flex-row gap-3.5 lg:gap-5 items-start"
                     >
-                      <Icon size={24} strokeWidth={1.75} className="text-[#B54D25] shrink-0 mt-0.5" />
+                      <Icon size={22} strokeWidth={1.75} className="text-[#B54D25] shrink-0 mt-0.5" />
                       <div>
-                        <h3 className="text-lg sm:text-xl font-[450] tracking-[-0.015em] text-[#121317] mb-1.5 sm:mb-2">
+                        <h3 className="text-[17px] lg:text-xl font-[450] tracking-[-0.015em] text-[#121317] mb-1.5 sm:mb-2">
                           {pillar.title}
                         </h3>
-                        <p className="text-[14px] sm:text-[15px] text-[#45474D] leading-relaxed">
+                        <p className="text-[13.5px] sm:text-[14px] lg:text-[15px] text-[#45474D] leading-[1.52]">
                           {pillar.desc}
                         </p>
                       </div>
@@ -385,10 +385,10 @@ export function About() {
       </section>
 
       {/* 3. 4 Crisp Engineering Principles */}
-      <section className="py-12 md:py-28 overflow-x-clip bg-white border-t border-[rgba(18,19,23,0.08)]">
+      <section className="py-8 md:py-14 lg:py-28 overflow-x-clip bg-white border-t border-[rgba(18,19,23,0.08)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
-          <ScrollReveal className="max-w-2xl mb-7 md:mb-14">
-            <div className="inline-flex items-center gap-2.5 mb-3 md:mb-4">
+          <ScrollReveal className="max-w-2xl mb-5 md:mb-10 lg:mb-14">
+            <div className="inline-flex items-center gap-2.5 mb-2.5 md:mb-4">
               <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 ENGINEERING PRINCIPLES
@@ -402,20 +402,20 @@ export function About() {
           <div tabIndex={0}
             ref={principlesCarousel.trackRef}
             onScroll={principlesCarousel.onScroll}
-            className="flex md:grid md:grid-cols-2 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
+            className="flex md:grid md:grid-cols-2 gap-3 md:gap-5 lg:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0 scroll-pl-4"
           >
             {ENGINEERING_PRINCIPLES.map((principle) => (
               <div
                 key={principle.num}
-                className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none h-auto md:h-full rounded-2xl sm:rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 sm:p-7 md:p-9"
+                className="w-[82vw] max-w-[308px] shrink-0 snap-start md:w-auto md:max-w-none h-auto md:h-full rounded-2xl sm:rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-4 sm:p-6 lg:p-9"
               >
-                <div className="font-['JetBrains_Mono'] text-xs font-medium text-[#B54D25] mb-3 sm:mb-4">
+                <div className="font-['JetBrains_Mono'] text-xs font-medium text-[#B54D25] mb-2.5 sm:mb-4">
                   {principle.num}
                 </div>
-                <h3 className="text-lg sm:text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-2 sm:mb-3">
+                <h3 className="text-[17px] sm:text-xl md:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-1.5 sm:mb-3">
                   {principle.title}
                 </h3>
-                <p className="text-[14px] sm:text-[15px] text-[#45474D] leading-relaxed">
+                <p className="text-[13.5px] sm:text-[15px] text-[#45474D] leading-[1.52]">
                   {principle.desc}
                 </p>
               </div>
@@ -431,21 +431,21 @@ export function About() {
       </section>
 
       {/* 4. Interactive 100% IP & Source Handover Verification */}
-      <section className="py-12 md:py-28 overflow-x-clip bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
+      <section className="py-8 md:py-14 lg:py-28 overflow-x-clip bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
-          <div className="rounded-2xl sm:rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-4 sm:p-7 md:p-11 shadow-[0_12px_40px_rgba(18,19,23,0.04)]">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-8 border-b border-[rgba(18,19,23,0.08)]">
+          <div className="rounded-2xl sm:rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-4 sm:p-6 md:p-8 lg:p-11 shadow-[0_12px_40px_rgba(18,19,23,0.04)]">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-5 sm:pb-7 lg:pb-8 border-b border-[rgba(18,19,23,0.08)]">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2.5 mb-3 sm:mb-4">
+                <div className="inline-flex items-center gap-2.5 mb-2.5 sm:mb-4">
                   <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
                   <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                     100% IP &amp; SOURCE HANDOVER VERIFICATION
                   </span>
                 </div>
-                <h2 className="text-[clamp(1.45rem,5.2vw,2.25rem)] sm:text-3xl md:text-[36px] font-[450] tracking-[-0.025em] leading-[1.15] text-[#121317] mb-2.5 sm:mb-3">
+                <h2 className="text-[clamp(1.45rem,5.2vw,2.25rem)] sm:text-3xl md:text-[36px] font-[450] tracking-[-0.025em] leading-[1.15] text-[#121317] mb-2 sm:mb-3">
                   Inspect every artifact handed over upon full payment.
                 </h2>
-                <p className="text-[14.5px] sm:text-[15px] md:text-base text-[#45474D] leading-relaxed">
+                <p className="text-[14px] sm:text-[15px] md:text-base text-[#45474D] leading-[1.52]">
                   Toggle through the four deliverables included in every completed engagement—funded transparently across Mobile Money (MTN MoMo &amp; Airtel Money) or Card milestones.
                 </p>
               </div>
@@ -456,10 +456,10 @@ export function About() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 pt-6 sm:pt-8 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 pt-5 sm:pt-7 lg:pt-8 items-stretch">
               {/* 4 Toggleable Handover Artifacts */}
               <div tabIndex={0}
-                className="lg:col-span-5 flex lg:flex-col gap-2.5 lg:gap-3 overflow-x-auto lg:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-1 px-1 pb-1 lg:pb-0"
+                className="lg:col-span-5 flex md:grid md:grid-cols-2 lg:flex lg:flex-col gap-2.5 lg:gap-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-1 px-1 pb-1 md:pb-0"
                 role="tablist"
                 aria-label="Handover Artifacts"
               >
@@ -473,7 +473,7 @@ export function About() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveArtifactId(artifact.id)}
-                      className={`w-[74vw] max-w-[260px] shrink-0 snap-start lg:w-auto lg:max-w-none min-h-[52px] text-left rounded-2xl p-3.5 sm:p-5 border active:scale-[0.97] transition-all cursor-pointer ${
+                      className={`w-[74vw] max-w-[260px] shrink-0 snap-start md:w-auto md:max-w-none min-h-[52px] text-left rounded-2xl p-3.5 sm:p-4 lg:p-5 border active:scale-[0.97] transition-all cursor-pointer ${
                         isActive
                           ? "bg-[#121317] text-white border-[#121317] shadow-[0_12px_28px_rgba(18,19,23,0.12)]"
                           : "bg-[#F8F9FC] text-[#121317] border-[rgba(18,19,23,0.08)] hover:border-[#CD5E33]/50 hover:bg-white"
@@ -482,22 +482,22 @@ export function About() {
                       <div className="flex items-center justify-between gap-2 sm:gap-3 mb-1.5 sm:mb-2">
                         <span
                           className={`font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.13em] ${
-                            isActive ? "text-[#CD5E33]" : "text-[#45474D]"
+                            isActive ? "text-[#E87A4F]" : "text-[#45474D]"
                           }`}
                         >
                           ARTIFACT {artifact.num} · {artifact.formatTag}
                         </span>
                         <Icon
                           size={16}
-                          className={`shrink-0 ${isActive ? "text-[#CD5E33]" : "text-[#45474D]"}`}
+                          className={`shrink-0 ${isActive ? "text-[#E87A4F]" : "text-[#45474D]"}`}
                         />
                       </div>
-                      <div className="text-[14.5px] sm:text-[16px] font-medium tracking-[-0.01em] flex items-center justify-between gap-2">
+                      <div className="text-[14px] sm:text-[15px] lg:text-[16px] font-medium tracking-[-0.01em] flex items-center justify-between gap-2">
                         <span>{artifact.title}</span>
                         <CheckCircle2
                           size={16}
                           className={`shrink-0 ${
-                            isActive ? "text-[#B54D25]" : "text-emerald-600"
+                            isActive ? "text-[#E87A4F]" : "text-emerald-600"
                           }`}
                         />
                       </div>
@@ -557,7 +557,7 @@ export function About() {
                       </ul>
 
                       <div tabIndex={0} className="rounded-xl sm:rounded-2xl bg-[#121317] text-white p-4 sm:p-5 border border-white/10 overflow-x-auto">
-                        <div className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#CD5E33] mb-2.5 sm:mb-3">
+                        <div className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#E87A4F] mb-2.5 sm:mb-3">
                           {activeArtifact.manifestPreview.label}
                         </div>
                         <div className="space-y-1.5 font-['JetBrains_Mono'] text-[11.5px] sm:text-xs text-[#E5E7EB]">
@@ -601,36 +601,36 @@ export function About() {
       </section>
 
       {/* 5. Verified Production Proof Summary */}
-      <section className="py-12 md:py-24 overflow-x-clip bg-[#FAF6F3] border-t border-[rgba(205,94,51,0.18)]">
+      <section className="py-8 md:py-14 lg:py-24 overflow-x-clip bg-[#FAF6F3] border-t border-[rgba(205,94,51,0.18)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
-          <div className="rounded-2xl sm:rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-5 sm:p-7 md:p-11">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8 mb-6 sm:mb-8">
+          <div className="rounded-2xl sm:rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-5 sm:p-7 md:p-8 lg:p-11">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-8 mb-5 sm:mb-8">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] mb-3.5 sm:mb-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] mb-3 sm:mb-4">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                   <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] text-[#121317]">
                     VERIFIED PRODUCTION PROOF
                   </span>
                 </div>
-                <h2 className="text-[clamp(1.45rem,5.2vw,2.25rem)] sm:text-3xl md:text-[36px] font-[450] tracking-[-0.025em] leading-[1.15] text-[#121317] mb-2.5 sm:mb-3">
+                <h2 className="text-[clamp(1.45rem,5.2vw,2.25rem)] sm:text-3xl md:text-[36px] font-[450] tracking-[-0.025em] leading-[1.15] text-[#121317] mb-2 sm:mb-3">
                   Smart Report Engine &amp; Academic Control Room
                 </h2>
-                <p className="text-[14.5px] sm:text-[15px] md:text-base text-[#45474D] leading-relaxed">
+                <p className="text-[14px] sm:text-[15px] md:text-base text-[#45474D] leading-[1.52]">
                   Our live Ugandan dual-curriculum school system runs daily in production with React, Supabase, IndexedDB offline sync, and a bilingual English/Arabic RTL-LTR PDF engine. School name omitted for client confidentiality.
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 shrink-0">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
                 <Link
                   to="/demos"
-                  className="w-full sm:w-fit min-h-[46px] px-5 py-3.5 rounded-full bg-[#B54D25] hover:bg-[#121317] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
+                  className="flex-1 sm:flex-none min-h-[46px] px-5 py-3 rounded-full bg-[#B54D25] hover:bg-[#121317] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
                 >
                   <span>Explore Live Sandboxes</span>
                   <ArrowUpRight size={15} />
                 </Link>
                 <Link
                   to="/resources/case-studies"
-                  className="w-full sm:w-fit min-h-[46px] px-6 py-3.5 rounded-full bg-[#121317] hover:bg-[#B54D25] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
+                  className="flex-1 sm:flex-none arch-cta-secondary min-h-[46px] px-5 py-3 rounded-full text-sm font-medium inline-flex items-center justify-center gap-2 active:scale-[0.97] transition-all"
                 >
                   <span>Inspect 5 live modules</span>
                   <ArrowUpRight size={15} />

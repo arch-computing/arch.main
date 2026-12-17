@@ -118,7 +118,7 @@ export function Footer() {
             />
           </svg>
 
-          <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-12 pt-9 sm:pt-12 md:pt-16">
+          <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-12 pt-7 sm:pt-12 md:pt-16">
             {/* Tier 1: Disciplined 12-Col Architectural Grid (4-Col Brand Anchor | 8-Col Symmetrical Sitemap) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0">
               {/* Left Brand & Direct Channels Column */}
@@ -146,8 +146,8 @@ export function Footer() {
                 </p>
 
                 <div className="space-y-2.5 text-[13px] min-w-0">
-                  <div className="flex items-start sm:items-center gap-2 text-xs text-[#9C938B]">
-                    <MapPin size={13.5} className="text-[#B54D25] shrink-0 mt-0.5 sm:mt-0" />
+                  <div className="flex items-start sm:items-center gap-2 text-xs text-[#B5ADA4]">
+                    <MapPin size={13.5} className="text-[#E87A4F] shrink-0 mt-0.5 sm:mt-0" />
                     <span>Mukono &amp; Kampala, Uganda · EAT (UTC+3)</span>
                   </div>
 
@@ -306,7 +306,7 @@ export function Footer() {
             </div>
 
             {/* Tier 3: Razor-Aligned Bottom Legal Bar (Flush Edge-to-Edge with Columns) */}
-            <div className="border-t border-[#FFF8F3]/[0.09] pt-5 pb-6 sm:pb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-xs text-[#9C938B]">
+            <div className="border-t border-[#FFF8F3]/[0.09] pt-5 pb-6 sm:pb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-xs text-[#B5ADA4]">
               <span className="leading-relaxed">
                 &copy; {new Date().getFullYear()} Arch Computing &middot; Mukono &amp; Kampala, Uganda &middot; Governed by Ugandan Law
               </span>

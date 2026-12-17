@@ -311,7 +311,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
   return (
     <div className="bg-white text-[#121317] overflow-x-clip">
       {/* 1. Architectural Hero Section */}
-      <section id="overview" className="relative overflow-hidden pt-24 sm:pt-28 md:pt-36 pb-10 md:pb-16">
+      <section id="overview" className="relative overflow-hidden pt-20 sm:pt-24 md:pt-28 lg:pt-36 pb-8 md:pb-12 lg:pb-16">
         <Suspense fallback={null}>
           <HeroAtmosphere variant={themeKey} />
         </Suspense>
@@ -472,7 +472,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
         <LazySection minHeight="280px">
         <section
           id="interactive-proof"
-          className={`py-12 md:py-24 overflow-x-clip border-t border-[rgba(18,19,23,0.08)] ${
+          className={`py-8 md:py-14 lg:py-24 overflow-x-clip border-t border-[rgba(18,19,23,0.08)] ${
             config.featureShowcase ? "bg-white" : "bg-[#F8F9FC]"
           }`}
         >
@@ -504,7 +504,7 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
       {/* 2. Who It Is For + Problems We Eliminate */}
       <section
         id="problems"
-        className={`py-12 md:py-24 overflow-x-clip border-t border-[rgba(18,19,23,0.08)] ${
+        className={`py-8 md:py-14 lg:py-24 overflow-x-clip border-t border-[rgba(18,19,23,0.08)] ${
           config.featureShowcase && config.interactiveProof
             ? "bg-[#F8F9FC]"
             : config.interactiveProof || config.featureShowcase
@@ -562,16 +562,16 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
             <div tabIndex={0}
               ref={problemsCarousel.trackRef}
               onScroll={problemsCarousel.onScroll}
-              className="flex md:block gap-3.5 md:space-y-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
+              className="flex md:grid md:grid-cols-2 lg:block gap-3 md:gap-4 lg:space-y-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0 scroll-pl-4"
             >
               {config.problemsSolved.map((p, idx) => (
                 <div
                   key={idx}
-                  className={`w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none rounded-2xl border border-[rgba(18,19,23,0.08)] p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 ${
+                  className={`w-[82vw] max-w-[308px] shrink-0 snap-start md:w-auto md:max-w-none rounded-2xl border border-[rgba(18,19,23,0.08)] p-4 sm:p-5 lg:p-6 grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-5 ${
                     config.interactiveProof ? "bg-[#F8F9FC]" : "bg-white"
                   }`}
                 >
-                  <div className="pb-3 sm:pb-0 sm:pr-5 border-b sm:border-b-0 sm:border-r border-[rgba(18,19,23,0.07)]">
+                  <div className="pb-3 lg:pb-0 lg:pr-5 border-b lg:border-b-0 lg:border-r border-[rgba(18,19,23,0.07)]">
                     <div className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] uppercase tracking-[0.14em] text-[#6B7280] mb-1.5">
                       FROM TANGLED
                     </div>
@@ -612,13 +612,13 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
       {/* 3. What You Get (Deliverables Grid) */}
       <section
         id="deliverables"
-        className={`py-12 md:py-28 overflow-x-clip border-t border-[rgba(18,19,23,0.08)] ${
+        className={`py-8 md:py-14 lg:py-28 overflow-x-clip border-t border-[rgba(18,19,23,0.08)] ${
           config.interactiveProof ? "bg-[#F8F9FC]" : "bg-white"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
-          <ScrollReveal className="max-w-2xl mb-7 md:mb-12">
-            <div className="inline-flex items-center gap-2.5 mb-3 md:mb-4">
+          <ScrollReveal className="max-w-2xl mb-5 md:mb-10 lg:mb-12">
+            <div className="inline-flex items-center gap-2.5 mb-2.5 md:mb-4">
               <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                 WHAT YOU GET
@@ -632,12 +632,12 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
           <div tabIndex={0}
             ref={deliverablesCarousel.trackRef}
             onScroll={deliverablesCarousel.onScroll}
-            className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-3.5 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
+            className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0 scroll-pl-4"
           >
             {config.deliverables.map((d, idx) => (
               <div
                 key={d.title}
-                className={`w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none h-auto md:h-full rounded-2xl border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] p-5 sm:p-7 flex flex-col justify-between active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hover:-translate-y-0.5 md:hover:shadow-[0_10px_28px_rgba(18,19,23,0.05)] ${
+                className={`w-[82vw] max-w-[308px] shrink-0 snap-start md:w-auto md:max-w-none h-auto md:h-full rounded-2xl border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] p-4 sm:p-6 lg:p-7 flex flex-col justify-between active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hover:-translate-y-0.5 md:hover:shadow-[0_10px_28px_rgba(18,19,23,0.05)] ${
                   config.interactiveProof ? "bg-white" : "bg-[#F8F9FC]"
                 }`}
               >
@@ -685,13 +685,13 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
               <div tabIndex={0}
                 ref={subServicesCarousel.trackRef}
                 onScroll={subServicesCarousel.onScroll}
-                className="flex md:grid md:grid-cols-2 gap-3.5 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
+                className="flex md:grid md:grid-cols-2 gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0 scroll-pl-4"
               >
                 {config.subServices.map((sub) => (
                   <Link
                     key={sub.href + sub.title}
                     to={sub.href}
-                    className="group w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none h-auto md:h-full rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.22)] p-5 sm:p-6 flex flex-col justify-between active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hover:-translate-y-0.5 md:hover:shadow-[0_10px_28px_rgba(18,19,23,0.05)]"
+                    className="group w-[82vw] max-w-[308px] shrink-0 snap-start md:w-auto md:max-w-none h-auto md:h-full rounded-2xl bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.22)] p-4 sm:p-6 flex flex-col justify-between active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hover:-translate-y-0.5 md:hover:shadow-[0_10px_28px_rgba(18,19,23,0.05)]"
                   >
                     <div>
                       <h4 className="text-[17px] sm:text-lg font-medium text-[#121317] group-hover:underline mb-2">
@@ -776,38 +776,38 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
       {/* 4. Optional Verified Production Proof */}
       {config.proofHighlight && (
         <LazySection minHeight="260px">
-        <section id="proof" className="py-12 md:py-24 overflow-x-clip bg-[#121317] text-[#F8F9FC]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-7 md:gap-10 items-center">
-            <ScrollReveal className={config.proofHighlight.image ? "lg:col-span-6" : "lg:col-span-10"}>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-[10.5px] sm:text-xs font-['JetBrains_Mono'] uppercase tracking-[0.14em] text-[#F8F9FC] mb-4 md:mb-5">
+        <section id="proof" className="py-8 md:py-14 lg:py-24 overflow-x-clip bg-[#121317] text-[#F8F9FC]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-10 items-center">
+            <ScrollReveal className={config.proofHighlight.image ? "md:col-span-6" : "md:col-span-10"}>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1A1C22] border border-white/10 text-[10.5px] sm:text-xs font-['JetBrains_Mono'] uppercase tracking-[0.14em] text-[#F8F9FC] mb-3.5 md:mb-5">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
                 {config.proofHighlight.eyebrow}
               </div>
-              <h2 className="arch-display-lg text-[clamp(1.6rem,5.8vw,2.5rem)] md:text-[40px] text-white mb-3 md:mb-4 break-words">
+              <h2 className="arch-display-lg text-[clamp(1.6rem,5.8vw,2.5rem)] md:text-[32px] lg:text-[40px] text-white mb-2.5 md:mb-4 break-words">
                 {config.proofHighlight.title}
               </h2>
-              <p className="text-[14.5px] sm:text-[15.5px] text-[#A1A6B3] leading-[1.6] md:leading-[1.65] mb-6 md:mb-8">
+              <p className="text-[14px] sm:text-[15px] lg:text-[15.5px] text-[#C8CDD8] leading-[1.55] md:leading-[1.65] mb-5 md:mb-7">
                 {config.proofHighlight.desc}
               </p>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 sm:gap-4 mb-5 md:mb-6">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:gap-4 mb-4 md:mb-6">
                 {config.proofHighlight.metrics.map((m) => (
-                  <div key={m.label} className="rounded-xl bg-[#1B1C22] border border-white/10 p-3.5 sm:p-4">
+                  <div key={m.label} className="rounded-xl bg-[#1A1C22] border border-white/10 p-3.5 sm:p-4">
                     <div className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
                       {m.value}
                     </div>
-                    <div className="text-[11.5px] sm:text-xs text-[#A1A6B3] mt-1">{m.label}</div>
+                    <div className="text-[11.5px] sm:text-xs text-[#C8CDD8] mt-1">{m.label}</div>
                   </div>
                 ))}
               </div>
               {config.proofHighlight.note && (
-                <p className="text-xs text-[#A1A6B3]/80 italic">{config.proofHighlight.note}</p>
+                <p className="text-xs text-[#C8CDD8]/85 italic">{config.proofHighlight.note}</p>
               )}
             </ScrollReveal>
 
             {config.proofHighlight.image && (
-              <ScrollReveal delay={0.08} className="lg:col-span-6">
-                <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-[#1B1C22]">
+              <ScrollReveal delay={0.08} className="md:col-span-6">
+                <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-[#1A1C22]">
                   <img
                     src={config.proofHighlight.image}
                     alt={config.proofHighlight.title}
@@ -825,8 +825,8 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
 
       {/* 5. Pricing & Engagement Models */}
       <LazySection minHeight="260px">
-      <section id="pricing" className="py-12 md:py-24 overflow-x-clip bg-white border-t border-[rgba(18,19,23,0.08)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 space-y-9 md:space-y-12">
+      <section id="pricing" className="py-8 md:py-14 lg:py-24 overflow-x-clip bg-white border-t border-[rgba(18,19,23,0.08)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 space-y-7 md:space-y-10 lg:space-y-12">
           <ScrollReveal className="max-w-5xl mx-auto rounded-2xl sm:rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-5 sm:p-8 md:p-12">
             <div
               className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] mb-2.5 sm:mb-3"
@@ -878,12 +878,12 @@ export function ServicePageTemplate({ config }: { config: ServicePageConfig }) {
             <div tabIndex={0}
               ref={engagementCarousel.trackRef}
               onScroll={engagementCarousel.onScroll}
-              className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-3.5 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
+              className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0 scroll-pl-4"
             >
               {engagementModels.map((model) => (
                 <div
                   key={model.title}
-                  className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none h-auto md:h-full rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] hover:bg-white p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hover:-translate-y-0.5 md:hover:shadow-[0_12px_28px_rgba(18,19,23,0.05)]"
+                  className="w-[82vw] max-w-[308px] shrink-0 snap-start md:w-auto md:max-w-none h-auto md:h-full rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] hover:bg-white p-4 sm:p-6 flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hover:-translate-y-0.5 md:hover:shadow-[0_12px_28px_rgba(18,19,23,0.05)]"
                 >
                   <div>
                     <span

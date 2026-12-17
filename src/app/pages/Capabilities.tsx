@@ -84,7 +84,7 @@ export function Capabilities() {
   return (
     <div className="bg-white text-[#121317] overflow-x-clip">
       {/* 1. Editorial Hero with Architectural Contour Atmosphere */}
-      <section className="relative overflow-hidden pt-24 sm:pt-28 md:pt-36 pb-10 md:pb-20">
+      <section className="relative overflow-hidden pt-20 sm:pt-24 md:pt-28 lg:pt-36 pb-8 md:pb-14 lg:pb-20">
         <HeroAtmosphere variant="brand" />
         <div className="relative z-10 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
           <ScrollReveal y={18} className="max-w-4xl">
@@ -131,7 +131,7 @@ export function Capabilities() {
           <div tabIndex={0}
             ref={capabilityCarousel.trackRef}
             onScroll={capabilityCarousel.onScroll}
-            className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-3.5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0"
+            className="flex sm:grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-3.5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0 scroll-pl-4"
           >
             {CAPABILITY_PILLS.map((pill) => {
               const Icon = pill.Icon;
@@ -141,7 +141,7 @@ export function Capabilities() {
                   key={pill.href}
                   to={pill.href}
                   style={{ "--bento-accent": t.accentHex } as CSSProperties}
-                  className="group arch-bento-card w-[76vw] max-w-[272px] shrink-0 snap-center sm:w-auto sm:max-w-none h-auto sm:h-full rounded-2xl bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] overflow-hidden flex flex-col justify-between active:scale-[0.98]"
+                  className="group arch-bento-card w-[76vw] max-w-[272px] shrink-0 snap-start sm:w-auto sm:max-w-none h-auto sm:h-full rounded-2xl bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] overflow-hidden flex flex-col justify-between active:scale-[0.98]"
                 >
                   <div>
                     <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EFF2F7] border-b border-[rgba(18,19,23,0.07)]">

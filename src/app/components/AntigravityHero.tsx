@@ -102,7 +102,7 @@ export const AntigravityHero = () => {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-3.5 sm:mb-5 max-w-full inline-flex items-center gap-2 rounded-full bg-white/92 backdrop-blur-sm border border-[rgba(18,19,23,0.09)] shadow-[0_4px_16px_rgba(18,19,23,0.04)] pl-2.5 pr-1 py-1 text-xs text-[#45474D]"
+            className="mb-3 sm:mb-5 max-w-full inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-sm border border-[rgba(18,19,23,0.09)] shadow-[0_4px_16px_rgba(18,19,23,0.04)] pl-2 pr-1 py-1 text-xs text-[#45474D]"
           >
             <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#121317] text-white font-['JetBrains_Mono'] text-[10px] font-medium tracking-wider uppercase whitespace-nowrap shrink-0">
               LIVE PROOF
@@ -111,8 +111,9 @@ export const AntigravityHero = () => {
               to="/products/smart-report-engine"
               className="hover:text-[#121317] inline-flex items-center gap-1.5 font-medium text-left leading-snug min-w-0 py-1 active:scale-[0.98] transition-transform"
             >
-              <span className="break-words">Smart Report Engine · 207 learners &amp; 1,600+ records</span>
-              <ArrowRight size={12} className="text-[#CD5E33] shrink-0" />
+              <span className="truncate sm:whitespace-normal">Smart Report Engine · 207 learners</span>
+              <span className="hidden sm:inline">&amp; 1,600+ records</span>
+              <ArrowRight size={12} className="text-[#B54D25] shrink-0" />
             </Link>
             <button
               type="button"
@@ -171,23 +172,24 @@ export const AntigravityHero = () => {
 
           <a
             href="#prototypes"
-            className="group hero-cta secondary arch-cta-secondary active:scale-[0.97]"
+            className="group hero-cta secondary arch-cta-secondary active:scale-[0.97] whitespace-nowrap"
           >
-            <span>Explore Live Prototypes</span>
-            <ArrowDown size={15} className="transition-transform duration-300 group-hover:translate-y-0.5" />
+            <span className="sm:hidden">Live Prototypes</span>
+            <span className="hidden sm:inline">Explore Live Prototypes</span>
+            <ArrowDown size={15} className="transition-transform duration-300 group-hover:translate-y-0.5 shrink-0" />
           </a>
         </div>
 
-        {/* Architectural Telemetry Strip (Mobile Horizontal Touch-Snap + Desktop 3-Col Grid) */}
-        <div className="w-full max-w-4xl mt-6 sm:mt-11">
-          <div tabIndex={0} className="flex sm:grid sm:grid-cols-3 gap-3 text-left overflow-x-auto sm:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0">
+        {/* Architectural Telemetry Strip (Mobile Horizontal Touch-Snap with Peek + Tablet/Desktop 3-Col Grid) */}
+        <div className="w-full max-w-4xl mt-6 sm:mt-10 lg:mt-11">
+          <div tabIndex={0} className="flex sm:grid sm:grid-cols-3 gap-3 text-left overflow-x-auto sm:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-1.5 sm:pb-0 scroll-pl-4">
             {/* Card 1 */}
             <Link
               to="/products/smart-report-engine"
-              className="group w-[78vw] max-w-[292px] sm:w-auto sm:max-w-none shrink-0 snap-center rounded-2xl bg-white/90 backdrop-blur-md border border-[rgba(18,19,23,0.08)] hover:border-[#CD5E33]/40 p-3.5 sm:p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(18,19,23,0.06)] active:scale-[0.97]"
+              className="group w-[78vw] max-w-[288px] sm:w-auto sm:max-w-none shrink-0 snap-start rounded-2xl bg-white/95 backdrop-blur-md border border-[rgba(18,19,23,0.08)] hover:border-[#CD5E33]/40 p-3.5 sm:p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(18,19,23,0.06)] active:scale-[0.97]"
             >
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="font-['JetBrains_Mono'] text-[11px] sm:text-xs font-medium uppercase tracking-[0.11em] text-[#047857] inline-flex items-center gap-1.5">
+              <div className="flex items-center justify-between gap-2 mb-1.5 sm:mb-2">
+                <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-xs font-medium uppercase tracking-[0.11em] text-[#047857] inline-flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   01 · LIVE PRODUCTION
                 </span>
@@ -202,10 +204,10 @@ export const AntigravityHero = () => {
                   <circle cx="46" cy="2" r="2" fill="#10B981" />
                 </svg>
               </div>
-              <div className="text-[14.5px] sm:text-[15px] font-medium text-[#121317] group-hover:text-[#B54D25] transition-colors">
+              <div className="text-[14.5px] sm:text-[15px] font-medium text-[#121317] group-hover:text-[#B54D25] transition-colors line-clamp-1">
                 Smart Report Engine v2
               </div>
-              <div className="text-[12.5px] sm:text-[13px] text-[#4B5563] mt-0.5">
+              <div className="text-[12.5px] sm:text-[13px] text-[#4B5563] mt-0.5 line-clamp-1">
                 207 learners · 1,600+ marks · Offline sync
               </div>
             </Link>
@@ -213,10 +215,10 @@ export const AntigravityHero = () => {
             {/* Card 2 */}
             <Link
               to="/demos/eddy-motors"
-              className="group w-[78vw] max-w-[292px] sm:w-auto sm:max-w-none shrink-0 snap-center rounded-2xl bg-white/92 backdrop-blur-md border border-[rgba(18,19,23,0.09)] hover:border-[#2563EB]/45 p-3.5 sm:p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(18,19,23,0.06)] active:scale-[0.97]"
+              className="group w-[78vw] max-w-[288px] sm:w-auto sm:max-w-none shrink-0 snap-start rounded-2xl bg-white/95 backdrop-blur-md border border-[rgba(18,19,23,0.09)] hover:border-[#2563EB]/45 p-3.5 sm:p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(18,19,23,0.06)] active:scale-[0.97]"
             >
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="font-['JetBrains_Mono'] text-[11px] sm:text-xs font-medium uppercase tracking-[0.11em] text-[#1D4ED8]">
+              <div className="flex items-center justify-between gap-2 mb-1.5 sm:mb-2">
+                <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-xs font-medium uppercase tracking-[0.11em] text-[#1D4ED8]">
                   02 · PIPELINE PRODUCTS
                 </span>
                 <svg width="44" height="16" viewBox="0 0 48 16" fill="none" aria-hidden="true" className="shrink-0">
@@ -226,10 +228,10 @@ export const AntigravityHero = () => {
                   <circle cx="42" cy="8" r="2.5" fill="#2563EB" />
                 </svg>
               </div>
-              <div className="text-[14.5px] sm:text-[15px] font-medium text-[#121317] group-hover:text-[#2563EB] transition-colors">
+              <div className="text-[14.5px] sm:text-[15px] font-medium text-[#121317] group-hover:text-[#2563EB] transition-colors line-clamp-1">
                 Kasra · Eddy Motors · Dining
               </div>
-              <div className="text-[12.5px] sm:text-[13px] text-[#4B5563] mt-0.5">
+              <div className="text-[12.5px] sm:text-[13px] text-[#4B5563] mt-0.5 line-clamp-1">
                 Interactive commerce &amp; field platforms
               </div>
             </Link>
@@ -237,10 +239,10 @@ export const AntigravityHero = () => {
             {/* Card 3 */}
             <Link
               to="/about"
-              className="group w-[78vw] max-w-[292px] sm:w-auto sm:max-w-none shrink-0 snap-center rounded-2xl bg-white/92 backdrop-blur-md border border-[rgba(18,19,23,0.09)] hover:border-[#CD5E33]/45 p-3.5 sm:p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(18,19,23,0.06)] active:scale-[0.97]"
+              className="group w-[78vw] max-w-[288px] sm:w-auto sm:max-w-none shrink-0 snap-start rounded-2xl bg-white/95 backdrop-blur-md border border-[rgba(18,19,23,0.09)] hover:border-[#CD5E33]/45 p-3.5 sm:p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(18,19,23,0.06)] active:scale-[0.97]"
             >
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="font-['JetBrains_Mono'] text-[11px] sm:text-xs font-medium uppercase tracking-[0.11em] text-[#B54D25]">
+              <div className="flex items-center justify-between gap-2 mb-1.5 sm:mb-2">
+                <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-xs font-medium uppercase tracking-[0.11em] text-[#B54D25]">
                   03 · ZERO LOCK-IN
                 </span>
                 <svg width="44" height="16" viewBox="0 0 48 16" fill="none" aria-hidden="true" className="shrink-0">
@@ -249,17 +251,14 @@ export const AntigravityHero = () => {
                   <circle cx="42" cy="4" r="2.2" fill="#CD5E33" />
                 </svg>
               </div>
-              <div className="text-[14.5px] sm:text-[15px] font-medium text-[#121317] group-hover:text-[#B54D25] transition-colors">
+              <div className="text-[14.5px] sm:text-[15px] font-medium text-[#121317] group-hover:text-[#B54D25] transition-colors line-clamp-1">
                 100% Source &amp; Design IP
               </div>
-              <div className="text-[12.5px] sm:text-[13px] text-[#4B5563] mt-0.5">
+              <div className="text-[12.5px] sm:text-[13px] text-[#4B5563] mt-0.5 line-clamp-1">
                 MTN MoMo · Airtel Money · Card milestones
               </div>
             </Link>
           </div>
-          <p className="sm:hidden mt-1.5 text-center font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.14em] text-[#6B7280]">
-            Swipe proof cards &rarr;
-          </p>
         </div>
       </div>
     </section>

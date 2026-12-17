@@ -355,7 +355,7 @@ export function Support() {
   return (
     <div className="flex flex-col bg-white overflow-x-clip">
       {/* Hero */}
-      <section className="relative overflow-hidden pt-24 sm:pt-28 md:pt-36 pb-12 md:pb-24 bg-white">
+      <section className="relative overflow-hidden pt-20 sm:pt-24 md:pt-28 lg:pt-36 pb-8 md:pb-14 lg:pb-24 bg-white">
         <HeroAtmosphere variant="data" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           <div className="max-w-3xl">
@@ -412,20 +412,20 @@ export function Support() {
       </section>
 
       {/* Direct Support Channels + Continuity Pillars */}
-      <section className="py-12 md:py-24 overflow-x-clip bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
+      <section className="py-8 md:py-14 lg:py-24 overflow-x-clip bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
-          <div className="mb-10 md:mb-14">
+          <div className="mb-8 md:mb-12 lg:mb-14">
             <div
               ref={channelsCarousel.trackRef}
               onScroll={channelsCarousel.onScroll}
-              tabIndex={0} className="flex md:grid md:grid-cols-2 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
+              tabIndex={0} className="flex md:grid md:grid-cols-3 gap-3 md:gap-5 lg:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0 scroll-pl-4"
             >
               {SUPPORT_CHANNELS.map((ch) => {
                 const Icon = ch.icon;
                 return (
                   <div
                     key={ch.eyebrow}
-                    className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none bg-white rounded-2xl sm:rounded-3xl border border-[rgba(18,19,23,0.08)] p-5 sm:p-7 md:p-9 flex flex-col justify-between"
+                    className="w-[82vw] max-w-[308px] shrink-0 snap-start md:w-auto md:max-w-none bg-white rounded-2xl sm:rounded-3xl border border-[rgba(18,19,23,0.08)] p-4 sm:p-6 lg:p-9 flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-4 mb-4 sm:mb-6">
@@ -487,14 +487,14 @@ export function Support() {
           <div
             ref={pillarsCarousel.trackRef}
             onScroll={pillarsCarousel.onScroll}
-            tabIndex={0} className="flex lg:grid lg:grid-cols-3 gap-3.5 lg:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 pb-2 lg:pb-0"
+            tabIndex={0} className="flex md:grid md:grid-cols-3 gap-3 md:gap-5 lg:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0 scroll-pl-4"
           >
             {CONTINUITY_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <div
                   key={pillar.num}
-                  className="w-[84vw] max-w-[320px] shrink-0 snap-center lg:w-auto lg:max-w-none bg-white rounded-2xl sm:rounded-3xl border border-[rgba(18,19,23,0.08)] p-5 sm:p-7 flex flex-col justify-between"
+                  className="w-[82vw] max-w-[308px] shrink-0 snap-start md:w-auto md:max-w-none bg-white rounded-2xl sm:rounded-3xl border border-[rgba(18,19,23,0.08)] p-4 sm:p-6 lg:p-7 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4 sm:mb-6">
@@ -529,13 +529,12 @@ export function Support() {
             activeIndex={pillarsCarousel.activeIndex}
             onSelect={pillarsCarousel.scrollToIndex}
             label="Continuity pillars carousel"
-            breakpointClass="lg:hidden"
           />
         </div>
       </section>
 
       {/* Interactive Post-Launch SLA & Continuity Selector */}
-      <section className="py-12 md:py-24 overflow-x-clip bg-white border-t border-[rgba(18,19,23,0.08)]">
+      <section className="py-8 md:py-14 lg:py-24 overflow-x-clip bg-white border-t border-[rgba(18,19,23,0.08)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           <div className="max-w-2xl mb-7 md:mb-10">
             <div className="inline-flex items-center gap-2.5 mb-2.5 sm:mb-3">
@@ -630,10 +629,10 @@ export function Support() {
               <div
                 ref={trackDetailsCarousel.trackRef}
                 onScroll={trackDetailsCarousel.onScroll}
-                tabIndex={0} className="flex lg:grid lg:grid-cols-3 gap-3.5 lg:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-1 px-1 pb-2 lg:pb-0"
+                tabIndex={0} className="flex md:grid md:grid-cols-3 gap-3 md:gap-4 lg:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-1 px-1 pb-2 md:pb-0 scroll-pl-1"
               >
                 {/* Exact Inclusions */}
-                <div className="w-[80vw] max-w-[296px] shrink-0 snap-center lg:w-auto lg:max-w-none bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.16)] transition-colors p-5 sm:p-6">
+                <div className="w-[80vw] max-w-[296px] shrink-0 snap-start md:w-auto md:max-w-none bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.16)] transition-colors p-4 sm:p-5 lg:p-6">
                   <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D] mb-4">
                     <ShieldCheck size={14} className="text-[#B54D25]" />
                     <span>EXACT INCLUSIONS</span>
@@ -649,7 +648,7 @@ export function Support() {
                 </div>
 
                 {/* Response Workflow */}
-                <div className="w-[80vw] max-w-[296px] shrink-0 snap-center lg:w-auto lg:max-w-none bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.16)] transition-colors p-5 sm:p-6">
+                <div className="w-[80vw] max-w-[296px] shrink-0 snap-start md:w-auto md:max-w-none bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.16)] transition-colors p-4 sm:p-5 lg:p-6">
                   <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D] mb-4">
                     <Clock size={14} className="text-[#B54D25]" />
                     <span>RESPONSE WORKFLOW</span>
@@ -674,7 +673,7 @@ export function Support() {
                 </div>
 
                 {/* Billing Structure */}
-                <div className="w-[80vw] max-w-[296px] shrink-0 snap-center lg:w-auto lg:max-w-none bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] p-5 sm:p-6 flex flex-col justify-between">
+                <div className="w-[80vw] max-w-[296px] shrink-0 snap-start md:w-auto md:max-w-none bg-white rounded-2xl border border-[rgba(18,19,23,0.08)] p-4 sm:p-5 lg:p-6 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#45474D] mb-4">
                       <CreditCard size={14} className="text-[#B54D25]" />
@@ -702,7 +701,6 @@ export function Support() {
                 activeIndex={trackDetailsCarousel.activeIndex}
                 onSelect={trackDetailsCarousel.scrollToIndex}
                 label="Continuity track details"
-                breakpointClass="lg:hidden"
               />
             </motion.div>
           </AnimatePresence>
@@ -710,7 +708,7 @@ export function Support() {
       </section>
 
       {/* Interactive Support Issue Triage Helper */}
-      <section className="py-12 md:py-24 overflow-x-clip bg-[#FAF6F3] border-t border-[rgba(18,19,23,0.08)]">
+      <section className="py-8 md:py-14 lg:py-24 overflow-x-clip bg-[#FAF6F3] border-t border-[rgba(18,19,23,0.08)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           <div className="max-w-2xl mb-7 md:mb-10">
             <div className="inline-flex items-center gap-2.5 mb-2.5 sm:mb-3">
@@ -850,7 +848,7 @@ export function Support() {
                   </span>
                 </div>
 
-                <pre className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 font-['JetBrains_Mono'] text-xs text-white/85 whitespace-pre-wrap break-words leading-[1.65] mb-5 sm:mb-6">
+                <pre className="rounded-2xl bg-[#1A1C22] border border-white/10 p-4 font-['JetBrains_Mono'] text-xs text-white/90 whitespace-pre-wrap break-words leading-[1.65] mb-5 sm:mb-6">
                   {formattedTicket}
                 </pre>
               </div>
@@ -918,7 +916,7 @@ export function Support() {
       </section>
 
       {/* Self-Serve Resources */}
-      <section className="py-12 md:py-24 overflow-x-clip bg-white border-t border-[rgba(18,19,23,0.08)]">
+      <section className="py-8 md:py-14 lg:py-24 overflow-x-clip bg-white border-t border-[rgba(18,19,23,0.08)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-7 md:mb-10">
             <div>

@@ -231,37 +231,37 @@ export function FAQs() {
   return (
     <div className="flex flex-col bg-white overflow-x-clip">
       {/* Header + Search & Category Filters */}
-      <section className="relative overflow-hidden pt-28 md:pt-36 pb-12 md:pb-16 bg-white">
+      <section className="relative overflow-hidden pt-20 sm:pt-24 md:pt-28 lg:pt-36 pb-8 md:pb-14 lg:pb-16 bg-white">
         <HeroAtmosphere variant="brand" />
-        <div className="relative z-10 max-w-4xl mx-auto px-6 md:px-12">
-          <div className="inline-flex items-center gap-2.5 mb-5">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 md:px-12">
+          <div className="inline-flex items-center gap-2.5 mb-3 md:mb-5">
             <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
             <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
               RESOURCES · FAQS
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-[56px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-5">
+          <h1 className="text-[clamp(1.85rem,6.8vw,3.5rem)] sm:text-5xl md:text-[56px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-3.5 md:mb-5">
             Frequently asked questions
           </h1>
 
-          <p className="text-base sm:text-lg text-[#45474D] leading-[1.6] max-w-2xl mb-7">
+          <p className="text-[14.5px] sm:text-lg text-[#45474D] leading-[1.55] max-w-2xl mb-5 md:mb-7">
             Direct answers on unbundled services, engagement models, Mobile Money and Card milestones, Source Code ownership, Aura AI (Beta) guardrails, and interactive sandboxes.
           </p>
 
           {/* Quick Cross-Links to /demos & /capabilities */}
-          <div className="flex flex-wrap items-center gap-2.5 mb-8">
+          <div className="flex flex-wrap items-center gap-2 mb-5 md:mb-8">
             <Link
               to="/demos"
-              className="px-4 py-2 rounded-full bg-[#FAF6F3] hover:bg-white border border-[rgba(205,94,51,0.28)] text-xs sm:text-[13px] font-medium text-[#121317] inline-flex items-center gap-2 transition-colors"
+              className="min-h-[44px] px-4 py-2 rounded-full bg-[#FAF6F3] hover:bg-white active:scale-[0.97] border border-[rgba(205,94,51,0.28)] text-xs sm:text-[13px] font-medium text-[#121317] inline-flex items-center gap-2 transition-all"
             >
               <Play size={13} className="text-[#B54D25]" />
-              <span>Test interactive /demos sandboxes</span>
+              <span>Test interactive /demos</span>
               <ArrowRight size={13} className="text-[#B54D25]" />
             </Link>
             <Link
               to="/capabilities"
-              className="px-4 py-2 rounded-full bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.1)] text-xs sm:text-[13px] font-medium text-[#121317] inline-flex items-center gap-2 transition-colors"
+              className="min-h-[44px] px-4 py-2 rounded-full bg-[#F8F9FC] hover:bg-white active:scale-[0.97] border border-[rgba(18,19,23,0.1)] text-xs sm:text-[13px] font-medium text-[#121317] inline-flex items-center gap-2 transition-all"
             >
               <Layers size={13} className="text-[#B54D25]" />
               <span>Explore /capabilities</span>
@@ -270,7 +270,7 @@ export function FAQs() {
           </div>
 
           {/* Search Input */}
-          <div className="relative mb-6">
+          <div className="relative mb-4 md:mb-6">
             <Search
               size={18}
               className="absolute left-5 top-1/2 -translate-y-1/2 text-[#4B5563] pointer-events-none"
@@ -296,9 +296,10 @@ export function FAQs() {
           </div>
 
           {/* Category Pills + Result Count */}
-          <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div
-              className="flex flex-wrap gap-2"
+              tabIndex={0}
+              className="flex sm:flex-wrap overflow-x-auto sm:overflow-visible hide-scrollbar gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 sm:pb-0"
               role="tablist"
               aria-label="FAQ categories"
             >
@@ -311,7 +312,7 @@ export function FAQs() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveCategory(category)}
-                    className={`px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium transition-colors cursor-pointer ${
+                    className={`shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium active:scale-[0.97] transition-all cursor-pointer ${
                       active
                         ? "bg-[#121317] text-white"
                         : "bg-[#F8F9FC] text-[#45474D] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.2)] hover:text-[#121317]"
@@ -323,7 +324,7 @@ export function FAQs() {
               })}
             </div>
 
-            <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.12em] text-[#4B5563]">
+            <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.12em] text-[#4B5563] shrink-0">
               {filteredFaqs.length} OF {BUYER_FAQS.length} QUESTIONS
             </span>
           </div>
@@ -331,8 +332,8 @@ export function FAQs() {
       </section>
 
       {/* Accordion List */}
-      <section className="pb-20 md:pb-28 bg-white">
-        <div className="max-w-4xl mx-auto px-6 md:px-12">
+      <section className="pb-12 md:pb-20 lg:pb-28 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-12">
           {filteredFaqs.length > 0 ? (
             <div className="divide-y divide-[rgba(18,19,23,0.09)] border-y border-[rgba(18,19,23,0.09)]">
               {filteredFaqs.map((item) => {

@@ -278,7 +278,7 @@ export function CustomSaaSWidget() {
                 <span>RLS POLICY · {activeWorkspace.tenantSlug}</span>
               </div>
               <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 font-['JetBrains_Mono'] text-[10px] text-emerald-300">
-                {isolationChecked ? "ISOLATION VERIFIED ✓" : "CHECKING"}
+                {isolationChecked ? "ISOLATION VERIFIED" : "CHECKING"}
               </span>
             </div>
 
@@ -928,7 +928,7 @@ export function ApiPaymentsWidget() {
                 : "bg-white/10 border-white/15 text-[#A1A6B3]"
             }`}
           >
-            {verified ? "HMAC SHA-256 VERIFIED ✓" : "READY TO TRIGGER"}
+            {verified ? "HMAC SHA-256 VERIFIED" : "READY TO TRIGGER"}
           </span>
         </div>
       </div>

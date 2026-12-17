@@ -210,12 +210,12 @@ export function WhatHappensNextSection({
 
   return (
     <section
-      className={`py-10 md:py-16 border-t border-[rgba(18,19,23,0.08)] ${
+      className={`py-8 md:py-16 border-t border-[rgba(18,19,23,0.08)] ${
         surface === "whisper" ? "bg-[#F8F9FC]" : "bg-white"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
-        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6 mb-6 md:mb-8">
+        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 lg:gap-6 mb-5 md:mb-8">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 mb-3 md:mb-4">
               <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
@@ -238,7 +238,7 @@ export function WhatHappensNextSection({
           <div tabIndex={0}
             ref={trackRef}
             onScroll={handleScroll}
-            className="flex md:grid md:grid-cols-2 lg:grid-cols-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 md:gap-5 pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-smooth"
+            className="flex md:grid md:grid-cols-2 lg:grid-cols-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3 md:gap-5 pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-pl-4 scroll-smooth"
           >
             {DEFAULT_STEPS.map((step, idx) => {
               const Icon = step.icon;
@@ -246,7 +246,7 @@ export function WhatHappensNextSection({
               return (
                 <div
                   key={step.num}
-                  className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink"
+                  className="w-[82vw] max-w-[304px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink"
                 >
                   <button
                     type="button"
@@ -294,11 +294,11 @@ export function WhatHappensNextSection({
                         {step.pill}
                       </div>
 
-                      <h3 className="text-[16.5px] sm:text-[17px] font-medium tracking-[-0.015em] text-[#121317] mb-1.5 sm:mb-2 leading-snug">
+                      <h3 className="text-[16.5px] sm:text-[17px] font-medium tracking-[-0.015em] text-[#121317] mb-1.5 sm:mb-2 leading-snug line-clamp-2">
                         {step.title}
                       </h3>
 
-                      <p className="text-[13.5px] sm:text-sm text-[#45474D] leading-relaxed mb-4 sm:mb-5">{step.desc}</p>
+                      <p className="text-[13.5px] sm:text-sm text-[#45474D] leading-[1.5] mb-3.5 sm:mb-5 line-clamp-3 sm:line-clamp-none">{step.desc}</p>
                     </div>
 
                     <div className="pt-3 sm:pt-3.5 border-t border-[rgba(18,19,23,0.07)] flex items-center justify-between gap-2 w-full">
@@ -321,36 +321,31 @@ export function WhatHappensNextSection({
           </div>
 
           {/* Mobile Progress Pills (<768px only) */}
-          <div className="mt-2 flex md:hidden flex-col items-center gap-0.5">
-            <div className="flex items-center justify-center" role="tablist" aria-label="Onboarding step progress">
-              {DEFAULT_STEPS.map((step, idx) => {
-                const active = idx === activeIdx;
-                return (
-                  <button
-                    key={step.num}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    aria-label={`Step ${step.num}: ${step.title}`}
-                    onClick={() => scrollToStep(idx)}
-                    className="min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer active:scale-[0.94]"
-                  >
-                    <span
-                      className={`block h-1.5 rounded-full transition-all duration-300 ${
-                        active ? "w-6" : "w-1.5 bg-[#121317]/20"
-                      }`}
-                      style={active ? { backgroundColor: theme.accentHex } : undefined}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-            <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#6B7280]">
-              0{activeIdx + 1} / 0{DEFAULT_STEPS.length} · Swipe build steps →
-            </span>
+          <div className="mt-1.5 flex md:hidden items-center justify-center" role="tablist" aria-label="Onboarding step progress">
+            {DEFAULT_STEPS.map((step, idx) => {
+              const active = idx === activeIdx;
+              return (
+                <button
+                  key={step.num}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-label={`Step ${step.num}: ${step.title}`}
+                  onClick={() => scrollToStep(idx)}
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer active:scale-[0.94]"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-all duration-300 ${
+                      active ? "w-6" : "w-1.5 bg-[#121317]/20"
+                    }`}
+                    style={active ? { backgroundColor: theme.accentHex } : undefined}
+                  />
+                </button>
+              );
+            })}
           </div>
 
-          <p className="mt-5 md:mt-8 text-center font-['JetBrains_Mono'] text-[11px] sm:text-xs text-[#6B7280]">
+          <p className="mt-3 md:mt-8 text-left sm:text-center font-['JetBrains_Mono'] text-[11px] sm:text-xs text-[#6B7280]">
             Operating on East Africa Time (EAT, UTC+3) · Mukono &amp; Kampala, Uganda · NDA available on request.
           </p>
         </ScrollReveal>

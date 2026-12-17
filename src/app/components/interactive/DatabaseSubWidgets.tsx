@@ -332,33 +332,35 @@ export function PostgresArchitectureWidget() {
             <div tabIndex={0} className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[rgba(18,19,23,0.08)]">
-                    {Object.keys(spec.sampleRows[0]).map((col) => (
+                  <tr className="border-b border-[rgba(18,19,23,0.09)]">
+                    {Object.entries(spec.sampleRows[0]).map(([col, sampleVal]) => (
                       <th
                         key={col}
-                        className="py-2 pr-4 font-['JetBrains_Mono'] text-[10.5px] uppercase text-[#6B7280]"
+                        className={`py-2.5 pr-4 font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.1em] text-[#4B5563] ${
+                          typeof sampleVal === "number" ? "text-right" : ""
+                        }`}
                       >
                         {col}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="divide-y divide-[rgba(18,19,23,0.06)]">
                   {spec.sampleRows.map((row, idx) => (
-                    <tr
-                      key={idx}
-                      className="border-b last:border-b-0 border-[rgba(18,19,23,0.06)]"
-                    >
-                      {Object.values(row).map((val, cIdx) => (
-                        <td
-                          key={cIdx}
-                          className="py-2.5 pr-4 font-['JetBrains_Mono'] text-xs text-[#121317]"
-                        >
-                          {typeof val === "number" && val >= 1000
-                            ? val.toLocaleString()
-                            : String(val)}
-                        </td>
-                      ))}
+                    <tr key={idx}>
+                      {Object.values(row).map((val, cIdx) => {
+                        const isNum = typeof val === "number";
+                        return (
+                          <td
+                            key={cIdx}
+                            className={`py-2.5 pr-4 font-['JetBrains_Mono'] text-xs text-[#121317] ${
+                              isNum ? "text-right tabular-nums" : ""
+                            }`}
+                          >
+                            {isNum ? val.toLocaleString() : String(val)}
+                          </td>
+                        );
+                      })}
                     </tr>
                   ))}
                 </tbody>

@@ -112,50 +112,50 @@ export function OurPrototypesSection() {
   return (
     <section
       id="prototypes"
-      className="py-10 md:py-11 bg-[#101218] text-white border-y border-white/10 relative overflow-hidden"
+      className="py-8 md:py-11 bg-[#121317] text-white border-y border-white/10 relative overflow-hidden"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-30"
+        className="pointer-events-none absolute inset-0 opacity-20"
         style={{
           background:
-            "radial-gradient(650px circle at 15% 10%, rgba(205,94,51,0.16), transparent 65%), radial-gradient(600px circle at 85% 90%, rgba(16,185,129,0.12), transparent 65%)",
+            "radial-gradient(650px circle at 15% 10%, rgba(205,94,51,0.12), transparent 65%), radial-gradient(600px circle at 85% 90%, rgba(16,185,129,0.09), transparent 65%)",
         }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         {/* Header */}
-        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6 mb-6 md:mb-8">
+        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6 mb-5 md:mb-8">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2.5 mb-2">
-              <span className="h-[2px] w-6 bg-[#B54D25]" aria-hidden="true" />
-              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#B54D25]">
+              <span className="h-[2px] w-6 bg-[#E87A4F]" aria-hidden="true" />
+              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#E87A4F]">
                 OUR WORKING PROTOTYPES
               </span>
             </div>
             <h2 className="text-[clamp(1.75rem,4.4vw,2.85rem)] leading-[1.08] tracking-[-0.03em] font-[450] text-white mb-2">
               Working products we engineered and run on live sample data.
             </h2>
-            <p className="text-[14.5px] md:text-[16px] text-[#B5BAC7] leading-relaxed">
+            <p className="text-[14.5px] md:text-[16px] text-[#C8CDD8] leading-[1.5]">
               Interactive prototypes built by our engineers across every user role — customer views, operator workflows, Mobile Money settlement, and admin control rooms.
             </p>
           </div>
 
           <Link
             to="/demos"
-            className="shrink-0 min-h-[44px] inline-flex items-center gap-2 rounded-full bg-white text-[#101218] px-5 py-2.5 text-sm font-semibold hover:bg-[#FAF7F2] active:scale-[0.97] transition-all self-start lg:self-end"
+            className="shrink-0 min-h-[44px] inline-flex items-center gap-2 rounded-full bg-white text-[#121317] px-5 py-2.5 text-sm font-semibold hover:bg-[#FAF7F2] active:scale-[0.97] transition-all self-start lg:self-end"
           >
             <span>Explore all 7 live demos</span>
             <ArrowRight size={15} className="shrink-0" />
           </Link>
         </ScrollReveal>
 
-        {/* Mobile Touch-Snap Carousel (<768px) / Compact 2x2 Desktop Viewport Grid (md:+) */}
+        {/* Mobile Touch-Snap Carousel (<768px) / Compact 2x2 Tablet & 4-Col Desktop Grid (md:+) */}
         <ScrollReveal y={20}>
           <div tabIndex={0}
             ref={trackRef}
             onScroll={handleScroll}
-            className="flex md:grid md:grid-cols-2 lg:grid-cols-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 md:gap-4 pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-smooth"
+            className="flex md:grid md:grid-cols-2 lg:grid-cols-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3 md:gap-4 pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-pl-4 scroll-smooth"
           >
             {FLAGSHIP_PROTOTYPES.map((proto) => {
               const Icon = proto.icon;
@@ -163,13 +163,13 @@ export function OurPrototypesSection() {
                 <article
                   key={proto.id}
                   style={{ "--bento-accent": proto.accentHex } as CSSProperties}
-                  className="w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink group arch-bento-card rounded-2xl bg-[#161922] border border-white/10 overflow-hidden flex flex-col justify-between active:scale-[0.99]"
+                  className="w-[82vw] max-w-[308px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink group arch-bento-card rounded-2xl bg-[#1A1C22] border border-white/10 overflow-hidden flex flex-col justify-between active:scale-[0.985]"
                 >
                   <div>
-                    {/* Bespoke Preview Image Frame */}
+                    {/* Bespoke Preview Image Frame with Top Scrim */}
                     <Link
                       to={proto.href}
-                      className="block relative aspect-[16/10] bg-[#0B0D12] overflow-hidden border-b border-white/10"
+                      className="block relative aspect-[16/10] bg-[#151820] overflow-hidden border-b border-white/10"
                     >
                       <img
                         src={proto.image}
@@ -178,10 +178,14 @@ export function OurPrototypesSection() {
                         decoding="async"
                         className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.055]"
                       />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#121317]/75 via-[#121317]/25 to-transparent"
+                      />
                       <span className="arch-bento-sheen" aria-hidden="true" />
                       <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none z-10">
                         <span
-                          className="max-w-full inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#101218]/92 backdrop-blur-xs border border-white/15 font-['JetBrains_Mono'] text-[9.5px] font-medium uppercase tracking-[0.09em]"
+                          className="max-w-full inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#121317]/92 backdrop-blur-xs border border-white/15 font-['JetBrains_Mono'] text-[9.5px] font-medium uppercase tracking-[0.09em]"
                           style={{ color: proto.accentHex }}
                         >
                           <Icon size={11} className="shrink-0" />
@@ -233,36 +237,31 @@ export function OurPrototypesSection() {
         </ScrollReveal>
 
         {/* Mobile Progress Pills (<768px only) */}
-        <div className="mt-2 flex md:hidden flex-col items-center gap-0.5">
-          <div className="flex items-center justify-center" role="tablist" aria-label="Prototype slide progress">
-            {FLAGSHIP_PROTOTYPES.map((proto, idx) => {
-              const active = idx === activeIdx;
-              return (
-                <button
-                  key={proto.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  aria-label={`Jump to ${proto.title}`}
-                  onClick={() => scrollToProto(idx)}
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer active:scale-[0.94]"
-                >
-                  <span
-                    className={`block h-1.5 rounded-full transition-all duration-300 ${
-                      active ? "w-6 bg-[#B54D25]" : "w-1.5 bg-white/25"
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </div>
-          <span className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#9CA3AF]">
-            0{activeIdx + 1} / 0{FLAGSHIP_PROTOTYPES.length} · Swipe prototypes →
-          </span>
+        <div className="mt-1.5 flex md:hidden items-center justify-center" role="tablist" aria-label="Prototype slide progress">
+          {FLAGSHIP_PROTOTYPES.map((proto, idx) => {
+            const active = idx === activeIdx;
+            return (
+              <button
+                key={proto.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-label={`Jump to ${proto.title}`}
+                onClick={() => scrollToProto(idx)}
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer active:scale-[0.94]"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                    active ? "w-6 bg-[#E87A4F]" : "w-1.5 bg-white/25"
+                  }`}
+                />
+              </button>
+            );
+          })}
         </div>
 
         {/* Sample-Data Disclosure Footer Strip */}
-        <div className="mt-7 md:mt-10 pt-5 md:pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-[#9CA3AF]">
+        <div className="mt-5 md:mt-10 pt-4 md:pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#C8CDD8]">
           <div className="flex items-start sm:items-center gap-2">
             <ShieldCheck size={14} className="text-emerald-400 shrink-0 mt-0.5 sm:mt-0" />
             <span>
@@ -272,14 +271,14 @@ export function OurPrototypesSection() {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <Link
               to="/demos"
-              className="min-h-[44px] inline-flex items-center text-[#CD5E33] hover:text-white active:scale-[0.97] underline underline-offset-4"
+              className="min-h-[44px] inline-flex items-center text-[#E87A4F] hover:text-white active:scale-[0.97] underline underline-offset-4"
             >
               See all 7 live demos
             </Link>
             <span aria-hidden="true">·</span>
             <Link
               to="/contact"
-              className="min-h-[44px] inline-flex items-center text-white hover:text-[#CD5E33] active:scale-[0.97] underline underline-offset-4"
+              className="min-h-[44px] inline-flex items-center text-white hover:text-[#E87A4F] active:scale-[0.97] underline underline-offset-4"
             >
               Request a prototype for your idea
             </Link>

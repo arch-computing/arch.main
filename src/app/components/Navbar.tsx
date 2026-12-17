@@ -11,7 +11,6 @@ import {
   Bot,
   Sparkles,
   ArrowUpRight,
-  Menu,
   X,
   Phone,
   Server,
@@ -263,18 +262,19 @@ export function Navbar() {
                 initial={
                   shouldReduceMotion
                     ? { opacity: 1 }
-                    : { opacity: 0, transform: "translate3d(0, -8px, 0)" }
+                    : { opacity: 0, transform: "translate3d(0, -10px, 0) scale(0.985)" }
                 }
-                animate={{ opacity: 1, transform: "translate3d(0, 0px, 0)" }}
+                animate={{ opacity: 1, transform: "translate3d(0, 0px, 0) scale(1)" }}
                 exit={
                   shouldReduceMotion
                     ? { opacity: 0 }
-                    : { opacity: 0, transform: "translate3d(0, -6px, 0)" }
+                    : { opacity: 0, transform: "translate3d(0, -8px, 0) scale(0.985)" }
                 }
                 transition={{
-                  duration: shouldReduceMotion ? 0 : 0.2,
+                  duration: shouldReduceMotion ? 0 : 0.24,
                   ease: [0.22, 1, 0.36, 1],
                 }}
+                style={{ transformOrigin: "top left" }}
                 className="mobile-nav-portal lg:hidden"
               >
                 {/* Crisp Top Header Bar inside Portal (z-[9995]) */}
@@ -449,9 +449,9 @@ export function Navbar() {
                                   {groups.map((grp) => (
                                     <div
                                       key={grp.heading}
-                                      className="rounded-2xl bg-white/88 border border-[rgba(18,19,23,0.07)] p-2 space-y-0.5"
+                                      className="rounded-[20px] bg-white/92 border border-[rgba(18,19,23,0.07)] p-2 space-y-0.5"
                                     >
-                                      <div className="px-2.5 pt-1.5 pb-1 font-['JetBrains_Mono'] text-[10.5px] font-semibold uppercase tracking-[0.13em] text-[#6B7280]">
+                                      <div className="px-2.5 pt-1.5 pb-1 font-['JetBrains_Mono'] text-[10.5px] font-semibold uppercase tracking-[0.13em] text-[#4B5563]">
                                         {grp.heading}
                                       </div>
                                       {grp.items.map((item) => {
@@ -464,7 +464,7 @@ export function Navbar() {
                                               e.preventDefault();
                                               handleNavClick(item.href);
                                             }}
-                                            className="w-full min-h-[44px] py-2 px-2.5 rounded-xl text-left text-[14px] text-[#121317] hover:bg-[#F8F9FC] active:bg-[#EFF2F7] active:scale-[0.99] flex items-center justify-between gap-2.5 transition-all"
+                                            className="w-full min-h-[44px] py-2 px-2.5 rounded-[12px] text-left text-[14px] text-[#121317] hover:bg-[#F8F9FC] active:bg-[#EFF2F7] active:scale-[0.99] flex items-center justify-between gap-2.5 transition-all"
                                           >
                                             <span className="flex items-center gap-2.5 min-w-0">
                                               {item.iconName ? (
@@ -582,11 +582,17 @@ export function Navbar() {
               type="button"
               onClick={() => setIsMobileMenuOpen((open) => !open)}
               className="lg:hidden inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] -ml-2 rounded-full text-[#121317] hover:bg-[rgba(18,19,23,0.05)] active:scale-[0.95] transition-all shrink-0"
-              aria-label="Open navigation menu"
+              aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={isMobileMenuOpen}
               aria-controls="arch-mobile-nav-drawer"
             >
-              <Menu size={22} strokeWidth={1.85} />
+              <span
+                className={`arch-menu-trigger ${isMobileMenuOpen ? "is-open" : ""}`}
+                aria-hidden="true"
+              >
+                <span className="arch-menu-bar arch-menu-bar--top" />
+                <span className="arch-menu-bar arch-menu-bar--bottom" />
+              </span>
             </button>
 
             {/* Desktop Brand */}
@@ -672,9 +678,9 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => handleNavClick("/contact")}
-              className="navbar-mobile-contact lg:hidden hover:opacity-90 active:scale-[0.96] transition-all"
+              className="navbar-mobile-contact lg:hidden inline-flex items-center justify-center min-h-[44px] py-1 active:scale-[0.96] transition-transform"
             >
-              Contact
+              <span className="navbar-mobile-contact-pill">Contact</span>
             </button>
             <button
               type="button"

@@ -230,30 +230,30 @@ export function Insights() {
   return (
     <div className="flex flex-col bg-white overflow-x-clip">
       {/* Header */}
-      <section className="relative overflow-hidden pt-28 md:pt-36 pb-10 md:pb-14 bg-white">
+      <section className="relative overflow-hidden pt-20 sm:pt-24 md:pt-28 lg:pt-36 pb-8 md:pb-12 lg:pb-14 bg-white">
         <HeroAtmosphere variant="brand" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 lg:gap-8">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2.5 mb-5">
+              <div className="inline-flex items-center gap-2.5 mb-3 md:mb-5">
                 <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
                 <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
                   RESOURCES · ENGINEERING INSIGHTS
                 </span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl md:text-[56px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-5">
+              <h1 className="text-[clamp(1.85rem,6.8vw,3.5rem)] sm:text-5xl md:text-[56px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-3.5 md:mb-5">
                 Notes from our engineering desk
               </h1>
 
-              <p className="text-base sm:text-lg text-[#45474D] leading-[1.6] max-w-2xl">
+              <p className="text-[14.5px] sm:text-lg text-[#45474D] leading-[1.55] max-w-2xl">
                 Architecture notes, production lessons from Kampala and Mukono, and practical thinking on software delivery, databases, and Aura AI (Beta).
               </p>
             </div>
 
             <Link
               to="/resources/guides"
-              className="w-fit px-5 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-sm font-medium text-[#121317] inline-flex items-center gap-2 shrink-0"
+              className="w-fit min-h-[44px] px-5 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] active:scale-[0.97] border border-[rgba(18,19,23,0.1)] text-sm font-medium text-[#121317] inline-flex items-center gap-2 shrink-0 transition-all"
             >
               <BookOpen size={14} className="text-[#B54D25]" />
               <span>Implementation guides</span>
@@ -264,52 +264,52 @@ export function Insights() {
       </section>
 
       {/* Featured Insight Card */}
-      <section className="pb-14 md:pb-16 bg-white">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <article className="relative rounded-[28px] md:rounded-[32px] bg-[#121317] text-white border border-white/10 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-            {/* Subtle Warm Glow */}
+      <section className="pb-10 md:pb-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+          <article className="relative rounded-2xl sm:rounded-[28px] md:rounded-[32px] bg-[#121317] text-white border border-white/10 overflow-hidden grid grid-cols-1 md:grid-cols-12">
+            {/* Subtle Warm Glow (Desktop/Tablet) */}
             <div
-              className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full opacity-20 blur-[90px]"
+              className="hidden sm:block pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full opacity-15 blur-[90px]"
               style={{ background: "#CD5E33" }}
               aria-hidden="true"
             />
 
-            <div className="relative z-10 lg:col-span-7 p-7 sm:p-10 md:p-12 flex flex-col justify-between">
+            <div className="relative z-10 md:col-span-7 p-5 sm:p-8 lg:p-12 flex flex-col justify-between">
               <div>
-                <div className="flex flex-wrap items-center gap-3 mb-5">
-                  <span className="px-3 py-1 rounded-full bg-white/10 border border-white/10 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em] text-[#F8F9FC]">
+                <div className="flex flex-wrap items-center gap-2.5 mb-3.5 sm:mb-5">
+                  <span className="px-3 py-1 rounded-full bg-[#1A1C22] border border-white/12 font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#F8F9FC]">
                     FEATURED · {featuredArticle.category}
                   </span>
-                  <span className="font-['JetBrains_Mono'] text-xs text-[#A1A6B3]">
+                  <span className="font-['JetBrains_Mono'] text-xs text-[#C8CDD8]">
                     {featuredArticle.date} · {featuredArticle.readTime}
                   </span>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl md:text-[36px] font-[450] tracking-[-0.025em] leading-[1.14] text-white mb-4">
+                <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-[36px] font-[450] tracking-[-0.025em] leading-[1.14] text-white mb-3 sm:mb-4">
                   {featuredArticle.title}
                 </h2>
 
-                <p className="text-sm sm:text-base text-[#A1A6B3] leading-[1.65] max-w-2xl mb-8">
+                <p className="text-[14px] sm:text-base text-[#C8CDD8] leading-[1.55] max-w-2xl mb-5 sm:mb-8">
                   {featuredArticle.summary}
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
                   onClick={() => setSelectedArticle(featuredArticle)}
-                  className="px-6 py-3 min-h-[44px] rounded-full bg-[#B54D25] hover:bg-[#B54D25] active:scale-[0.98] text-white text-sm font-medium inline-flex items-center gap-2 transition-all"
+                  className="px-6 py-3 min-h-[44px] rounded-full bg-[#B54D25] hover:bg-[#9E3F1C] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center gap-2 transition-all cursor-pointer"
                 >
                   <span>Read engineering note</span>
                   <ArrowRight size={15} className="shrink-0" />
                 </button>
-                <span className="font-['JetBrains_Mono'] text-[11px] text-[#A1A6B3]">
+                <span className="font-['JetBrains_Mono'] text-[11px] text-[#C8CDD8]">
                   19 active cohorts · 1,600+ live marks records
                 </span>
               </div>
             </div>
 
-            <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-full bg-[#1B1C22] border-t lg:border-t-0 lg:border-l border-white/10 ring-1 ring-inset ring-white/[0.06]">
+            <div className="md:col-span-5 relative aspect-[16/10] md:aspect-auto md:min-h-full bg-[#1A1C22] border-t md:border-t-0 md:border-l border-white/10 ring-1 ring-inset ring-white/[0.06]">
               <img
                 src={featuredArticle.image}
                 alt={featuredArticle.title}
@@ -321,12 +321,13 @@ export function Insights() {
       </section>
 
       {/* Category Filter + Grid */}
-      <section className="py-14 md:py-20 bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <section className="py-10 md:py-16 lg:py-20 bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           {/* Filter Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-10 border-b border-[rgba(18,19,23,0.08)]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 pb-5 md:pb-8 mb-6 md:mb-10 border-b border-[rgba(18,19,23,0.08)]">
             <div
-              className="flex flex-wrap gap-2"
+              tabIndex={0}
+              className="flex sm:flex-wrap overflow-x-auto sm:overflow-visible hide-scrollbar gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 sm:pb-0"
               role="tablist"
               aria-label="Insight categories"
             >
@@ -339,7 +340,7 @@ export function Insights() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveCategory(category)}
-                    className={`px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium transition-colors ${
+                    className={`shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium active:scale-[0.97] transition-all cursor-pointer ${
                       active
                         ? "bg-[#121317] text-white"
                         : "bg-white text-[#45474D] border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.2)] hover:text-[#121317]"
@@ -351,23 +352,26 @@ export function Insights() {
               })}
             </div>
 
-            <span className="font-['JetBrains_Mono'] text-xs text-[#6B7280]">
+            <span className="font-['JetBrains_Mono'] text-xs text-[#4B5563]">
               Showing {gridArticles.length}{" "}
               {gridArticles.length === 1 ? "note" : "notes"}
             </span>
           </div>
 
-          {/* Article Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Article Cards (Mobile Horizontal Snap Rail -> Tablet 2-Col -> Desktop 3-Col) */}
+          <div
+            tabIndex={0}
+            className="flex md:grid md:grid-cols-2 lg:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 md:gap-6 -mx-4 px-4 md:mx-0 md:px-0 pb-2 md:pb-0 scroll-pl-4"
+          >
             {gridArticles.map((article) => (
               <button
                 key={article.id}
                 type="button"
                 onClick={() => setSelectedArticle(article)}
-                className="group text-left bg-white rounded-3xl border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.2)] overflow-hidden flex flex-col justify-between transition-colors"
+                className="w-[82vw] max-w-[308px] shrink-0 snap-start md:w-auto md:max-w-none group text-left bg-white rounded-2xl md:rounded-3xl border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.2)] overflow-hidden flex flex-col justify-between active:scale-[0.985] transition-all cursor-pointer"
               >
                 <div className="w-full">
-                  <div className="aspect-[16/10] bg-[#121317] overflow-hidden border-b border-[rgba(18,19,23,0.06)]">
+                  <div className="aspect-[16/10] bg-[#151820] overflow-hidden border-b border-[rgba(18,19,23,0.06)]">
                     <img
                       src={article.image}
                       alt={article.title}
@@ -376,8 +380,8 @@ export function Insights() {
                     />
                   </div>
 
-                  <div className="p-6 md:p-7">
-                    <div className="flex items-center gap-2.5 font-['JetBrains_Mono'] text-[11px] text-[#6B7280] mb-3">
+                  <div className="p-4 sm:p-6 md:p-7">
+                    <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] text-[#4B5563] mb-2.5 truncate">
                       <span className="text-[#B54D25] font-medium">
                         {article.category}
                       </span>
@@ -387,17 +391,17 @@ export function Insights() {
                       <span>{article.date}</span>
                     </div>
 
-                    <h3 className="text-lg font-[450] tracking-[-0.015em] text-[#121317] group-hover:text-[#B54D25] transition-colors leading-snug mb-2.5">
+                    <h3 className="text-[17px] md:text-lg font-[450] tracking-[-0.015em] text-[#121317] group-hover:text-[#B54D25] transition-colors leading-snug mb-2 line-clamp-2">
                       {article.title}
                     </h3>
 
-                    <p className="text-sm text-[#45474D] leading-relaxed">
+                    <p className="text-[13.5px] md:text-sm text-[#45474D] leading-[1.52] line-clamp-2 sm:line-clamp-3">
                       {article.summary}
                     </p>
                   </div>
                 </div>
 
-                <div className="px-6 md:px-7 pb-6 pt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#121317]">
+                <div className="px-4 sm:px-6 md:px-7 pb-5 pt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#121317]">
                   <span>Read note</span>
                   <ArrowRight
                     size={13}
@@ -443,7 +447,7 @@ export function Insights() {
                 type="button"
                 onClick={() => setSelectedArticle(null)}
                 aria-label="Close article"
-                className="w-9 h-9 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.08)] flex items-center justify-center text-[#121317] shrink-0"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] active:scale-[0.95] border border-[rgba(18,19,23,0.08)] flex items-center justify-center text-[#121317] shrink-0 cursor-pointer transition-all"
               >
                 <X size={16} />
               </button>

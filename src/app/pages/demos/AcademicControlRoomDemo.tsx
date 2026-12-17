@@ -640,7 +640,7 @@ export function AcademicControlRoomDemo() {
                 onClick={() => setAiScanVisible((v) => !v)}
                 className="px-3 py-1.5 rounded-full bg-white hover:bg-[#FFF3EE] border border-[rgba(205,94,51,0.3)] font-['JetBrains_Mono'] text-[10.5px] font-medium text-[#9A3E1B] transition-colors cursor-pointer"
               >
-                {aiScanVisible ? "Hide AI Summary" : "✦ Run AI Term Summary"}
+                {aiScanVisible ? "Hide AI Summary" : "Run AI Term Summary"}
               </button>
             </div>
           </div>
@@ -858,7 +858,7 @@ export function AcademicControlRoomDemo() {
                       ))}
                     </div>
                     <span className="font-['JetBrains_Mono'] text-[11px] text-[#0F4D25]">
-                      {dosVerified ? "✓ DOS Moderation Verified · 0 Anomalies" : "Moderation Draft"}
+                      {dosVerified ? "DOS Moderation Verified · 0 Anomalies" : "Moderation Draft"}
                     </span>
                   </div>
 
@@ -867,17 +867,17 @@ export function AcademicControlRoomDemo() {
                     <div tabIndex={0} className="overflow-x-auto">
                       <table className="w-full text-left border-collapse min-w-[780px]">
                         <thead>
-                          <tr className="bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.12em] text-[#6B7280]">
-                            <th className="py-3.5 px-4">Synthetic Learner</th>
-                            <th className="py-3.5 px-3">{tenant.subjects[0]}</th>
-                            <th className="py-3.5 px-3">{tenant.subjects[1]}</th>
-                            <th className="py-3.5 px-3">{tenant.subjects[2]}</th>
-                            <th className="py-3.5 px-3">{tenant.subjects[3]}</th>
-                            <th className="py-3.5 px-3">Grade</th>
+                          <tr className="border-b border-[rgba(18,19,23,0.09)] font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.12em] text-[#4B5563]">
+                            <th className="py-3.5 px-4 font-medium">Synthetic Learner</th>
+                            <th className="py-3.5 px-3 text-right font-medium">{tenant.subjects[0]}</th>
+                            <th className="py-3.5 px-3 text-right font-medium">{tenant.subjects[1]}</th>
+                            <th className="py-3.5 px-3 text-right font-medium">{tenant.subjects[2]}</th>
+                            <th className="py-3.5 px-3 text-right font-medium">{tenant.subjects[3]}</th>
+                            <th className="py-3.5 px-3 font-medium">Grade</th>
                             {role === "Bursar" ? (
-                              <th className="py-3.5 px-4">MoMo / Card Fee Ledger</th>
+                              <th className="py-3.5 px-4 text-right font-medium">MoMo / Card Fee Ledger</th>
                             ) : (
-                              <th className="py-3.5 px-4">Report Card</th>
+                              <th className="py-3.5 px-4 text-right font-medium">Report Card</th>
                             )}
                           </tr>
                         </thead>
@@ -903,7 +903,7 @@ export function AcademicControlRoomDemo() {
                                           <div className="font-medium text-[#121317]">
                                             {learner.nameEn}
                                           </div>
-                                          <div className="font-['JetBrains_Mono'] text-[11px] text-[#6B7280]">
+                                          <div className="font-['JetBrains_Mono'] text-[11px] text-[#4B5563]">
                                             {learner.regNo} · {tenant.cohort}
                                           </div>
                                         </td>
@@ -912,7 +912,7 @@ export function AcademicControlRoomDemo() {
                                           (subj) => {
                                             const displayed = examPhase === "EOT" ? learner[subj] : clampScore(learner[subj] + phaseDelta);
                                             return (
-                                              <td key={subj} className="py-3 px-3">
+                                              <td key={subj} className="py-3 px-3 text-right tabular-nums">
                                                 {role === "Teacher" && examPhase === "EOT" ? (
                                                   <input
                                                     type="number"
@@ -923,10 +923,10 @@ export function AcademicControlRoomDemo() {
                                                     onChange={(e) =>
                                                       handleScoreChange(learner.id, subj, e.target.value)
                                                     }
-                                                    className="w-20 px-2.5 py-1.5 rounded-lg bg-[#F8F9FC] border border-[rgba(18,19,23,0.14)] focus:border-[#CD5E33] focus:outline-none font-['JetBrains_Mono'] text-xs text-[#121317]"
+                                                    className="w-20 px-2.5 py-1.5 rounded-lg bg-[#F8F9FC] border border-[rgba(18,19,23,0.14)] focus:border-[#CD5E33] focus:outline-none font-['JetBrains_Mono'] text-xs text-right tabular-nums text-[#121317]"
                                                   />
                                                 ) : (
-                                                  <span className="inline-flex items-center gap-1.5 font-['JetBrains_Mono'] text-xs text-[#45474D]">
+                                                  <span className="inline-flex items-center justify-end gap-1.5 font-['JetBrains_Mono'] text-xs tabular-nums text-[#45474D]">
                                                     <Lock size={11} className="text-[#9AA3B0]" />
                                                     {displayed}
                                                   </span>
@@ -1202,7 +1202,7 @@ export function AcademicControlRoomDemo() {
                               : "bg-[#F8F9FC] border-[rgba(18,19,23,0.1)] text-[#6B7280]"
                           }`}
                         >
-                          {cohortApproved ? "★ STAMPED · PRINCIPAL SIGNED" : "A4 PRINT-LOCKED DRAFT"}
+                          {cohortApproved ? "STAMPED · PRINCIPAL SIGNED" : "A4 PRINT-LOCKED DRAFT"}
                         </span>
                       </div>
                     </div>

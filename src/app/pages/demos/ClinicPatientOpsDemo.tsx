@@ -558,7 +558,7 @@ export function ClinicPatientOpsDemo() {
                   onClick={() => setPatientPaidCopay(true)}
                   className="w-full py-3 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold cursor-pointer"
                 >
-                  {patientPaidCopay ? "✓ Co-Pay Settled via MTN MoMo" : "Settle Co-Pay via MTN MoMo / Insurance →"}
+                  {patientPaidCopay ? "Co-Pay Settled via MTN MoMo" : "Settle Co-Pay via MTN MoMo / Insurance →"}
                 </button>
               </div>
             </div>
@@ -600,7 +600,7 @@ export function ClinicPatientOpsDemo() {
                             : "bg-[#121317] hover:bg-[#2F3034] text-white transition-colors"
                         }`}
                       >
-                        {rx.dispensed ? "✓ Dispensed & Settled" : "Dispense & Log MoMo →"}
+                        {rx.dispensed ? "Dispensed & Settled" : "Dispense & Log MoMo →"}
                       </button>
                     </div>
                   </div>
@@ -747,7 +747,7 @@ export function ClinicPatientOpsDemo() {
                             onClick={() => setLabOrdered(true)}
                             className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-800 hover:text-emerald-600 hover:underline cursor-pointer transition-colors"
                           >
-                            <FlaskConical size={13} /> {labOrdered ? "✓ Malaria RDT + CBC Ordered" : "Order Malaria RDT + CBC"}
+                            <FlaskConical size={13} /> {labOrdered ? "Malaria RDT + CBC Ordered" : "Order Malaria RDT + CBC"}
                           </button>
                         </div>
                       </>

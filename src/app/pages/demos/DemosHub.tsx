@@ -230,7 +230,7 @@ export function DemosHub() {
   return (
     <div className="min-h-screen bg-white text-[#121317] overflow-x-clip">
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-24 sm:pt-28 md:pt-36 pb-8 md:pb-16">
+      <section className="relative overflow-hidden pt-20 sm:pt-24 md:pt-28 lg:pt-36 pb-6 md:pb-12 lg:pb-16">
         <HeroAtmosphere variant="brand" />
         <div className="relative z-10 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
         <nav
@@ -316,7 +316,7 @@ export function DemosHub() {
       </section>
 
       {/* Filter Pills + Prototype Cards */}
-      <section className="py-10 md:py-16 overflow-x-clip bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
+      <section className="py-8 md:py-14 lg:py-16 overflow-x-clip bg-[#F8F9FC] border-t border-[rgba(18,19,23,0.08)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 md:mb-8">
             <div>
@@ -355,11 +355,11 @@ export function DemosHub() {
             </div>
           </div>
 
-          {/* Cards Grid / Mobile Touch-Snap Carousel */}
+          {/* Cards Grid (2-Col Tablet & Desktop) / Mobile Touch-Snap Carousel */}
           <div tabIndex={0}
             ref={demosCarousel.trackRef}
             onScroll={demosCarousel.onScroll}
-            className="flex md:grid md:grid-cols-1 lg:grid-cols-2 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
+            className="flex md:grid md:grid-cols-2 gap-3 md:gap-5 lg:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2 md:pb-0 scroll-pl-4"
           >
             <AnimatePresence mode="popLayout">
               {filteredPrototypes.map((proto) => {
@@ -391,12 +391,12 @@ export function DemosHub() {
                     transition={{ duration: 0.2 }}
                     className={`${
                       filteredPrototypes.length > 1
-                        ? "w-[85vw] max-w-[336px] shrink-0 snap-center md:w-auto md:max-w-none"
+                        ? "w-[82vw] max-w-[316px] shrink-0 snap-start md:w-auto md:max-w-none"
                         : "w-full"
-                    } rounded-2xl sm:rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-5 sm:p-6 md:p-8 flex flex-col justify-between shadow-[0_1px_2px_rgba(18,19,23,0.03)] hover:border-[rgba(18,19,23,0.18)] md:hover:-translate-y-0.5 md:hover:shadow-[0_14px_34px_rgba(18,19,23,0.06)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]`}
+                    } rounded-2xl sm:rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-4 sm:p-6 lg:p-8 flex flex-col justify-between shadow-[0_1px_2px_rgba(18,19,23,0.03)] hover:border-[rgba(18,19,23,0.18)] md:hover:-translate-y-0.5 md:hover:shadow-[0_14px_34px_rgba(18,19,23,0.06)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]`}
                   >
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 mb-4 sm:mb-5">
+                      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 mb-3.5 sm:mb-5">
                         <span
                           className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.12em] ${badgeStyles}`}
                         >
@@ -410,11 +410,11 @@ export function DemosHub() {
                         />
                       </div>
 
-                      <h3 className="text-xl sm:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-2.5 sm:mb-3">
+                      <h3 className="text-[19px] sm:text-xl lg:text-2xl font-[450] tracking-[-0.02em] text-[#121317] mb-2 sm:mb-3 line-clamp-2">
                         {proto.title}
                       </h3>
 
-                      <p className="text-[13.5px] sm:text-sm text-[#45474D] leading-relaxed mb-4 sm:mb-5">
+                      <p className="text-[13.5px] sm:text-sm text-[#45474D] leading-[1.52] mb-4 sm:mb-5 line-clamp-3 md:line-clamp-none">
                         {proto.subtitle}
                       </p>
 

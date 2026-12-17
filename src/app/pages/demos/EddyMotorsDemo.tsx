@@ -430,7 +430,7 @@ export function EddyMotorsDemo() {
                         </div>
                       </div>
                       <div className="px-4 pb-4 pt-1 font-['JetBrains_Mono'] text-[11px] font-semibold text-[#C2410C]">
-                        {active ? "✓ Loaded in AI Quote" : "Select Service →"}
+                        {active ? "Loaded in AI Quote" : "Select Service →"}
                       </div>
                     </button>
                   );
@@ -590,7 +590,7 @@ export function EddyMotorsDemo() {
                         }`}
                       >
                         {driverApprovedExtra
-                          ? "✓ Extra Item Approved (+UGX 68,000)"
+                          ? "Extra Item Approved (+UGX 68,000)"
                           : "Approve Extra Repair (+UGX 68,000)"}
                       </button>
                     </div>
@@ -667,7 +667,7 @@ export function EddyMotorsDemo() {
                     className="w-full py-3.5 rounded-full bg-[#C2410C] hover:bg-[#F97316] text-white font-semibold text-sm transition-colors cursor-pointer"
                   >
                     {bookingConfirmed
-                      ? "✓ Dispatched to Eddy Motors HQ & Mobile Van"
+                      ? "Dispatched to Eddy Motors HQ & Mobile Van"
                       : "Confirm Escrow & Dispatch Mechanic →"}
                   </button>
 
@@ -757,7 +757,7 @@ export function EddyMotorsDemo() {
                     }`}
                   >
                     {partsRequisitioned
-                      ? "✓ Wantoni Parts Reserved"
+                      ? "Wantoni Parts Reserved"
                       : "Reserve Parts at Wantoni HQ"}
                   </button>
                 </div>
@@ -779,7 +779,7 @@ export function EddyMotorsDemo() {
                   className="w-full py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer"
                 >
                   {mechanicPayoutReleased
-                    ? "✓ MoMo Payout Disbursed to Technician"
+                    ? "MoMo Payout Disbursed to Technician"
                     : "Complete Job & Release MoMo Payout"}
                 </button>
               </div>

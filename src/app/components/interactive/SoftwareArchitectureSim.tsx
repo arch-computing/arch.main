@@ -211,7 +211,7 @@ export function SoftwareArchitectureSim() {
               className="px-4 py-2 rounded-full bg-[#B54D25] hover:bg-[#B54D25] text-white text-xs font-medium inline-flex items-center gap-1.5"
             >
               <RefreshCw size={12} />
-              <span>{syncedNotice ? "Flushed to DB ✓" : "Sync Queued Edits"}</span>
+              <span>{syncedNotice ? "Flushed to DB" : "Sync Queued Edits"}</span>
             </button>
           </div>
         </div>

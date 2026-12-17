@@ -231,33 +231,54 @@ export function PolicySectionBlocks({
       )}
 
       {section.table && (
-        <div tabIndex={0} className="rounded-xl border border-[rgba(18,19,23,0.1)] overflow-x-auto bg-white">
-          <table className="w-full text-left border-collapse text-[13px]">
-            <thead>
-              <tr className="bg-[#F8F9FC] border-b border-[rgba(18,19,23,0.1)] font-semibold text-[#121317]">
-                {section.table.headers.map((h) => (
-                  <th key={h} className="py-2.5 px-3.5 whitespace-nowrap">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[rgba(18,19,23,0.07)] text-[#374151]">
-              {section.table.rows.map((row, rIdx) => (
-                <tr key={rIdx}>
-                  {row.map((cell, cIdx) => (
-                    <td
-                      key={cIdx}
-                      className={`py-2.5 px-3.5 align-top ${cIdx === 0 ? "font-medium text-[#121317]" : ""}`}
-                    >
+        <>
+          {/* Mobile Stacked Rows (<640px) — Zero Cramped Table Overflow */}
+          <div className="sm:hidden divide-y divide-[rgba(18,19,23,0.08)] rounded-xl border border-[rgba(18,19,23,0.08)] bg-white overflow-hidden">
+            {section.table.rows.map((row, rIdx) => (
+              <div key={rIdx} className="p-3.5 space-y-2">
+                {row.map((cell, cIdx) => (
+                  <div key={cIdx} className="flex flex-col gap-0.5">
+                    <span className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#4B5563]">
+                      {section.table!.headers[cIdx]}
+                    </span>
+                    <span className={`text-[13px] leading-snug ${cIdx === 0 ? "font-medium text-[#121317]" : "text-[#374151]"}`}>
                       {cell}
-                    </td>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          {/* Tablet/Desktop Clean Hairline Table (sm:+) */}
+          <div tabIndex={0} className="hidden sm:block rounded-xl border border-[rgba(18,19,23,0.08)] overflow-x-auto bg-white">
+            <table className="w-full text-left border-collapse text-[13px]">
+              <thead>
+                <tr className="border-b border-[rgba(18,19,23,0.1)] font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.1em] text-[#4B5563]">
+                  {section.table.headers.map((h) => (
+                    <th key={h} className="py-3 px-4 font-medium whitespace-nowrap">
+                      {h}
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-[rgba(18,19,23,0.06)] text-[#374151]">
+                {section.table.rows.map((row, rIdx) => (
+                  <tr key={rIdx}>
+                    {row.map((cell, cIdx) => (
+                      <td
+                        key={cIdx}
+                        className={`py-3 px-4 align-top ${cIdx === 0 ? "font-medium text-[#121317]" : ""}`}
+                      >
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
 
       {section.references && section.references.length > 0 && (

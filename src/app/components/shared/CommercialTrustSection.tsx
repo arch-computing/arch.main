@@ -55,13 +55,6 @@ const PILLARS = [
   },
 ];
 
-const TRUST_MICRO_BADGES = [
-  { k: "PAYMENT RAILS", v: "MTN MoMo · Airtel · Card" },
-  { k: "OWNERSHIP", v: "100% Code & Design Files" },
-  { k: "CADENCE", v: "1–4 Week Written Sprints" },
-  { k: "HANDOVER", v: "Staff Training & Support" },
-];
-
 const EXAMPLE_MILESTONES = [
   {
     stage: "01",
@@ -98,12 +91,12 @@ export function CommercialTrustSection({
 
   return (
     <section
-      className={`py-10 md:py-16 border-t border-[rgba(18,19,23,0.08)] ${
+      className={`py-8 md:py-16 border-t border-[rgba(18,19,23,0.08)] ${
         surface === "whisper" ? "bg-[#F8F9FC]" : "bg-white"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
-        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5 md:mb-7">
+        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 mb-5 md:mb-7">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 mb-2">
               <span className="w-5 h-px" style={{ backgroundColor: theme.accentHex }} aria-hidden="true" />
@@ -114,40 +107,20 @@ export function CommercialTrustSection({
             <h2 className="text-[clamp(1.75rem,4.4vw,2.5rem)] font-[450] tracking-[-0.025em] leading-[1.1] text-[#121317] mb-1.5">
               Straightforward terms, full ownership.
             </h2>
-            <p className="text-[14.5px] md:text-[16px] text-[#45474D] leading-[1.55]">
+            <p className="text-[14px] md:text-[16px] text-[#45474D] leading-[1.5]">
               Hiring an engineering partner shouldn’t feel like a gamble. Here is exactly how payments, timelines, and handover work at Arch Computing.
             </p>
           </div>
         </ScrollReveal>
 
-        {/* Mobile 2-Column Trust Micro-Badges (<640px) */}
-        <ScrollStaggerGroup className="grid grid-cols-2 gap-2.5 mb-5 sm:hidden">
-          {TRUST_MICRO_BADGES.map((badge) => (
-            <ScrollStaggerItem
-              key={badge.k}
-              className={`rounded-2xl border border-[rgba(18,19,23,0.08)] p-3.5 ${
-                surface === "whisper" ? "bg-white" : "bg-[#F8F9FC]"
-              }`}
-            >
-              <div
-                className="font-['JetBrains_Mono'] text-[10px] font-medium uppercase tracking-[0.12em] mb-1"
-                style={{ color: theme.accentDarkHex }}
-              >
-                {badge.k}
-              </div>
-              <div className="text-[13px] font-medium text-[#121317] leading-snug">{badge.v}</div>
-            </ScrollStaggerItem>
-          ))}
-        </ScrollStaggerGroup>
-
-        {/* Pillars Grid — Horizontal Touch-Snap on Mobile (<768px), 4-Col Crisp Strip on lg:+ */}
-        <ScrollStaggerGroup className="flex md:grid md:grid-cols-2 lg:grid-cols-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 sm:gap-4 pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
+        {/* Pillars Grid — Horizontal Touch-Snap on Mobile (<768px), 2-Col Tablet, 4-Col Desktop */}
+        <ScrollStaggerGroup className="flex md:grid md:grid-cols-2 lg:grid-cols-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3 sm:gap-4 pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-pl-4">
           {PILLARS.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
               <ScrollStaggerItem
                 key={pillar.eyebrow}
-                className={`w-[84vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink rounded-2xl border border-[rgba(18,19,23,0.08)] p-4 sm:p-5 flex flex-col justify-between ${
+                className={`w-[82vw] max-w-[308px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink rounded-2xl border border-[rgba(18,19,23,0.08)] p-4 sm:p-5 flex flex-col justify-between ${
                   surface === "whisper" ? "bg-white" : "bg-[#F8F9FC]"
                 }`}
               >
@@ -244,7 +217,7 @@ export function CommercialTrustSection({
             </span>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 p-3 sm:p-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 p-3 sm:p-4">
             {EXAMPLE_MILESTONES.map((m) => (
               <div
                 key={m.stage}

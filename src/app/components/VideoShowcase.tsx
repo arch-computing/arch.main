@@ -177,7 +177,7 @@ function LiveCard({
           transition={{
             duration: reduceMotion ? 0 : stepGap * total,
             delay: startAt,
-            ease: "linear",
+            ease: [0.22, 1, 0.36, 1],
           }}
         />
       </div>
@@ -519,7 +519,7 @@ export const VideoShowcase = () => {
                           key={`tick-${sc.id}-${index}`}
                           initial={{ scaleX: 0 }}
                           animate={{ scaleX: 1 }}
-                          transition={{ duration: SCENE_MS / 1000, ease: "linear" }}
+                          transition={{ duration: SCENE_MS / 1000, ease: [0.22, 1, 0.36, 1] }}
                           className="absolute inset-0 origin-left bg-[#B54D25]"
                           aria-hidden="true"
                         />

@@ -42,7 +42,7 @@ const AuraAIMockup = () => {
             >
               <span className="prompt">~</span>
               <span className="command">aura execute --pipeline core_{log.toString().slice(-4)}</span>
-              <span className="status">✓ verified</span>
+              <span className="status">verified</span>
             </motion.div>
           ))}
           <motion.div
@@ -60,7 +60,7 @@ const AuraAIMockup = () => {
             <motion.div 
               className="pulse-wave"
               animate={{ x: ["-100%", "200%"] }}
-              transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
+              transition={{ repeat: Infinity, duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
             />
           </div>
         </div>
