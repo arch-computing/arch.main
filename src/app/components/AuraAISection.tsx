@@ -1,4 +1,4 @@
-import { MessageSquare, Zap, FileCheck, Database, ArrowRight } from "lucide-react";
+import { MessageSquare, ShieldCheck, Layers, Database, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Link } from "react-router";
 import { ParallaxMediaStage, ScrollReveal, ScrollStaggerGroup, ScrollStaggerItem } from "./shared/ScrollMotion";
@@ -6,30 +6,30 @@ import { ParallaxMediaStage, ScrollReveal, ScrollStaggerGroup, ScrollStaggerItem
 const OUTCOMES = [
   {
     Icon: MessageSquare,
-    title: "WhatsApp Lead Replies",
-    desc: "Respond consistently to incoming customer enquiries, collect key details, and route qualified leads cleanly to staff approval.",
+    title: "6 Omnichannels + 5 SDKs",
+    desc: "Deploy across Web Widget, WhatsApp, Email, SMS, Instagram & Slack — plus Flutter, React Native, React, iOS & Android SDKs.",
   },
   {
-    Icon: Zap,
-    title: "Automated Reporting",
-    desc: "Turn recurring weekly spreadsheets, attendance summaries, and sales checks into scheduled, ready-to-read summaries.",
-  },
-  {
-    Icon: FileCheck,
-    title: "Receipt & Record Matching",
-    desc: "Cross-check invoices, Mobile Money references, and operational records to cut manual data-entry errors.",
+    Icon: ShieldCheck,
+    title: "4-Check Precision Gate",
+    desc: "Every reply is audited for Factual Grounding (40%), Coverage (30%), Policy Compliance (15%) & Tone (15%) before delivery.",
   },
   {
     Icon: Database,
-    title: "Read-Only Database Assistants",
-    desc: "Connect AI workflows safely to PostgreSQL SELECT-only views with strict role rules and audit logs.",
+    title: "Schema-per-Tenant Postgres 17",
+    desc: "Physical schema isolation (tenant_{id}, 28 tables) with 100% Row-Level Security, <2ms compiled RAG & pre-storage PII redaction.",
+  },
+  {
+    Icon: Layers,
+    title: "8 Pre-Trained Industry Roles",
+    desc: "Ready on day one for E-Commerce, Education, Healthcare, FinTech, SaaS, Hospitality, Real Estate & Telecom — starting at $15/mo.",
   },
 ];
 
 export function AuraAISection() {
   return (
     <section
-      id="aura"
+      id="arch-agent"
       className="py-8 md:py-11 bg-white border-t border-[rgba(18,19,23,0.08)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
@@ -40,19 +40,19 @@ export function AuraAISection() {
               <ScrollReveal>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 mb-3 sm:mb-4">
                   <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-white">
-                    AURA AI
+                    ARCH AGENT
                   </span>
                   <span className="px-2 py-0.5 rounded-full bg-[#5B4CE6]/30 font-['JetBrains_Mono'] text-[10px] font-semibold uppercase tracking-wider text-[#C7D2FE]">
-                    BETA
+                    FLAGSHIP AI · $15+/MO
                   </span>
                 </div>
 
                 <h2 className="text-[clamp(1.7rem,4.5vw,2.75rem)] leading-[1.08] tracking-[-0.028em] font-[450] text-white mb-2.5 sm:mb-3.5">
-                  Practical automation around your workflows.
+                  Hire a 24/7 digital customer support employee you actually trust.
                 </h2>
 
                 <p className="text-[14px] sm:text-[15px] lg:text-[15.5px] text-[#C8CDD8] leading-[1.5] max-w-2xl mb-4 sm:mb-6">
-                  Currently in active Beta — Aura AI connects language models and workflow triggers directly to WhatsApp enquiries, reports, and operational databases. Focused sprints deliver in 1–2 weeks with human approval gates.
+                  Onboard Arch Agent in minutes across 8 industries and 6 channels with Human-Grade verification, sandboxed proactive subagents, and human takeover — or commission a custom 1–2 week AI workflow sprint built into your stack.
                 </p>
               </ScrollReveal>
 
@@ -79,41 +79,44 @@ export function AuraAISection() {
 
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
                 <Link
-                  to="/services/aura-ai"
+                  to="/products/arch-agent"
                   className="min-h-[44px] px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#5B4CE6] hover:bg-[#4F40D8] md:hover:-translate-y-0.5 md:hover:shadow-[0_12px_28px_rgba(91,76,230,0.35)] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center gap-2 transition-all duration-300"
                 >
-                  <span>Explore Aura AI (Beta)</span>
+                  <span>Explore Arch Agent</span>
                   <ArrowRight size={15} className="shrink-0" />
                 </Link>
-                <Link
-                  to="/demos/aura-ai-control-tower"
-                  className="min-h-[44px] px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#1A1C22] hover:bg-[#23262F] md:hover:-translate-y-0.5 active:scale-[0.97] border border-white/15 text-white text-sm font-medium inline-flex items-center transition-all duration-300"
+                <a
+                  href="https://arch-ai-pied-psi.vercel.app/demo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#1A1C22] hover:bg-[#23262F] md:hover:-translate-y-0.5 active:scale-[0.97] border border-white/15 text-white text-sm font-medium inline-flex items-center gap-1.5 transition-all duration-300"
                 >
-                  Launch Control Tower Demo
-                </Link>
+                  <span>Launch Live Sandbox</span>
+                  <ArrowUpRight size={14} className="shrink-0" />
+                </a>
               </div>
             </div>
 
             {/* Right Obsidian Luminous Ring Visual */}
             <div className="md:col-span-5">
               <Link
-                to="/demos/aura-ai-control-tower"
+                to="/products/arch-agent"
                 style={{ "--bento-accent": "#818CF8" } as CSSProperties}
                 className="group arch-bento-card block rounded-2xl sm:rounded-[26px] border border-white/10 overflow-hidden active:scale-[0.99]"
               >
                 <ParallaxMediaStage
                   src="/assets/arch/media/aura-ring-stage.jpg"
-                  alt="Aura AI luminous indigo orchestration ring"
+                  alt="Arch Agent AI luminous indigo orchestration ring"
                   dark
                   aspectClass="aspect-[16/10] lg:aspect-[5/4]"
                   framed
                 >
-                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 bg-gradient-to-t from-[#0B0D14]/92 via-[#0B0D14]/45 to-transparent pointer-events-none z-10">
+                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 bg-gradient-to-t from-[#121317]/95 via-[#121317]/55 to-transparent pointer-events-none z-10">
                     <div className="font-['JetBrains_Mono'] text-[10.5px] sm:text-xs uppercase tracking-[0.14em] text-[#A5B4FC]">
-                      READ-ONLY SQL · AUDIT LOGGED
+                      HUMAN-GRADE GATE · 59 TESTS GREEN
                     </div>
                     <div className="text-[13px] sm:text-sm font-medium text-white mt-0.5 flex items-center justify-between gap-2">
-                      <span>Human sign-off enforced on every action</span>
+                      <span>Schema-per-tenant isolation &amp; HITL controls</span>
                       <ArrowRight size={14} className="text-[#A5B4FC] shrink-0 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>

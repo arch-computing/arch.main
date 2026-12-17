@@ -1,15 +1,16 @@
 # STATE — Arch Computing Marketing Website
 
 **Branch:** `phase3/launch-infra` (from `build/master-homepage`, safety tag `pre-infra-2026-12-12`)
-**Last Task:** `020-launch-infra-zero-data` (Complete)
+**Last Task:** Arch Agent Platform Unification, Alibaba-Inspired Portfolio Matrix & Right-Edge AI Assistant Dock (2026-12-17)
 **Preview URL:** `https://preview.arch-computing.pages.dev` (latest immutable: `https://0b24be02.arch-computing.pages.dev`)
 
 ## Current Architecture
-- **Zero-Data Static SPA:** Built with Vite (`dist/`), hosted on Cloudflare Pages (`_redirects`, `_headers`, `robots.txt`).
-- **Zero Storage / Zero Tracking:** Zero cookies, zero `localStorage`, zero `sessionStorage`, zero analytics, zero third-party network requests.
+- **Static SPA + Live Arch Agent API Foundation:** Built with Vite (`dist/`), hosted on Cloudflare Pages (`_redirects`, `_headers`, `robots.txt`). Founder explicitly lifted the Zero-Data restriction on 2026-12-17 to enable live Arch Agent AI assistant foundation and transparent enterprise policies.
+- **Zero Ad Tracking / Opt-In Assistant Storage:** Zero cookies, zero advertising pixels, zero third-party trackers. Only if a visitor actively messages the optional right-edge Arch Agent assistant (`Ask Arch`) does the browser write `arch_agent_conv_id` to `sessionStorage` and POST to `https://arch-ai-pied-psi.vercel.app/api/chat` (with grounded local fallback).
+- **Flagship Product Hub (`/products/arch-agent`):** Full Arch Agent SaaS & architecture hub unified across Navbar, Hero, Platform Matrix, Services, Aura AI custom engineering (`/services/aura-ai`), and Demos.
 - **Direct Visitor-Initiated Enquiries:** All contact flows (`Contact.tsx`, `ContactSection.tsx` modal, `Support.tsx` triage) format a sanitized message (<=1,500 chars) and open `https://wa.me/256762336559?text=...`, `mailto:archcomputing3@gmail.com`, `tel:+256762336559`, or clipboard copy.
 - **Pre-Launch Lock Active:** `X-Robots-Tag: noindex, nofollow`, `robots.txt Disallow: /`, and `<meta name="robots" content="noindex, nofollow" />`. See `docs/LAUNCH_SWITCH.md` to go public.
-- **Enforcing CSP Active:** `default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'` (0 violations across all 61 routes).
+- **Enforcing CSP Active:** `default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://arch-ai-pied-psi.vercel.app; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`.
 
 ## Legal & Founder Review Flags (Required Before Launch)
 - **LEGAL REVIEW REQUIRED BEFORE LAUNCH**

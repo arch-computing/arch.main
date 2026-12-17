@@ -6,8 +6,8 @@ import { HeroCanvas } from "./shared/HeroCanvas";
 import "./AntigravityHero.css";
 
 const serviceLinks = [
+  { label: "Arch Agent AI", href: "/products/arch-agent" },
   { label: "Software Development", href: "/services/software-development" },
-  { label: "Aura AI (Beta)", href: "/services/aura-ai" },
   { label: "Database Architecture", href: "/services/database" },
   { label: "Product Design", href: "/services/design" },
   { label: "Web & E-Commerce", href: "/services/web" },
@@ -19,7 +19,7 @@ const HERO_TYPEWRITER_LINES = [
   "From tangled to handled. We build systems around your workflows — delivered in 2–4 weeks with full source code and design handover.",
   "Multi-tenant school report engines, Kasra luxury couture commerce, and AI mechanic dispatch — engineered from Mukono & Kampala.",
   "Native MTN MoMo, Airtel Money & Card settlement on PostgreSQL Row-Level Security — transparent milestones with zero lock-in.",
-  "Bespoke brand identities, 60fps product launch reels, and human-gated Aura AI workflows crafted by one accountable studio.",
+  "Bespoke brand identities, 60fps product launch reels, and 24/7 Arch Agent digital employees crafted by one accountable studio.",
 ];
 
 const HERO_LINE_TOKENS = HERO_TYPEWRITER_LINES.map((line) => line.split(" "));

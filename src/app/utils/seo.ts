@@ -29,9 +29,9 @@ const OG_IMAGES: Record<PageType, string> = {
 
 const EXACT_SEO: Record<string, { title: string; description: string; pageType: PageType }> = {
   "/": {
-    title: "Arch Computing — Custom Software, Web Systems, Databases & Practical AI",
+    title: "Arch Computing — Custom Software, Web Systems, Databases & Arch Agent AI",
     description:
-      "Ugandan software engineering studio building custom software systems, web & e-commerce platforms, database architecture, product design, and Aura AI (Beta) workflows.",
+      "Ugandan software engineering studio building custom software systems, web & e-commerce platforms, database architecture, product design, and Arch Agent AI employees.",
     pageType: "home",
   },
   "/services": {
@@ -64,10 +64,16 @@ const EXACT_SEO: Record<string, { title: string; description: string; pageType: 
       "Figma design systems, interactive prototypes, and brand identities handed over cleanly to your team.",
     pageType: "services",
   },
-  "/services/aura-ai": {
-    title: "Aura AI (Beta) & Workflow Automation | Arch Computing",
+  "/products/arch-agent": {
+    title: "Arch Agent — 24/7 Digital Customer Support Employee | Arch Computing",
     description:
-      "Practical AI agents, WhatsApp routing, and read-only SQL reporting sprints shipped in 1–2 weeks with human sign-off.",
+      "Multi-tenant AI customer support platform with PostgreSQL 17 schema-per-tenant isolation, 4-check Human-Grade Precision Gate, 6 omnichannels, 8 industries & 5 SDKs starting at $15/mo.",
+    pageType: "services",
+  },
+  "/services/aura-ai": {
+    title: "Arch Agent & Custom AI Engineering | Arch Computing",
+    description:
+      "Deploy Arch Agent SaaS digital employees ($15/$49/$115+/mo) or ship custom AI agents, WhatsApp routing, and read-only SQL reporting sprints in 1–2 weeks.",
     pageType: "services",
   },
   "/solutions": {

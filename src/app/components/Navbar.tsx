@@ -97,9 +97,9 @@ const DESKTOP_MENU_KEYS: Array<MegaMenuConfig["key"]> = [
 ];
 
 const MOBILE_QUICK_LINKS = [
+  { label: "Arch Agent", href: "/products/arch-agent", badge: "Live" },
   { label: "Live Demos", href: "/demos", badge: "7" },
   { label: "All Capabilities", href: "/capabilities" },
-  { label: "Aura AI", href: "/services/aura-ai", badge: "Beta" },
   { label: "Case Studies", href: "/resources/case-studies" },
 ];
 
@@ -112,7 +112,7 @@ export function Navbar() {
   const [activeDropdown, setActiveDropdown] = useState<MegaMenuConfig["key"] | null>(null);
   const [hoveredNav, setHoveredNav] = useState<MegaMenuConfig["key"] | null>(null);
   const [activeCategoryId, setActiveCategoryId] = useState<Record<string, string>>({
-    platform: "aura-ai",
+    platform: "arch-agent",
     capabilities: "software",
   });
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);

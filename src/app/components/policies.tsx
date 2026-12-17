@@ -56,25 +56,40 @@ export const LEGAL_DOCUMENTS: Record<PolicyType, LegalDocumentData> = {
     slug: "privacy",
     routePath: "/legal/privacy",
     title: "Privacy Policy",
-    eyebrow: "ZERO-DATA WEBSITE · PRIVACY NOTICE",
+    eyebrow: "PRIVACY & AI DATA NOTICE",
     updatedLabel: "Updated December 2026",
     jurisdictionLabel: "Republic of Uganda",
     summary:
-      "This site does not collect or store personal information itself. If you choose to contact us, you initiate that message directly via WhatsApp, email, or phone.",
+      "Browsing this website requires no account and uses zero advertising trackers. Data is processed only when you choose to chat with our Arch Agent AI assistant or contact us directly via WhatsApp, email, or phone.",
     sections: [
       {
-        id: "no-website-collection",
-        heading: "1. What this website collects",
+        id: "browsing-and-forms",
+        heading: "1. Browsing & contact scoping helpers",
         paragraphs: [
-          "This site does not collect or store personal information itself. It has no user accounts, no server-side enquiry database, no newsletter sign-up, and no analytics or advertising trackers.",
-          "When you use a scoping or support helper on this site, your inputs stay in your browser tab only long enough to format a message for you. Nothing is sent from this page unless you choose to open WhatsApp, your email app, or your phone dialer.",
+          "You can browse every page and interactive sandbox on this website without creating an account. We do not run advertising pixels, cross-site trackers, or third-party behavioral analytics.",
+          "When you fill out the contact scoping helper or support triage helper, your inputs stay in your browser tab to format a message for you. Nothing is submitted from those forms unless you choose to open WhatsApp, your email app, or your phone dialer.",
+        ],
+      },
+      {
+        id: "arch-agent-assistant",
+        heading: "2. Optional Arch Agent AI Assistant",
+        paragraphs: [
+          "This website includes an optional on-page Arch Agent assistant ('Ask Arch'). If you choose to send a question in the assistant drawer, your message and current page path are transmitted over HTTPS to our Arch Agent service (arch-ai-pied-psi.vercel.app) so it can return a grounded answer about Arch Computing's products and services.",
+          "Arch Agent applies pre-storage PII redaction patterns designed to mask phone numbers and email addresses before storage. Even so, please do not enter national ID numbers, passwords, account credentials, or payment PINs into the chat assistant.",
+        ],
+        references: [
+          {
+            label: "Arch Agent Platform Overview",
+            href: "/products/arch-agent",
+            note: "4-zone security and schema-per-tenant architecture",
+          },
         ],
       },
       {
         id: "hosting-logs",
-        heading: "2. Hosting & connection logs",
+        heading: "3. Hosting & network security logs",
         paragraphs: [
-          "Our hosting provider (Cloudflare) processes standard connection logs (such as IP address, request timestamp, and user-agent headers) to deliver and protect the site against abuse and denial-of-service traffic.",
+          "Our hosting providers (Cloudflare and Vercel for the Arch Agent API) process standard connection metadata (such as IP address, request timestamp, and user-agent headers) to deliver the site and defend against abuse and denial-of-service traffic.",
         ],
         references: [
           {
@@ -87,11 +102,11 @@ export const LEGAL_DOCUMENTS: Record<PolicyType, LegalDocumentData> = {
       },
       {
         id: "direct-enquiries",
-        heading: "3. Direct enquiries (WhatsApp, email, and phone)",
+        heading: "4. Direct enquiries (WhatsApp, email, and phone)",
         paragraphs: [
-          "If you contact us by WhatsApp, email, or phone, we receive what you send and use it only to reply and scope work.",
+          "If you contact us by WhatsApp, email, or phone, we receive what you send and use it only to reply, scope work, or onboard an Arch Agent workspace.",
           "Please don't send ID numbers, passwords, or payment details in your first message.",
-          "WhatsApp and your email provider have their own privacy terms and process messages according to their respective policies.",
+          "WhatsApp and your email provider operate under their own privacy terms and process messages according to their respective policies.",
         ],
         references: [
           {
@@ -104,20 +119,20 @@ export const LEGAL_DOCUMENTS: Record<PolicyType, LegalDocumentData> = {
       },
       {
         id: "retention-and-law",
-        heading: "4. Retention & lawful handling",
+        heading: "5. Retention & lawful handling",
         paragraphs: [
-          "Retention of enquiry messages: [NEEDS-FOUNDER].",
+          "Retention of enquiry and assistant conversation messages: [NEEDS-FOUNDER].",
           "We aim to handle personal information lawfully under Uganda's Data Protection and Privacy Act, 2019.",
         ],
       },
       {
         id: "your-requests",
-        heading: "5. Viewing, correcting, or deleting your information",
+        heading: "6. Viewing, correcting, or deleting your information",
         paragraphs: [
           `To ask to see, correct, or delete your information, email ${BRAND.contactEmail}.`,
         ],
         references: [
-          { label: "Cookie Policy", href: "/legal/cookies" },
+          { label: "Cookie & Storage Policy", href: "/legal/cookies" },
           { label: "Terms of Service", href: "/legal/terms" },
           { label: "Contact", href: "/contact" },
         ],
@@ -129,34 +144,34 @@ export const LEGAL_DOCUMENTS: Record<PolicyType, LegalDocumentData> = {
     slug: "terms",
     routePath: "/legal/terms",
     title: "Terms of Service",
-    eyebrow: "WEBSITE & PROJECT TERMS",
+    eyebrow: "WEBSITE, SAAS & PROJECT TERMS",
     updatedLabel: "Updated December 2026",
     jurisdictionLabel: "Republic of Uganda",
     summary:
-      "Plain-language terms for using this website. Real terms for any paid engagement are set out in each project's written agreement.",
+      "Plain-language terms for using this website, exploring Arch Agent, and scoping projects. Real commercial terms for any paid subscription or custom build are set out in each plan's or project's written agreement.",
     sections: [
       {
         id: "website-purpose",
-        heading: "1. Website information & interactive demos",
+        heading: "1. Website information, AI assistant & interactive demos",
         paragraphs: [
-          "This website describes Arch Computing's services and includes interactive product demos running on sample data in your browser. Content on this site is for general information and scoping only.",
-          "Real terms, deliverables, pricing, and schedules for any engagement are set out in each project's written agreement.",
+          "This website describes Arch Computing's platforms and services, includes interactive demos running on synthetic sample data, and provides an optional Arch Agent assistant for quick scoping questions. Content and AI assistant replies on this site are for general information only and do not constitute a binding contract or final commercial quote.",
+          "Real terms, deliverables, pricing, and schedules for any paid engagement are set out in each project's written agreement or active Arch Agent subscription terms.",
         ],
       },
       {
         id: "delivery-and-milestones",
-        heading: "2. Project delivery, milestones & ownership",
+        heading: "2. Custom engineering, Arch Agent plans & ownership",
         paragraphs: [
-          "Once scope and milestones are agreed in writing, standard builds are scoped for 2–4 weeks, Aura AI (Beta) workflow sprints for 1–2 weeks, and brand or UI/UX design sprints for 1–3 weeks.",
-          "Payments are milestone-based via MTN MoMo, Airtel Money, or Card as agreed in the project's written agreement.",
-          "Upon full payment, 100% of the Source Code and Design Files for custom deliverables are handed over to the client.",
+          "For custom projects agreed in writing, standard builds are scoped for 2–4 weeks, custom Arch Agent AI workflow sprints for 1–2 weeks, and brand or UI/UX design sprints for 1–3 weeks. Upon full payment, 100% of the custom Source Code and Design Files are handed over to the client.",
+          "For Arch Agent SaaS subscriptions (published starting tiers: Starter $15/mo, Pro $49/mo, Enterprise $115+/mo, with optional annual billing), usage limits, seats, and workspace isolation are governed by the selected plan.",
+          "Payments are accepted via MTN MoMo, Airtel Money, or Card as agreed in writing or during checkout.",
         ],
       },
       {
         id: "acceptable-use",
         heading: "3. Acceptable use",
         paragraphs: [
-          "Please use this site normally and do not attempt automated scraping, disruption, or unauthorized access.",
+          "Please use this site and the Arch Agent assistant normally and do not attempt automated scraping, prompt abuse, disruption, or unauthorized access.",
         ],
       },
       {
@@ -167,7 +182,7 @@ export const LEGAL_DOCUMENTS: Record<PolicyType, LegalDocumentData> = {
         ],
         references: [
           { label: "Privacy Policy", href: "/legal/privacy" },
-          { label: "Cookie Policy", href: "/legal/cookies" },
+          { label: "Cookie & Storage Policy", href: "/legal/cookies" },
           { label: "Contact", href: "/contact" },
         ],
       },
@@ -177,24 +192,42 @@ export const LEGAL_DOCUMENTS: Record<PolicyType, LegalDocumentData> = {
     type: "cookies",
     slug: "cookies",
     routePath: "/legal/cookies",
-    title: "Cookie Policy",
-    eyebrow: "NO TRACKING COOKIES",
+    title: "Cookie & Storage Policy",
+    eyebrow: "NO TRACKING OR AD COOKIES",
     updatedLabel: "Updated December 2026",
     jurisdictionLabel: "Republic of Uganda",
     summary:
-      "This site does not use cookies for tracking or advertising.",
+      "This site does not use cookies for tracking or advertising. Browser storage is used only if you actively start a conversation in the optional Arch Agent AI assistant.",
     sections: [
       {
         id: "no-cookies",
         heading: "1. Zero tracking or advertising cookies",
         paragraphs: [
-          "This site does not use cookies for tracking or advertising.",
-          "We do not run analytics scripts, advertising pixels, or cross-site trackers, and this site does not set cookies or persistent browser storage.",
+          "This site does not use cookies for tracking or advertising. We do not load third-party ad networks, behavioral pixels, or cross-site tracking scripts.",
         ],
       },
       {
+        id: "functional-session-storage",
+        heading: "2. Optional session storage (Arch Agent Assistant)",
+        paragraphs: [
+          "When you simply browse this site, no cookies, localStorage, or sessionStorage keys are written by our application.",
+          "Only if you actively open and send a message in the Arch Agent assistant ('Ask Arch'), the browser stores a temporary conversation identifier in sessionStorage so your chat thread stays intact while you navigate pages. Closing the browser tab clears it automatically.",
+        ],
+        table: {
+          headers: ["Storage Key", "Scope", "Purpose", "When Set"],
+          rows: [
+            [
+              "arch_agent_conv_id",
+              "sessionStorage (tab only)",
+              "Keeps your active Arch Agent Q&A conversation continuity across page navigation",
+              "Only when you send a message in the Ask Arch assistant",
+            ],
+          ],
+        },
+      },
+      {
         id: "contact",
-        heading: "2. Questions",
+        heading: "3. Questions",
         paragraphs: [
           `If you have any questions about this policy, email ${BRAND.contactEmail}.`,
         ],

@@ -6,6 +6,7 @@ const VideoShowcase = lazy(() => import("../components/VideoShowcase").then((m) 
 const OrbitalDock = lazy(() => import("../components/video-showcase/OrbitalDock").then((m) => ({ default: m.OrbitalDock })));
 const ScrollTypedStatement = lazy(() => import("../components/shared/ScrollMotion").then((m) => ({ default: m.ScrollTypedStatement })));
 const QuickAnswerSection = lazy(() => import("../components/QuickAnswerSection").then((m) => ({ default: m.QuickAnswerSection })));
+const PlatformMatrixSection = lazy(() => import("../components/shared/PlatformMatrixSection").then((m) => ({ default: m.PlatformMatrixSection })));
 const TrustSection = lazy(() => import("../components/TrustSection").then((m) => ({ default: m.TrustSection })));
 const ServicesSection = lazy(() => import("../components/ServicesSection").then((m) => ({ default: m.ServicesSection })));
 const OurPrototypesSection = lazy(() => import("../components/shared/OurPrototypesSection").then((m) => ({ default: m.OurPrototypesSection })));
@@ -53,11 +54,11 @@ function LazySection({ children, minHeight = "120px" }: { children: ReactNode; m
 const HOME_FAQS: FAQItem[] = [
   {
     q: "What does Arch Computing build?",
-    a: "We design and engineer custom software and data systems (dashboards, POS/inventory, school platforms, Mobile Money integrations), high-speed websites and e-commerce stores, relational databases, product UI/UX design systems, and practical automation workflows (Aura AI Beta).",
+    a: "We design and engineer custom software and data systems (dashboards, POS/inventory, school platforms, Mobile Money integrations), high-speed websites and e-commerce stores, relational databases, product UI/UX design systems, and Arch Agent — our 24/7 digital customer support employee platform ($15+/mo) and custom AI engineering practice.",
   },
   {
     q: "How fast can you deliver a project?",
-    a: "Standard web platforms, operational tools, and custom software builds are scoped for 2–4 weeks. Focused workflow automations and Aura AI (Beta) integrations typically ship in 1–2 weeks once requirements are agreed.",
+    a: "Arch Agent SaaS workspaces onboard in minutes. Standard custom web platforms, operational tools, and software builds are scoped for 2–4 weeks, and focused custom AI automation sprints ship in 1–2 weeks once requirements are agreed.",
   },
   {
     q: "How do payments and milestones work?",
@@ -65,7 +66,7 @@ const HOME_FAQS: FAQItem[] = [
   },
   {
     q: "Can we test your work before committing?",
-    a: "Yes. Visit our Interactive Demos hub to inspect live prototypes including Smart Report Engine v2, Aura AI Control Tower, and Commerce POS & MoMo—or book a discovery call to walk through relevant systems.",
+    a: "Yes. Test our live Arch Agent sandbox, Smart Report Engine v2, Commerce POS & MoMo, and Clinic Ops prototypes right in your browser—or book a discovery call to walk through relevant systems.",
   },
   {
     q: "Do you work with Ugandan businesses as well as international or remote teams?",
@@ -92,6 +93,7 @@ export function Home() {
       </LazySection>
       <LazySection minHeight="240px"><QuickAnswerSection /></LazySection>
       <LazySection minHeight="240px"><TrustSection /></LazySection>
+      <LazySection minHeight="280px"><PlatformMatrixSection surface="whisper" /></LazySection>
       <LazySection minHeight="320px"><ServicesSection /></LazySection>
       <LazySection minHeight="280px"><OurPrototypesSection /></LazySection>
       <LazySection minHeight="320px"><InteractiveDemosSection /></LazySection>

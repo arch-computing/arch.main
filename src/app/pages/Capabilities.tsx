@@ -6,6 +6,7 @@ import { WhatsAppIcon } from "../components/shared/ChannelBrandIcons";
 import { getWhatsAppHref } from "../utils/contactLinks";
 import { HeroAtmosphere } from "../components/shared/HeroAtmosphere";
 import { QuickAnswerSection } from "../components/QuickAnswerSection";
+import { PlatformMatrixSection } from "../components/shared/PlatformMatrixSection";
 import { ServicesSection } from "../components/ServicesSection";
 import { DeliveryPipelineSection } from "../components/shared/DeliveryPipelineSection";
 import { CommercialTrustSection } from "../components/shared/CommercialTrustSection";
@@ -52,9 +53,9 @@ const CAPABILITY_PILLS: {
     image: "/assets/arch/media/database-stage.png",
   },
   {
-    label: "Aura AI (Beta)",
-    desc: "WhatsApp intake routing & read-only operational Q&A.",
-    href: "/services/aura-ai",
+    label: "Arch Agent & AI",
+    desc: "24/7 digital support employees ($15+/mo) & custom AI sprints.",
+    href: "/products/arch-agent",
     themeKey: "ai",
     Icon: Sparkles,
     image: "/assets/arch/media/aura-ring-stage.jpg",
@@ -184,6 +185,9 @@ export function Capabilities() {
 
       {/* 2. Quick Answer Summary & Verified Facts */}
       <QuickAnswerSection />
+
+      {/* 2b. Interactive Platform, Engineering & Industry Matrix */}
+      <PlatformMatrixSection surface="whisper" />
 
       {/* 3. Five Core Capabilities Showcase */}
       <ServicesSection />

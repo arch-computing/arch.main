@@ -31,7 +31,7 @@ type DemoCategory =
   | "Luxury Couture"
   | "Auto & Field Ops"
   | "Food & Quick-Commerce"
-  | "Aura AI (Beta)"
+  | "Arch Agent & AI"
   | "Healthcare";
 
 const CATEGORIES: DemoCategory[] = [
@@ -41,7 +41,7 @@ const CATEGORIES: DemoCategory[] = [
   "Auto & Field Ops",
   "Food & Quick-Commerce",
   "Commerce & MoMo",
-  "Aura AI (Beta)",
+  "Arch Agent & AI",
   "Healthcare",
 ];
 
@@ -106,21 +106,23 @@ const PROTOTYPES: DemoPrototype[] = [
   },
   {
     id: "aura-ai-control-tower",
-    category: "Aura AI (Beta)",
-    badge: "AURA AI (BETA)",
+    category: "Arch Agent & AI",
+    badge: "ARCH AGENT · LIVE AI",
     badgeTone: "orange",
-    title: "Aura AI Control Tower & WhatsApp Triage",
+    title: "Arch Agent Control Tower & WhatsApp Triage",
     subtitle:
-      "Inspect how Arch Computing keeps AI workflows accountable — test WhatsApp inquiry routing, read-only database guardrails, confidence thresholds, and mandatory human-in-the-loop approvals.",
-    deliveryWindow: "1–2 weeks",
+      "Inspect how Arch Agent keeps AI workflows accountable — test WhatsApp inquiry routing, 4-check precision grounding, read-only database guardrails, confidence thresholds, and mandatory human-in-the-loop approvals.",
+    deliveryWindow: "Live SaaS · 1–2 wk custom",
     launchHref: "/demos/aura-ai-control-tower",
-    scopeHref: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    scopeHref: "/products/arch-agent",
     icon: Bot,
+    proofNote:
+      "Powered by Arch Agent v4.0 · <2ms RAG retrieval · 4-check precision rubric · 6 omnichannels · Plans from $15/mo",
     highlights: [
-      "WhatsApp intake classification with policy guardrails",
+      "WhatsApp & Web intake classification with policy guardrails",
       "Human-in-the-loop approve, edit, or escalate controls",
       "Grounded PostgreSQL lookup without hallucinated figures",
-      "Full prompt & action audit trail for compliance",
+      "Full prompt & action audit trail with PII redaction",
     ],
     roles: ["Operations Lead", "Support Agent"],
   },
@@ -177,7 +179,7 @@ const PROTOTYPES: DemoPrototype[] = [
     scopeHref: "/contact?service=Software%20%26%20Data%20Systems",
     icon: Car,
     highlights: [
-      "Aura AI OBD2 code & symptom fault triage with severity verdict",
+      "Arch Agent OBD2 code & symptom fault triage with severity verdict",
       "Wantoni bay booking, home pickup & Uganda-wide rescue dispatch",
       "Field Mechanic 8-point checklist & driver digital photo approval",
       "Instant technician MTN MoMo payout & bay capacity board",
@@ -260,7 +262,7 @@ export function DemosHub() {
             <p className="text-[15px] sm:text-base md:text-[18px] text-[#45474D] leading-[1.6] md:leading-[1.65] max-w-2xl">
               Built in Kampala &amp; Mukono across 3 years of engineering experience. Test our
               multi-role permissions, offline IndexedDB queuing, UGX Mobile Money settlement, and
-              Aura AI (Beta) guardrails directly in your browser.
+              Arch Agent AI precision guardrails directly in your browser.
             </p>
           </div>
 

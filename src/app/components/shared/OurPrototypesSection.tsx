@@ -24,7 +24,7 @@ const FLAGSHIP_PROTOTYPES: PrototypeCard[] = [
     accentHex: "#10B981",
     title: "Smart Report Engine v2 — Academic Control Room",
     subtitle:
-      "Multi-tenant school operating platform engineered in Uganda: switch between Nursery/Primary UNEB (D1–F9 + Arabic IPLE RTL) and Secondary O-Level/A-Level sandboxes, trigger Aura AI term summaries, and test offline WA-SQLite sync.",
+      "Multi-tenant school operating platform engineered in Uganda: switch between Nursery/Primary UNEB (D1–F9 + Arabic IPLE RTL) and Secondary O-Level/A-Level sandboxes, trigger Arch Agent term summaries, and test offline WA-SQLite sync.",
     image: "/images/showcase/control-room.jpg",
     imageAlt: "Smart Report Engine v2 multi-tenant control room preview",
     screensSummary: "Teacher Marks · Principal Approval · Bursar MoMo · AI Briefs",
@@ -269,6 +269,13 @@ export function OurPrototypesSection() {
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <Link
+              to="/products/arch-agent"
+              className="min-h-[44px] inline-flex items-center text-[#A5B4FC] hover:text-white active:scale-[0.97] underline underline-offset-4"
+            >
+              Explore Arch Agent AI
+            </Link>
+            <span aria-hidden="true">·</span>
             <Link
               to="/demos"
               className="min-h-[44px] inline-flex items-center text-[#E87A4F] hover:text-white active:scale-[0.97] underline underline-offset-4"

@@ -10,6 +10,17 @@ export interface PageContactContext {
 
 const ROUTE_CONTEXTS: Array<{ match: (path: string) => boolean; ctx: PageContactContext }> = [
   {
+    match: (p) => p.startsWith("/products/arch-agent"),
+    ctx: {
+      topic: "Arch Agent — 24/7 Digital Support Employee",
+      subject: "Arch Agent Onboarding & Plan Inquiry",
+      whatsappText:
+        "Hello Arch Computing! I'd like to discuss Arch Agent ($15 Starter / $49 Pro / $115+ Enterprise) and onboarding for our customer support channels.",
+      emailBody:
+        "Hello Arch Computing team,\n\nI'm interested in deploying Arch Agent for our organization.\n\nOrganization / Industry:\nPreferred Plan (Starter $15 / Pro $49 / Enterprise $115+):\nChannels Needed (Web, WhatsApp, Email, SMS, IG, Slack):\n",
+    },
+  },
+  {
     match: (p) => p.startsWith("/products/smart-report-engine") || p.startsWith("/demos/academic-control-room"),
     ctx: {
       topic: "Smart Report Engine",
@@ -45,12 +56,12 @@ const ROUTE_CONTEXTS: Array<{ match: (path: string) => boolean; ctx: PageContact
   {
     match: (p) => p.startsWith("/services/aura-ai"),
     ctx: {
-      topic: "Aura AI Automation (Beta)",
-      subject: "Pilot Inquiry — Aura AI Automation Workflows",
+      topic: "Arch Agent Custom AI Engineering",
+      subject: "Pilot Inquiry — Arch Agent Custom AI Workflows",
       whatsappText:
-        "Hello Arch Computing! I'd like to explore an Aura AI (Beta) workflow automation pilot (WhatsApp intake, receipt reconciliation, or read-only SQL assistant).",
+        "Hello Arch Computing! I'd like to explore a custom Arch Agent AI workflow sprint (WhatsApp intake, receipt reconciliation, or read-only SQL RAG assistant).",
       emailBody:
-        "Hello Arch Computing team,\n\nI'm exploring Aura AI (Beta) automation for our workflows.\n\nOrganization:\nWorkflow to automate (WhatsApp routing / MoMo reconciliation / Read-only DB queries):\n",
+        "Hello Arch Computing team,\n\nI'm exploring custom Arch Agent AI engineering for our workflows.\n\nOrganization:\nWorkflow to automate (WhatsApp routing / MoMo reconciliation / Read-only DB queries):\n",
     },
   },
   {

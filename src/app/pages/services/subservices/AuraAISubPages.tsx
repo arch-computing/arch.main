@@ -17,9 +17,9 @@ const AGENTIC_WORKFLOWS_CONFIG: ServicePageConfig = {
   showWhatHappensNext: false,
   closingModule: "sandbox",
   sandboxSpotlight: {
-    badge: "AURA AI CONTROL TOWER · SANDBOX",
+    badge: "ARCH AGENT CONTROL TOWER · SANDBOX",
     title: "Test multi-step agent traces & human handoffs live.",
-    subtitle: "Launch our interactive Aura AI Control Tower to replay classify -> tool-call -> validate runs and approve or escalate queued actions.",
+    subtitle: "Launch our interactive Arch Agent Control Tower to replay classify -> tool-call -> validate runs and approve or escalate queued actions.",
     href: "/demos/aura-ai-control-tower",
     highlights: [
       "3 live orchestration triggers with step-by-step trace",
@@ -29,14 +29,14 @@ const AGENTIC_WORKFLOWS_CONFIG: ServicePageConfig = {
   },
   midPageCta: {
     headline: "Ready to replace manual copy-paste routines with a typed agent pipeline?",
-    subtext: "Pick 1–2 repeatable workflows — fee reminders, lead intake, or reconciliation — and ship a human-gated Beta pilot in 1–2 weeks.",
+    subtext: "Pick 1–2 repeatable workflows — fee reminders, lead intake, or reconciliation — and ship a human-gated Arch Agent pilot in 1–2 weeks.",
     buttonLabel: "Scope an agentic workflow",
     href: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
     secondaryLabel: "Open Control Tower Sandbox",
     secondaryHref: "/demos/aura-ai-control-tower",
   },
   ctaConfig: {
-    eyebrow: "AURA AI · AGENTIC ORCHESTRATION",
+    eyebrow: "ARCH AGENT · AGENTIC ORCHESTRATION",
     title: "Ready to ship deterministic AI workflows with human checkpoints?",
     subtitle: "Scope your classify -> tool-call -> schema-validate pipeline with full source ownership and zero unchecked writes.",
     primaryLabel: "Request an automation sprint",
@@ -47,18 +47,18 @@ const AGENTIC_WORKFLOWS_CONFIG: ServicePageConfig = {
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },
-    { label: "Aura AI (Beta)", href: "/services/aura-ai" },
+    { label: "Arch Agent Engineering", href: "/services/aura-ai" },
     { label: "Agentic Workflows" },
   ],
-  eyebrow: "AURA AI · MULTI-STEP ORCHESTRATION",
-  badge: "Beta",
+  eyebrow: "ARCH AGENT · MULTI-STEP ORCHESTRATION",
+  badge: "Custom Sprint",
   title: "Deterministic multi-step AI agents built around explicit human checkpoints.",
   subtitle:
     "Replace brittle copy-paste routines with typed classify -> tool-call -> schema-validate -> human-handoff pipelines engineered in 1–2 week sprints for Ugandan businesses, schools, and finance desks.",
   primaryCtaLabel: "Scope an agentic workflow",
   deliveryWindow: "1–2 weeks",
   quickAnswer:
-    "Arch Computing builds Aura AI (Beta) multi-step agentic workflows in focused 1–2 week automation sprints from Kampala & Mukono, backed by 3 years of engineering experience. Rather than fragile single-prompt wrappers, each workflow executes deterministic classify, tool-call, JSON schema validation, and human handoff steps. Paid by milestone via Mobile Money (MTN MoMo & Airtel Money) or Card, with 100% Source Code handed over upon full payment.",
+    "Arch Computing builds Arch Agent multi-step agentic workflows in focused 1–2 week automation sprints from Kampala & Mukono, backed by 3 years of engineering experience. Rather than fragile single-prompt wrappers, each workflow executes deterministic classify, tool-call, JSON schema validation, and human handoff steps. Paid by milestone via Mobile Money (MTN MoMo & Airtel Money) or Card, with 100% Source Code handed over upon full payment.",
   interactiveProof: {
     eyebrow: "INTERACTIVE 4-STEP EXECUTION SANDBOX",
     title: "Watch an agentic workflow classify, fetch, validate, and gate.",
@@ -141,7 +141,7 @@ const AGENTIC_WORKFLOWS_CONFIG: ServicePageConfig = {
     },
     {
       q: "Can an agent write directly to our fee ledger or inventory database?",
-      a: "By default, no. In Aura AI (Beta), agents read from scoped views and stage proposed actions in a Human Handoff queue. Write operations only execute after explicit staff confirmation or within strictly bounded, pre-approved rules.",
+      a: "By default, no. In Arch Agent custom workflows, agents read from scoped views and stage proposed actions in a Human Handoff queue. Write operations only execute after explicit staff confirmation or within strictly bounded, pre-approved rules.",
     },
     {
       q: "What happens if the AI extracts ambiguous data or an unrecognized Mobile Money SMS?",
@@ -186,24 +186,24 @@ const RAG_KNOWLEDGE_CONFIG: ServicePageConfig = {
     subtitle: "Connect leadership and operations teams to approved SOPs and read-only SQL views in a focused 1–2 week Beta sprint.",
     primaryLabel: "Scope your RAG + SQL assistant",
     primaryHref: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
-    secondaryLabel: "Explore Aura AI Overview",
-    secondaryHref: "/services/aura-ai",
+    secondaryLabel: "Explore Arch Agent Hub",
+    secondaryHref: "/products/arch-agent",
   },
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },
-    { label: "Aura AI (Beta)", href: "/services/aura-ai" },
+    { label: "Arch Agent Engineering", href: "/services/aura-ai" },
     { label: "Private RAG & Read-Only SQL" },
   ],
-  eyebrow: "AURA AI · PRIVATE RAG & READ-ONLY SQL",
-  badge: "Beta",
+  eyebrow: "ARCH AGENT · PRIVATE RAG & READ-ONLY SQL",
+  badge: "Custom Sprint",
   title: "Plain-language answers grounded strictly in private docs and read-only SQL views.",
   subtitle:
     "Let principals, finance leads, and operations staff query live PostgreSQL views and approved internal policies with verifiable citations — zero hallucinations and zero database mutation risk.",
   primaryCtaLabel: "Scope a grounded Q&A assistant",
   deliveryWindow: "1–2 weeks",
   quickAnswer:
-    "Aura AI (Beta) Private RAG & Read-Only SQL assistants connect natural-language questions exclusively to approved internal documents and read-only PostgreSQL/Supabase views (`READ_ONLY_VIEW`). Engineered in 1–2 week sprints by Arch Computing in Kampala & Mukono with 3 years of engineering experience, every answer returns source citations or parameterized `SELECT` traces. Milestone payments via Mobile Money (MTN MoMo & Airtel Money) or Card; 100% Source Code handed over upon full payment.",
+    "Arch Agent Private RAG & Read-Only SQL assistants connect natural-language questions exclusively to approved internal documents and read-only PostgreSQL/Supabase views (`READ_ONLY_VIEW`). Engineered in 1–2 week sprints by Arch Computing in Kampala & Mukono with 3 years of engineering experience, every answer returns source citations or parameterized `SELECT` traces. Milestone payments via Mobile Money (MTN MoMo & Airtel Money) or Card; 100% Source Code handed over upon full payment.",
   interactiveProof: {
     eyebrow: "INTERACTIVE NL-TO-SQL & CITATION INSPECTOR",
     title: "Inspect live read-only SQL generation and private document citations.",
@@ -321,10 +321,10 @@ const WHATSAPP_AUTOMATION_CONFIG: ServicePageConfig = {
     {
       eyebrow: "STRUCTURED INTAKE",
       title: "Turning unstructured WhatsApp voice-notes & text into typed CRM leads",
-      body: "Prospects write in mixed phrasing with dates, item quantities, and delivery locations in one paragraph. Aura AI parses intent into clean JSON fields while preserving the exact raw message for staff context.",
+      body: "Prospects write in mixed phrasing with dates, item quantities, and delivery locations in one paragraph. Arch Agent parses intent into clean JSON fields while preserving the exact raw message for staff context.",
       role: "Sales & Front-Desk Coordinators",
-      discipline: "WhatsApp Triage (Beta)",
-      metricTag: "1–2 week Beta sprint",
+      discipline: "WhatsApp Triage",
+      metricTag: "1–2 week AI sprint",
       href: "/demos/aura-ai-control-tower",
       linkLabel: "Open Control Tower",
     },
@@ -369,18 +369,18 @@ const WHATSAPP_AUTOMATION_CONFIG: ServicePageConfig = {
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },
-    { label: "Aura AI (Beta)", href: "/services/aura-ai" },
+    { label: "Arch Agent Engineering", href: "/services/aura-ai" },
     { label: "WhatsApp Automation" },
   ],
-  eyebrow: "AURA AI · WHATSAPP BUSINESS TRIAGE",
-  badge: "Beta",
+  eyebrow: "ARCH AGENT · WHATSAPP BUSINESS TRIAGE",
+  badge: "Custom Sprint",
   title: "Qualify WhatsApp enquiries fast with grounded replies and clean CRM capture.",
   subtitle:
     "Turn high-volume WhatsApp Business inboxes into structured lead cards, grounded FAQ drafts, and Mobile Money payment triage — with instant staff takeover on every thread.",
   primaryCtaLabel: "Scope WhatsApp triage",
   deliveryWindow: "1–2 weeks",
   quickAnswer:
-    "Arch Computing engineers Aura AI (Beta) WhatsApp Business triage pipelines in 1–2 week sprints from Kampala & Mukono, drawing on 3 years of engineering experience. Incoming chats are matched against verified business policies to prepare grounded draft replies while extracting structured JSON lead fields (intent, payment rail, sprint scope) for your staff queue. Milestone payments via Mobile Money (MTN MoMo & Airtel Money) or Card; 100% Source Code handed over on full payment.",
+    "Arch Computing engineers Arch Agent WhatsApp Business triage pipelines in 1–2 week sprints from Kampala & Mukono, drawing on 3 years of engineering experience. Incoming chats are matched against verified business policies to prepare grounded draft replies while extracting structured JSON lead fields (intent, payment rail, sprint scope) for your staff queue. Milestone payments via Mobile Money (MTN MoMo & Airtel Money) or Card; 100% Source Code handed over on full payment.",
   interactiveProof: {
     eyebrow: "INTERACTIVE WHATSAPP TRIAGE & JSON CAPTURE",
     title: "Test customer WhatsApp prompts and inspect the captured JSON payload.",
@@ -514,23 +514,23 @@ const AI_GOVERNANCE_CONFIG: ServicePageConfig = {
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Capabilities", href: "/capabilities" },
-    { label: "Aura AI (Beta)", href: "/services/aura-ai" },
+    { label: "Arch Agent Engineering", href: "/services/aura-ai" },
     { label: "AI Governance & Control Tower" },
   ],
-  eyebrow: "AURA AI · GOVERNANCE & CONTROL TOWER",
-  badge: "Beta",
+  eyebrow: "ARCH AGENT · GOVERNANCE & CONTROL TOWER",
+  badge: "Custom Sprint",
   title: "Enforce PII redaction, monetary thresholds, and audit trails across every AI action.",
   subtitle:
     "Give leadership and compliance leads an operational AI Control Tower with role boundaries, read-only SQL enforcement, UGX approval gates, and monthly token ceilings.",
   primaryCtaLabel: "Design your AI Control Tower",
   deliveryWindow: "1–2 weeks",
   quickAnswer:
-    "Arch Computing builds Aura AI (Beta) Control Towers in 1–2 week sprints from Kampala & Mukono, backed by 3 years of engineering experience. Every workflow sits behind configurable safety controls: strict PII redaction, read-only SQL mode, human approval gates above UGX thresholds, monthly token cost ceilings, and immutable audit logs. Milestone payments via Mobile Money (MTN MoMo & Airtel Money) or Card; 100% Source Code handed over upon full payment.",
+    "Arch Computing builds Arch Agent Control Towers in 1–2 week sprints from Kampala & Mukono, backed by 3 years of engineering experience. Every workflow sits behind configurable safety controls: strict PII redaction, read-only SQL mode, human approval gates above UGX thresholds, monthly token cost ceilings, and immutable audit logs. Milestone payments via Mobile Money (MTN MoMo & Airtel Money) or Card; 100% Source Code handed over upon full payment.",
   interactiveProof: {
     eyebrow: "INTERACTIVE CONTROL TOWER POLICY MATRIX",
     title: "Toggle governance guardrails and observe live compliance & audit logs.",
     subtitle:
-      "Switch individual policy controls on or off below to see how Aura AI updates production readiness status and enforces behavior in the audit log stream.",
+      "Switch individual policy controls on or off below to see how Arch Agent updates production readiness status and enforces behavior in the audit log stream.",
     widget: <AiGovernanceWidget />,
   },
   whoItIsFor: [
@@ -603,7 +603,7 @@ const AI_GOVERNANCE_CONFIG: ServicePageConfig = {
   },
   faqs: [
     {
-      q: "Can we add Aura AI governance controls on top of an existing AI workflow?",
+      q: "Can we add Arch Agent governance controls on top of an existing AI workflow?",
       a: "Yes. We regularly wrap existing prompt integrations with PII redaction, read-only database views, token ceilings, and human approval queues without rewriting your entire product.",
     },
     {

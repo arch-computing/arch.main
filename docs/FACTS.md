@@ -20,6 +20,11 @@ Items marked [NEEDS-FOUNDER] are unconfirmed.
 ## Proof (school identity withheld)
 - Smart Report Engine in production at one school: 207 learners, 19 active staff, 20+ teachers, 19 cohorts, 1,600+ marks records.
 
+## Flagship AI Platform — Arch Agent (verified via Spec v4.0 & arch-computing/arch-ai)
+- Live service: https://arch-ai-pied-psi.vercel.app (FastAPI + PostgreSQL 17 schema-per-tenant isolation: 10 platform tables + 28 tenant tables per organization, 100% RLS).
+- Published SaaS tiers (founder approved 2026-12-17): Starter $15/mo ($12/mo yearly), Pro $49/mo ($39/mo yearly), Enterprise $115+/mo ($92+/mo yearly); Card (USD) or MTN MoMo / Airtel Money (UGX).
+- Verified features: 4-check precision rubric (40/30/15/15), <2ms compiled BM25+N-Gram RAG, 6 omnichannels (Web, WhatsApp, Email, SMS, Instagram, Slack), 8 industry blueprints, 5 SDKs (Flutter, React Native, React, iOS, Android).
+
 ## NOT in FACTS (must not appear on site)
 - Response-time or SLA promises, reference/ticket codes, "we will email you".
 - Compliance, certification, PDPO registration, DPO, DPA, sub-processor list, breach timelines, trust center.

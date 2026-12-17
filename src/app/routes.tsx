@@ -27,6 +27,7 @@ export const router = createBrowserRouter([
       { path: "services/web", lazy: async () => ({ Component: (await import("./pages/services/Web")).Web }) },
       { path: "services/design", lazy: async () => ({ Component: (await import("./pages/services/Design")).Design }) },
       { path: "products/smart-report-engine", lazy: async () => ({ Component: (await import("./pages/products/SmartReportEngine")).SmartReportEngine }) },
+      { path: "products/arch-agent", lazy: async () => ({ Component: (await import("./pages/products/ArchAgent")).ArchAgent }) },
 
       // Software Development Unbundled Sub-Services
       {

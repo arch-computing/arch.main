@@ -68,21 +68,26 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
     label: "Platform",
     statement: "Proprietary engineering platforms built by Arch Computing",
     description:
-      "Explore our two flagship product foundations — Aura AI (Beta) for controlled enterprise automation and our Smart Report Engine serving live operations in Uganda.",
-    ctaLabel: "Open Live Demos Hub",
-    ctaHref: "/demos",
+      "Explore our two flagship product foundations — Arch Agent for 24/7 digital customer support & enterprise AI, and Smart Report Engine serving live school operations in Uganda.",
+    ctaLabel: "Explore Arch Agent",
+    ctaHref: "/products/arch-agent",
     layout: "master-detail",
     categories: [
       {
-        id: "aura-ai",
-        label: "Aura AI",
+        id: "arch-agent",
+        label: "Arch Agent",
         themeKey: "ai",
-        overviewHref: "/services/aura-ai",
+        overviewHref: "/products/arch-agent",
         items: [
           {
-            label: "Aura AI Platform Overview",
+            label: "Arch Agent SaaS Platform ($15+/mo)",
+            href: "/products/arch-agent",
+            badge: "Flagship",
+            themeKey: "ai",
+          },
+          {
+            label: "Custom AI Engineering Sprints",
             href: "/services/aura-ai",
-            badge: "Beta",
             themeKey: "ai",
           },
           {
@@ -101,12 +106,7 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
             themeKey: "ai",
           },
           {
-            label: "AI Governance & Control Towers",
-            href: "/services/aura-ai/ai-governance-security",
-            themeKey: "ai",
-          },
-          {
-            label: "Launch Aura AI Control Tower Sandbox",
+            label: "AI Governance & Control Tower Sandbox",
             href: "/demos/aura-ai-control-tower",
             themeKey: "ai",
           },
@@ -226,14 +226,19 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
       },
       {
         id: "ai-automation",
-        label: "Aura AI & Automation",
+        label: "Arch Agent & AI",
         themeKey: "ai",
-        overviewHref: "/services/aura-ai",
+        overviewHref: "/products/arch-agent",
         items: [
           {
-            label: "Aura AI Overview",
+            label: "Arch Agent SaaS Platform",
+            href: "/products/arch-agent",
+            badge: "Live",
+            themeKey: "ai",
+          },
+          {
+            label: "Custom AI Engineering Overview",
             href: "/services/aura-ai",
-            badge: "Beta",
             themeKey: "ai",
           },
           {
@@ -533,16 +538,16 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Web & E-Commerce", href: "/services/web" },
       { label: "Database Architecture", href: "/services/database" },
       { label: "Brand & Product Design", href: "/services/design" },
-      { label: "Aura AI (Beta)", href: "/services/aura-ai" },
+      { label: "Arch Agent & AI Sprints", href: "/services/aura-ai" },
     ],
   },
   {
     title: "Products & Demos",
     links: [
+      { label: "Arch Agent (24/7 AI)", href: "/products/arch-agent", highlight: true },
       { label: "Smart Report Engine", href: "/products/smart-report-engine" },
-      { label: "All 7 Live Prototypes", href: "/demos" },
+      { label: "All Interactive Sandboxes", href: "/demos" },
       { label: "Custom SaaS & Portals", href: "/services/software-development/custom-saas" },
-      { label: "MoMo & API Rails", href: "/services/software-development/api-payment-integrations" },
       { label: "Ads & Motion Studio", href: "/services/design/ads-motion-content" },
     ],
   },

@@ -9,10 +9,10 @@ const AURA_AI_CONFIG: ServicePageConfig = {
   deliveryPreset: "aura-ai",
   closingModule: "sandbox",
   featureShowcase: {
-    eyebrow: "AURA AI GOVERNANCE ARCHITECTURE",
+    eyebrow: "ARCH AGENT · CUSTOM AI ARCHITECTURE",
     title: "Practical AI workflows grounded in read-only data and human approval.",
     subtitle:
-      "We ship tightly bounded 1–2 week Beta pilots built around real WhatsApp enquiries, Mobile Money receipts, and audited SQL views.",
+      "Need a ready-to-hire 24/7 digital customer support employee? Launch Arch Agent SaaS ($15/$49/$115+/mo) — or commission tightly bounded 1–2 week custom AI engineering sprints anchored to your internal stack.",
     cards: [
       {
         eyebrow: "01 · SCHEMA GROUNDING",
@@ -56,58 +56,58 @@ const AURA_AI_CONFIG: ServicePageConfig = {
     ],
   },
   sandboxSpotlight: {
-    badge: "AURA AI CONTROL TOWER · BETA SANDBOX",
-    title: "Test orchestrations, PII scrubbing & human gates live.",
-    subtitle: "Launch our full-screen Aura AI Control Tower sandbox to switch triggers, toggle read-only SQL guards, and resolve pending items in the human review queue.",
-    href: "/demos/aura-ai-control-tower",
+    badge: "ARCH AGENT · FLAGSHIP SAAS & SANDBOX",
+    title: "Explore Arch Agent SaaS ($15/mo) or test our live Control Tower.",
+    subtitle: "Inspect the full multi-tenant Arch Agent platform (8 industries, 6 channels, 4-check precision gate, PostgreSQL 17 isolation) or test human approval gates in our interactive Control Tower.",
+    href: "/products/arch-agent",
     highlights: [
-      "3 live orchestration scenarios with animated 4-node trace",
-      "Read-only SQL & PII redaction policy switches",
-      "Interactive Human-in-the-Loop Approve & Escalate queue",
+      "Ready-to-deploy 24/7 digital support employee starting at $15/mo",
+      "4-check pre-delivery verification gate & schema-per-tenant RLS",
+      "Custom 1–2 week engineering sprints for internal MoMo & SQL workflows",
     ],
   },
   midPageCta: {
-    headline: "Have a repetitive WhatsApp or receipt workflow ready to automate?",
-    subtext: "Start with one narrowly bounded 1–2 week Beta pilot anchored to your live tables and human approval rules.",
-    buttonLabel: "Scope an Aura AI pilot",
-    href: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    headline: "Want a ready-to-hire 24/7 digital support employee today?",
+    subtext: "Launch Arch Agent SaaS across Web, WhatsApp, Email, SMS, IG & Slack starting at $15/mo — or scope a custom 1–2 week automation sprint.",
+    buttonLabel: "Explore Arch Agent SaaS",
+    href: "/products/arch-agent",
     secondaryLabel: "Inspect AI Governance specs",
     secondaryHref: "/services/aura-ai/ai-governance-security",
   },
   ctaConfig: {
-    eyebrow: "AURA AI · BETA AUTOMATION",
-    title: "Ready to ship practical, human-governed AI workflows?",
-    subtitle: "Let’s scope your WhatsApp triage, receipt reconciliation, or read-only database assistant with full source ownership.",
-    primaryLabel: "Request an automation sprint",
-    primaryHref: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
-    secondaryLabel: "Launch Control Tower Sandbox",
-    secondaryHref: "/demos/aura-ai-control-tower",
+    eyebrow: "ARCH AGENT · AI PLATFORM & SPRINTS",
+    title: "Ready to ship practical, human-governed AI across your operation?",
+    subtitle: "Start with Arch Agent SaaS ($15/$49/$115+/mo) or scope custom WhatsApp triage, MoMo receipt matching, and read-only SQL assistants.",
+    primaryLabel: "Explore Arch Agent Plans",
+    primaryHref: "/products/arch-agent",
+    secondaryLabel: "Scope a Custom Sprint",
+    secondaryHref: "/contact?service=Arch%20Agent",
   },
   breadcrumbs: [
     { label: "Home", href: "/" },
-    { label: "Platform", href: "/demos" },
-    { label: "Aura AI (Beta)" },
+    { label: "Arch Agent", href: "/products/arch-agent" },
+    { label: "Custom AI Engineering" },
   ],
-  eyebrow: "AGENTIC AUTOMATION & AURA AI",
-  badge: "Beta",
+  eyebrow: "ARCH AGENT · CUSTOM AI ENGINEERING",
+  badge: "Platform + Sprints",
   title: "Controlled AI orchestration anchored to your live data and human guardrails.",
   subtitle:
-    "Aura AI (Beta) moves beyond brittle chatbots — combining multi-step agentic workflows, private RAG knowledge & read-only SQL grounding, WhatsApp Business triage, and an auditable AI Control Tower built in focused 1–2 week sprints.",
-  primaryCtaLabel: "Scope an automation pilot",
+    "Powered by the same engineering foundations as our flagship Arch Agent platform — combining multi-step agentic workflows, private RAG & read-only SQL grounding, WhatsApp Business triage, and auditable human gates in 1–2 week sprints.",
+  primaryCtaLabel: "Scope an Arch Agent Sprint",
   deliveryWindow: "1–2 weeks",
   heroVisual: (
     <div className="rounded-2xl sm:rounded-3xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-2.5 sm:p-3 md:p-4">
       <ArchAIVisual />
       <div className="pt-3 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#45474D]">
-        <span className="font-medium text-[#121317]">Aura AI · Orchestration &amp; Control Tower (Beta)</span>
+        <span className="font-medium text-[#121317]">Arch Agent · Orchestration &amp; Control Tower</span>
         <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] text-[#B54D25]">
-          BETA · HUMAN-GATED SPRINTS
+          PLATFORM + 1–2 WK SPRINTS
         </span>
       </div>
     </div>
   ),
   quickAnswer:
-    "Aura AI (Beta) is Arch Computing's practical enterprise-grade automation practice — delivered in tightly scoped 1–2 week sprints. Instead of unchecked chatbots, we engineer deterministic multi-step workflows, private RAG and read-only SQL query assistants, WhatsApp Business lead triage, and Mobile Money receipt matchers wrapped in permission boundaries, PII scrubbing, and human-in-the-loop approval gates. Milestone payments via Mobile Money or Card; 100% Source Code handed over on completion.",
+    "Arch Agent combines our ready-to-deploy multi-tenant Digital Customer Support Employee SaaS ($15/$49/$115+/mo across 6 channels & 8 industries) with bespoke 1–2 week custom AI engineering sprints. For custom workflows, we engineer deterministic multi-step pipelines, private RAG and read-only SQL query assistants, WhatsApp Business triage, and Mobile Money receipt matchers wrapped in permission boundaries, PII scrubbing, and human-in-the-loop approval gates. Milestone payments via Mobile Money or Card; 100% custom Source Code handed over on completion.",
   interactiveProof: {
     eyebrow: "LIVE ORCHESTRATION & GOVERNANCE SANDBOX",
     title: "Inspect step-by-step agent execution, grounded payloads, and human gates.",
