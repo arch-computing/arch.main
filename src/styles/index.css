@@ -1,3 +1,122 @@
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Cross-Browser Mobile Resilience, Touch-Snap Helpers & Glass Fallbacks
+   Android Chrome · Samsung Internet · iOS Safari · Firefox
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Cross-browser scrollbar hiding */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Smooth horizontal touch-snap carousel helper & automatic snap-x momentum */
+.arch-snap-x {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.arch-snap-x::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.arch-snap-x > * {
+  scroll-snap-align: center;
+  flex-shrink: 0;
+}
+
+.snap-x.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.snap-x.overflow-x-auto::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-snap-x {
+    scroll-behavior: auto;
+  }
+}
+
+/* Progressive 100vh + 100dvh / 100svh & Safe-Area Utilities */
+.arch-h-dvh,
+.h-screen-safe {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.arch-min-h-dvh,
+.min-h-screen-safe {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.arch-min-h-svh,
+.min-h-svh-safe {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.pt-safe {
+  padding-top: max(0px, env(safe-area-inset-top, 0px));
+}
+
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+
+.px-safe {
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+/*
+ * Opaque High-Legibility Surface Fallbacks when backdrop-filter is unsupported
+ * (Low-RAM Android WebViews, battery-saver modes, non-WebRender Firefox)
+ */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .arch-cta-secondary,
+  .arch-glass-light,
+  [class*="backdrop-blur"][class*="bg-white/7"],
+  [class*="backdrop-blur"][class*="bg-white/8"],
+  [class*="backdrop-blur"][class*="bg-white/9"] {
+    background-color: #FFFFFF !important;
+  }
+
+  .arch-glass-dark,
+  [class*="backdrop-blur"][class*="bg-black/"],
+  [class*="backdrop-blur"][class*="bg-[#121317]/"],
+  [class*="backdrop-blur"][class*="bg-[#0B0D12]/"],
+  [class*="backdrop-blur"][class*="bg-[#0A1120]/"],
+  [class*="backdrop-blur"][class*="bg-[#17120F]/"] {
+    background-color: rgba(18, 19, 23, 0.96) !important;
+  }
+
+  [class*="backdrop-blur"][class*="bg-white/10"],
+  [class*="backdrop-blur"][class*="bg-white/15"] {
+    background-color: rgba(18, 19, 23, 0.88) !important;
+  }
+}

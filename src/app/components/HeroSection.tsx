@@ -272,7 +272,7 @@ export function HeroSection() {
               <motion.span
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ repeat: Infinity, duration: 0.8, ease: "linear" }}
+                transition={{ repeat: Infinity, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className="inline-block ml-1 align-middle"
                 style={{
                   width: "clamp(12px, 2.5vw, 24px)",

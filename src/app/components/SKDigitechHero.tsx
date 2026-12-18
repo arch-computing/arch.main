@@ -81,7 +81,7 @@ export const SKDigitechHero = () => {
               <motion.span
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ repeat: Infinity, duration: 0.8, ease: "linear" }}
+                transition={{ repeat: Infinity, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className="inline-block ml-1 md:ml-2 align-middle w-2 md:w-4 h-10 md:h-16 lg:h-20 bg-gradient-to-b from-[#9CA3AF] to-[#A1A1AA] rounded-sm"
               />
             )}

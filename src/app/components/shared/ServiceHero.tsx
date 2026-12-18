@@ -29,7 +29,7 @@ export function ServiceHero({ headline, subhead, eyebrow, backgroundImage, splin
   return (
     <section 
       ref={containerRef} 
-      className="relative min-h-[100svh] flex flex-col items-center justify-center overflow-hidden pt-32 pb-20 px-6"
+      className="relative min-h-[82svh] md:min-h-[100svh] flex flex-col items-center justify-center overflow-hidden pt-24 sm:pt-32 pb-14 sm:pb-20 px-4 sm:px-6"
     >
       {/* Background Image or Spline with Parallax */}
       {splineUrl ? (
@@ -59,16 +59,16 @@ export function ServiceHero({ headline, subhead, eyebrow, backgroundImage, splin
       <div className="absolute inset-0 z-[2] bg-black/40 mix-blend-multiply pointer-events-none" />
 
       {/* Main Content Container */}
-      <div className="relative z-10 max-w-5xl mx-auto w-full text-center flex flex-col items-center mt-auto pt-20">
+      <div className="relative z-10 max-w-5xl mx-auto w-full text-center flex flex-col items-center mt-auto pt-12 sm:pt-20">
         {/* Eyebrow */}
         <motion.div
           initial={{ opacity: prefersReducedMotion ? 1 : 0, y: prefersReducedMotion ? 0 : 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.215, 0.61, 0.355, 1] }}
-          className="mb-8"
+          className="mb-5 sm:mb-8"
         >
           <span 
-            className="font-['Syne'] text-[11px] font-semibold uppercase tracking-[0.15em] px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-md"
+            className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.15em] px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-md"
             style={{ color: accentColor }}
           >
             {eyebrow}
@@ -76,7 +76,7 @@ export function ServiceHero({ headline, subhead, eyebrow, backgroundImage, splin
         </motion.div>
 
         {/* Headline */}
-        <h1 className="text-[clamp(40px, 5vw, 72px)] font-['Playfair_Display'] font-bold leading-[1.1] tracking-[-0.02em] mb-6 text-[var(--text-1)] max-w-4xl">
+        <h1 className="text-[clamp(2rem,6vw,4.5rem)] font-['Playfair_Display'] font-bold leading-[1.08] tracking-[-0.02em] mb-4 sm:mb-6 text-[var(--text-1)] max-w-4xl break-words">
           {words.map((word, i) => (
             <span key={i} className="inline-block overflow-hidden mr-[0.25em]">
               <motion.span
@@ -100,7 +100,7 @@ export function ServiceHero({ headline, subhead, eyebrow, backgroundImage, splin
           initial={{ opacity: prefersReducedMotion ? 1 : 0, y: prefersReducedMotion ? 0 : 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: prefersReducedMotion ? 0 : 0.4, ease: [0.215, 0.61, 0.355, 1] }}
-          className="text-[clamp(16px,2vw,20px)] font-['Syne'] text-[var(--text-2)] mb-10 max-w-2xl leading-[1.6]"
+          className="text-[clamp(0.95rem,2vw,1.25rem)] font-['Syne'] text-[var(--text-2)] mb-7 sm:mb-10 max-w-2xl leading-[1.6]"
         >
           {subhead}
         </motion.p>
@@ -111,7 +111,7 @@ export function ServiceHero({ headline, subhead, eyebrow, backgroundImage, splin
             initial={{ opacity: prefersReducedMotion ? 1 : 0, y: prefersReducedMotion ? 0 : 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: prefersReducedMotion ? 0 : 0.5, ease: [0.215, 0.61, 0.355, 1] }}
-            className="flex flex-row flex-wrap justify-center items-center gap-4 w-full"
+            className="flex flex-row flex-wrap justify-center items-center gap-3 sm:gap-4 w-full"
           >
             {ctas}
           </motion.div>
@@ -124,7 +124,7 @@ export function ServiceHero({ headline, subhead, eyebrow, backgroundImage, splin
           initial={{ opacity: prefersReducedMotion ? 1 : 0, y: prefersReducedMotion ? 0 : 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: prefersReducedMotion ? 0 : 0.6, ease: [0.215, 0.61, 0.355, 1] }}
-          className="relative z-10 w-full max-w-5xl mx-auto mt-auto pt-16"
+          className="relative z-10 w-full max-w-5xl mx-auto mt-auto pt-10 sm:pt-16"
         >
           {socialProof}
         </motion.div>

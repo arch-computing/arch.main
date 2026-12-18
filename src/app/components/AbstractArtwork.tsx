@@ -31,7 +31,7 @@ export function AbstractArtwork({ className = "" }: { className?: string }) {
         animate={{ 
           rotate: [0, 360],
         }}
-        transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+        transition={{ duration: 60, repeat: Infinity, ease: [0.22, 1, 0.36, 1] }}
         className="relative w-[320px] h-[320px] flex items-center justify-center"
       >
         {spheres.map((s, i) => (

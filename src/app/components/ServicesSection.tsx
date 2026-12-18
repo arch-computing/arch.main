@@ -1,169 +1,389 @@
-import { useState } from "react";
-import { motion } from "motion/react";
+import { useCallback, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
-import { PenTool, Globe, ShoppingBasket, Code2, Sparkles, Database } from "lucide-react";
-import { DottedBg } from "./shared/DottedBg";
-import { ScrollReveal } from "./shared/ScrollReveal";
+import { ArrowRight, Code2, Globe, Database, Sparkles, Palette, Check, Film } from "lucide-react";
+import { DomainThemeKey, getDomainTheme } from "../data/domainThemes";
+import { ParallaxMediaStage, ScrollReveal } from "./shared/ScrollMotion";
 
-const CARDS = [
+const CAPABILITIES: {
+  num: string;
+  shortLabel: string;
+  themeKey: DomainThemeKey;
+  title: string;
+  tags: string[];
+  desc: string;
+  image: string;
+  imageAlt: string;
+  stageTag: string;
+  dark?: boolean;
+  href: string;
+  Icon: typeof Code2;
+}[] = [
   {
-    id: "design",
-    title: "design",
-    tags: "branding · ui/ux · identity · packaging",
-    desc: "Mapping clean, high converting digital interfaces that balance beautiful aesthetics with intuitive user flows",
-    bgImage: "/images/team_artifact_1782480085547.png",
-    iconColor: "#00E676", // Green
-    Icon: PenTool,
-    href: "/services/design",
-  },
-  {
-    id: "web",
-    title: "web",
-    tags: "web studio · ecommerce · online store",
-    desc: "From web apps to ecommerce platforms, All optimized for speed, cross-platform compatibility, and strict security standards. ",
-    bgImage: "/images/web_bg.png",
-    iconColor: "#AA00FF", // Purple
-    Icon: Globe,
-    href: "/services/web",
-  },
-  {
-    id: "database",
-    title: "database",
-    tags: "schema design · migrations · architect",
-    desc: "Design, migrate and operate reliable database systems for web and mobile products.",
-    bgImage: "/images/integrity_artifact_1782480057845.png",
-    iconColor: "#00BCD4",
-    Icon: Database,
-    href: "/services/database",
-  },
-  {
-    id: "software-development",
-    title: "software development",
-    tags: "integration · platform engineering · digital operations",
-    desc: "We architect and deliver resilient software systems that connect your teams, tools, and workflows into one scalable operating model.",
-    bgImage: "/images/pro_bg.png",
-    iconColor: "#2962FF", // Blue
-    Icon: Code2,
+    num: "01",
+    shortLabel: "Software",
+    themeKey: "brand",
+    title: "Software & Data Systems",
+    tags: ["Internal dashboards", "POS & inventory", "Mobile Money integrations"],
+    desc: "Replace fragile spreadsheets and disconnected tools with custom operational software engineered around how your staff actually work — complete with role permissions, offline resilience, and MoMo/Card workflows.",
+    image: "/assets/arch/media/software-stage.jpg",
+    imageAlt: "Modular software architecture composition",
+    stageTag: "CUSTOM SYSTEMS · 2–4 WEEKS",
     href: "/services/software-development",
-    isWide: true,
+    Icon: Code2,
   },
   {
-    id: "arch-ai",
-    title: "arch ai",
-    tags: "ai workflows · automation",
-    desc: "Deploying autonomous AI gent that are deeply integrated into your web software, pulling securely from your live databases to resolve real-time inquiries instantly.",
-    bgImage: "/images/aura_ai_chat.png",
-    iconColor: "#F7A521", // Amber
+    num: "02",
+    shortLabel: "Web & Store",
+    themeKey: "web",
+    title: "Web & E-Commerce",
+    tags: ["Company & product sites", "Online storefronts", "MoMo & Card checkout"],
+    desc: "Fast, mobile-first websites, client portals, and online stores built cleanly from the ground up — designed to earn trust quickly on Ugandan and international connections alike.",
+    image: "/assets/arch/media/commerce-momo-editorial.png",
+    imageAlt: "Mobile-first e-commerce storefront and Mobile Money checkout",
+    stageTag: "STOREFRONTS & PORTALS",
+    dark: true,
+    href: "/services/web",
+    Icon: Globe,
+  },
+  {
+    num: "03",
+    shortLabel: "Databases",
+    themeKey: "data",
+    title: "Database Architecture",
+    tags: ["Schema design", "Spreadsheet migration", "Offline-first sync"],
+    desc: "Turn scattered Excel sheets and manual registers into clean, relational PostgreSQL / Supabase databases with automated backups, audit trails, and conflict-free reporting.",
+    image: "/assets/arch/media/database-stage.png",
+    imageAlt: "Relational database schema layers and synchronization topology",
+    stageTag: "POSTGRESQL · ROW-LEVEL SECURITY",
+    href: "/services/database",
+    Icon: Database,
+  },
+  {
+    num: "04",
+    shortLabel: "Arch Agent",
+    themeKey: "ai",
+    title: "Arch Agent & AI Automation",
+    tags: ["24/7 Digital Employee", "6 Omnichannels & 5 SDKs", "Human-Grade Precision Gate"],
+    desc: "Deploy our flagship multi-tenant Arch Agent ($15/$49/$115+/mo) across Web, WhatsApp, Email, SMS, IG & Slack — or commission custom 1–2 week AI workflows grounded in your PostgreSQL database.",
+    image: "/assets/arch/media/aura-ring-stage.jpg",
+    imageAlt: "Arch Agent AI orchestration luminous ring sculpture",
+    stageTag: "ARCH AGENT · 4-CHECK PRECISION GATE",
+    dark: true,
+    href: "/products/arch-agent",
     Icon: Sparkles,
-    href: "/services/aura-ai",
+  },
+  {
+    num: "05",
+    shortLabel: "Design",
+    themeKey: "design",
+    title: "Brand & Product Design",
+    tags: ["UI/UX interfaces", "Design systems", "Brand identity"],
+    desc: "High-clarity interfaces and cohesive visual identities crafted for usability first — shipped with complete Figma / source design files handed over upon final payment.",
+    image: "/assets/arch/media/brand-identity-editorial.png",
+    imageAlt: "Editorial brand identity monograph and design swatch system",
+    stageTag: "FIGMA & CSS TOKENS",
+    href: "/services/design",
+    Icon: Palette,
+  },
+  {
+    num: "06",
+    shortLabel: "Ads & Motion",
+    themeKey: "ads",
+    title: "Digital Ads, Motion & Content Studio",
+    tags: ["Product launch films", "Paid social 9:16 ads", "Content management"],
+    desc: "Convert attention into inbound inquiries with crisp 60fps product launch reels, scroll-stopping Meta/TikTok ad creatives, and ongoing campaign management — built around real brand equity.",
+    image: "/assets/arch/media/ads-campaign-studio.png",
+    imageAlt: "Arch Computing Digital Ads, Motion & Content Studio 16:9 and 9:16 campaign frames",
+    stageTag: "LAUNCH FILMS · PAID SOCIAL · REELS",
+    dark: true,
+    href: "/services/design/ads-motion-content",
+    Icon: Film,
   },
 ];
 
-function ServiceCard({ card, delay }: { card: typeof CARDS[0], delay: number }) {
-  const [hovered, setHovered] = useState(false);
-  
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay: delay }}
-      className="h-full"
-    >
-      <Link to={card.href}
-        className="group relative block h-full w-full overflow-hidden rounded-[28px] border border-slate-200/80 bg-white/75 p-5 shadow-[0_14px_30px_rgba(15,23,42,0.06)] backdrop-blur-xl transition-all duration-400 hover:-translate-y-1.5 hover:border-indigo-300/80 hover:shadow-[0_26px_60px_rgba(79,70,229,0.14)] md:p-7"
-        style={{
-          minHeight: "420px",
-          textDecoration: "none",
-        }}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-      >
-        <motion.div
-          className="absolute inset-0 z-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${card.bgImage})`, willChange: "transform" }}
-          animate={{ scale: hovered ? 1.06 : 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        />
-
-        <div
-          className="absolute inset-0 z-0 transition-opacity duration-500"
-          style={{
-            background: `linear-gradient(135deg, rgba(255,255,255,0.1), rgba(15,23,42,0.12) 32%, rgba(15,23,42,0.74) 100%)`,
-            opacity: hovered ? 0.94 : 0.9,
-          }}
-        />
-
-        <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.22),transparent_28%)] opacity-100" />
-        <div
-          className="absolute -right-10 -top-10 z-0 h-28 w-28 rounded-full blur-3xl transition-opacity duration-500"
-          style={{ backgroundColor: `${card.iconColor}66`, opacity: hovered ? 1 : 0.8 }}
-        />
-
-        <div className="relative z-10 flex h-full flex-col justify-between">
-          <div className="mb-12 flex items-center justify-between">
-            <div
-              className="flex h-12 w-12 items-center justify-center rounded-full text-slate-950 shadow-[0_12px_30px_rgba(255,255,255,0.15)]"
-              style={{ backgroundColor: card.iconColor }}
-            >
-              <card.Icon size={22} strokeWidth={2.5} />
-            </div>
-
-            <span className="rounded-full border border-white/30 bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80 backdrop-blur-sm">
-              Explore service
-            </span>
-          </div>
-
-          <div className="flex flex-col">
-            <h3 className="mb-4 font-['Space_Grotesk'] text-[40px] font-medium leading-[0.96] tracking-[-0.05em] lowercase text-white drop-shadow-[0_12px_18px_rgba(15,23,42,0.35)] transition-transform duration-300 group-hover:translate-x-1 md:text-[52px]">
-              {card.title}
-            </h3>
-
-            <p className="mb-6 max-w-[95%] text-[14px] font-medium leading-[1.6] text-white/90 drop-shadow-[0_6px_12px_rgba(15,23,42,0.32)] md:text-[15px]">
-              {card.desc}
-            </p>
-
-            <div className="mb-5 h-px w-full bg-gradient-to-r from-white/60 via-white/25 to-transparent" />
-
-            <div className="flex flex-wrap gap-2">
-              {card.tags.split(" · ").map(tag => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-white/25 bg-white/10 px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-white/80 backdrop-blur-md md:text-[11px]"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </Link>
-    </motion.div>
-  );
-}
-
 export function ServicesSection() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const pillRailRef = useRef<HTMLDivElement>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  const syncPillRail = useCallback((idx: number) => {
+    const rail = pillRailRef.current;
+    if (!rail) return;
+    const pill = rail.children[idx] as HTMLElement | undefined;
+    if (!pill) return;
+    const target = pill.offsetLeft - rail.clientWidth / 2 + pill.offsetWidth / 2;
+    rail.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+  }, []);
+
+  const handleTrackScroll = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const center = el.scrollLeft + el.clientWidth / 2;
+    const children = Array.from(el.children) as HTMLElement[];
+    let best = 0;
+    let bestDist = Infinity;
+    children.forEach((child, i) => {
+      const childCenter = child.offsetLeft + child.offsetWidth / 2;
+      const dist = Math.abs(childCenter - center);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    });
+    setActiveIdx((prev) => {
+      if (prev !== best) syncPillRail(best);
+      return best;
+    });
+  }, [syncPillRail]);
+
+  const jumpToCapability = (idx: number) => {
+    const el = trackRef.current;
+    const clamped = Math.max(0, Math.min(CAPABILITIES.length - 1, idx));
+    setActiveIdx(clamped);
+    syncPillRail(clamped);
+    if (!el || window.innerWidth >= 768) return;
+    const child = el.children[clamped] as HTMLElement | undefined;
+    if (child) {
+      const targetLeft = child.offsetLeft - (el.clientWidth - child.offsetWidth) / 2;
+      el.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    }
+  };
+
   return (
     <section
       id="services"
-      className="relative w-full py-12 md:py-16 overflow-hidden bg-transparent"
+      className="py-8 md:py-10 bg-white border-t border-[rgba(18,19,23,0.08)]"
     >
-
-      <div className="max-w-[1400px] mx-auto px-4 md:px-8 relative z-10">
-        <ScrollReveal className="mb-8 md:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-          <div>
-            <div className="mb-4 flex items-center gap-3">
-              <span className="text-[#05050A] font-['Inter'] text-[14px] font-medium uppercase tracking-[0.1em] opacity-50">02 — Capabilities</span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        {/* Top Editorial Intro (Antigravity Proportion) */}
+        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-8 mb-5 md:mb-5">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2.5 mb-2">
+              <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
+              <span className="font-['JetBrains_Mono'] text-xs font-medium uppercase tracking-[0.15em] text-[#374151]">
+                EVERYTHING WE BUILD
+              </span>
             </div>
+
+            <h2 className="text-[clamp(1.75rem,4.2vw,2.6rem)] leading-[1.08] tracking-[-0.028em] font-[450] text-[#121317] mb-1.5">
+              Custom software for every part of your operation.
+            </h2>
+
+            <p className="text-[14px] md:text-[15.5px] text-[#374151] leading-[1.5] max-w-2xl">
+              One accountable engineering team for your workflows, databases, customer-facing web platforms, UI design, and automation — built cleanly without agency bloat.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
+            <Link
+              to="/capabilities"
+              className="arch-cta-primary min-h-[44px] px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-sm font-medium inline-flex items-center gap-2 active:scale-[0.97]"
+            >
+              <span>Explore all capabilities</span>
+              <ArrowRight size={15} className="shrink-0" />
+            </Link>
+            <Link
+              to="/resources/case-studies"
+              className="arch-cta-secondary min-h-[44px] px-5 py-2.5 sm:py-3 rounded-full text-sm font-medium inline-flex items-center active:scale-[0.97]"
+            >
+              See live proof
+            </Link>
           </div>
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-          {CARDS.map((card, i) => (
-            <div key={card.id} className={card.isWide ? "md:col-span-2" : "md:col-span-1"}>
-              <ServiceCard card={card} delay={i * 0.1} />
-            </div>
-          ))}
+        {/* Quick-Jump Capability Tabs (All viewports: single-screen tabbed inspection on md:+ AND pill rail on mobile!) */}
+        <div tabIndex={0}
+          ref={pillRailRef}
+          role="tablist"
+          aria-label="Quick-jump capability index"
+          className="flex items-center gap-2 overflow-x-auto hide-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-3 mb-2 md:mb-4"
+        >
+          {CAPABILITIES.map((cap, idx) => {
+            const active = idx === activeIdx;
+            const t = getDomainTheme(cap.themeKey);
+            return (
+              <button
+                key={cap.num}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => jumpToCapability(idx)}
+                className={`min-h-[44px] px-3.5 md:px-4 py-2 rounded-full text-xs md:text-[13px] font-medium shrink-0 inline-flex items-center gap-1.5 border transition-all active:scale-[0.97] cursor-pointer ${
+                  active
+                    ? "bg-[#121317] text-white border-[#121317] shadow-xs"
+                    : "bg-[#F8F9FC] hover:bg-[#EFF2F7] text-[#374151] border-[rgba(18,19,23,0.08)]"
+                }`}
+              >
+                <span
+                  className="font-['JetBrains_Mono'] text-[11px]"
+                  style={{ color: active ? "#F2B48A" : t.accentDarkHex }}
+                >
+                  {cap.num}
+                </span>
+                <span>{cap.shortLabel}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Mobile Touch-Snap Carousel (<768px) / Viewport-Fitted Interactive Split Stage (md:+) */}
+        <ScrollReveal y={20}>
+          <div tabIndex={0}
+            ref={trackRef}
+            onScroll={handleTrackScroll}
+            className="flex overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3 pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scroll-pl-4 scroll-smooth md:border-t md:border-b md:border-[rgba(18,19,23,0.08)] md:py-7 lg:py-8"
+          >
+            {CAPABILITIES.map((cap, idx) => {
+              const Icon = cap.Icon;
+              const t = getDomainTheme(cap.themeKey);
+              const reverseDesktop = idx % 2 === 1;
+              const isSelectedDesktop = idx === activeIdx;
+
+              return (
+                <div
+                  key={cap.num}
+                  className={`w-[82vw] max-w-[316px] shrink-0 snap-start rounded-2xl border border-[rgba(18,19,23,0.09)] bg-white p-4 shadow-[0_8px_24px_rgba(18,19,23,0.05)] flex flex-col justify-between md:w-full md:max-w-none md:shrink md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:grid-cols-12 md:gap-6 lg:gap-12 md:items-center ${
+                    isSelectedDesktop ? "md:grid" : "md:hidden"
+                  }`}
+                >
+                  {/* Copy Column */}
+                  <div
+                    className={`order-2 flex-1 flex flex-col justify-between md:block md:col-span-5 ${
+                      reverseDesktop ? "lg:order-2" : "lg:order-1"
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center gap-2.5 md:gap-3 mb-2 md:mb-3">
+                        <Icon size={20} strokeWidth={1.65} style={{ color: t.accentHex }} aria-hidden="true" />
+                        <span
+                          className="font-['JetBrains_Mono'] text-xs font-medium tracking-wider"
+                          style={{ color: t.accentDarkHex }}
+                        >
+                          {cap.num}
+                        </span>
+                      </div>
+
+                      <h3 className="text-[19px] md:text-[26px] lg:text-[32px] font-[450] tracking-[-0.025em] leading-[1.15] md:leading-[1.1] text-[#121317] mb-2 md:mb-3 line-clamp-2">
+                        {cap.title}
+                      </h3>
+
+                      <p className="text-[13.5px] md:text-[14.5px] lg:text-[15.5px] text-[#45474D] leading-[1.52] md:leading-[1.6] mb-3.5 md:mb-5 line-clamp-3 md:line-clamp-none">
+                        {cap.desc}
+                      </p>
+
+                      <div className="flex flex-wrap gap-1.5 md:gap-2 mb-4 md:mb-6">
+                        {cap.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="inline-flex items-center gap-1.5 px-2.5 md:px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] text-[11px] md:text-xs font-medium text-[#45474D]"
+                          >
+                            <Check size={11} style={{ color: t.accentHex }} className="shrink-0" aria-hidden="true" />
+                            <span>{tag}</span>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <Link
+                      to={cap.href}
+                      className="group min-h-[44px] w-full md:w-auto max-w-full justify-between md:justify-start px-4 md:px-6 py-2.5 md:py-3 rounded-full bg-[#EFF2F7] hover:bg-[#121317] md:hover:-translate-y-0.5 md:hover:shadow-[0_10px_24px_rgba(18,19,23,0.12)] active:scale-[0.97] text-[#121317] hover:text-white text-[13px] md:text-sm font-medium inline-flex items-center gap-2 transition-all duration-300"
+                    >
+                      <span className="truncate">Explore {cap.title}</span>
+                      <ArrowRight
+                        size={15}
+                        className="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+                      />
+                    </Link>
+                  </div>
+
+                  {/* Cohesive Studio Frame with Dedicated Bottom Chrome & Elevated Hover Physics */}
+                  <div
+                    className={`order-1 mb-3.5 md:mb-0 md:col-span-7 ${
+                      reverseDesktop ? "lg:order-1" : "lg:order-2"
+                    }`}
+                  >
+                    <Link
+                      to={cap.href}
+                      style={{ "--bento-accent": t.accentHex } as CSSProperties}
+                      className={`group arch-bento-card block rounded-xl md:rounded-[24px] lg:rounded-[28px] border overflow-hidden active:scale-[0.985] ${
+                        cap.dark
+                          ? "bg-[#161922] border-white/12 shadow-[0_14px_34px_rgba(6,10,22,0.28)] md:shadow-[0_24px_60px_rgba(6,10,22,0.36)]"
+                          : "bg-white border-[rgba(18,19,23,0.09)] shadow-[0_8px_24px_rgba(18,19,23,0.05)] md:shadow-[0_18px_48px_rgba(18,19,23,0.06)]"
+                      }`}
+                    >
+                      <ParallaxMediaStage
+                        src={cap.image}
+                        alt={cap.imageAlt}
+                        dark={cap.dark}
+                        aspectClass="aspect-[16/10]"
+                        framed
+                        priority
+                      >
+                        <div
+                          className={`pointer-events-none absolute inset-0 ring-1 ring-inset transition-colors duration-300 ${
+                            cap.dark
+                              ? "ring-white/[0.06] group-hover:ring-white/20"
+                              : "ring-black/[0.04] group-hover:ring-black/10"
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </ParallaxMediaStage>
+
+                      <div
+                        className={`px-3.5 py-2.5 sm:px-6 sm:py-3.5 flex items-center justify-between gap-2.5 border-t transition-colors duration-300 ${
+                          cap.dark
+                            ? "bg-[#14161F] group-hover:bg-[#191C27] border-white/10 text-white"
+                            : "bg-[#F8F9FC] group-hover:bg-white border-[rgba(18,19,23,0.07)] text-[#121317]"
+                        }`}
+                      >
+                        <span
+                          className={`font-['JetBrains_Mono'] text-[10.5px] sm:text-xs font-medium uppercase tracking-[0.12em] sm:tracking-[0.13em] truncate transition-colors duration-300 ${
+                            cap.dark ? "text-[#C8CDD8] group-hover:text-white" : "text-[#4B5563] group-hover:text-[#121317]"
+                          }`}
+                        >
+                          {cap.stageTag}
+                        </span>
+                        <span
+                          className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center border shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:translate-x-0.5 ${
+                            cap.dark
+                              ? "bg-white/10 border-white/15 text-white group-hover:bg-[#B54D25] group-hover:border-[#CD5E33]"
+                              : "bg-white border-[rgba(18,19,23,0.1)] text-[#121317] shadow-xs group-hover:bg-[#121317] group-hover:border-[#121317] group-hover:text-white"
+                          }`}
+                          aria-hidden="true"
+                        >
+                          <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+                        </span>
+                      </div>
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </ScrollReveal>
+
+        {/* Mobile Active Dot Indicator (<768px only) */}
+        <div className="mt-1.5 flex md:hidden items-center justify-center" role="tablist" aria-label="Capability slide progress">
+          {CAPABILITIES.map((cap, idx) => {
+            const active = idx === activeIdx;
+            return (
+              <button
+                key={cap.num}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-label={`View capability ${cap.num}: ${cap.title}`}
+                onClick={() => jumpToCapability(idx)}
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer active:scale-[0.94]"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                    active ? "w-6 bg-[#B54D25]" : "w-1.5 bg-[#121317]/20"
+                  }`}
+                />
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

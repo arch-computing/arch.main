@@ -1,451 +1,293 @@
-import { useEffect, useRef, useState, useCallback } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
+import { ChevronLeft, ChevronRight, ArrowUpRight, GraduationCap, Store, HeartPulse, Globe2, Briefcase } from "lucide-react";
+import { DomainThemeKey, getDomainTheme } from "../data/domainThemes";
+import { ScrollReveal } from "./shared/ScrollMotion";
 
-// Gradient colors removed here; we will use a true Canvas LinearGradient in the render loop
-
-type ShapeType = "default" | "brackets" | "network";
-
-/**
- * Rasterize a shape on an offscreen canvas and return sampled pixel positions.
- * Positions are returned in the coordinate space of the target area.
- */
-function getShapePoints(
-  shape: ShapeType,
-  areaX: number,
-  areaY: number,
-  areaW: number,
-  areaH: number
-): { x: number; y: number }[] {
-  if (shape === "default") return [];
-
-  const size = 200;
-  const offscreen = document.createElement("canvas");
-  offscreen.width = size;
-  offscreen.height = size;
-  const ctx = offscreen.getContext("2d");
-  if (!ctx) return [];
-
-  ctx.clearRect(0, 0, size, size);
-  ctx.fillStyle = "#000";
-  ctx.strokeStyle = "#000";
-
-  if (shape === "brackets") {
-    // Bold weight to give the particles a thicker, more solid area to fill
-    ctx.font = '700 240px "Space Grotesk", sans-serif';
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("{  }", size / 2, size / 2);
-  } else {
-    // Network: 5 circles connected by lines
-    ctx.lineWidth = 10;
-    const cx = size / 2, cy = size / 2, r = 55;
-    const nodes: { x: number; y: number }[] = [];
-    for (let i = 0; i < 5; i++) {
-      const angle = (i * Math.PI * 2) / 5 - Math.PI / 2;
-      const nx = cx + Math.cos(angle) * r;
-      const ny = cy + Math.sin(angle) * r;
-      nodes.push({ x: nx, y: ny });
-      ctx.beginPath();
-      ctx.arc(nx, ny, 25, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    ctx.lineWidth = 6;
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        ctx.beginPath();
-        ctx.moveTo(nodes[i].x, nodes[i].y);
-        ctx.lineTo(nodes[j].x, nodes[j].y);
-        ctx.stroke();
-      }
-    }
-  }
-
-  const imgData = ctx.getImageData(0, 0, size, size);
-  const points: { x: number; y: number }[] = [];
-  const step = 2; // Sample more densely for sharper shapes
-
-  const scale = Math.min(areaW * 0.45, areaH * 0.45) / size;
-  const centerX = areaX + areaW / 2;
-  const centerY = areaY + areaH / 2;
-
-  for (let y = 0; y < size; y += step) {
-    for (let x = 0; x < size; x += step) {
-      const i = (y * size + x) * 4;
-      if (imgData.data[i + 3] > 40) {
-        points.push({
-          x: centerX + (x - size / 2) * scale,
-          y: centerY + (y - size / 2) * scale,
-        });
-      }
-    }
-  }
-  return points;
-}
+const SECTORS: {
+  id: string;
+  themeKey: DomainThemeKey;
+  icon: typeof GraduationCap;
+  eyebrow: string;
+  title: string;
+  desc: string;
+  badge: string;
+  image: string;
+  href: string;
+}[] = [
+  {
+    id: "education",
+    themeKey: "education",
+    icon: GraduationCap,
+    eyebrow: "EDUCATION · VERIFIED PRODUCTION",
+    title: "Schools & Training Institutions",
+    desc: "Marks pipelines, bilingual PDF report cards, daily roll call, fees tracking, and parent communication tools engineered for offline resilience.",
+    badge: "Live proof: 207 learners & 1,600+ records",
+    image: "/assets/arch/media/sector-education.png",
+    href: "/solutions/education",
+  },
+  {
+    id: "smes",
+    themeKey: "retail",
+    icon: Store,
+    eyebrow: "SMES & RETAIL",
+    title: "Shops, Distributors & Growing Teams",
+    desc: "POS & stock dashboards, supplier tracking, Mobile Money reconciliation, and clean customer storefronts built for fast everyday operations.",
+    badge: "POS, stock & MoMo reconciliation",
+    image: "/assets/arch/media/sector-commerce.png",
+    href: "/solutions/retail-smes",
+  },
+  {
+    id: "healthcare",
+    themeKey: "healthcare",
+    icon: HeartPulse,
+    eyebrow: "HEALTHCARE",
+    title: "Clinics & Health Practices",
+    desc: "Patient intake queues, appointment scheduling, role-scoped clinical records, and automated WhatsApp appointment reminders.",
+    badge: "Structured permissions",
+    image: "/assets/arch/media/sector-healthcare.png",
+    href: "/solutions/healthcare",
+  },
+  {
+    id: "ngos",
+    themeKey: "ngo",
+    icon: Globe2,
+    eyebrow: "NGOS & ORGANIZATIONS",
+    title: "Non-Profits & Field Programmes",
+    desc: "Field data collection synced cleanly into central dashboards, beneficiary tracking, and automated donor reporting workflows.",
+    badge: "Offline-capable forms",
+    image: "/assets/arch/media/sector-ngo.png",
+    href: "/solutions/ngos-field-ops",
+  },
+  {
+    id: "professional",
+    themeKey: "professional",
+    icon: Briefcase,
+    eyebrow: "PROFESSIONAL SERVICES",
+    title: "Consultancies, Law & Agencies",
+    desc: "Client portals, automated document intake, invoice/receipt matching, and authoritative company websites designed for trust.",
+    badge: "Full source ownership",
+    image: "/assets/arch/media/sector-professional.png",
+    href: "/solutions/professional-services",
+  },
+];
 
 export function TargetAudienceSection() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
-  const activeShapeRef = useRef<ShapeType>("default");
-  const shapePointsRef = useRef<{ x: number; y: number }[]>([]);
-  const [isMobile, setIsMobile] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
 
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
+  const syncScrollState = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const left = el.scrollLeft;
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const section = sectionRef.current;
-    if (!canvas || !section) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    setCanPrev(left > 12);
+    setCanNext(left < maxScroll - 12);
 
-    let width = 0;
-    let height = 0;
-    let sectionTop = 0;
-    let sectionLeft = 0;
-    let animationFrameId: number;
+    const children = Array.from(el.children) as HTMLElement[];
+    if (children.length === 0) return;
 
-    const setCanvasSize = () => {
-      const rect = section.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
-      sectionTop = rect.top;
-      sectionLeft = rect.left;
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      // Rebuild shape points if a shape is active
-      if (activeShapeRef.current !== "default") {
-        rebuildShapePoints(activeShapeRef.current);
+    const refPoint = window.innerWidth < 640 ? left + el.clientWidth / 2 : left;
+    let closest = 0;
+    let closestDist = Infinity;
+    children.forEach((child, idx) => {
+      const anchor =
+        window.innerWidth < 640 ? child.offsetLeft + child.offsetWidth / 2 : child.offsetLeft;
+      const dist = Math.abs(anchor - refPoint);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closest = idx;
       }
-    };
-
-    setCanvasSize();
-
-    const mobile = width < 768;
-    const particleCount = mobile ? 600 : 1500;
-
-    // Particle structure
-    const particles: {
-      x: number; y: number;
-      baseX: number; baseY: number;
-      targetX: number; targetY: number;
-      vx: number; vy: number;
-      radius: number;
-      opacity: number; targetOpacity: number;
-    }[] = Array.from({ length: particleCount }, () => {
-      const x = Math.random() * width;
-      const y = Math.random() * height;
-      return {
-        x, y,
-        baseX: x, baseY: y,
-        targetX: x, targetY: y,
-        vx: shouldReduceMotion ? 0 : (Math.random() - 0.5) * 0.5,
-        vy: shouldReduceMotion ? 0 : (Math.random() - 0.5) * 0.5,
-        // Slightly larger for visibility
-        radius: Math.random() * 2.0 + 1.0,
-        opacity: 0,
-        targetOpacity: 0.2 + Math.random() * 0.8,
-      };
     });
-
-    let mouseX = -9999;
-    let mouseY = -9999;
-    let isMousePresent = false;
-    let shapeBlend = 0;
-    let targetShapeBlend = 0;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      if (shouldReduceMotion) return;
-      const rect = section.getBoundingClientRect();
-      mouseX = e.clientX - rect.left;
-      mouseY = e.clientY - rect.top;
-      isMousePresent = true;
-    };
-
-    const handleMouseLeave = () => {
-      isMousePresent = false;
-      mouseX = -9999;
-      mouseY = -9999;
-    };
-
-    section.addEventListener("mousemove", handleMouseMove);
-    section.addEventListener("mouseleave", handleMouseLeave);
-    window.addEventListener("resize", setCanvasSize);
-
-    // Shape management
-    const rebuildShapePoints = (shape: ShapeType) => {
-      if (shape === "default") {
-        shapePointsRef.current = [];
-        return;
-      }
-      const halfW = width / 2;
-      if (shape === "brackets") {
-        shapePointsRef.current = getShapePoints(shape, 0, 0, halfW, height);
-      } else {
-        shapePointsRef.current = getShapePoints(shape, halfW, 0, halfW, height);
-      }
-      // Assign targets
-      const pts = shapePointsRef.current;
-      if (pts.length > 0) {
-        for (const p of particles) {
-          const pt = pts[Math.floor(Math.random() * pts.length)];
-          // Zero jitter: snap precisely to the sampled shape points for extreme sharpness
-          p.targetX = pt.x;
-          p.targetY = pt.y;
-        }
-      }
-    };
-
-    // Expose shape setter
-    (section as any).__setShape = (shape: ShapeType) => {
-      activeShapeRef.current = shape;
-      targetShapeBlend = shape === "default" ? 0 : 1;
-      rebuildShapePoints(shape);
-      if (shape === "default") {
-        for (const p of particles) {
-          p.targetX = p.baseX;
-          p.targetY = p.baseY;
-        }
-      }
-    };
-
-    // ─── Render loop (same structure as hero) ───
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      if (document.visibilityState === "hidden") {
-        animationFrameId = requestAnimationFrame(render);
-        return;
-      }
-
-      // Smooth blend
-      shapeBlend += (targetShapeBlend - shapeBlend) * 0.04;
-
-      // Create the logo's linear gradient spanning the entire width of the canvas
-      const gradient = ctx.createLinearGradient(0, 0, width, 0);
-      gradient.addColorStop(0, "#3528eb"); // Indigo
-      ctx.fillStyle = gradient;
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        if (!shouldReduceMotion) {
-          if (shapeBlend > 0.01) {
-            // Stronger spring and heavier dampening to snap instantly into the tight shapes
-            const dx = p.targetX - p.x;
-            const dy = p.targetY - p.y;
-            p.vx += dx * 0.08;
-            p.vy += dy * 0.08;
-            p.vx *= 0.82;
-            p.vy *= 0.82;
-          } else {
-            // Normal drift (same as hero)
-            p.x += p.vx;
-            p.y += p.vy;
-          }
-
-          // Mouse repulsion (same as hero section)
-          if (isMousePresent) {
-            const dx = p.x - mouseX;
-            const dy = p.y - mouseY;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            const repelRadius = 120;
-
-            if (dist < repelRadius && dist > 0) {
-              const force = (repelRadius - dist) / repelRadius;
-              p.vx += (dx / dist) * force * 1.5;
-              p.vy += (dy / dist) * force * 1.5;
-            }
-          }
-
-          // Apply velocity
-          p.x += p.vx;
-          p.y += p.vy;
-
-          // Bounce off edges (same as hero)
-          if (p.x < 0 || p.x > width) p.vx *= -1;
-          if (p.y < 0 || p.y > height) p.vy *= -1;
-          p.x = Math.max(0, Math.min(width, p.x));
-          p.y = Math.max(0, Math.min(height, p.y));
-        }
-
-        // Fade in (same as hero)
-        if (p.opacity < p.targetOpacity) {
-          p.opacity += 0.01;
-        }
-
-        // Draw with high performance
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.globalAlpha = p.opacity;
-        ctx.fill();
-      }
-
-      animationFrameId = requestAnimationFrame(render);
-    };
-
-    render();
-
-    return () => {
-      section.removeEventListener("mousemove", handleMouseMove);
-      section.removeEventListener("mouseleave", handleMouseLeave);
-      window.removeEventListener("resize", setCanvasSize);
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, [shouldReduceMotion]);
-
-  const setShape = useCallback((shape: ShapeType) => {
-    const section = sectionRef.current;
-    if (section && (section as any).__setShape) {
-      (section as any).__setShape(shape);
-    }
+    setActiveIndex(closest);
   }, []);
 
-  // ─── Desktop Layout ───
-  if (!isMobile) {
-    return (
-      <div ref={sectionRef} className="w-full bg-white relative overflow-hidden" style={{ minHeight: '600px' }}>
-        {/* Canvas — exact same pattern as hero */}
-        <canvas
-          ref={canvasRef}
-          className="absolute inset-0 pointer-events-none z-0"
-          aria-hidden="true"
-        />
+  useEffect(() => {
+    syncScrollState();
+    window.addEventListener("resize", syncScrollState, { passive: true });
+    return () => window.removeEventListener("resize", syncScrollState);
+  }, [syncScrollState]);
 
-        {/* Content — two perfectly equal columns */}
-        <div className="relative z-10 max-w-[1600px] mx-auto w-full grid grid-cols-2 min-h-[600px]">
+  const scrollToIndex = (index: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(SECTORS.length - 1, index));
+    const child = el.children[clamped] as HTMLElement | undefined;
+    if (child) {
+      const targetLeft =
+        window.innerWidth < 640
+          ? child.offsetLeft - (el.clientWidth - child.offsetWidth) / 2
+          : child.offsetLeft;
+      el.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+      setActiveIndex(clamped);
+      setCanPrev(clamped > 0);
+      setCanNext(clamped < SECTORS.length - 1);
+    }
+  };
 
-          {/* Left Column — Startups */}
-          <div
-            className="flex flex-col items-center justify-center text-center py-24 px-8 cursor-default"
-            onMouseEnter={() => setShape("brackets")}
-            onMouseLeave={() => setShape("default")}
-          >
-            <div className="bg-white/80 backdrop-blur-md border border-gray-100 rounded-full px-5 py-2 mb-10 shadow-sm">
-              <span className="text-[11px] font-['Inter'] font-semibold text-[#111111] tracking-widest uppercase">
-                Launch &amp; Grow
-              </span>
-            </div>
-            <h2 className="text-[44px] md:text-[56px] leading-[1.05] font-['Space_Grotesk'] text-[#111111] font-normal tracking-tight mb-14">
-              For startups
-              <br />
-              <span className="text-gray-400 font-light">Achieve new heights</span>
-            </h2>
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="btn-primary flex items-center gap-1 group px-8 py-3 text-[15px]"
-            >
-              <span className="gradient-glow-hover">Start Project</span>
-              <ArrowUpRight size={18} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 icon-glow-hover" />
-            </motion.button>
-          </div>
+  const scrollByCard = (dir: -1 | 1) => {
+    scrollToIndex(activeIndex + dir);
+  };
 
-          {/* Right Column — Organizations */}
-          <div
-            className="flex flex-col items-center justify-center text-center py-24 px-8 cursor-default"
-            onMouseEnter={() => setShape("network")}
-            onMouseLeave={() => setShape("default")}
-          >
-            <div className="bg-white/80 backdrop-blur-md border border-gray-100 rounded-full px-5 py-2 mb-10 shadow-sm">
-              <span className="text-[11px] font-['Inter'] font-semibold text-[#111111] tracking-widest uppercase">
-                Enterprise Scale
-              </span>
-            </div>
-            <h2 className="text-[44px] md:text-[56px] leading-[1.05] font-['Space_Grotesk'] text-[#111111] font-normal tracking-tight mb-14">
-              For organizations
-              <br />
-              <span className="text-gray-400 font-light">Level up your digital operations</span>
-            </h2>
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="flex items-center gap-1 group bg-[#F8F9FA] border border-gray-200 text-[#111111] hover:bg-white hover:border-gray-300 transition-colors duration-300 rounded-full px-8 py-3 text-[15px] font-medium shadow-lg shadow-black/5"
-            >
-              <span className="gradient-glow-hover">View Case Studies</span>
-              <ArrowUpRight size={18} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 icon-glow-hover" />
-            </motion.button>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // ─── Mobile Layout ───
   return (
-    <div ref={sectionRef} className="w-full bg-white relative overflow-hidden">
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 pointer-events-none z-0"
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 flex flex-col">
-        {/* Card 1 */}
-        <div
-          className="flex flex-col items-center justify-center text-center py-20 px-6 min-h-[380px]"
-          onTouchStart={() => setShape("brackets")}
-          onTouchEnd={() => setShape("default")}
-        >
-          <div className="bg-white/80 backdrop-blur-md border border-gray-100 rounded-full px-4 py-1.5 mb-6 shadow-sm">
-            <span className="text-[10px] font-['Inter'] font-semibold text-[#111111] tracking-[0.15em] uppercase">
-              Launch &amp; Grow
-            </span>
+    <section className="py-8 md:py-11 bg-white border-t border-[rgba(18,19,23,0.08)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        {/* Header */}
+        <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-6 mb-4 md:mb-5">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2.5 mb-2">
+              <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
+              <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
+                SECTORS WE SERVE
+              </span>
+            </div>
+            <h2 className="text-[clamp(1.75rem,4.2vw,2.6rem)] leading-[1.08] tracking-[-0.028em] font-[450] text-[#121317]">
+              Built for organizations across Uganda and beyond.
+            </h2>
           </div>
-          <h2 className="text-[32px] leading-[1.1] font-['Space_Grotesk'] text-[#111111] font-normal tracking-tight mb-3">
-            For startups
-          </h2>
-          <p className="text-[18px] font-['Space_Grotesk'] text-gray-400 font-light mb-10">
-            Achieve new heights
-          </p>
-          <motion.button
-            whileTap={{ scale: 0.96 }}
-            className="btn-primary flex items-center gap-1 group px-7 py-2.5 text-[14px]"
+
+          <Link
+            to="/use-cases"
+            className="w-fit min-h-[44px] px-5 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] active:scale-[0.97] border border-[rgba(18,19,23,0.09)] text-sm font-medium text-[#121317] inline-flex items-center gap-2 transition-all shrink-0"
           >
-            <span>Start Project</span>
-            <ArrowUpRight size={16} />
-          </motion.button>
-        </div>
+            <span>Explore all use cases</span>
+            <ArrowUpRight size={15} className="text-[#B54D25] shrink-0" />
+          </Link>
+        </ScrollReveal>
 
-        <div className="mx-auto w-16 h-px bg-gray-200" />
+        {/* Horizontal Snap Visual Carousel — explicit width bounds prevent intrinsic img blow-up */}
+        <ScrollReveal y={20} className="relative">
+          <div tabIndex={0}
+            ref={trackRef}
+            onScroll={syncScrollState}
+            className="flex gap-3 sm:gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pr-8 scroll-pl-4 scroll-smooth"
+          >
+            {SECTORS.map((sec) => {
+              const Icon = sec.icon;
+              const t = getDomainTheme(sec.themeKey);
+              return (
+                <Link
+                  key={sec.id}
+                  to={sec.href}
+                  className="group w-[82vw] max-w-[308px] sm:w-[330px] md:w-[348px] lg:w-[384px] sm:max-w-[384px] shrink-0 snap-start rounded-2xl sm:rounded-[24px] bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] hover:border-[rgba(18,19,23,0.18)] overflow-hidden flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(18,19,23,0.06)] active:scale-[0.98]"
+                >
+                  <div>
+                    {/* Upper Studio Visual Cover */}
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[rgba(18,19,23,0.08)] bg-[#151820]">
+                      <img
+                        src={sec.image}
+                        alt={sec.title}
+                        loading="eager"
+                        decoding="async"
+                        className="w-full h-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                      />
+                      <div
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121317]/35 via-transparent to-transparent ring-1 ring-inset ring-white/[0.08]"
+                        aria-hidden="true"
+                      />
+                    </div>
 
-        {/* Card 2 */}
-        <div
-          className="flex flex-col items-center justify-center text-center py-20 px-6 min-h-[380px]"
-          onTouchStart={() => setShape("network")}
-          onTouchEnd={() => setShape("default")}
-        >
-          <div className="bg-white/80 backdrop-blur-md border border-gray-100 rounded-full px-4 py-1.5 mb-6 shadow-sm">
-            <span className="text-[10px] font-['Inter'] font-semibold text-[#111111] tracking-[0.15em] uppercase">
-              Enterprise Scale
-            </span>
+                    <div className="p-4 sm:p-5">
+                      <div className="flex items-center justify-between gap-2.5 mb-2">
+                        <div className="inline-flex items-center gap-2 min-w-0">
+                          <Icon
+                            size={17}
+                            strokeWidth={1.65}
+                            style={{ color: t.accentHex }}
+                            className="shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span
+                            className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.12em] truncate"
+                            style={{ color: t.accentDarkHex }}
+                          >
+                            {sec.eyebrow}
+                          </span>
+                        </div>
+                        <ArrowUpRight
+                          size={16}
+                          className="shrink-0 text-[#6B7280] group-hover:text-[#121317] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                        />
+                      </div>
+
+                      <h3 className="text-[17px] sm:text-[18.5px] font-[500] tracking-[-0.02em] text-[#121317] mb-1.5 line-clamp-2">
+                        {sec.title}
+                      </h3>
+                      <p className="text-[13.5px] sm:text-[14px] text-[#45474D] leading-[1.5] line-clamp-2 sm:line-clamp-3">
+                        {sec.desc}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="px-4 sm:px-5 py-3 border-t border-[rgba(18,19,23,0.07)] text-xs font-medium text-[#121317] flex items-center justify-between gap-2">
+                    <span className="truncate">{sec.badge}</span>
+                    <span style={{ color: t.accentHex }} className="font-['JetBrains_Mono'] text-[11px] shrink-0">
+                      View setup
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
-          <h2 className="text-[32px] leading-[1.1] font-['Space_Grotesk'] text-[#111111] font-normal tracking-tight mb-3">
-            For organizations
-          </h2>
-          <p className="text-[18px] font-['Space_Grotesk'] text-gray-400 font-light mb-10">
-            Level up your digital operations
-          </p>
-          <motion.button
-            whileTap={{ scale: 0.96 }}
-            className="flex items-center gap-1 group bg-[#F8F9FA] border border-gray-200 text-[#111111] rounded-full px-7 py-2.5 text-[14px] font-medium shadow-lg shadow-black/5"
-          >
-            <span>View Case Studies</span>
-            <ArrowUpRight size={16} />
-          </motion.button>
+          <div
+            className="hidden sm:block pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-white to-transparent"
+            aria-hidden="true"
+          />
+        </ScrollReveal>
+
+        {/* Antigravity Unified Capsule Controls + 44px Touch Progress Dots (Mobile & Desktop) */}
+        <div className="mt-3 sm:mt-4 flex flex-wrap items-center justify-center sm:justify-center gap-x-4 gap-y-2">
+          {/* Interactive Progress Dots */}
+          <div className="flex items-center" role="tablist" aria-label="Select sector slide">
+            {SECTORS.map((sec, idx) => {
+              const active = idx === activeIndex;
+              return (
+                <button
+                  key={sec.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-label={`Jump to ${sec.title}`}
+                  onClick={() => scrollToIndex(idx)}
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer active:scale-[0.94]"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-all duration-300 ${
+                      active ? "w-6 bg-[#B54D25]" : "w-1.5 bg-[#121317]/20"
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Joined Previous / Next Pill Capsule */}
+          <div className="inline-flex items-center rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.1)] p-1 shadow-xs">
+            <button
+              type="button"
+              onClick={() => scrollByCard(-1)}
+              disabled={!canPrev}
+              aria-label="Scroll sectors left"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-[#121317] hover:bg-white active:scale-[0.95] disabled:opacity-35 disabled:pointer-events-none transition-all cursor-pointer"
+            >
+              <ChevronLeft size={17} />
+            </button>
+            <div className="w-px h-4 bg-[rgba(18,19,23,0.1)]" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={() => scrollByCard(1)}
+              disabled={!canNext}
+              aria-label="Scroll sectors right"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-[#121317] hover:bg-white active:scale-[0.95] disabled:opacity-35 disabled:pointer-events-none transition-all cursor-pointer"
+            >
+              <ChevronRight size={17} />
+            </button>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

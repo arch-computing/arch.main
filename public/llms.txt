@@ -1,0 +1,41 @@
+# Arch Computing — Owned Software Systems, Web Platforms, Databases & Arch Agent AI
+
+> Arch Computing is a Ugandan software engineering studio (Kampala & Mukono) building custom operational software, relational databases, web & e-commerce platforms, product design systems, and Arch Agent — our 24/7 digital customer support employee platform ($15+/mo) and custom AI engineering practice.
+
+Email: archcomputing3@gmail.com | Phone / WhatsApp: +256 762 336 559 (https://wa.me/256762336559)
+Experience: 3 years of engineering experience | Area Served: Uganda & Worldwide (remote)
+
+## Verified Commercial Commitments
+- Typical Delivery Timelines: 2–4 weeks for standard web and software builds; 1–2 weeks for focused automation sprints (estimates agreed in writing per project).
+- Payment Methods: Card (USD) and Mobile Money (MTN MoMo & Airtel Money, UGX).
+- Milestone Delivery: Client sign-off at agreed stages before releasing the next milestone payment.
+- Source Code & Design Handover: 100% of custom deliverable Source Code and Design Files are handed over to the client upon full payment (excluding third-party open-source packages and Arch Computing's pre-existing proprietary platforms).
+
+## Flagship AI Platform — Arch Agent (/products/arch-agent)
+- Multi-tenant digital customer support employee built on FastAPI + PostgreSQL 17 schema-per-tenant isolation (10 platform tables + 28 tenant tables per organization, 100% RLS).
+- Published SaaS Tiers: Starter $15/mo ($12/mo yearly, Web & Email), Pro $49/mo ($39/mo yearly, adds WhatsApp, Instagram, SMS & Slack + 5 SDKs), Enterprise $115+/mo ($92+/mo yearly, dedicated onboarding & custom volumes).
+- Key Capabilities: 4-check Human-Grade Precision Gate (40/30/15/15 rubric), <2ms compiled BM25 + N-Gram RAG retrieval, 6 omnichannels, 8 industry blueprints, and 5 developer SDKs (Flutter, React Native, React, iOS, Android).
+
+## Verified Production Proof (School Identity Redacted)
+- Smart Report Engine v2 (/products/smart-report-engine): Production Ugandan school operations platform.
+- Metrics: 1 system in production, 207 enrolled learners, 19 active staff, used by 20+ teachers, 19 active cohorts, 1,600+ marks records logged.
+- Technical Stack: React, PostgreSQL/Supabase, IndexedDB offline-first synchronization, bilingual English/Arabic RTL-LTR report generation.
+
+## Core Services
+- Software & Data Systems (/services/software-development): Custom operational platforms, internal dashboards, POS & inventory tools, and Mobile Money integrations.
+- Web & E-Commerce (/services/web): High-speed custom websites, portals, and MTN MoMo / Airtel Money online stores.
+- Database Architecture (/services/database): Clean PostgreSQL schema design, spreadsheet-to-database migrations, offline sync, and role-based security.
+- Arch Agent Custom AI Engineering (/services/aura-ai): Private read-only SQL/RAG assistants, WhatsApp business triage, and human-gated agentic workflows.
+- Brand, Product Design & Ads Studio (/services/design): UI/UX systems, Figma design tokens, product launch films, and brand identities.
+
+## Navigation
+- Home: /
+- Arch Agent Platform: /products/arch-agent
+- Smart Report Engine v2: /products/smart-report-engine
+- Live Interactive Demos (7 Sandboxes): /demos
+- Capabilities Overview: /capabilities
+- Industry Solutions: /solutions/education, /solutions/retail-smes, /solutions/healthcare, /solutions/ngos-field-ops, /solutions/professional-services
+- Case Studies & Proof: /resources/case-studies
+- Guides, Insights & FAQs: /resources/guides, /resources/insights, /resources/faqs
+- About, Support & Contact: /about, /support, /contact
+- Legal & Security: /legal/privacy, /legal/terms, /legal/cookies, /.well-known/security.txt, /site-map

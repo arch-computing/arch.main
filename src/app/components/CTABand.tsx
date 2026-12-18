@@ -66,7 +66,7 @@ export function CTABand() {
                     fontSize: "clamp(56px, 10vw, 130px)",
                     letterSpacing: "-0.03em",
                     lineHeight: 0.95,
-                    background: ")",
+                    background: "linear-gradient(135deg, #6366F1 0%, #A855F7 100%)",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
                     backgroundClip: "text",
@@ -106,12 +106,12 @@ export function CTABand() {
                 {NAV_CHIPS.map((nav) => (
                   <button
                     key={nav}
-                    className="bg-transparent border-none cursor-pointer p-0"
+                    type="button"
+                    className="bg-transparent border-none cursor-pointer p-0 text-[#6e819c] hover:text-white transition-colors"
                     style={{
                       fontFamily: "'Inter', sans-serif",
                       fontSize: "10px", fontWeight: 700,
                       textTransform: "uppercase", letterSpacing: "0.12em",
-                      color: "#6e819c",
                     }}
                     onClick={() => {
                       const el = document.querySelector(`#${nav === "capabilities" ? "services" : nav === "cases" ? "work" : nav}`);

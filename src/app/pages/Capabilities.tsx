@@ -1,155 +1,200 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import type { CSSProperties } from "react";
+import { Link, useNavigate } from "react-router";
+import { ArrowRight, ArrowUpRight, Code2, Globe, Database, Sparkles, Palette, Film } from "lucide-react";
+import { DOMAIN_THEMES, DomainThemeKey } from "../data/domainThemes";
+import { WhatsAppIcon } from "../components/shared/ChannelBrandIcons";
+import { getWhatsAppHref } from "../utils/contactLinks";
+import { HeroAtmosphere } from "../components/shared/HeroAtmosphere";
+import { QuickAnswerSection } from "../components/QuickAnswerSection";
 import { ServicesSection } from "../components/ServicesSection";
-import { ProcessSection } from "../components/ProcessSection";
-import { SupportParticleEngine } from "../utils/SupportParticleEngine";
-import { ArrowRight, ArrowUpRight, Code, PenTool, Layout, Box, MonitorSmartphone, PenLine } from "lucide-react";
+import { DeliveryPipelineSection } from "../components/shared/DeliveryPipelineSection";
+import { CommercialTrustSection } from "../components/shared/CommercialTrustSection";
+import { WhatHappensNextSection } from "../components/shared/WhatHappensNextSection";
+import { CTASection } from "../components/CTASection";
+import {
+  ScrollReveal,
+} from "../components/shared/ScrollMotion";
+import {
+  MobileSnapDots,
+  useMobileSnapCarousel,
+} from "../components/shared/InteractiveFeatureCards";
+
+const CAPABILITY_PILLS: {
+  label: string;
+  desc: string;
+  href: string;
+  themeKey: DomainThemeKey;
+  Icon: typeof Code2;
+  image: string;
+}[] = [
+  {
+    label: "Software & Data Systems",
+    desc: "Custom operational portals, school/clinic systems & ERPs.",
+    href: "/services/software-development",
+    themeKey: "brand",
+    Icon: Code2,
+    image: "/assets/arch/media/software-stage.jpg",
+  },
+  {
+    label: "Web & E-Commerce",
+    desc: "High-speed sites, booking flows & Mobile Money commerce.",
+    href: "/services/web",
+    themeKey: "web",
+    Icon: Globe,
+    image: "/assets/arch/media/web-commerce-stage.png",
+  },
+  {
+    label: "Database Architecture",
+    desc: "PostgreSQL schemas, clean migrations & role audit logs.",
+    href: "/services/database",
+    themeKey: "data",
+    Icon: Database,
+    image: "/assets/arch/media/database-stage.png",
+  },
+  {
+    label: "Arch Agent & AI",
+    desc: "24/7 digital support employees ($15+/mo) & custom AI sprints.",
+    href: "/products/arch-agent",
+    themeKey: "ai",
+    Icon: Sparkles,
+    image: "/assets/arch/media/aura-ring-stage.jpg",
+  },
+  {
+    label: "Brand & Product Design",
+    desc: "Visual identity, clickable Figma systems & design tokens.",
+    href: "/services/design",
+    themeKey: "design",
+    Icon: Palette,
+    image: "/assets/arch/media/brand-identity-editorial.png",
+  },
+  {
+    label: "Ads, Motion & Content Studio",
+    desc: "Product launch films, 9:16 social ad creatives & campaign management.",
+    href: "/services/design/ads-motion-content",
+    themeKey: "ads",
+    Icon: Film,
+    image: "/assets/arch/media/ads-campaign-studio.png",
+  },
+];
 
 export function Capabilities() {
-  const fullText = "Building reliable systems for intelligent operations.";
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [engine, setEngine] = useState<SupportParticleEngine | null>(null);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (!canvasRef.current || engine) return;
-
-      try {
-        const newEngine = new SupportParticleEngine(canvasRef.current);
-        setEngine(newEngine);
-      } catch (error) {
-        console.warn('WebGL particle background unavailable on this device; continuing without it.', error);
-        if (canvasRef.current) {
-          canvasRef.current.style.display = 'none';
-        }
-      }
-    }, 100);
-
-    return () => {
-      clearTimeout(timer);
-      if (engine) engine.destroy();
-    };
-  }, [engine]);
+  const navigate = useNavigate();
+  const capabilityCarousel = useMobileSnapCarousel(CAPABILITY_PILLS.length);
 
   return (
-    <div className="flex flex-col bg-[#F5F5F7] relative overflow-hidden">
-      
-      {/* Cinematic Glowing Orbs */}
-      <motion.div 
-        animate={{ 
-          x: [0, 100, 0],
-          y: [0, -100, 0],
-          scale: [1, 1.2, 1]
-        }}
-        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-0 left-[-10%] w-[40vw] h-[40vw] bg-[#1EA7D6]/10 rounded-full blur-[100px] pointer-events-none z-0"
-      />
-      <motion.div 
-        animate={{ 
-          x: [0, -100, 0],
-          y: [0, 100, 0],
-          scale: [1, 1.5, 1]
-        }}
-        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[20%] right-[-10%] w-[35vw] h-[35vw] bg-[#5A53C8]/10 rounded-full blur-[100px] pointer-events-none z-0"
-      />
-      <motion.div 
-        animate={{ 
-          x: [0, 50, 0],
-          y: [0, 50, 0],
-        }}
-        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-[10%] left-[30%] w-[30vw] h-[30vw] bg-[#F7A521]/10 rounded-full blur-[100px] pointer-events-none z-0"
-      />
+    <div className="bg-white text-[#121317] overflow-x-clip">
+      {/* 1. Editorial Hero with Architectural Contour Atmosphere */}
+      <section className="relative overflow-hidden pt-20 sm:pt-24 md:pt-28 lg:pt-36 pb-8 md:pb-14 lg:pb-20">
+        <HeroAtmosphere variant="brand" />
+        <div className="relative z-10 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
+          <ScrollReveal y={18} className="max-w-4xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.13em] text-[#45474D] mb-4 md:mb-6 max-w-full">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#B54D25] shrink-0" />
+            <span className="truncate">CAPABILITIES · 3 YEARS OF ENGINEERING EXPERIENCE</span>
+          </div>
 
-      {/* Premium Canvas Particle Engine Background */}
-      <div className="fixed inset-0 z-0 pointer-events-none opacity-100 mix-blend-multiply">
-        <canvas ref={canvasRef} className="w-full h-full" />
-      </div>
-
-      <section className="pt-28 pb-4 px-4 md:px-8 max-w-[1400px] mx-auto w-full relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 0 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="flex flex-col items-left text-left"
-        >
-          <motion.div 
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-block px-5 py-2 rounded-full border border-gray-200 text-[11px] font-bold tracking-[0.1em] text-gray-500 uppercase mb-8 bg-white/60 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.03)]"
-          >
-            Capabilities
-          </motion.div>
-          
-          <h1 className="text-[clamp(20px,5vw,90px)] font-bold leading-[0.85] tracking-[-0.04em] mb-8">
-            <span>
-              {fullText.split("").map((char, index) => (
-                <motion.span
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.04 + 0.3, ease: "easeOut" }}
-                  style={{
-                    background: "transparent",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "#000",
-                    backgroundClip: "text",
-                  }}
-                >
-                  {char}
-                </motion.span>
-              ))}
-              <motion.span 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: [0, 1, 0] }}
-                transition={{ repeat: Infinity, duration: 0.9, ease: "linear" }}
-                className="inline-block w-[5px] h-[0.75em] ml-3 align-left rounded-full shadow-[0_0_15px_rgba(233,30,99,0.5)]"
-                style={{ background: "transparent" }}
-              />
-            </span>
+          <h1 className="arch-display-xl text-[clamp(1.85rem,6.8vw,3.875rem)] sm:text-5xl md:text-[62px] leading-[1.06] break-words text-[#121317] mb-4 md:mb-6">
+            Capabilities built around real workflows.
           </h1>
-          
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 1.5, ease: "easeOut" }}
-            className="text-[18px] md:text-[20px] text-gray-600 font-['Inter'] max-w-3xl mx-auto drop-shadow-sm align-left"
+
+          <p className="text-[15.5px] sm:text-lg md:text-xl text-[#45474D] leading-[1.55] max-w-2xl mb-6 md:mb-9">
+            From custom operational software and relational databases to fast web platforms, UI design, and practical AI automation — engineered in Uganda for teams that need dependable systems without agency overhead.
+          </p>
+
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 mb-8 md:mb-12">
+            <button
+              type="button"
+              onClick={() => navigate("/contact")}
+              className="arch-cta-primary min-h-[46px] px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-[15px] font-medium inline-flex items-center justify-center gap-2 active:scale-[0.97]"
+            >
+              <span>Discuss Your Project</span>
+              <ArrowRight size={16} />
+            </button>
+            <a
+              href={getWhatsAppHref("/capabilities")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="arch-cta-secondary min-h-[46px] px-6 py-3 sm:py-3.5 rounded-full text-[15px] font-medium inline-flex items-center justify-center gap-2 active:scale-[0.97]"
+            >
+              <WhatsAppIcon size={17} />
+              <span>Chat on WhatsApp</span>
+              <ArrowUpRight size={16} />
+            </a>
+          </div>
+        </ScrollReveal>
+
+        {/* Visual Capability Deck Linking to the 5 Core Services */}
+        <div className="pt-6 md:pt-8 border-t border-[rgba(18,19,23,0.08)]">
+          <div className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] text-[#6B7280] mb-3.5 sm:mb-4">
+            JUMP TO A CAPABILITY
+          </div>
+          <div tabIndex={0}
+            ref={capabilityCarousel.trackRef}
+            onScroll={capabilityCarousel.onScroll}
+            className="flex sm:grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-3.5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0 scroll-pl-4"
           >
-            From deep-tech engineering and AI orchestration to immersive digital experiences, we build the infrastructure of tomorrow.
-          </motion.p>
-        </motion.div>
+            {CAPABILITY_PILLS.map((pill) => {
+              const Icon = pill.Icon;
+              const t = DOMAIN_THEMES[pill.themeKey];
+              return (
+                <Link
+                  key={pill.href}
+                  to={pill.href}
+                  style={{ "--bento-accent": t.accentHex } as CSSProperties}
+                  className="group arch-bento-card w-[76vw] max-w-[272px] shrink-0 snap-start sm:w-auto sm:max-w-none h-auto sm:h-full rounded-2xl bg-[#F8F9FC] hover:bg-white border border-[rgba(18,19,23,0.08)] overflow-hidden flex flex-col justify-between active:scale-[0.98]"
+                >
+                  <div>
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EFF2F7] border-b border-[rgba(18,19,23,0.07)]">
+                      <img
+                        src={pill.image}
+                        alt={pill.label}
+                        className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span className="arch-bento-sheen" aria-hidden="true" />
+                    </div>
+                    <div className="p-3.5 sm:p-4 pb-1.5">
+                      <div className="flex items-center justify-between mb-1.5 sm:mb-2">
+                        <Icon size={16} style={{ color: t.accentHex }} strokeWidth={1.7} />
+                        <ArrowUpRight size={13} className="text-[#45474D] group-hover:text-[#121317] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                      </div>
+                      <div className="text-sm font-medium text-[#121317] mb-1">
+                        {pill.label}
+                      </div>
+                    </div>
+                  </div>
+                  <p className="px-3.5 sm:px-4 pb-3.5 sm:pb-4 text-xs text-[#45474D] leading-relaxed">
+                    {pill.desc}
+                  </p>
+                </Link>
+              );
+            })}
+          </div>
+          <MobileSnapDots
+            count={CAPABILITY_PILLS.length}
+            activeIndex={capabilityCarousel.activeIndex}
+            onSelect={capabilityCarousel.scrollToIndex}
+            label="Capabilities deck carousel"
+            breakpointClass="sm:hidden"
+          />
+        </div>
+        </div>
       </section>
 
+      {/* 2. Quick Answer Summary & Verified Facts */}
+      <QuickAnswerSection />
 
-      <div className="relative z-10 pb-8">
-        <ServicesSection />
-      </div>
-      
-      <div className="relative z-10 pb-20">
-        <ProcessSection />
-      </div>
-      
-       <section className="py-[140px] px-6 lg:px-16 w-full max-w-[1600px] mx-auto relative z-10 border-t border-slate-300 mt-[100px] bg-transparent">
-          <div className=" items-center gap-4 mb-20">
-            <h2 className="text-[clamp(20px,3vw,30px)] font-bold leading-[0.85] tracking-[-0.04em]">
-              move beyond
-            </h2>
-            <p className="text-black/60 text-lg leading-relaxed font-light mt-6">
-                Move beyond prototypes  
-            </p>
-          </div>
-          <button onClick={() => navigate("?contact=true")} className="bg-gradient-primary text-white px-8 py-4 rounded-full font-bold text-[14px] flex items-center justify-center gap-3 hover:shadow-[0_0_25px_rgba(78,38,255,0.5)] hover:-translate-y-1 transition-all duration-300 group">
-                Discuss Architecture 
-                <span className="bg-white/20 backdrop-blur-md text-black w-6 h-6 rounded-full flex items-center justify-center group-hover:bg-white/40 transition-colors">
-                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                </span>
-          </button>
+      {/* 3. Five Core Capabilities Showcase */}
+      <ServicesSection />
 
-          
-        </section>
+      {/* 4. 7-Stage Delivery Pipeline & Commercial Guarantees */}
+      <DeliveryPipelineSection surface="whisper" />
+      <CommercialTrustSection surface="white" />
+
+      {/* 5. What Happens Next & Final CTA */}
+      <WhatHappensNextSection surface="whisper" />
+      <CTASection />
     </div>
-    
   );
 }

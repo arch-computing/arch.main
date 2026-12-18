@@ -1,187 +1,167 @@
-import { motion } from "motion/react";
-import { MessageSquare, Zap, BookOpen, BrainCircuit, Link2 } from "lucide-react";
-import { useNavigate } from "react-router";
+import { MessageSquare, ShieldCheck, Layers, Database, ArrowRight, ArrowUpRight, Bot, CheckCircle2 } from "lucide-react";
+import { Link } from "react-router";
+import { ScrollReveal, ScrollStaggerGroup, ScrollStaggerItem } from "./shared/ScrollMotion";
 
-const FEATURES = [
+const OUTCOMES = [
   {
     Icon: MessageSquare,
-    title: "Conversational Interfaces",
-    desc: "Chat-native AI that speaks your customers' language, 24/7.",
+    title: "6 Omnichannels + 5 SDKs",
+    desc: "Web Widget & Email on Starter ($15/mo); add WhatsApp, Instagram, SMS, Slack & 5 mobile SDKs on Pro ($49/mo).",
   },
   {
-    Icon: Zap,
-    title: "Automated Workflows",
-    desc: "Zero manual overhead. Maximum operational scale.",
+    Icon: ShieldCheck,
+    title: "4-Check Precision Gate",
+    desc: "Every answer is audited for Factual Grounding (40%), Coverage (30%), Policy Compliance (15%) & Tone (15%).",
   },
   {
-    Icon:  BrainCircuit,
-    title: "Custom Knowledge Base",
-    desc: "AI trained on your specific business context and data.",
+    Icon: Database,
+    title: "Isolated Postgres 17 Schemas",
+    desc: "Physical schema-per-tenant isolation (100% RLS) with <2ms RAG retrieval and zero public LLM training.",
   },
   {
-    Icon: Link2,
-    title: "CRM Integration",
-    desc: "Connects seamlessly to your existing business stack.",
+    Icon: Layers,
+    title: "8 Industry Blueprints",
+    desc: "Pre-configured for E-Commerce, Education, Healthcare, FinTech, SaaS, Hospitality, Real Estate & Telecom.",
   },
 ];
 
 export function AuraAISection() {
-  const navigate = useNavigate();
-  const handleWaitlist = () => {
-    navigate("?contact=true");
-  };
-
   return (
     <section
-      id="aura"
-      className="relative flex items-center justify-center overflow-hidden min-h-screen py-20 w-full"
-      style={{
-        background: "#F5F5F7",
-        perspective: "1500px",
-      }}
+      id="arch-agent"
+      className="py-8 md:py-12 bg-white border-t border-[rgba(18,19,23,0.08)]"
     >
-      <div className="absolute inset-0 pointer-events-none z-0">
-        <div className="absolute -top-40 left-[-8%] w-[28rem] h-[28rem] rounded-full bg-[#6366F1]/10 blur-[120px]" />
-        <div className="absolute top-1/3 right-[-8%] w-[30rem] h-[30rem] rounded-full bg-[#FFB020]/10 blur-[130px]" />
-        <div className="absolute bottom-[-10%] left-1/2 -translate-x-1/2 w-[40rem] h-[24rem] rounded-full bg-[#C084FC]/10 blur-[120px]" />
-      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        <div className="rounded-2xl sm:rounded-[28px] bg-[#121317] text-white border border-white/10 p-4 sm:p-6 md:p-8 lg:p-10 overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+            {/* Left Copy & Outcome Grid */}
+            <div className="lg:col-span-7">
+              <ScrollReveal>
+                <div className="inline-flex items-center gap-2.5 mb-3 sm:mb-4">
+                  <span className="w-5 h-px bg-[#A5B4FC]" aria-hidden="true" />
+                  <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#A5B4FC]">
+                    ARCH AGENT · FLAGSHIP AI · FROM $15/MO
+                  </span>
+                </div>
 
-      {/* Decorative background grid/dots */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-20"
-        style={{
-          backgroundImage: "radial-gradient(#a5b4fc 1px, transparent 1px)",
-          backgroundSize: "24px 24px",
-          zIndex: 0,
-        }}
-      />
+                <h2 className="text-[clamp(1.7rem,4.4vw,2.65rem)] leading-[1.08] tracking-[-0.028em] font-[450] text-white mb-2.5 sm:mb-3.5">
+                  Stop losing after-hours WhatsApp &amp; web leads to slow replies.
+                </h2>
 
-      <div
-        className="relative z-10 flex flex-col items-center text-center px-6 md:px-10 w-full"
-        style={{ maxWidth: "900px", margin: "0 auto" }}
-      >
-        {/* Flagship badge */}
-        <motion.div
-          className="inline-flex items-center rounded-full mb-8 shadow-sm"
-          style={{ background: "#6366F1", padding: "8px 16px" }}
-          initial={{ scale: 0.8, opacity: 0, rotateX: 20 }}
-          whileInView={{ scale: 1, opacity: 1, rotateX: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <span
-            style={{
-              fontFamily: "'Inter', sans-serif",
-              fontSize: "11px", fontWeight: 700,
-              textTransform: "uppercase", letterSpacing: "0.14em",
-              color: "white",
-            }}
-          >
-            Flagship Product
-          </span>
-        </motion.div>
+                <p className="text-[14px] sm:text-[15px] lg:text-[15.5px] text-[#C8CDD8] leading-[1.52] max-w-2xl mb-4 sm:mb-6">
+                  Deploy Arch Agent across 8 industries with verified playbook grounding and 1-click human takeover — or commission a custom 1–2 week AI workflow sprint integrated directly into your database.
+                </p>
+              </ScrollReveal>
 
-        {/* Headline */}
-        <motion.h2
-          style={{
-            fontFamily: "'Inter', sans-serif",
-            fontWeight: 900,
-            fontSize: "clamp(64px, 12vw, 150px)",
-            letterSpacing: "-0.03em",
-            lineHeight: 0.90,
-            color: "#05050A",
-            marginBottom: "24px",
-            textTransform: "uppercase",
-          }}
-          initial={{ opacity: 0, y: 40, rotateX: 15 }}
-          whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-        >
-          Arch AI
-        </motion.h2>
+              {/* Compact 2-Column Bento Micro-Grid */}
+              <ScrollStaggerGroup className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5 mb-5 sm:mb-6">
+                {OUTCOMES.map(({ Icon, title, desc }) => (
+                  <ScrollStaggerItem
+                    key={title}
+                    className="rounded-xl sm:rounded-2xl bg-[#1A1C22] hover:bg-[#23262F] border border-white/10 p-3.5 sm:p-4 transition-colors duration-200"
+                  >
+                    <Icon
+                      size={17}
+                      strokeWidth={1.65}
+                      className="text-[#A5B4FC] mb-1.5 sm:mb-2"
+                      aria-hidden="true"
+                    />
+                    <h3 className="text-[14px] sm:text-[15px] font-medium tracking-[-0.015em] leading-snug text-white mb-1">
+                      {title}
+                    </h3>
+                    <p className="text-[12.5px] sm:text-[13px] text-[#C8CDD8] leading-[1.45]">{desc}</p>
+                  </ScrollStaggerItem>
+                ))}
+              </ScrollStaggerGroup>
 
-        {/* Subheadline */}
-        <motion.p
-          style={{
-            fontFamily: "'Inter', sans-serif",
-            fontSize: "clamp(18px, 2.5vw, 24px)",
-            color: "#2b333d",
-            lineHeight: 1.55,
-            marginBottom: "48px",
-          }}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          A smart business assistant ecosystem for modern African enterprises.
-        </motion.p>
-
-        {/* Feature grid 2x2 */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full mb-10">
-          {FEATURES.map((feat, i) => (
-            <motion.div
-              key={feat.title}
-              className="flex flex-col items-start text-left relative overflow-hidden group shadow-sm hover:shadow-xl transition-shadow duration-500"
-              style={{
-                background: "rgba(255,255,255,0.9)",
-                border: "1px solid rgba(15, 23, 42, 0.12)",
-                borderRadius: "24px",
-                padding: "32px",
-                transformStyle: "preserve-3d",
-              }}
-              initial={{ opacity: 0, y: 30, rotateY: 15 }}
-              whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.1 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{
-                y: -6,
-                rotateY: 0,
-              }}
-            >
-              <div className="absolute top-[-30px] right-[-30px] w-32 h-32 bg-[#6366F1]/10 blur-3xl rounded-full pointer-events-none" />
-              <feat.Icon size={24} color="#333333" className="mb-3" />
-              <div
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: "16px", fontWeight: 700,
-                  color: "#05050A", marginBottom: "8px",
-                }}
-              >
-                {feat.title}
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3.5">
+                <Link
+                  to="/products/arch-agent"
+                  className="min-h-[46px] px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#5B4CE6] hover:bg-[#4F40D8] md:hover:-translate-y-0.5 md:hover:shadow-[0_12px_28px_rgba(91,76,230,0.35)] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all duration-300"
+                >
+                  <span>Explore Arch Agent &amp; Pricing</span>
+                  <ArrowRight size={15} className="shrink-0" />
+                </Link>
+                <a
+                  href="https://arch-ai-pied-psi.vercel.app/demo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[46px] px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#1A1C22] hover:bg-[#23262F] md:hover:-translate-y-0.5 active:scale-[0.97] border border-white/15 text-white text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-all duration-300"
+                >
+                  <span>Launch Live Sandbox</span>
+                  <ArrowUpRight size={14} className="shrink-0" />
+                </a>
               </div>
-              <p
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: "13px",
-                  color: "#475569",
-                  lineHeight: 1.60,
-                }}
-              >
-                {feat.desc}
-              </p>
-            </motion.div>
-          ))}
-        </div>
+            </div>
 
-        {/* CTA */}
-        <motion.button
-          onClick={handleWaitlist}
-          className="rounded-full font-bold text-black transition-all hover:scale-[1.02]"
-          style={{
-            fontFamily: "'DM Sans', 'Inter', sans-serif",
-            fontSize: "16px", fontWeight: 700,
-            padding: "0 32px", height: "56px",
-            background: "linear-gradient(100deg, #FFB020 0%, #B027C0 50%, #6050E0 100%)",
-            border: "none",
-            boxShadow: "0 10px 25px rgba(96,80,224,0.3)"
-          }}
-          whileHover={{ y: -2, boxShadow: "0 15px 35px rgba(96,80,224,0.4)" }}
-          whileTap={{ scale: 0.98 }}
-        >
-          Join the Waitlist
-        </motion.button>
+            {/* Right Inspectable Precision Gate UI Preview (Replaces Generic Stock Ring) */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl bg-[#1A1C22] border border-white/12 p-4 sm:p-5 space-y-3.5 shadow-[0_20px_48px_rgba(0,0,0,0.35)]">
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="w-8 h-8 rounded-lg bg-[#5B4CE6]/25 border border-[#A5B4FC]/30 text-[#C7D2FE] inline-flex items-center justify-center shrink-0">
+                      <ShieldCheck size={16} />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[13px] font-medium text-white truncate">4-Check Verification Gate</div>
+                      <div className="font-['JetBrains_Mono'] text-[10px] text-[#9CA3AF] truncate">
+                        ILLUSTRATIVE PLAYBOOK AUDIT
+                      </div>
+                    </div>
+                  </div>
+                  <span className="font-['JetBrains_Mono'] text-[11px] font-semibold text-emerald-300 shrink-0">
+                    0.98 PASS
+                  </span>
+                </div>
+
+                <div className="rounded-xl bg-[#121317] border border-white/10 p-3.5 space-y-2">
+                  <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#A5B4FC]">
+                    WHATSAPP INQUIRY · 11:42 PM EAT
+                  </div>
+                  <p className="text-[13px] text-white font-medium leading-snug">
+                    “Can we pay Term 2 fees via MTN MoMo and check if S.1 boarding still has space?”
+                  </p>
+                  <p className="text-[12.5px] text-[#CBD5E1] leading-[1.5] pt-2 border-t border-white/10">
+                    “Yes — S.1 boarding has verified space open for Term 2, and fees are accepted via MTN MoMo or Airtel Money with bursar receipt verification. Would you like me to notify the admissions desk?”
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    { label: "Factual Grounding", score: "40/40" },
+                    { label: "Coverage", score: "30/30" },
+                    { label: "Policy Gate", score: "15/15" },
+                    { label: "Tone & Clarity", score: "14/15" },
+                  ].map((c) => (
+                    <div
+                      key={c.label}
+                      className="rounded-xl bg-[#121317] border border-white/8 px-3 py-2 flex items-center justify-between gap-2"
+                    >
+                      <span className="text-[11px] text-[#C8CDD8] truncate">{c.label}</span>
+                      <span className="font-['JetBrains_Mono'] text-[11px] font-semibold text-emerald-300 shrink-0">
+                        {c.score}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-2 text-[11.5px] text-[#C8CDD8]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <CheckCircle2 size={13} className="text-emerald-400 shrink-0" />
+                    <span>Zero public LLM training</span>
+                  </span>
+                  <Link
+                    to="/products/arch-agent#pricing"
+                    className="font-medium text-[#A5B4FC] hover:text-white inline-flex items-center gap-1"
+                  >
+                    <span>$15 / $49 / $115+</span>
+                    <ArrowRight size={12} />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

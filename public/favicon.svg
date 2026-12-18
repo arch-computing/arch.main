@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <style>
+    .mark-leg { fill: #14110F; }
+    .mark-wedge { fill: #CD5E33; }
+    @media (prefers-color-scheme: dark) {
+      .mark-leg { fill: #FFFFFF; }
+    }
+  </style>
+  <path class="mark-leg" d="M 100 30 L 124 72 L 83 143 Q 75 156 60 160 L 20 169 Z"/>
+  <path class="mark-wedge" d="M 133 88 L 180 169 L 116 147 Q 101 142 109 129 Z"/>
+</svg>

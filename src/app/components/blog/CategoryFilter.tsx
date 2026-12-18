@@ -8,7 +8,7 @@ export function CategoryFilter({
   onChange: (c: Category) => void 
 }) {
   return (
-    <div className="w-full overflow-x-auto pb-4 -mb-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+    <div tabIndex={0} className="w-full overflow-x-auto pb-4 -mb-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
       <div className="flex items-center gap-3 min-w-max">
         {CATEGORIES.map((category) => {
           const isActive = active === category;

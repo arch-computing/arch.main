@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none">
+  <defs>
+    <pattern id="archGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" stroke="currentColor" stroke-opacity="0.12" stroke-width="0.8"/>
+    </pattern>
+    <linearGradient id="archGridFade" x1="0" y1="0" x2="360" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CD5E33" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#CD5E33" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="220" fill="url(#archGrid)"/>
+  <rect x="36" y="32" width="128" height="72" rx="12" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+  <rect x="196" y="32" width="128" height="72" rx="12" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+  <rect x="96" y="128" width="168" height="58" rx="12" fill="url(#archGridFade)" stroke="#CD5E33" stroke-opacity="0.45" stroke-width="1.2"/>
+  <path d="M100 104 V116 H180 V128 M260 104 V116 H180" stroke="#CD5E33" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="180" cy="116" r="3" fill="#CD5E33"/>
+  <circle cx="100" cy="104" r="2.5" fill="currentColor" fill-opacity="0.4"/>
+  <circle cx="260" cy="104" r="2.5" fill="currentColor" fill-opacity="0.4"/>
+</svg>

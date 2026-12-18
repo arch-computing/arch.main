@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none">
+  <defs>
+    <linearGradient id="prismFaceA" x1="60" y1="30" x2="260" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BE185D" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#5B4CE6" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="28" width="144" height="104" rx="14" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+  <rect x="112" y="56" width="144" height="104" rx="14" fill="url(#prismFaceA)" stroke="#BE185D" stroke-opacity="0.45" stroke-width="1.2"/>
+  <rect x="192" y="84" width="136" height="98" rx="14" stroke="currentColor" stroke-opacity="0.26" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="132" cy="76" r="6" fill="#BE185D" fill-opacity="0.8"/>
+  <circle cx="152" cy="76" r="6" fill="#121317" fill-opacity="0.35"/>
+  <circle cx="172" cy="76" r="6" fill="#2563EB" fill-opacity="0.55"/>
+  <line x1="130" y1="104" x2="228" y2="104" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="130" y1="120" x2="196" y2="120" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

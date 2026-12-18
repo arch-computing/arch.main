@@ -60,7 +60,7 @@ export function MechanicMockup() {
                 <motion.div 
                   initial={{ y: -20, opacity: 0 }}
                   animate={{ y: 20, opacity: 1 }}
-                  transition={{ repeat: Infinity, duration: 1, repeatType: "reverse", ease: "linear" }}
+                  transition={{ repeat: Infinity, duration: 1, repeatType: "reverse", ease: [0.22, 1, 0.36, 1] }}
                   className="absolute w-32 h-[2px] bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,1)]"
                 />
               )}
