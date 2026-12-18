@@ -18,7 +18,7 @@ const AURA_AI_CONFIG: ServicePageConfig = {
         eyebrow: "01 · SCHEMA GROUNDING",
         title: "Read-Only SQL & Private RAG",
         description:
-          "Aura AI reads exclusively from parameterized read-only PostgreSQL views and approved policy docs — preventing invented prices or unchecked mutations.",
+          "Arch Agent custom workflows read exclusively from parameterized read-only PostgreSQL views and approved policy docs — designed to prevent invented prices or unchecked mutations.",
         icon: Database,
         accentHex: "#8B5CF6",
         spotlightRgba: "rgba(139, 92, 246, 0.28)",
@@ -172,14 +172,14 @@ const AURA_AI_CONFIG: ServicePageConfig = {
       desc: "Deterministic tool-calling pipelines replacing fragile manual copy-paste routines across systems.",
       href: "/services/aura-ai/agentic-workflows",
       delivery: "1–2 weeks",
-      badge: "BETA CORE",
+      badge: "CUSTOM SPRINT",
     },
     {
       title: "Private RAG & Live DB Query Assistants",
       desc: "Natural-language querying over approved internal docs and read-only PostgreSQL / Supabase views.",
       href: "/services/aura-ai/rag-knowledge-systems",
       delivery: "1–2 weeks",
-      badge: "ZERO HALLUCINATION",
+      badge: "CITED GROUNDING",
     },
     {
       title: "WhatsApp Business Automation & Lead Triage",
@@ -203,9 +203,9 @@ const AURA_AI_CONFIG: ServicePageConfig = {
     { category: "Governance", items: ["PII Redaction", "Token Caps", "Audit Logs", "Source Handover"] },
   ],
   pricingNote: {
-    headline: "Focused 1–2 week Beta automation sprints with clear boundaries.",
+    headline: "Focused 1–2 week custom AI sprints — or launch Arch Agent SaaS from $15/mo.",
     detail:
-      "Because Aura AI is offered in Beta, we scope every automation strictly around one or two measurable operational workflows with human oversight. Paid by milestone via Mobile Money (MTN MoMo & Airtel Money) and Card, with full Source Code handed over on final payment.",
+      "When you need custom internal pipelines beyond Arch Agent SaaS, we scope every sprint strictly around one or two measurable operational workflows with human oversight. Paid by milestone via Card (USD) or Mobile Money (MTN MoMo & Airtel Money, UGX), with 100% custom Source Code handed over on final payment.",
     factors: [
       "Target workflow: WhatsApp triage, RAG/SQL Q&A, receipt matching, or scheduled reporting",
       "Readiness and cleanliness of your underlying spreadsheet or database tables",
@@ -215,27 +215,27 @@ const AURA_AI_CONFIG: ServicePageConfig = {
   },
   faqs: [
     {
-      q: "Why is Aura AI labeled Beta, and how do you keep it reliable?",
-      a: "We label Aura AI as Beta to be engineering-honest: production AI performs best when constrained to specific operational jobs rather than unchecked autonomy. Every Aura AI workflow ships with strict schema validation, read-only database permissions, audit logs, and one-click human takeover.",
+      q: "Should we choose Arch Agent SaaS ($15+/mo) or a custom AI engineering sprint?",
+      a: "Choose Arch Agent SaaS (/products/arch-agent) when you want a ready-to-hire 24/7 digital customer support employee across Web, WhatsApp, Email, SMS, Instagram, and Slack. Choose a 1–2 week custom AI sprint when you need bespoke internal workflows like Mobile Money receipt reconciliation or custom read-only SQL reporting tied to your own database.",
     },
     {
-      q: "What makes Aura AI different from plugging ChatGPT into a widget?",
-      a: "Generic chat widgets guess answers and lack live business context. Aura AI uses deterministic multi-step orchestration, private RAG retrieval, and read-only SQL views so responses come from your actual inventory, pricing, cohorts, or fee ledgers—and structured tasks trigger verified actions.",
+      q: "What makes Arch Agent different from plugging ChatGPT into a widget?",
+      a: "Generic chat widgets guess answers and lack live business context. Arch Agent uses deterministic multi-step orchestration, compiled RAG retrieval, a 4-check precision gate, and read-only SQL views so responses come strictly from your actual inventory, pricing, cohorts, or fee ledgers.",
     },
     {
-      q: "Is it safe to connect Aura AI to our live database?",
+      q: "Is it safe to connect Arch Agent custom assistants to our live database?",
       a: "Yes, because we enforce strict least-privilege isolation: query assistants connect via dedicated read-only PostgreSQL/Supabase views and parameterized queries, making INSERT/UPDATE/DELETE mutations on core tables impossible.",
     },
     {
-      q: "Can Aura AI reconcile MTN MoMo and Airtel Money confirmations automatically?",
-      a: "Aura AI extracts payer details, reference numbers, dates, and UGX amounts, proposes matches against open invoices or school fee balances, and flags exact confirmations versus discrepancies in an operator queue for fast human sign-off.",
+      q: "Can custom Arch Agent workflows reconcile MTN MoMo and Airtel Money confirmations?",
+      a: "Yes. Custom workflows extract payer details, reference numbers, dates, and UGX amounts, propose matches against open invoices or school fee balances, and flag exact confirmations versus discrepancies in an operator queue for human sign-off.",
     },
     {
-      q: "How fast can an Aura AI pilot go live?",
-      a: "Focused workflows typically move from discovery to tested staging pilot within 1–2 weeks when connected to a structured spreadsheet, REST API, or relational database.",
+      q: "How fast can a custom AI sprint go live?",
+      a: "Focused custom workflows typically move from written scope to tested staging within 1–2 weeks when connected to a structured spreadsheet, REST API, or relational database.",
     },
     {
-      q: "Who owns the Aura AI workflow code after deployment?",
+      q: "Who owns the custom AI workflow code after deployment?",
       a: "Your organization owns 100% of the custom orchestration code, prompts, and integration logic once full milestone payment is completed.",
     },
   ],

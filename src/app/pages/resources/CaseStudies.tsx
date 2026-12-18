@@ -205,7 +205,7 @@ export function CaseStudies() {
               </Link>
               <div className="w-full sm:w-auto inline-flex items-center gap-2 text-xs text-[#45474D] pt-1 sm:pt-0">
                 <CheckCircle2 size={15} className="text-[#B54D25] shrink-0" />
-                <span>2–4 weeks standard · 1–2 weeks Aura AI (Beta)</span>
+                <span>2–4 weeks standard · 1–2 weeks Arch Agent</span>
               </div>
             </div>
           </div>

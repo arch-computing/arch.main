@@ -31,6 +31,13 @@ export function NotFound() {
             <span>Back to Homepage</span>
           </Link>
           <Link
+            to="/products/arch-agent"
+            className="px-6 py-3.5 rounded-full bg-white hover:bg-[#FAF7F2] border border-[rgba(18,19,23,0.12)] text-sm font-medium text-[#121317] inline-flex items-center gap-2 transition-colors"
+          >
+            <span>Arch Agent AI</span>
+            <ArrowRight size={14} className="text-[#5B4CE6]" />
+          </Link>
+          <Link
             to="/products/smart-report-engine"
             className="px-6 py-3.5 rounded-full bg-white hover:bg-[#FAF7F2] border border-[rgba(18,19,23,0.12)] text-sm font-medium text-[#121317] inline-flex items-center gap-2 transition-colors"
           >

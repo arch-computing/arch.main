@@ -373,7 +373,7 @@ export function DemosHub() {
                     ? "bg-[#121317] border-[#121317] text-white"
                     : "bg-[#F8F9FC] border-[rgba(18,19,23,0.1)] text-[#45474D]";
                 const iconColorClass =
-                  proto.category === "Aura AI (Beta)"
+                  proto.category === "Arch Agent & AI"
                     ? "text-[#5B4CE6]"
                     : proto.category === "Commerce & MoMo"
                     ? "text-[#059669]"

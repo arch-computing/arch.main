@@ -47,7 +47,7 @@ export const router = createBrowserRouter([
         lazy: async () => ({ Component: (await import("./pages/services/subservices/SoftwareSubPages")).ApiPaymentIntegrationsPage }),
       },
 
-      // Aura AI Unbundled Sub-Services
+      // Arch Agent Custom AI Sub-Services (legacy /services/aura-ai/* paths preserved)
       {
         path: "services/aura-ai/agentic-workflows",
         lazy: async () => ({ Component: (await import("./pages/services/subservices/AuraAISubPages")).AgenticWorkflowsPage }),

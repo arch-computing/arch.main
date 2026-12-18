@@ -88,7 +88,7 @@ const DOMAIN_STAGE_MEDIA: Record<
   },
   ai: {
     src: "/assets/arch/media/aura-ring-stage.jpg",
-    badge: "AURA AI AUTOMATION (BETA)",
+    badge: "ARCH AGENT & AI ENGINEERING",
     caption: "Human-governed WhatsApp triage, read-only SQL Q&A & bounded execution.",
   },
   design: {
@@ -240,7 +240,7 @@ const DEFAULT_ENGAGEMENT_MODELS: EngagementModel[] = [
   {
     title: "Focused Automation Sprint",
     badge: "RAPID PILOT",
-    bestFor: "Aura AI (Beta) workflows, WhatsApp routing & DB cleanup",
+    bestFor: "Arch Agent custom workflows, WhatsApp routing & DB cleanup",
     cadence: "1–2 week turnaround",
     points: [
       "Narrow, high-impact workflow with verified guardrails",
@@ -260,7 +260,7 @@ const DEFAULT_ENGAGEMENT_MODELS: EngagementModel[] = [
     ],
   },
   {
-    title: "Post-Launch SLA Continuity",
+    title: "Post-Launch Continuity",
     badge: "ONGOING",
     bestFor: "Production systems needing backups, updates & feature sprints",
     cadence: "Direct WhatsApp & email desk",

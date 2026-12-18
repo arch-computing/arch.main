@@ -74,8 +74,9 @@ export const LEGAL_DOCUMENTS: Record<PolicyType, LegalDocumentData> = {
         id: "arch-agent-assistant",
         heading: "2. Optional Arch Agent AI Assistant",
         paragraphs: [
-          "This website includes an optional on-page Arch Agent assistant ('Ask Arch'). If you choose to send a question in the assistant drawer, your message and current page path are transmitted over HTTPS to our Arch Agent service (arch-ai-pied-psi.vercel.app) so it can return a grounded answer about Arch Computing's products and services.",
-          "Arch Agent applies pre-storage PII redaction patterns designed to mask phone numbers and email addresses before storage. Even so, please do not enter national ID numbers, passwords, account credentials, or payment PINs into the chat assistant.",
+          "This website includes an optional on-page Arch Agent assistant ('Ask Arch'). If you choose to send a question in the assistant drawer, your message and current page path are transmitted over HTTPS to our Arch Agent API (arch-ai-pied-psi.vercel.app) so it can return a grounded answer about Arch Computing's products and services.",
+          "Assistant replies are AI-generated for general informational purposes only, may contain inaccuracies, and are not legal, financial, medical, or binding commercial advice. Because cloud hosting operates globally, messages sent through the assistant may be processed outside Uganda.",
+          "Pattern-based pre-storage masking is configured to redact common sensitive patterns (such as phone numbers, email addresses, and recognized secret formats). Even so, please never enter national ID numbers, passwords, account credentials, or payment PINs into the chat assistant.",
         ],
         references: [
           {
@@ -89,7 +90,7 @@ export const LEGAL_DOCUMENTS: Record<PolicyType, LegalDocumentData> = {
         id: "hosting-logs",
         heading: "3. Hosting & network security logs",
         paragraphs: [
-          "Our hosting providers (Cloudflare and Vercel for the Arch Agent API) process standard connection metadata (such as IP address, request timestamp, and user-agent headers) to deliver the site and defend against abuse and denial-of-service traffic.",
+          "Our hosting providers (Cloudflare for the website and Vercel for the Arch Agent API) process standard connection metadata (such as IP address, request timestamp, and user-agent headers) to deliver the site and defend against abuse and denial-of-service traffic.",
         ],
         references: [
           {
@@ -97,6 +98,12 @@ export const LEGAL_DOCUMENTS: Record<PolicyType, LegalDocumentData> = {
             href: "https://www.cloudflare.com/privacypolicy/",
             external: true,
             note: "Edge delivery and network security",
+          },
+          {
+            label: "Vercel Privacy Policy",
+            href: "https://vercel.com/legal/privacy-policy",
+            external: true,
+            note: "Arch Agent API edge hosting",
           },
         ],
       },
@@ -121,7 +128,7 @@ export const LEGAL_DOCUMENTS: Record<PolicyType, LegalDocumentData> = {
         id: "retention-and-law",
         heading: "5. Retention & lawful handling",
         paragraphs: [
-          "Retention of enquiry and assistant conversation messages: [NEEDS-FOUNDER].",
+          `We retain direct enquiry correspondence and optional Arch Agent assistant messages only for as long as reasonably necessary to respond to your request, evaluate or perform an agreed engagement, maintain security and abuse-prevention logs, or satisfy applicable legal obligations. You may request earlier deletion at any time by emailing ${BRAND.contactEmail}.`,
           "We aim to handle personal information lawfully under Uganda's Data Protection and Privacy Act, 2019.",
         ],
       },
@@ -160,11 +167,11 @@ export const LEGAL_DOCUMENTS: Record<PolicyType, LegalDocumentData> = {
       },
       {
         id: "delivery-and-milestones",
-        heading: "2. Custom engineering, Arch Agent plans & ownership",
+        heading: "2. Custom engineering, Arch Agent plans & IP separation",
         paragraphs: [
-          "For custom projects agreed in writing, standard builds are scoped for 2–4 weeks, custom Arch Agent AI workflow sprints for 1–2 weeks, and brand or UI/UX design sprints for 1–3 weeks. Upon full payment, 100% of the custom Source Code and Design Files are handed over to the client.",
-          "For Arch Agent SaaS subscriptions (published starting tiers: Starter $15/mo, Pro $49/mo, Enterprise $115+/mo, with optional annual billing), usage limits, seats, and workspace isolation are governed by the selected plan.",
-          "Payments are accepted via MTN MoMo, Airtel Money, or Card as agreed in writing or during checkout.",
+          "For custom projects agreed in writing, typical timelines are 2–4 weeks for standard builds and 1–2 weeks for focused automation sprints (estimates agreed in writing per project). Upon full milestone payment, 100% of the custom Source Code and Design Files funded under that written project agreement are handed over to the client (excluding third-party open-source packages and Arch Computing's pre-existing proprietary platforms).",
+          "For Arch Agent SaaS subscriptions (published starting tiers: Starter $15/mo, Pro $49/mo, Enterprise $115+/mo, with optional annual billing), subscriptions grant a non-exclusive right to use the hosted platform during an active billing period; Arch Computing retains all intellectual property rights in the Arch Agent platform.",
+          "Payments are accepted via Card (USD) or MTN MoMo and Airtel Money (UGX) as agreed in writing or during checkout. Published USD figures exclude applicable taxes unless stated otherwise; UGX settlement rates, overages, cancellations, and renewals are confirmed at checkout or in your written order form.",
         ],
       },
       {
@@ -175,10 +182,18 @@ export const LEGAL_DOCUMENTS: Record<PolicyType, LegalDocumentData> = {
         ],
       },
       {
-        id: "contact-and-law",
-        heading: "4. Governing law & contact",
+        id: "disclaimers-and-liability",
+        heading: "4. Disclaimers & limitation of liability",
         paragraphs: [
-          `Arch Computing operates from Mukono and Kampala, Uganda. Questions about these terms can be sent to ${BRAND.contactEmail} or ${BRAND.phoneDisplay}.`,
+          "This website, its interactive sandboxes, and the Ask Arch assistant are provided 'as is' and 'as available' without warranties of any kind. AI assistant replies are informational only and do not form a binding quote or contract.",
+          "To the fullest extent permitted by Ugandan law, Arch Computing is not liable for indirect, incidental, or consequential losses arising from use of this website or reliance on informational content or AI assistant outputs.",
+        ],
+      },
+      {
+        id: "contact-and-law",
+        heading: "5. Governing law & contact",
+        paragraphs: [
+          `These website terms are governed by and construed in accordance with the laws of the Republic of Uganda, and any disputes arising out of or relating to this website are subject to the jurisdiction of the courts of Uganda. Arch Computing operates from Mukono and Kampala, Uganda. Questions about these terms can be sent to ${BRAND.contactEmail} or ${BRAND.phoneDisplay}.`,
         ],
         references: [
           { label: "Privacy Policy", href: "/legal/privacy" },

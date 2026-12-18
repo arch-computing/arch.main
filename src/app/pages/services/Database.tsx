@@ -115,7 +115,7 @@ const DATABASE_CONFIG: ServicePageConfig = {
     "Retailers and distributors unifying stock levels, supplier invoices, and sales across branches.",
     "Clinics, NGOs, and service organizations replacing fragile shared spreadsheets with secure records.",
     "Finance teams who need clean audit trails and reliable exports without manual formula fixes.",
-    "Product teams needing a solid relational foundation before scaling web apps or Aura AI automations.",
+    "Product teams needing a solid relational foundation before scaling web apps or Arch Agent automations.",
   ],
   problemsSolved: [
     {
@@ -232,8 +232,8 @@ const DATABASE_CONFIG: ServicePageConfig = {
       a: "Never. Your database can live in an organization account you control, and upon full payment we hand over all SQL schemas, migration scripts, and Source Code.",
     },
     {
-      q: "Can this database power our website or Aura AI reporting later?",
-      a: "Yes. A clean relational database is the exact foundation required for web portals, Mobile Money reconciliation, and Aura AI (Beta) live query assistants.",
+      q: "Can this database power our website or Arch Agent reporting later?",
+      a: "Yes. A clean relational database is the exact foundation required for web portals, Mobile Money reconciliation, and Arch Agent live query assistants.",
     },
     {
       q: "How long does a typical database build and migration take?",

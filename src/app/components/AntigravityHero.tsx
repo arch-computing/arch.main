@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowRight, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { HeroCanvas } from "./shared/HeroCanvas";
 import "./AntigravityHero.css";
@@ -13,83 +13,13 @@ const serviceLinks = [
   { label: "Web & E-Commerce", href: "/services/web" },
 ];
 
-const fullHeadline = "Architecting intelligent digital ecosystems.";
-
-const HERO_TYPEWRITER_LINES = [
-  "From tangled to handled. We build systems around your workflows — delivered in 2–4 weeks with full source code and design handover.",
-  "Multi-tenant school report engines, Kasra luxury couture commerce, and AI mechanic dispatch — engineered from Mukono & Kampala.",
-  "Native MTN MoMo, Airtel Money & Card settlement on PostgreSQL Row-Level Security — transparent milestones with zero lock-in.",
-  "Bespoke brand identities, 60fps product launch reels, and 24/7 Arch Agent digital employees crafted by one accountable studio.",
-];
-
-const HERO_LINE_TOKENS = HERO_TYPEWRITER_LINES.map((line) => line.split(" "));
-
 export const AntigravityHero = () => {
   const navigate = useNavigate();
   const shouldReduceMotion = useReducedMotion();
-  const heroRef = useRef<HTMLElement | null>(null);
   const [showAnnouncement, setShowAnnouncement] = useState(true);
-  const [isInView, setIsInView] = useState(true);
-
-  const [lineIndex, setLineIndex] = useState(0);
-  const [wordCount, setWordCount] = useState(HERO_LINE_TOKENS[0].length);
-  const [phase, setPhase] = useState<"holding" | "deleting" | "typing">("holding");
-
-  useEffect(() => {
-    const el = heroRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsInView(entry.isIntersecting),
-      { threshold: 0.05 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (shouldReduceMotion) {
-      setLineIndex(0);
-      setWordCount(HERO_LINE_TOKENS[0].length);
-      return;
-    }
-    if (!isInView) return;
-
-    const tokens = HERO_LINE_TOKENS[lineIndex];
-
-    if (phase === "holding") {
-      const t = window.setTimeout(() => setPhase("deleting"), 3400);
-      return () => window.clearTimeout(t);
-    }
-
-    if (phase === "deleting") {
-      if (wordCount <= 0) {
-        const t = window.setTimeout(() => {
-          setLineIndex((i) => (i + 1) % HERO_LINE_TOKENS.length);
-          setPhase("typing");
-        }, 220);
-        return () => window.clearTimeout(t);
-      }
-      const t = window.setTimeout(() => setWordCount((c) => Math.max(0, c - 2)), 36);
-      return () => window.clearTimeout(t);
-    }
-
-    if (phase === "typing") {
-      if (wordCount >= tokens.length) {
-        setPhase("holding");
-        return;
-      }
-      const t = window.setTimeout(() => setWordCount((c) => Math.min(tokens.length, c + 1)), 68);
-      return () => window.clearTimeout(t);
-    }
-  }, [isInView, phase, wordCount, lineIndex, shouldReduceMotion]);
-
-  const currentTokens = HERO_LINE_TOKENS[lineIndex];
-  const displayedText = shouldReduceMotion
-    ? HERO_TYPEWRITER_LINES[0]
-    : currentTokens.slice(0, wordCount).join(" ");
 
   return (
-    <section ref={heroRef} className="antigravity-hero">
+    <section className="antigravity-hero">
       <div className="hero-visual" aria-hidden="true">
         <div className="hero-glow" />
       </div>
@@ -112,7 +42,7 @@ export const AntigravityHero = () => {
               className="hover:text-[#121317] inline-flex items-center gap-1.5 font-medium text-left leading-snug min-w-0 py-1 active:scale-[0.98] transition-transform"
             >
               <span className="truncate sm:whitespace-normal">Smart Report Engine · 207 learners</span>
-              <span className="hidden sm:inline">&amp; 1,600+ records</span>
+              <span className="hidden sm:inline">&amp; 1,600+ marks in production</span>
               <ArrowRight size={12} className="text-[#B54D25] shrink-0" />
             </Link>
             <button
@@ -137,28 +67,16 @@ export const AntigravityHero = () => {
 
         <div className="hero-divider" aria-hidden="true" />
 
-        {/* Display Headline */}
-        <h1 className="hero-headline">{fullHeadline}</h1>
+        {/* Display Headline — Passes the 5-Second Enterprise Stranger Test */}
+        <h1 className="hero-headline">
+          Owned software systems &amp; 24/7 AI support — built to ship.
+        </h1>
 
-        {/* Typewriter Narrative Canvas with Blinking Terracotta Cursor (Zero-CLS Grid Sizer) */}
-        <div
-          className="hero-typewriter-box min-h-[4.75rem] sm:min-h-[3.25rem]"
-          aria-live="off"
-        >
-          <span
-            aria-hidden="true"
-            className="hero-subtitle hero-typewriter-sizer invisible select-none pointer-events-none col-start-1 row-start-1"
-          >
-            {HERO_TYPEWRITER_LINES[1]}
-          </span>
-          <p
-            className="hero-subtitle hero-typewriter-text col-start-1 row-start-1"
-            data-testid="hero-typewriter-line"
-          >
-            <span>{displayedText}</span>
-            <span className="hero-cursor" aria-hidden="true" />
-          </p>
-        </div>
+        {/* Crisp Static Enterprise Subheadline (Zero Self-Erasing Typewriter) */}
+        <p className="hero-subtitle">
+          Custom operational platforms, Mobile Money commerce, PostgreSQL architecture, and{" "}
+          <strong className="font-medium text-[#121317]">Arch Agent</strong> ($15+/mo) — engineered in Mukono &amp; Kampala in 2–4 weeks with written milestones and 100% custom source code handover.
+        </p>
 
         <div className="hero-actions">
           <button
@@ -166,7 +84,8 @@ export const AntigravityHero = () => {
             onClick={() => navigate("/contact")}
             className="group hero-cta primary arch-cta-primary active:scale-[0.97]"
           >
-            <span>Talk to our team</span>
+            <span className="sm:hidden">Scope Project</span>
+            <span className="hidden sm:inline">Scope Your Project</span>
             <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
           </button>
 
@@ -174,19 +93,22 @@ export const AntigravityHero = () => {
             href="#prototypes"
             className="group hero-cta secondary arch-cta-secondary active:scale-[0.97] whitespace-nowrap"
           >
-            <span className="sm:hidden">Live Prototypes</span>
-            <span className="hidden sm:inline">Explore Live Prototypes</span>
+            <span className="sm:hidden">Live Sandboxes</span>
+            <span className="hidden sm:inline">Explore 7 Live Sandboxes</span>
             <ArrowDown size={15} className="transition-transform duration-300 group-hover:translate-y-0.5 shrink-0" />
           </a>
         </div>
 
-        {/* Architectural Telemetry Strip (Mobile Horizontal Touch-Snap with Peek + Tablet/Desktop 3-Col Grid) */}
+        {/* Architectural Telemetry Strip (Buyer-Legible Proof Cards) */}
         <div className="w-full max-w-4xl mt-6 sm:mt-10 lg:mt-11">
-          <div tabIndex={0} className="flex sm:grid sm:grid-cols-3 gap-3 text-left overflow-x-auto sm:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-1.5 sm:pb-0 scroll-pl-4">
+          <div
+            tabIndex={0}
+            className="flex sm:grid sm:grid-cols-3 gap-3 text-left overflow-x-auto sm:overflow-visible snap-x snap-mandatory hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-1.5 sm:pb-0 scroll-pl-4"
+          >
             {/* Card 1 */}
             <Link
               to="/products/smart-report-engine"
-              className="group w-[78vw] max-w-[288px] sm:w-auto sm:max-w-none shrink-0 snap-start rounded-2xl bg-white/95 backdrop-blur-md border border-[rgba(18,19,23,0.08)] hover:border-[#CD5E33]/40 p-3.5 sm:p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(18,19,23,0.06)] active:scale-[0.97]"
+              className="group w-[78vw] max-w-[288px] sm:w-auto sm:max-w-none shrink-0 snap-start rounded-2xl bg-white/95 backdrop-blur-md border border-[rgba(18,19,23,0.08)] hover:border-[#047857]/40 p-3.5 sm:p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(18,19,23,0.06)] active:scale-[0.97]"
             >
               <div className="flex items-center justify-between gap-2 mb-1.5 sm:mb-2">
                 <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-xs font-medium uppercase tracking-[0.11em] text-[#047857] inline-flex items-center gap-1.5">
@@ -204,7 +126,7 @@ export const AntigravityHero = () => {
                   <circle cx="46" cy="2" r="2" fill="#10B981" />
                 </svg>
               </div>
-              <div className="text-[14.5px] sm:text-[15px] font-medium text-[#121317] group-hover:text-[#B54D25] transition-colors line-clamp-1">
+              <div className="text-[14.5px] sm:text-[15px] font-medium text-[#121317] group-hover:text-[#047857] transition-colors line-clamp-1">
                 Smart Report Engine v2
               </div>
               <div className="text-[12.5px] sm:text-[13px] text-[#4B5563] mt-0.5 line-clamp-1">
@@ -212,27 +134,27 @@ export const AntigravityHero = () => {
               </div>
             </Link>
 
-            {/* Card 2 */}
+            {/* Card 2 — Flagship Arch Agent AI */}
             <Link
-              to="/demos/eddy-motors"
-              className="group w-[78vw] max-w-[288px] sm:w-auto sm:max-w-none shrink-0 snap-start rounded-2xl bg-white/95 backdrop-blur-md border border-[rgba(18,19,23,0.09)] hover:border-[#2563EB]/45 p-3.5 sm:p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(18,19,23,0.06)] active:scale-[0.97]"
+              to="/products/arch-agent"
+              className="group w-[78vw] max-w-[288px] sm:w-auto sm:max-w-none shrink-0 snap-start rounded-2xl bg-white/95 backdrop-blur-md border border-[rgba(18,19,23,0.09)] hover:border-[#5B4CE6]/45 p-3.5 sm:p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(18,19,23,0.06)] active:scale-[0.97]"
             >
               <div className="flex items-center justify-between gap-2 mb-1.5 sm:mb-2">
-                <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-xs font-medium uppercase tracking-[0.11em] text-[#1D4ED8]">
-                  02 · PIPELINE PRODUCTS
+                <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-xs font-medium uppercase tracking-[0.11em] text-[#5B4CE6]">
+                  02 · FLAGSHIP AI SAAS
                 </span>
                 <svg width="44" height="16" viewBox="0 0 48 16" fill="none" aria-hidden="true" className="shrink-0">
-                  <line x1="6" y1="8" x2="42" y2="8" stroke="rgba(37,99,235,0.3)" strokeWidth="1.4" strokeDasharray="3 3" />
-                  <circle cx="6" cy="8" r="2.5" fill="#CD5E33" />
+                  <line x1="6" y1="8" x2="42" y2="8" stroke="rgba(91,76,230,0.3)" strokeWidth="1.4" strokeDasharray="3 3" />
+                  <circle cx="6" cy="8" r="2.5" fill="#5B4CE6" />
                   <circle cx="24" cy="8" r="2.5" fill="#121317" />
-                  <circle cx="42" cy="8" r="2.5" fill="#2563EB" />
+                  <circle cx="42" cy="8" r="2.5" fill="#10B981" />
                 </svg>
               </div>
-              <div className="text-[14.5px] sm:text-[15px] font-medium text-[#121317] group-hover:text-[#2563EB] transition-colors line-clamp-1">
-                Kasra · Eddy Motors · Dining
+              <div className="text-[14.5px] sm:text-[15px] font-medium text-[#121317] group-hover:text-[#5B4CE6] transition-colors line-clamp-1">
+                Arch Agent · 24/7 AI Support
               </div>
               <div className="text-[12.5px] sm:text-[13px] text-[#4B5563] mt-0.5 line-clamp-1">
-                Interactive commerce &amp; field platforms
+                From $15/mo · 6 channels · Postgres 17 RLS
               </div>
             </Link>
 
@@ -252,7 +174,7 @@ export const AntigravityHero = () => {
                 </svg>
               </div>
               <div className="text-[14.5px] sm:text-[15px] font-medium text-[#121317] group-hover:text-[#B54D25] transition-colors line-clamp-1">
-                100% Source &amp; Design IP
+                100% Custom Source &amp; IP
               </div>
               <div className="text-[12.5px] sm:text-[13px] text-[#4B5563] mt-0.5 line-clamp-1">
                 MTN MoMo · Airtel Money · Card milestones

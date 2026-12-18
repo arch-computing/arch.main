@@ -150,12 +150,12 @@ export function AuraAIControlTowerWidget() {
         <div className="flex items-center gap-2.5">
           <Bot size={17} className="text-[#CD5E33]" />
           <span className="font-['JetBrains_Mono'] text-xs font-medium tracking-wider uppercase">
-            AURA AI CONTROL TOWER · ORCHESTRATION &amp; GOVERNANCE
+            ARCH AGENT CONTROL TOWER · ORCHESTRATION &amp; GOVERNANCE
           </span>
         </div>
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[rgba(205,94,51,0.2)] border border-[rgba(205,94,51,0.45)] font-['JetBrains_Mono'] text-[10px] font-semibold text-[#F4A282]">
-            BETA GOVERNANCE ACTIVE
+            GOVERNANCE ACTIVE
           </span>
         </div>
       </div>

@@ -16,33 +16,33 @@ interface NextStep {
 const DEFAULT_STEPS: NextStep[] = [
   {
     num: "01",
-    pill: "1–2h Same-Day Reply",
-    title: "We respond to your enquiry",
-    desc: "Reach out by WhatsApp, form, or email — a few lines on what you are streamlining or launching gets an engineering reply in 1–2 hours (Uganda EAT).",
-    outputLabel: "WhatsApp · Form · Direct email",
+    pill: "Direct Engineering Desk",
+    title: "We review your enquiry directly",
+    desc: "Reach out by WhatsApp, scoping brief, or email — share a few lines on what you are streamlining or launching to connect directly with our Mukono & Kampala engineering team.",
+    outputLabel: "WhatsApp · Brief · Direct email",
     icon: MessageSquare,
   },
   {
     num: "02",
-    pill: "Discovery & NDA",
+    pill: "Discovery & Scope",
     title: "We map workflows & protect IP",
-    desc: "In a focused conversation we align on roles, manual bottlenecks, MoMo/API integrations, and budget — with a mutual NDA signed immediately on request.",
-    outputLabel: "Workflow map · NDA on request",
+    desc: "In a focused conversation we align on user roles, operational bottlenecks, Mobile Money or API integrations, and priorities — with confidentiality terms agreed in writing on request.",
+    outputLabel: "Workflow map · Written scope",
     icon: Compass,
   },
   {
     num: "03",
-    pill: "48–72h Blueprint",
-    title: "You inspect a working preview first",
-    desc: "Within 48–72 hours we walk you through a tailored architecture blueprint and clickable sandbox so you see your product before committing.",
-    outputLabel: "48–72h blueprint · Live preview",
+    pill: "Architecture & Preview",
+    title: "You inspect the architecture first",
+    desc: "Before full build commitment, we walk you through the proposed architecture blueprint, schema structure, and relevant live sandbox demos so you see the approach clearly.",
+    outputLabel: "Architecture plan · Live demos",
     icon: Layers,
   },
   {
     num: "04",
     pill: "Written Milestones · 100% IP",
     title: "Clear milestones & full handover",
-    desc: "Approved scope locks into written milestones paid via MTN MoMo, Airtel Money, or Card — culminating in 100% Source Code & Design file handover.",
+    desc: "Approved scope locks into written milestones paid via MTN MoMo, Airtel Money, or Card — culminating in 100% custom Source Code & Design file handover upon full payment.",
     outputLabel: "Written milestones · 100% IP",
     icon: FileCheck2,
   },
@@ -84,7 +84,7 @@ function StepIllustration({
             style={{ transform: isActive ? "translateY(-2px)" : "translateY(0)" }}
           />
           <text x="153" y="37" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-            1–2h EAT
+            EAT Desk
           </text>
           {/* Live online ping */}
           <rect x="116" y="64" width="76" height="22" rx="11" fill="#FFFFFF" stroke="#10B981" strokeOpacity="0.45" strokeWidth="1.2" />
@@ -105,7 +105,7 @@ function StepIllustration({
           <g style={{ transform: isActive ? "scale(1.06)" : "scale(1)", transformOrigin: "110px 48px", transition: "transform 300ms ease" }}>
             <path d="M110 26L129 33.5V48.5C129 59.5 121 68.2 110 72C99 68.2 91 59.5 91 48.5V33.5L110 26Z" fill="#121317" />
             <text x="110" y="52" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-              NDA
+              SCOPE
             </text>
           </g>
         </svg>
@@ -126,10 +126,10 @@ function StepIllustration({
           <rect x="100" y="49" width="76" height="6" rx="3" fill="#121317" fillOpacity="0.7" />
           <rect x="100" y="61" width="60" height="5" rx="2.5" fill="#121317" fillOpacity="0.2" />
           <rect x="100" y="72" width="46" height="5" rx="2.5" fill="#121317" fillOpacity="0.2" />
-          {/* 48-72h pill */}
+          {/* Preview pill */}
           <rect x="122" y="78" width="76" height="24" rx="12" fill="#121317" />
           <text x="160" y="94" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-            48–72h
+            PREVIEW
           </text>
         </svg>
       )}

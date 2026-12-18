@@ -100,15 +100,15 @@ const DELIVERY_PRESETS: Record<DeliveryPresetKey, DeliveryPreset> = {
       { num: "04", title: "Speed & SEO", highlight: true, bullets: ["Bundle budget audit", "JSON-LD & meta tags", "Checkout verification", "Mobile data test"], gateLabel: "QA signed off" },
       { num: "05", title: "Launch", bullets: ["DNS & SSL setup", "Analytics hookup", "Redirect checks", "Live smoke pass"], gateLabel: "Site live" },
       { num: "06", title: "Handover", bullets: ["Editor walkthroughs", "Order ledger training", "Full Source Code", "Design Files transfer"], gateLabel: "IP handed over" },
-      { num: "07", title: "Growth", bullets: ["Page optimizations", "Catalog extensions", "Security maintenance", "WhatsApp tweaks"], gateLabel: "SLA active" },
+      { num: "07", title: "Growth", bullets: ["Page optimizations", "Catalog extensions", "Security maintenance", "WhatsApp tweaks"], gateLabel: "Continuity active" },
     ],
     signoffNote: "Preview your staging domain on your phone and confirm MoMo checkout before final launch.",
   },
   "aura-ai": {
-    eyebrow: "AURA AI PILOT PROCESS",
-    title: "How we ship governed Aura AI pilots",
+    eyebrow: "ARCH AGENT SPRINT PROCESS",
+    title: "How we ship governed Arch Agent workflows",
     subtitle:
-      "Every Beta automation sprint begins with strict permission boundaries and grounded views — so AI assists staff reliably without inventing answers or mutating core tables.",
+      "Every custom AI automation sprint begins with strict permission boundaries and grounded views — so AI assists staff reliably without inventing answers or mutating core tables.",
     stages: [
       { num: "01", title: "Audit", bullets: ["Workflow selection", "Data & SQL readiness", "Guardrail definition", "Failure path map"], gateLabel: "Boundaries set" },
       { num: "02", title: "Ground", bullets: ["Read-only SQL views", "Private RAG chunks", "PII redaction rules", "Prompt templates"], gateLabel: "Context clean" },
@@ -177,7 +177,7 @@ const DELIVERY_PRESETS: Record<DeliveryPresetKey, DeliveryPreset> = {
       { num: "01", title: "Triage Map", bullets: ["Intake counter steps", "Queue priority rules", "Clinical privacy rules", "Billing separation"], gateLabel: "Flow mapped" },
       { num: "02", title: "Role Model", bullets: ["Reception access", "Clinician note lock", "Pharmacy dispense log", "Admin audit views"], gateLabel: "Privacy approved" },
       { num: "03", title: "Build", bullets: ["Patient queue board", "Visit note templates", "MoMo/Cash receipting", "WhatsApp reminders"], gateLabel: "Staging testable" },
-      { num: "04", title: "Access QA", highlight: true, bullets: ["Cross-role lock check", "Audit log validation", "Tablet bedside fit", "Backup drill"], gateLabel: "Compliance pass" },
+      { num: "04", title: "Access QA", highlight: true, bullets: ["Cross-role lock check", "Audit log validation", "Tablet bedside fit", "Backup drill"], gateLabel: "Access QA pass" },
       { num: "05", title: "Deploy", bullets: ["Encrypted cloud host", "Custom clinic domain", "SSL certificates", "Daily snapshots"], gateLabel: "Clinic live" },
       { num: "06", title: "Handover", bullets: ["Front-desk walkthrough", "Clinician training", "Source Code transfer", "Design Files transfer"], gateLabel: "Team onboarded" },
       { num: "07", title: "Support", bullets: ["Priority clinic desk", "New lab/ward modules", "Security patches", "Direct WhatsApp help"], gateLabel: "Protected" },

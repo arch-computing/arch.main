@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen, Calendar, CheckCircle2, Clock, X } from "lucide-r
 import { CTASection } from "../../components/CTASection";
 import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
 
-type InsightCategory = "All" | "Engineering" | "Architecture" | "Aura AI (Beta)";
+type InsightCategory = "All" | "Engineering" | "Architecture" | "Arch Agent";
 
 interface InsightSection {
   heading: string;
@@ -85,17 +85,17 @@ const ARTICLES: InsightArticle[] = [
   },
   {
     id: "practical-ai-workflows",
-    category: "Aura AI (Beta)",
+    category: "Arch Agent",
     date: "Sep 2026",
     readTime: "4 min read",
     title: "Practical AI for SMEs: WhatsApp enquiry routing, reporting & receipt matching",
     summary:
-      "Where focused 1–2 week Aura AI (Beta) automations save staff hours without over-engineering or risky autonomy.",
+      "Where focused 1–2 week Arch Agent automations save staff hours without over-engineering or risky autonomy.",
     image: "/images/showcase/report-cards.jpg",
     sections: [
       {
         heading: "Anchored to your verified business data",
-        body: "In Aura AI (Beta), we avoid open-ended bots that invent answers. Instead, automated workflows read directly from your structured price lists, cohort schedules, or order tables so responses stay grounded in facts.",
+        body: "In Arch Agent, we avoid open-ended bots that invent answers. Instead, automated workflows read directly from your structured price lists, cohort schedules, or order tables so responses stay grounded in facts.",
       },
       {
         heading: "Human handoff by design",
@@ -103,11 +103,11 @@ const ARTICLES: InsightArticle[] = [
       },
       {
         heading: "Scoped for 1–2 week delivery",
-        body: "Because each Aura AI (Beta) workflow focuses on one clear bottleneck—enquiry routing, intake logging, or receipt matching—teams can validate real time savings within 1–2 weeks.",
+        body: "Because each Arch Agent workflow focuses on one clear bottleneck—enquiry routing, intake logging, or receipt matching—teams can validate real time savings within 1–2 weeks.",
       },
     ],
     takeaways: [
-      "Aura AI (Beta) focuses on narrow, verifiable workflows tied to live records.",
+      "Arch Agent focuses on narrow, verifiable workflows tied to live records.",
       "Standard automation sprints ship in 1–2 weeks with human escalation rules.",
     ],
   },
@@ -161,10 +161,10 @@ const ARTICLES: InsightArticle[] = [
   },
   {
     id: "arch-ai-beta-guardrails",
-    category: "Aura AI (Beta)",
+    category: "Arch Agent",
     date: "Aug 2026",
     readTime: "4 min read",
-    title: "Guardrails for Aura AI (Beta): Keeping operators in control of customer threads",
+    title: "Guardrails for Arch Agent: Keeping operators in control of customer threads",
     summary:
       "Practical patterns for validation, confidence thresholds, and audit trails in automated WhatsApp workflows.",
     image: "/assets/arch/media/web-commerce-stage.png",
@@ -175,12 +175,12 @@ const ARTICLES: InsightArticle[] = [
       },
       {
         heading: "Clear Beta boundaries for clients",
-        body: "Because Aura AI is explicitly in Beta, every workflow launches with clear logging, operator overrides, and daily review summaries so business owners see exactly how every enquiry was handled.",
+        body: "Because Arch Agent is explicitly in Beta, every workflow launches with clear logging, operator overrides, and daily review summaries so business owners see exactly how every enquiry was handled.",
       },
     ],
     takeaways: [
       "Deterministic backend logic handles all numbers, inventory, and payment states.",
-      "Every Aura AI (Beta) workflow includes logging and clean human takeover.",
+      "Every Arch Agent workflow includes logging and clean human takeover.",
     ],
   },
 ];
@@ -189,7 +189,7 @@ const CATEGORIES: InsightCategory[] = [
   "All",
   "Engineering",
   "Architecture",
-  "Aura AI (Beta)",
+  "Arch Agent",
 ];
 
 export function Insights() {
@@ -247,7 +247,7 @@ export function Insights() {
               </h1>
 
               <p className="text-[14.5px] sm:text-lg text-[#45474D] leading-[1.55] max-w-2xl">
-                Architecture notes, production lessons from Kampala and Mukono, and practical thinking on software delivery, databases, and Aura AI (Beta).
+                Architecture notes, production lessons from Kampala and Mukono, and practical thinking on software delivery, databases, and Arch Agent.
               </p>
             </div>
 

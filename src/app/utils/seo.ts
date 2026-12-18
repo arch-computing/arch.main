@@ -46,7 +46,7 @@ const EXACT_SEO: Record<string, { title: string; description: string; pageType: 
       "Bespoke dashboards, portals, POS/inventory systems, and Mobile Money integrations with 100% source code handover.",
     pageType: "services",
   },
-  "/services/web-development": {
+  "/services/web": {
     title: "Web & E-Commerce Engineering | Arch Computing",
     description:
       "Fast, mobile-first websites, institutional portals, and MTN MoMo / Airtel Money e-commerce platforms.",
@@ -85,13 +85,19 @@ const EXACT_SEO: Record<string, { title: string; description: string; pageType: 
   "/demos": {
     title: "Interactive Product Demos | Arch Computing",
     description:
-      "Try working prototypes including Smart Report Engine v2, Aura AI Control Tower, Commerce POS & MoMo, Clinic Ops, and Savannah Table.",
+      "Try 7 working prototypes including Smart Report Engine v2, Arch Agent Control Tower, Commerce POS & MoMo, Clinic Ops, Kasra, Eddy Motors, and Savannah Table.",
     pageType: "demos",
   },
-  "/demos/smart-report-engine": {
+  "/products/smart-report-engine": {
     title: "Smart Report Engine v2 | Arch Computing",
     description:
-      "Automated school marks pipeline, cohort analytics, and UNEB-aligned report production built for Ugandan schools.",
+      "Automated school marks pipeline, cohort analytics, offline sync, and bilingual UNEB / Arabic RTL report production built for Ugandan schools.",
+    pageType: "services",
+  },
+  "/demos/academic-control-room": {
+    title: "Academic Control Room Sandbox | Arch Computing",
+    description:
+      "Interactive Smart Report Engine v2 sandbox — test marks entry, offline queuing, and bilingual UNEB report cards on synthetic sample data.",
     pageType: "demos",
   },
   "/resources/case-studies": {
@@ -127,7 +133,7 @@ const EXACT_SEO: Record<string, { title: string; description: string; pageType: 
   "/capabilities": {
     title: "Engineering Capabilities | Arch Computing",
     description:
-      "Explore our full stack across TypeScript, React, PostgreSQL, Figma, Mobile Money APIs, and Aura AI (Beta).",
+      "Explore our full stack across TypeScript, React, PostgreSQL, Figma, Mobile Money APIs, and Arch Agent AI.",
     pageType: "services",
   },
   "/contact": {
@@ -151,19 +157,19 @@ const EXACT_SEO: Record<string, { title: string; description: string; pageType: 
   "/legal/privacy": {
     title: "Privacy Policy | Arch Computing",
     description:
-      "Zero-data website privacy notice explaining how Arch Computing handles direct enquiries and hosting logs.",
+      "Privacy notice explaining browsing, direct enquiries, hosting logs, and the optional Arch Agent AI assistant.",
     pageType: "legal",
   },
   "/legal/terms": {
     title: "Terms of Service | Arch Computing",
     description:
-      "Plain-language website terms, milestone delivery commitments, and written project agreement notice.",
+      "Website terms, Arch Agent SaaS plans, milestone delivery commitments, and written project agreement notice.",
     pageType: "legal",
   },
   "/legal/cookies": {
-    title: "Cookie Policy | Arch Computing",
+    title: "Cookie & Storage Policy | Arch Computing",
     description:
-      "Arch Computing does not use cookies for tracking or advertising.",
+      "Arch Computing does not use cookies for tracking or advertising; optional sessionStorage applies only when messaging Ask Arch.",
     pageType: "legal",
   },
 };

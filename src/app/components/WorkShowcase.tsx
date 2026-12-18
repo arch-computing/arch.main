@@ -151,10 +151,10 @@ const ARCHITECTURE_STACK = [
 const LABS_INITIATIVES = [
   {
     id: "arch-ai-beta",
-    status: "BETA · ACTIVE DEVELOPMENT",
+    status: "FLAGSHIP AI · LIVE PLATFORM",
     timeline: "1–2 week integration sprint",
     icon: Bot,
-    title: "Aura AI (Beta)",
+    title: "Arch Agent",
     summary:
       "Practical workflow automation connected directly to the tools Ugandan teams already use every day—built without fragile AI hype.",
     capabilities: [
@@ -171,7 +171,7 @@ const LABS_INITIATIVES = [
         desc: "Cross-checks Mobile Money confirmations and payment references against invoices or orders to cut manual reconciliation time.",
       },
     ],
-    ctaLabel: "Explore Aura AI (Beta)",
+    ctaLabel: "Explore Arch Agent",
     ctaHref: "/services/aura-ai",
   },
   {

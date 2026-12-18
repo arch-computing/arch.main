@@ -8,17 +8,17 @@ export const BRAND = {
   shortName: "Arch",
   longName: "Arch Computing",
   legalName: "Arch Computing",
-  aiName: "Aura AI",
+  aiName: "Arch Agent",
   logo: markOnLight,
   logoDark: markOnDark,
-  tagline: "Architecting intelligent digital ecosystems. From tangled to handled.",
+  tagline: "Owned software systems & 24/7 AI support — engineered in Uganda.",
   contactEmail: "archcomputing3@gmail.com",
+  emailHref: "mailto:archcomputing3@gmail.com",
   phone: "+256762336559",
   phoneDisplay: "+256 762 336 559",
   phoneHref: "tel:+256762336559",
   whatsappUrl: "https://wa.me/256762336559",
   location: "Uganda",
-  sessionKey: "arch_has_visited",
 } as const;
 
 export const BRAND_LOGO = markOnLight;

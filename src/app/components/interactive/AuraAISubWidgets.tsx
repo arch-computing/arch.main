@@ -197,12 +197,12 @@ export function AgenticWorkflowsWidget() {
         <div className="flex items-center gap-2.5">
           <Bot size={17} className="text-[#CD5E33]" />
           <span className="font-['JetBrains_Mono'] text-xs font-medium tracking-wider uppercase">
-            AURA WORKFLOW EXECUTOR · 4-STEP ORCHESTRATION
+            ARCH AGENT EXECUTOR · 4-STEP ORCHESTRATION
           </span>
         </div>
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-[rgba(205,94,51,0.2)] border border-[rgba(205,94,51,0.45)] font-['JetBrains_Mono'] text-[10px] font-semibold text-[#F4A282]">
-            BETA RUNTIME
+            VERIFIED RUNTIME
           </span>
         </div>
       </div>
@@ -511,7 +511,7 @@ export function RagKnowledgeWidget() {
               <span>ZERO-MUTATION BOUNDARY</span>
             </div>
             <p className="text-xs text-[#45474D] leading-relaxed">
-              Aura AI connects solely to explicit read-only database views and approved document chunks. Core tables never accept AI writes.
+              Arch Agent connects solely to explicit read-only database views and approved document chunks. Core tables never accept AI writes.
             </p>
           </div>
         </div>
@@ -607,7 +607,7 @@ const WHATSAPP_SCENARIOS: Record<WhatsappPromptKey, WhatsappScenario> = {
     prompt: "I paid via MTN MoMo",
     timestamp: "09:45 EAT",
     draftReply:
-      "Thank you! Please share your MTN MoMo transaction reference ID (e.g. MOMO-XXXXXX) or forward the SMS confirmation. Our Aura reconciliation queue will cross-check it against your open invoice and route it directly to our finance desk for verified receipt confirmation.",
+      "Thank you! Please share your MTN MoMo transaction reference ID (e.g. MOMO-XXXXXX) or forward the SMS confirmation. Our Arch Agent reconciliation queue will cross-check it against your open invoice and route it directly to our finance desk for verified receipt confirmation.",
     policyNote: "Payment claims never auto-mark invoices PAID without human bursar/finance sign-off",
     extractedLead: {
       channel: "whatsapp_business",
@@ -739,7 +739,7 @@ export function WhatsappTriageWidget() {
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <span className="inline-flex items-center gap-1 font-['JetBrains_Mono'] text-[9.5px] uppercase text-[#F4A282]">
                       <Sparkles size={11} />
-                      <span>AURA GROUNDED DRAFT</span>
+                      <span>ARCH AGENT GROUNDED DRAFT</span>
                     </span>
                     <span className="font-['JetBrains_Mono'] text-[9.5px] px-2 py-0.5 rounded-full bg-white/10 text-emerald-300">
                       {replyApproved ? "SENT BY STAFF" : "AWAITING REVIEW"}
@@ -878,7 +878,7 @@ export function AiGovernanceWidget() {
       ? {
           label: "COMPLIANT · PRODUCTION READY (4/4)",
           tone: "bg-emerald-500/15 border-emerald-400/40 text-emerald-300",
-          summary: "All core Aura Control Tower guardrails are active and logged.",
+          summary: "All core Arch Agent Control Tower guardrails are active and logged.",
         }
       : enabledCount >= 2
       ? {
@@ -889,7 +889,7 @@ export function AiGovernanceWidget() {
       : {
           label: `UNSAFE CONFIGURATION (${enabledCount}/4)`,
           tone: "bg-red-500/20 border-red-400/45 text-red-300",
-          summary: "Critical guardrails disabled. Aura Control Tower halts automated execution.",
+          summary: "Critical guardrails disabled. Arch Agent Control Tower halts automated execution.",
         };
 
   const toggleControl = (key: keyof GovernanceControls) => {

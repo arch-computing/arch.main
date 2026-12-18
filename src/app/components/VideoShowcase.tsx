@@ -122,9 +122,9 @@ const SCENES: StageScene[] = [
   },
   {
     id: "aura-ai",
-    label: "Aura AI & Data Integrity",
+    label: "Arch Agent & Data Integrity",
     kind: "video",
-    eyebrow: "AURA AI (BETA)",
+    eyebrow: "ARCH AGENT",
     title: "AI that asks before it acts.",
     body: "WhatsApp intake grounded in read-only PostgreSQL views, with an operator sign-off before anything is sent.",
     video: "/assets/arch/stage/stage-aura-ai.mp4",
@@ -380,7 +380,7 @@ export const VideoShowcase = () => {
                     transition={{ delay: 0.6, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
                     className="relative mt-2 sm:mt-3 max-w-xl text-[13px] sm:text-base text-[#E8DDD3]"
                   >
-                    Systems, databases, storefronts and Aura AI — engineered to hand over clean.
+                    Systems, databases, storefronts and Arch Agent — engineered to hand over clean.
                   </motion.p>
                   <motion.p
                     initial={reduceMotion ? false : { opacity: 0 }}

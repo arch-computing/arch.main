@@ -1215,7 +1215,7 @@ function ProfessionalServicesSolutionWidget() {
               className="font-['JetBrains_Mono'] text-[10px] sm:text-[11px] uppercase tracking-[0.14em]"
               style={{ color: "#94A3B8" }}
             >
-              CLIENT INTAKE, BILLING &amp; AURA AI QUALIFICATION
+              CLIENT INTAKE, BILLING &amp; ARCH AGENT QUALIFICATION
             </div>
             <div className="text-sm font-medium text-white">
               Structured Matter Onboarding + Human-Gated AI Triage
@@ -1228,7 +1228,7 @@ function ProfessionalServicesSolutionWidget() {
           style={{ backgroundColor: theme.accentHex }}
           className="min-h-[44px] px-4 py-2.5 rounded-full hover:opacity-90 active:scale-[0.97] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-all"
         >
-          <span>Launch Aura AI Control Tower</span>
+          <span>Launch Arch Agent Control Tower</span>
           <ArrowRight size={14} />
         </Link>
       </div>
@@ -1237,7 +1237,7 @@ function ProfessionalServicesSolutionWidget() {
         <div tabIndex={0} className="flex sm:flex-wrap overflow-x-auto sm:overflow-visible gap-2 hide-scrollbar">
           {[
             { id: "intake", label: "01. Client Matter Intake" },
-            { id: "aura-triage", label: "02. Aura AI (Beta) Qualification" },
+            { id: "aura-triage", label: "02. Arch Agent Qualification" },
             { id: "billing", label: "03. Milestone Billing (MoMo & Card)" },
           ].map((step) => (
             <button
@@ -1290,7 +1290,7 @@ function ProfessionalServicesSolutionWidget() {
                     className="font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.14em]"
                     style={{ color: theme.accentDarkHex }}
                   >
-                    AURA AI (BETA) · HUMAN-IN-THE-LOOP GATE
+                    ARCH AGENT · HUMAN-IN-THE-LOOP GATE
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-white border border-[rgba(18,19,23,0.08)] text-[11px] font-medium text-[#121317]">
                     {approvedByPartner
@@ -1303,7 +1303,7 @@ function ProfessionalServicesSolutionWidget() {
                     Drafted Scope Summary &amp; Conflict Check
                   </div>
                   <p className="text-[#45474D]">
-                    Aura AI classifies enquiry urgency, checks internal service catalog
+                    Arch Agent classifies enquiry urgency, checks internal service catalog
                     policies via read-only retrieval, and prepares a draft engagement
                     summary — never sending client quotes without partner approval.
                   </p>
@@ -1370,17 +1370,17 @@ function ProfessionalServicesSolutionWidget() {
             }}
           >
             <div className="text-xs font-semibold text-[#121317]">
-              Inspect Aura AI Governance Live
+              Inspect Arch Agent Governance Live
             </div>
             <p className="text-xs text-[#45474D] leading-relaxed">
-              See how our Aura AI (Beta) Control Tower logs every qualification step,
+              See how our Arch Agent Control Tower logs every qualification step,
               scrubs sensitive PII, and holds high-stakes actions for staff approval.
             </p>
             <Link
               to="/demos/aura-ai-control-tower"
               className="w-full min-h-[44px] px-4 py-2.5 rounded-full bg-[#121317] hover:bg-[#2F3034] active:scale-[0.97] text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all"
             >
-              <span>Open Aura AI Control Tower</span>
+              <span>Open Arch Agent Control Tower</span>
               <ArrowRight size={13} />
             </Link>
           </div>
@@ -1543,7 +1543,7 @@ const EDUCATION_CONFIG: ServicePageConfig = {
   pricingNote: {
     headline: "Scoped to your school modules, paid per milestone.",
     detail:
-      "Core school portals and report engines ship in 2–4 weeks, with optional 1–2 week Aura AI (Beta) sprints for WhatsApp parent fee reminders or admissions triage. Pay via MTN MoMo, Airtel Money, or Card.",
+      "Core school portals and report engines ship in 2–4 weeks, with optional 1–2 week Arch Agent sprints for WhatsApp parent fee reminders or admissions triage. Pay via MTN MoMo, Airtel Money, or Card.",
     factors: [
       "Number of user roles (Headteacher, Teachers, Bursar, Parents)",
       "Custom grading rules and bilingual LTR/RTL report card templates",
@@ -1718,7 +1718,7 @@ const RETAIL_SMES_CONFIG: ServicePageConfig = {
   pricingNote: {
     headline: "Scoped by branch count and payment flows, paid per milestone.",
     detail:
-      "Standard POS, inventory, and storefront builds ship in 2–4 weeks. Milestones are payable via MTN MoMo, Airtel Money, or Card, with optional 1–2 week Aura AI (Beta) sprints for WhatsApp order intake.",
+      "Standard POS, inventory, and storefront builds ship in 2–4 weeks. Milestones are payable via MTN MoMo, Airtel Money, or Card, with optional 1–2 week Arch Agent sprints for WhatsApp order intake.",
     factors: [
       "Number of store branches, warehouses, and cashier roles",
       "Wholesale credit ledgers, batch expiry, or e-commerce storefront needs",
@@ -1806,7 +1806,7 @@ const HEALTHCARE_CONFIG: ServicePageConfig = {
   primaryCtaLabel: "Scope your clinic platform",
   deliveryWindow: "2–4 weeks",
   quickAnswer:
-    "Arch Computing brings 3 years of engineering experience in Kampala and Mukono to build custom clinic operations portals in 2–4 weeks — and consent-gated WhatsApp appointment automations in 1–2 weeks via Aura AI (Beta). Every system enforces database-level role isolation between reception, clinicians, and pharmacy, supports MTN MoMo, Airtel Money, and Card billing, and transfers 100% Source Code ownership on final payment.",
+    "Arch Computing brings 3 years of engineering experience in Kampala and Mukono to build custom clinic operations portals in 2–4 weeks — and consent-gated WhatsApp appointment automations in 1–2 weeks via Arch Agent. Every system enforces database-level role isolation between reception, clinicians, and pharmacy, supports MTN MoMo, Airtel Money, and Card billing, and transfers 100% Source Code ownership on final payment.",
   interactiveProof: {
     eyebrow: "INTERACTIVE CLINIC OPS PREVIEW",
     title: "Test role-scoped triage queues and consent-gated WhatsApp reminders.",
@@ -1883,7 +1883,7 @@ const HEALTHCARE_CONFIG: ServicePageConfig = {
     },
     {
       category: "Comms & Billing",
-      items: ["WhatsApp Business", "Aura AI (Beta)", "MTN MoMo", "Airtel Money"],
+      items: ["WhatsApp Business", "Arch Agent", "MTN MoMo", "Airtel Money"],
     },
     {
       category: "Delivery & IP",
@@ -2089,7 +2089,7 @@ const NGOS_FIELD_OPS_CONFIG: ServicePageConfig = {
   pricingNote: {
     headline: "Scoped by programme modules and offline sync depth.",
     detail:
-      "Custom field capture and HQ accountability systems ship in 2–4 weeks, with optional 1–2 week Aura AI (Beta) sprints for WhatsApp field check-in summaries or document extraction. Payable via Mobile Money or Card.",
+      "Custom field capture and HQ accountability systems ship in 2–4 weeks, with optional 1–2 week Arch Agent sprints for WhatsApp field check-in summaries or document extraction. Payable via Mobile Money or Card.",
     factors: [
       "Number of field forms, districts, and M&E approval stages",
       "Offline media/document attachments and sync rules",
@@ -2148,9 +2148,9 @@ const PROFESSIONAL_SERVICES_CONFIG: ServicePageConfig = {
     {
       eyebrow: "PARTNER-APPROVED AI TRIAGE",
       title: "Drafting consultancy intake summaries while partners control every outbound reply.",
-      body: "Aura AI (Beta) categorizes incoming consultation briefs and extracts scope urgency so senior staff approve tailored responses instead of writing from scratch.",
+      body: "Arch Agent categorizes incoming consultation briefs and extracts scope urgency so senior staff approve tailored responses instead of writing from scratch.",
       role: "Governed Intake Workflow",
-      discipline: "Aura AI (Beta)",
+      discipline: "Arch Agent",
       metricTag: "1–2 weeks sprint",
       href: "/demos/aura-ai-control-tower",
       linkLabel: "Open Control Tower sandbox",
@@ -2167,22 +2167,22 @@ const PROFESSIONAL_SERVICES_CONFIG: ServicePageConfig = {
     },
   ],
   midPageCta: {
-    headline: "Want partners approving Aura AI enquiry drafts before they reach clients?",
+    headline: "Want partners approving Arch Agent enquiry drafts before they reach clients?",
     subtext:
       "Combine structured matter intake, private document vaults, and human-gated WhatsApp qualification in a focused 2–4 week build.",
     buttonLabel: "Scope your client portal",
     href: "/contact?service=Web%20%26%20E-Commerce",
-    secondaryLabel: "Try Aura AI Control Tower",
+    secondaryLabel: "Try Arch Agent Control Tower",
     secondaryHref: "/demos/aura-ai-control-tower",
   },
   ctaConfig: {
     eyebrow: "PROFESSIONAL SERVICES & CONSULTANCIES",
     title: "Ready to give clients a structured portal and milestone billing experience?",
     subtitle:
-      "Unify matter onboarding, private document rooms, MTN MoMo / Airtel / Card retainer billing, and Aura AI (Beta) triage with full code ownership.",
+      "Unify matter onboarding, private document rooms, MTN MoMo / Airtel / Card retainer billing, and Arch Agent triage with full code ownership.",
     primaryLabel: "Scope your client portal",
     primaryHref: "/contact?service=Web%20%26%20E-Commerce",
-    secondaryLabel: "Launch Aura AI Control Tower",
+    secondaryLabel: "Launch Arch Agent Control Tower",
     secondaryHref: "/demos/aura-ai-control-tower",
   },
   breadcrumbs: [
@@ -2193,16 +2193,16 @@ const PROFESSIONAL_SERVICES_CONFIG: ServicePageConfig = {
   eyebrow: "VERTICAL SOLUTION · PROFESSIONAL SERVICES",
   title: "Client portals, milestone billing, and human-gated AI qualification.",
   subtitle:
-    "Give law firms, tax advisors, engineering consultancies, and agencies one polished home for structured client intake, secure document exchange, Mobile Money & Card billing, and Aura AI (Beta) triage.",
+    "Give law firms, tax advisors, engineering consultancies, and agencies one polished home for structured client intake, secure document exchange, Mobile Money & Card billing, and Arch Agent triage.",
   primaryCtaLabel: "Scope your client portal",
   deliveryWindow: "2–4 weeks",
   quickAnswer:
-    "Backed by 3 years of engineering experience in Kampala and Mukono, Arch Computing builds custom client portals and milestone billing systems in 2–4 weeks — and Aura AI (Beta) enquiry qualification workflows in 1–2 weeks. Clients submit briefs, pay retainer or milestone invoices via MTN MoMo, Airtel Money, or Card, and track deliverables cleanly while you keep 100% Source Code and Design ownership.",
+    "Backed by 3 years of engineering experience in Kampala and Mukono, Arch Computing builds custom client portals and milestone billing systems in 2–4 weeks — and Arch Agent enquiry qualification workflows in 1–2 weeks. Clients submit briefs, pay retainer or milestone invoices via MTN MoMo, Airtel Money, or Card, and track deliverables cleanly while you keep 100% Source Code and Design ownership.",
   interactiveProof: {
-    eyebrow: "INTERACTIVE CLIENT PORTAL & AURA AI WORKFLOW",
+    eyebrow: "INTERACTIVE CLIENT PORTAL & ARCH AGENT WORKFLOW",
     title: "Walk through client intake, partner-gated AI qualification, and milestone billing.",
     subtitle:
-      "Step through the three stages below or open the live Aura AI Control Tower demo to inspect governance guardrails.",
+      "Step through the three stages below or open the live Arch Agent Control Tower demo to inspect governance guardrails.",
     widget: <ProfessionalServicesSolutionWidget />,
   },
   whoItIsFor: [
@@ -2222,7 +2222,7 @@ const PROFESSIONAL_SERVICES_CONFIG: ServicePageConfig = {
       before:
         "Partners spending valuable billable hours answering repetitive scope questions from unqualified leads.",
       after:
-        "Aura AI (Beta) intake workflows that capture structured project requirements and hold draft replies for partner sign-off.",
+        "Arch Agent intake workflows that capture structured project requirements and hold draft replies for partner sign-off.",
     },
     {
       before:
@@ -2243,7 +2243,7 @@ const PROFESSIONAL_SERVICES_CONFIG: ServicePageConfig = {
       desc: "Guided onboarding forms collecting entity details, briefs, and required documents before kickoff.",
     },
     {
-      title: "Aura AI (Beta) Lead Qualification",
+      title: "Arch Agent Lead Qualification",
       desc: "Policy-grounded enquiry triage and draft summary preparation with strict human-in-the-loop approval.",
     },
     {
@@ -2274,7 +2274,7 @@ const PROFESSIONAL_SERVICES_CONFIG: ServicePageConfig = {
     },
     {
       category: "AI & Billing",
-      items: ["Aura AI (Beta)", "Human Approval Gates", "MTN MoMo / Airtel", "Card Gateways"],
+      items: ["Arch Agent", "Human Approval Gates", "MTN MoMo / Airtel", "Card Gateways"],
     },
     {
       category: "Delivery & IP",
@@ -2284,10 +2284,10 @@ const PROFESSIONAL_SERVICES_CONFIG: ServicePageConfig = {
   pricingNote: {
     headline: "Scoped by portal depth and automation workflows.",
     detail:
-      "Custom client portals ship in 2–4 weeks; focused Aura AI (Beta) qualification and WhatsApp triage workflows ship in 1–2 weeks. Milestones are payable via Mobile Money (MTN MoMo & Airtel Money) or Card.",
+      "Custom client portals ship in 2–4 weeks; focused Arch Agent qualification and WhatsApp triage workflows ship in 1–2 weeks. Milestones are payable via Mobile Money (MTN MoMo & Airtel Money) or Card.",
     factors: [
       "Client portal modules (intake, document vault, approvals, billing)",
-      "Aura AI (Beta) qualification rules and human-approval checkpoints",
+      "Arch Agent qualification rules and human-approval checkpoints",
       "MTN MoMo, Airtel Money, Card, or accounting export integrations",
       "100% Source Code & Design Files included on full payment",
     ],
@@ -2298,15 +2298,15 @@ const PROFESSIONAL_SERVICES_CONFIG: ServicePageConfig = {
       a: "Each client organization is isolated via PostgreSQL Row-Level Security (RLS) and scoped storage policies, ensuring clients only ever access their own engagements.",
     },
     {
-      q: "Will Aura AI (Beta) send quotes or legal/advisory replies automatically?",
-      a: "Never without your say-so. We configure Aura AI (Beta) with human-in-the-loop approval gates so partners review and approve any outgoing scope or client response.",
+      q: "Will Arch Agent send quotes or legal/advisory replies automatically?",
+      a: "Never without your say-so. We configure Arch Agent with human-in-the-loop approval gates so partners review and approve any outgoing scope or client response.",
     },
     {
       q: "Can clients pay retainers via both Mobile Money and Card?",
       a: "Yes. Your portal can present MTN MoMo, Airtel Money, and Card payment options per milestone invoice, recording verified transaction references automatically.",
     },
     {
-      q: "Can we start with an Aura AI intake sprint before building the full portal?",
+      q: "Can we start with an Arch Agent intake sprint before building the full portal?",
       a: "Yes. Many consultancies launch a 1–2 week WhatsApp and web qualification pilot first, then add the full client portal and billing workspace in 2–4 weeks.",
     },
     {

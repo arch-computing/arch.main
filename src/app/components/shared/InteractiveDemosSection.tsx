@@ -28,7 +28,7 @@ type DemoTab = "academic" | "commerce" | "aura";
 const TABS: { id: DemoTab; label: string; tag: string; Icon: typeof GraduationCap }[] = [
   { id: "academic", label: "Academic Control Room", tag: "Live School Proof", Icon: GraduationCap },
   { id: "commerce", label: "Retail POS & MoMo", tag: "Commerce Flow", Icon: ShoppingCart },
-  { id: "aura", label: "Aura AI Control Tower", tag: "Beta Governance", Icon: Bot },
+  { id: "aura", label: "Arch Agent Control Tower", tag: "Governance & Guardrails", Icon: Bot },
 ];
 
 export function InteractiveDemosSection() {
@@ -51,7 +51,7 @@ export function InteractiveDemosSection() {
   const [payRail, setPayRail] = useState<"MTN MoMo" | "Airtel Money" | "Card">("MTN MoMo");
   const [paymentSettled, setPaymentSettled] = useState(false);
 
-  // Aura AI tab state
+  // Arch Agent tab state
   const [aiScenario, setAiScenario] = useState<"whatsapp" | "momo" | "sql">("whatsapp");
   const [humanStatus, setHumanStatus] = useState<"pending" | "approved" | "escalated">("pending");
 
@@ -583,13 +583,13 @@ export function InteractiveDemosSection() {
                   <div className="lg:col-span-5 space-y-4 sm:space-y-5">
                     <div>
                       <div className="font-['JetBrains_Mono'] text-[10.5px] uppercase tracking-[0.14em] text-[#B54D25] mb-1.5">
-                        AURA AI (BETA) · 1–2 WEEK SPRINTS
+                        ARCH AGENT · 1–2 WEEK SPRINTS
                       </div>
                       <h3 className="text-lg sm:text-xl font-medium text-[#121317] mb-1.5 sm:mb-2">
                         Controlled agent workflows with human guardrails
                       </h3>
                       <p className="text-[13.5px] sm:text-sm text-[#45474D] leading-relaxed">
-                        Toggle operational workflows to inspect how Aura AI reads scoped data, enforces policy rules, and requests staff approval before sensitive actions.
+                        Toggle operational workflows to inspect how Arch Agent reads scoped data, enforces policy rules, and requests staff approval before sensitive actions.
                       </p>
                     </div>
 
@@ -645,7 +645,7 @@ export function InteractiveDemosSection() {
                         to="/services/aura-ai"
                         className="min-h-[44px] inline-flex items-center text-xs font-medium text-[#45474D] hover:text-[#121317] active:scale-[0.97]"
                       >
-                        Aura AI specs →
+                        Arch Agent specs →
                       </Link>
                     </div>
                   </div>
@@ -654,10 +654,10 @@ export function InteractiveDemosSection() {
                     <div className="px-4 sm:px-5 py-3 sm:py-3.5 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2 text-xs font-medium">
                         <ShieldCheck size={14} className="text-emerald-400 shrink-0" />
-                        <span>Aura AI Control Tower · Audit Trace</span>
+                        <span>Arch Agent Control Tower · Audit Trace</span>
                       </div>
                       <span className="font-['JetBrains_Mono'] text-[10px] px-2 py-0.5 rounded-full bg-[rgba(205,94,51,0.22)] text-[#F4A282]">
-                        BETA GUARDRAILS ON
+                        GUARDRAILS ACTIVE
                       </span>
                     </div>
 

@@ -31,7 +31,7 @@ const AGENTIC_WORKFLOWS_CONFIG: ServicePageConfig = {
     headline: "Ready to replace manual copy-paste routines with a typed agent pipeline?",
     subtext: "Pick 1–2 repeatable workflows — fee reminders, lead intake, or reconciliation — and ship a human-gated Arch Agent pilot in 1–2 weeks.",
     buttonLabel: "Scope an agentic workflow",
-    href: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    href: "/contact?service=Arch%20Agent%20Custom%20AI%20Sprint",
     secondaryLabel: "Open Control Tower Sandbox",
     secondaryHref: "/demos/aura-ai-control-tower",
   },
@@ -40,7 +40,7 @@ const AGENTIC_WORKFLOWS_CONFIG: ServicePageConfig = {
     title: "Ready to ship deterministic AI workflows with human checkpoints?",
     subtitle: "Scope your classify -> tool-call -> schema-validate pipeline with full source ownership and zero unchecked writes.",
     primaryLabel: "Request an automation sprint",
-    primaryHref: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    primaryHref: "/contact?service=Arch%20Agent%20Custom%20AI%20Sprint",
     secondaryLabel: "Launch Control Tower",
     secondaryHref: "/demos/aura-ai-control-tower",
   },
@@ -71,7 +71,7 @@ const AGENTIC_WORKFLOWS_CONFIG: ServicePageConfig = {
     "Operations managers connecting WhatsApp enquiries, spreadsheets, and internal databases without manual re-typing.",
     "Growing businesses in Kampala, Mukono, and across Uganda that need repeatable workflows rather than chat gimmicks.",
     "Product owners who require typed JSON tool calls, deterministic fallbacks, and zero silent autonomous writes.",
-    "Organizations seeking a tightly bounded 1–2 week Beta pilot with 100% Source Code ownership.",
+    "Organizations seeking a tightly bounded 1–2 week custom AI pilot with 100% Source Code ownership.",
   ],
   problemsSolved: [
     {
@@ -124,7 +124,7 @@ const AGENTIC_WORKFLOWS_CONFIG: ServicePageConfig = {
     { category: "Ownership", items: ["Git Repo Delivery", "Runbooks", "Zero Lock-In", "Source Handover"] },
   ],
   pricingNote: {
-    headline: "Scoped around 1–2 measurable workflows in a 1–2 week Beta sprint.",
+    headline: "Scoped around 1–2 measurable workflows in a 1–2 week custom AI sprint.",
     detail:
       "Every agentic workflow sprint begins with a clear step diagram, schema definition, and human approval policy before code is written. Milestone billing accepts Mobile Money (MTN MoMo & Airtel Money) and Card, with 100% Source Code handed over on completion.",
     factors: [
@@ -176,16 +176,16 @@ const RAG_KNOWLEDGE_CONFIG: ServicePageConfig = {
     headline: "Want plain-language reporting without risking core database writes?",
     subtext: "We isolate queries behind READ_ONLY_VIEW PostgreSQL roles and private pgvector indexes so every answer carries a verifiable citation.",
     buttonLabel: "Scope a grounded Q&A sprint",
-    href: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    href: "/contact?service=Arch%20Agent%20Custom%20AI%20Sprint",
     secondaryLabel: "Inspect Control Tower Demo",
     secondaryHref: "/demos/aura-ai-control-tower",
   },
   ctaConfig: {
     eyebrow: "PRIVATE RAG & READ-ONLY SQL",
     title: "Ready for cited answers from your docs and live PostgreSQL views?",
-    subtitle: "Connect leadership and operations teams to approved SOPs and read-only SQL views in a focused 1–2 week Beta sprint.",
+    subtitle: "Connect leadership and operations teams to approved SOPs and read-only SQL views in a focused 1–2 week custom AI sprint.",
     primaryLabel: "Scope your RAG + SQL assistant",
-    primaryHref: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    primaryHref: "/contact?service=Arch%20Agent%20Custom%20AI%20Sprint",
     secondaryLabel: "Explore Arch Agent Hub",
     secondaryHref: "/products/arch-agent",
   },
@@ -199,7 +199,7 @@ const RAG_KNOWLEDGE_CONFIG: ServicePageConfig = {
   badge: "Custom Sprint",
   title: "Plain-language answers grounded strictly in private docs and read-only SQL views.",
   subtitle:
-    "Let principals, finance leads, and operations staff query live PostgreSQL views and approved internal policies with verifiable citations — zero hallucinations and zero database mutation risk.",
+    "Let principals, finance leads, and operations staff query live PostgreSQL views and approved internal policies with verifiable citations — grounded citations designed to minimize hallucinations and block database writes.",
   primaryCtaLabel: "Scope a grounded Q&A assistant",
   deliveryWindow: "1–2 weeks",
   quickAnswer:
@@ -269,7 +269,7 @@ const RAG_KNOWLEDGE_CONFIG: ServicePageConfig = {
     { category: "Delivery", items: ["1–2 Week Sprint", "Mobile Money / Card", "Runbook Docs", "Source Ownership"] },
   ],
   pricingNote: {
-    headline: "1–2 week Beta sprint for grounded SQL + private document Q&A.",
+    headline: "1–2 week custom AI sprint for grounded SQL + private document Q&A.",
     detail:
       "We scope around your priority reporting views and approved document set so you get accurate answers quickly without over-engineering. Paid by milestone via Mobile Money (MTN MoMo & Airtel Money) and Card, with 100% Source Code handed over on completion.",
     factors: [
@@ -345,15 +345,15 @@ const WHATSAPP_AUTOMATION_CONFIG: ServicePageConfig = {
       role: "Founders & Clinic Managers",
       discipline: "Live Supervisor Queue",
       metricTag: "Zero locked chats",
-      href: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+      href: "/contact?service=Arch%20Agent%20Custom%20AI%20Sprint",
       linkLabel: "Scope WhatsApp triage",
     },
   ],
   midPageCta: {
     headline: "Losing warm enquiries or MoMo confirmations inside busy WhatsApp threads?",
-    subtext: "Turn incoming messages into structured JSON lead cards and policy-grounded staff drafts in a 1–2 week Beta sprint.",
+    subtext: "Turn incoming messages into structured JSON lead cards and policy-grounded staff drafts in a 1–2 week custom AI sprint.",
     buttonLabel: "Scope WhatsApp triage",
-    href: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    href: "/contact?service=Arch%20Agent%20Custom%20AI%20Sprint",
     secondaryLabel: "Test Control Tower Queue",
     secondaryHref: "/demos/aura-ai-control-tower",
   },
@@ -362,7 +362,7 @@ const WHATSAPP_AUTOMATION_CONFIG: ServicePageConfig = {
     title: "Ready to structure your WhatsApp inbox without losing human control?",
     subtitle: "Capture clean JSON leads, isolate Mobile Money claims for finance review, and keep one-click staff takeover active.",
     primaryLabel: "Start WhatsApp triage sprint",
-    primaryHref: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    primaryHref: "/contact?service=Arch%20Agent%20Custom%20AI%20Sprint",
     secondaryLabel: "See AI Governance Specs",
     secondaryHref: "/services/aura-ai/ai-governance-security",
   },
@@ -385,7 +385,7 @@ const WHATSAPP_AUTOMATION_CONFIG: ServicePageConfig = {
     eyebrow: "INTERACTIVE WHATSAPP TRIAGE & JSON CAPTURE",
     title: "Test customer WhatsApp prompts and inspect the captured JSON payload.",
     subtitle:
-      "Click a sample customer message below to watch Aura draft a policy-grounded response and populate structured intake fields for staff review.",
+      "Click a sample customer message below to watch Arch Agent draft a policy-grounded response and populate structured intake fields for staff review.",
     widget: <WhatsappTriageWidget />,
   },
   whoItIsFor: [
@@ -446,7 +446,7 @@ const WHATSAPP_AUTOMATION_CONFIG: ServicePageConfig = {
     { category: "Commercial", items: ["1–2 Week Sprint", "MTN MoMo / Airtel", "Card Milestones", "100% Source Code"] },
   ],
   pricingNote: {
-    headline: "1–2 week Beta pilot tailored to your WhatsApp intake volume.",
+    headline: "1–2 week custom AI pilot tailored to your WhatsApp intake volume.",
     detail:
       "We launch with your top enquiry intents and payment-claim routing in a 1–2 week sprint so your team sees immediate relief. Paid in milestones via Mobile Money (MTN MoMo & Airtel Money) and Card, with 100% Source Code ownership on final payment.",
     factors: [
@@ -459,11 +459,11 @@ const WHATSAPP_AUTOMATION_CONFIG: ServicePageConfig = {
   faqs: [
     {
       q: "Can staff approve replies before they go out to customers on WhatsApp?",
-      a: "Yes. We recommend starting in human-approved draft mode where Aura prepares the grounded reply and extracted lead JSON, and your staff member clicks once to approve and send.",
+      a: "Yes. We recommend starting in human-approved draft mode where Arch Agent prepares the grounded reply and extracted lead JSON, and your staff member clicks once to approve and send.",
     },
     {
       q: "What happens when a customer says they paid via MTN MoMo or Airtel Money?",
-      a: "Aura classifies the message as a payment confirmation claim, asks for or extracts the transaction reference, and routes it to your finance review queue—never marking an invoice paid automatically.",
+      a: "Arch Agent classifies the message as a payment confirmation claim, asks for or extracts the transaction reference, and routes it to your finance review queue—never marking an invoice paid automatically.",
     },
     {
       q: "Will the bot invent discounts or promise timelines we did not approve?",
@@ -498,7 +498,7 @@ const AI_GOVERNANCE_CONFIG: ServicePageConfig = {
     headline: "Need PII redaction, token caps, and UGX approval gates before launching AI?",
     subtext: "Wrap new or existing LLM automations behind least-privilege SQL views, append-only audit logs, and operator cost ceilings.",
     buttonLabel: "Design your AI Control Tower",
-    href: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    href: "/contact?service=Arch%20Agent%20Custom%20AI%20Sprint",
     secondaryLabel: "Launch Control Tower Sandbox",
     secondaryHref: "/demos/aura-ai-control-tower",
   },
@@ -507,7 +507,7 @@ const AI_GOVERNANCE_CONFIG: ServicePageConfig = {
     title: "Ready to enforce strict PII, budget, and human-approval guardrails?",
     subtitle: "Ship an auditable AI Control Tower in 1–2 weeks with full Source Code and database migration ownership.",
     primaryLabel: "Scope your governance sprint",
-    primaryHref: "/contact?service=Automation%20%26%20Aura%20AI%20(Beta)",
+    primaryHref: "/contact?service=Arch%20Agent%20Custom%20AI%20Sprint",
     secondaryLabel: "Open Control Tower Sandbox",
     secondaryHref: "/demos/aura-ai-control-tower",
   },
@@ -591,9 +591,9 @@ const AI_GOVERNANCE_CONFIG: ServicePageConfig = {
     { category: "Cost & Delivery", items: ["Token Ceilings", "1–2 Week Sprint", "MoMo / Card", "100% Source Code"] },
   ],
   pricingNote: {
-    headline: "1–2 week Beta governance sprint for safe, auditable AI operations.",
+    headline: "1–2 week AI governance sprint for safe, auditable AI operations.",
     detail:
-      "We can embed the AI Control Tower alongside your first Aura AI workflow or retrofit it onto an existing prototype. Paid by milestone via Mobile Money (MTN MoMo & Airtel Money) and Card, with 100% Source Code handed over on completion.",
+      "We can embed the AI Control Tower alongside your first Arch Agent workflow or retrofit it onto an existing prototype. Paid by milestone via Mobile Money (MTN MoMo & Airtel Money) and Card, with 100% Source Code handed over on completion.",
     factors: [
       "Number of workflows, user roles, and monetary or confidence thresholds governed",
       "Required PII redaction patterns and database view isolation rules",

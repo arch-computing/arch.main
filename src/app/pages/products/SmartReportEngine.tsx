@@ -526,7 +526,7 @@ export function SmartReportEngine() {
             <div className="mt-6 md:mt-8 rounded-2xl border border-[#CD5E33]/25 bg-[#FFF9F6] p-5 sm:p-6 md:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
             <div className="max-w-2xl">
               <div className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-[#B54D25] font-semibold mb-1.5">
-                ACTIVE V2 ROADMAP · MULTI-TENANT + AURA AI
+                ACTIVE V2 ROADMAP · MULTI-TENANT + ARCH AGENT
               </div>
               <h3 className="text-lg md:text-xl font-medium text-[#121317] mb-2">
                 Expanding from proven Primary &amp; Nursery schools to multi-tenant Secondary &amp; AI workflows.

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { BRAND } from "../../brand";
 import { getWhatsAppHref, useContextualContactLinks } from "../../utils/contactLinks";
+import { sanitizeText } from "../../utils/enquiry";
 import {
   getRoutePromptChips,
   queryArchAgentAssistant,
@@ -27,6 +28,7 @@ interface ChatMessage {
   text: string;
   confidence?: string;
   links?: AssistantLink[];
+  followUps?: string[];
 }
 
 type DockTab = "assistant" | "channels";
@@ -35,10 +37,10 @@ const INITIAL_ASSISTANT_MESSAGE: ChatMessage = {
   id: "welcome",
   role: "assistant",
   confidence: "Arch Agent · Ready",
-  text: "Hi — I’m Arch Agent. Ask about our $15+/mo AI support plans, custom 2–4 week software builds, Smart Report Engine, or MTN MoMo milestones.",
+  text: "Hi — I’m Arch Agent. Ask about our $15/$49/$115+ AI support plans, custom 2–4 week software quotes, source code ownership, or MTN MoMo milestones.",
   links: [
     { label: "Arch Agent Hub", href: "/products/arch-agent" },
-    { label: "Live Sandbox", href: "https://arch-ai-pied-psi.vercel.app/demo", external: true },
+    { label: "7 Live Demos", href: "/demos" },
   ],
 };
 
@@ -164,7 +166,7 @@ export function FloatingQuickActions() {
   };
 
   const handleSendMessage = async (text: string) => {
-    const trimmed = text.trim();
+    const trimmed = sanitizeText(text, 400);
     if (!trimmed || sending) return;
 
     const userMsg: ChatMessage = {
@@ -187,6 +189,7 @@ export function FloatingQuickActions() {
         text: reply.text,
         confidence: reply.confidence,
         links: reply.links,
+        followUps: reply.followUps,
       },
     ]);
     setSending(false);
@@ -201,7 +204,7 @@ export function FloatingQuickActions() {
   const escalationWhatsAppHref = lastUserQuestion
     ? getWhatsAppHref(
         location.pathname,
-        `Hi Arch Computing — continuing from Arch Agent on ${location.pathname}. Question: "${lastUserQuestion.slice(0, 350)}"`
+        `Hi Arch Computing — continuing from Ask Arch on ${location.pathname}. Question: "${sanitizeText(lastUserQuestion, 350)}"`
       )
     : whatsappHref;
 
@@ -212,6 +215,8 @@ export function FloatingQuickActions() {
       window.setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 140);
     }
   };
+
+  const lastAssistantMsg = [...messages].reverse().find((m) => m.role === "assistant");
 
   return (
     <div
@@ -248,7 +253,7 @@ export function FloatingQuickActions() {
               ease: [0.22, 1, 0.36, 1],
             }}
             style={{ transformOrigin: "bottom right" }}
-            className="mb-3 w-[min(368px,calc(100vw-24px))] max-h-[min(540px,78dvh)] rounded-[22px] bg-[#16181E] text-white border border-white/14 shadow-[0_24px_64px_rgba(10,11,15,0.45)] flex flex-col overflow-hidden"
+            className="mb-0 md:mb-3 w-[min(372px,calc(100vw-24px))] max-h-[min(560px,80dvh)] rounded-[22px] bg-[#16181E] text-white border border-white/14 shadow-[0_24px_64px_rgba(10,11,15,0.48)] flex flex-col overflow-hidden"
           >
             {/* Panel Header */}
             <div className="px-4 py-3 bg-[#1E212B] border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
@@ -276,9 +281,9 @@ export function FloatingQuickActions() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close Arch Agent panel"
-                className="min-w-[40px] min-h-[40px] rounded-xl text-[#C8CDD8] hover:text-white hover:bg-white/10 inline-flex items-center justify-center active:scale-[0.95] transition-all shrink-0"
+                className="min-w-[44px] min-h-[44px] -mr-1.5 rounded-xl text-[#C8CDD8] hover:text-white hover:bg-white/10 inline-flex items-center justify-center active:scale-[0.95] transition-all shrink-0 cursor-pointer"
               >
-                <X size={16} />
+                <X size={17} />
               </button>
             </div>
 
@@ -293,7 +298,7 @@ export function FloatingQuickActions() {
                 role="tab"
                 aria-selected={activeTab === "assistant"}
                 onClick={() => setActiveTab("assistant")}
-                className={`min-h-[38px] px-3 py-1.5 rounded-xl text-[12.5px] font-medium inline-flex items-center justify-center gap-1.5 transition-all ${
+                className={`min-h-[38px] px-3 py-1.5 rounded-xl text-[12.5px] font-medium inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   activeTab === "assistant"
                     ? "bg-white text-[#121317] shadow-xs"
                     : "text-[#CBD5E1] hover:bg-white/[0.07]"
@@ -307,7 +312,7 @@ export function FloatingQuickActions() {
                 role="tab"
                 aria-selected={activeTab === "channels"}
                 onClick={() => setActiveTab("channels")}
-                className={`min-h-[38px] px-3 py-1.5 rounded-xl text-[12.5px] font-medium inline-flex items-center justify-center gap-1.5 transition-all ${
+                className={`min-h-[38px] px-3 py-1.5 rounded-xl text-[12.5px] font-medium inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   activeTab === "channels"
                     ? "bg-white text-[#121317] shadow-xs"
                     : "text-[#CBD5E1] hover:bg-white/[0.07]"
@@ -335,7 +340,7 @@ export function FloatingQuickActions() {
                         </span>
                       )}
                       <div
-                        className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-[1.52] ${
+                        className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-[1.52] ${
                           msg.role === "user"
                             ? "bg-[#B54D25] text-white rounded-br-md"
                             : "bg-[#222631] text-[#F1F5F9] border border-white/10 rounded-bl-md"
@@ -381,19 +386,22 @@ export function FloatingQuickActions() {
                     </div>
                   )}
 
-                  {/* Starter Chips */}
-                  {messages.length <= 2 && !sending && (
+                  {/* Contextual Follow-Up or Starter Prompt Chips */}
+                  {!sending && (
                     <div className="pt-1 space-y-1.5">
                       <div className="font-['JetBrains_Mono'] text-[9.5px] uppercase tracking-[0.12em] text-[#9CA3AF] px-1">
-                        SUGGESTED QUESTIONS
+                        {messages.length <= 1 ? "SUGGESTED QUESTIONS" : "ASK NEXT"}
                       </div>
                       <div className="flex flex-wrap gap-1.5">
-                        {promptChips.map((chip) => (
+                        {(messages.length <= 1
+                          ? promptChips
+                          : lastAssistantMsg?.followUps ?? promptChips.slice(0, 2)
+                        ).map((chip) => (
                           <button
                             key={chip}
                             type="button"
                             onClick={() => void handleSendMessage(chip)}
-                            className="text-left text-[12px] px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[#E5E7EB] active:scale-[0.98] transition-all"
+                            className="text-left text-[12px] px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[#E5E7EB] active:scale-[0.98] transition-all cursor-pointer"
                           >
                             {chip}
                           </button>
@@ -431,7 +439,7 @@ export function FloatingQuickActions() {
                       type="text"
                       value={draft}
                       onChange={(e) => setDraft(e.target.value)}
-                      placeholder="Ask pricing, demos, or stack..."
+                      placeholder="Ask pricing, custom apps, or stack..."
                       maxLength={400}
                       className="flex-1 min-w-0 h-11 px-3.5 rounded-xl bg-[#12141A] border border-white/14 text-[13.5px] text-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#A5B4FC]"
                     />
@@ -439,14 +447,14 @@ export function FloatingQuickActions() {
                       type="submit"
                       disabled={!draft.trim() || sending}
                       aria-label="Send message to Arch Agent"
-                      className="w-11 h-11 rounded-xl bg-[#5B4CE6] hover:bg-[#4F40D4] disabled:opacity-45 text-white inline-flex items-center justify-center active:scale-[0.96] transition-all shrink-0"
+                      className="w-11 h-11 rounded-xl bg-[#5B4CE6] hover:bg-[#4F40D4] disabled:opacity-45 text-white inline-flex items-center justify-center active:scale-[0.96] transition-all shrink-0 cursor-pointer"
                     >
                       <Send size={15} />
                     </button>
                   </form>
 
-                  <p className="text-[10.5px] text-[#9CA3AF] leading-snug">
-                    Don’t share passwords, IDs, or PINs.{" "}
+                  <p className="text-[10px] text-[#9CA3AF] leading-snug">
+                    AI-generated guide (non-binding). Messages use our Arch Agent API &amp; tab sessionStorage. Don’t share passwords, IDs, or PINs.{" "}
                     <Link
                       to="/legal/privacy"
                       onClick={() => setOpen(false)}
@@ -473,7 +481,7 @@ export function FloatingQuickActions() {
                   <div className="min-w-0 flex-1">
                     <div className="truncate font-semibold">WhatsApp Engineering Team</div>
                     <div className="text-[11px] text-[#C8CDD8] truncate">
-                      Fastest channel · {BRAND.phoneDisplay}
+                      Direct channel · {BRAND.phoneDisplay}
                     </div>
                   </div>
                 </a>
@@ -484,7 +492,7 @@ export function FloatingQuickActions() {
                     setOpen(false);
                     navigate("/contact");
                   }}
-                  className="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl hover:bg-white/[0.07] text-[#F3F4F6] text-[13.5px] font-medium flex items-center gap-3 text-left active:scale-[0.98] transition-all"
+                  className="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl hover:bg-white/[0.07] text-[#F3F4F6] text-[13.5px] font-medium flex items-center gap-3 text-left active:scale-[0.98] transition-all cursor-pointer"
                 >
                   <span className="w-8 h-8 rounded-full bg-[#CD5E33]/20 text-[#F2A684] inline-flex items-center justify-center shrink-0">
                     <MessageSquareText size={15} strokeWidth={1.75} />
@@ -537,7 +545,7 @@ export function FloatingQuickActions() {
                     <button
                       type="button"
                       onClick={handleScrollTop}
-                      className="w-full min-h-[44px] px-3.5 py-2 rounded-xl hover:bg-white/[0.07] text-[#C8CDD8] hover:text-white text-[13px] font-medium flex items-center gap-3 text-left active:scale-[0.98] transition-all"
+                      className="w-full min-h-[44px] px-3.5 py-2 rounded-xl hover:bg-white/[0.07] text-[#C8CDD8] hover:text-white text-[13px] font-medium flex items-center gap-3 text-left active:scale-[0.98] transition-all cursor-pointer"
                     >
                       <span className="w-8 h-8 rounded-full bg-white/[0.07] text-white/85 inline-flex items-center justify-center shrink-0">
                         <ArrowUp size={14} strokeWidth={1.75} />
@@ -563,7 +571,7 @@ export function FloatingQuickActions() {
           aria-expanded={open && activeTab === "assistant"}
           aria-controls="arch-assistant-dock-panel"
           aria-label={open ? "Close Arch Agent assistant" : `Ask Arch Agent about ${contextTopic}`}
-          className={`w-12 h-12 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-all active:scale-[0.95] ${
+          className={`w-12 h-12 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-all active:scale-[0.95] cursor-pointer ${
             open && activeTab === "assistant"
               ? "bg-[#5B4CE6] text-white"
               : "bg-white/[0.08] hover:bg-[#5B4CE6] text-white"
@@ -599,7 +607,7 @@ export function FloatingQuickActions() {
             navigate("/contact");
           }}
           aria-label="Start a project brief"
-          className="w-12 h-11 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-[#E5E7EB] hover:bg-white/10 hover:text-white transition-all active:scale-[0.95]"
+          className="w-12 h-11 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-[#E5E7EB] hover:bg-white/10 hover:text-white transition-all active:scale-[0.95] cursor-pointer"
         >
           <MessageSquareText size={15} />
           <span className="leading-none">Brief</span>
@@ -610,7 +618,7 @@ export function FloatingQuickActions() {
             type="button"
             onClick={handleScrollTop}
             aria-label="Back to top"
-            className="w-12 h-10 rounded-xl border-t border-white/10 mt-0.5 pt-0.5 flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-[#C8CDD8] hover:bg-white/10 hover:text-white transition-all active:scale-[0.95]"
+            className="w-12 h-10 rounded-xl border-t border-white/10 mt-0.5 pt-0.5 flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-[#C8CDD8] hover:bg-white/10 hover:text-white transition-all active:scale-[0.95] cursor-pointer"
           >
             <ArrowUp size={14} />
             <span className="leading-none">Top</span>
@@ -618,36 +626,27 @@ export function FloatingQuickActions() {
         )}
       </div>
 
-      {/* Mobile Single Compact Trigger (<768px) — Zero Double FABs, Auto-Hides on Scroll Down */}
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls="arch-assistant-dock-panel"
-        aria-label={
-          open
-            ? "Close Arch Agent assistant"
-            : `Open Arch Agent assistant and quick channels for ${contextTopic}`
-        }
-        aria-hidden={isHiddenMobile || undefined}
-        tabIndex={isHiddenMobile ? -1 : 0}
-        className="md:hidden inline-flex items-center justify-center gap-2 h-12 min-w-[48px] min-h-[48px] px-3.5 rounded-full bg-[#16181E]/96 supports-[backdrop-filter:blur(1px)]:backdrop-blur-xl hover:bg-[#232630] active:scale-[0.95] text-white text-[13px] font-medium shadow-[0_12px_32px_rgba(12,14,19,0.28)] border border-white/14 transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
-      >
-        <span className="relative inline-flex items-center justify-center w-5 h-5">
-          {open ? (
-            <X size={18} strokeWidth={2} aria-hidden="true" />
-          ) : (
-            <>
-              <Bot size={18} strokeWidth={1.85} aria-hidden="true" />
-              <span
-                aria-hidden="true"
-                className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-[#16181E]"
-              />
-            </>
-          )}
-        </span>
-        <span className="whitespace-nowrap">{open ? "Close" : "Ask Arch"}</span>
-      </button>
+      {/* Mobile Compact Circular Trigger (<768px) — Hides While Drawer Is Open (Zero Redundant Close Button) */}
+      {!open && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-expanded={open}
+          aria-controls="arch-assistant-dock-panel"
+          aria-label={`Open Arch Agent assistant and quick channels for ${contextTopic}`}
+          aria-hidden={isHiddenMobile || undefined}
+          tabIndex={isHiddenMobile ? -1 : 0}
+          className="md:hidden inline-flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-[#16181E]/95 supports-[backdrop-filter:blur(1px)]:backdrop-blur-xl hover:bg-[#232630] active:scale-[0.94] text-white shadow-[0_10px_28px_rgba(12,14,19,0.3)] border border-white/15 transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+        >
+          <span className="relative inline-flex items-center justify-center w-5 h-5">
+            <Bot size={20} strokeWidth={1.85} aria-hidden="true" />
+            <span
+              aria-hidden="true"
+              className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-[#16181E]"
+            />
+          </span>
+        </button>
+      )}
     </div>
   );
 }

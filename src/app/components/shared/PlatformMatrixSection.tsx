@@ -61,7 +61,7 @@ const MATRIX_TABS: MatrixTab[] = [
         accentHex: "#5B4CE6",
         title: "Arch Agent — 24/7 Digital Support Employee",
         summary:
-          "Policy-grounded AI employee across Web, WhatsApp, Email, SMS, Instagram & Slack with 4-check precision scoring and schema-per-tenant Postgres 17 isolation.",
+          "Policy-grounded AI across Web, WhatsApp, Email, SMS, Instagram & Slack on isolated PostgreSQL 17 schemas.",
         specs: [
           "<2ms compiled BM25 + N-Gram RAG",
           "8 industry blueprints · 5 mobile/web SDKs",
@@ -82,7 +82,7 @@ const MATRIX_TABS: MatrixTab[] = [
         accentHex: "#0D7A5F",
         title: "Smart Report Engine v2 — School Control Room",
         summary:
-          "Multi-tenant Ugandan school operating system handling UNEB D1–F9 & Arabic IPLE RTL report cards, offline WA-SQLite sync, and bursar fee tracking.",
+          "Multi-tenant school operating platform for UNEB & Arabic RTL report cards, offline marks sync, and bursar fee tracking.",
         specs: [
           "1,600+ verified marks records in production",
           "Offline-first IndexedDB / WA-SQLite sync",
@@ -105,7 +105,7 @@ const MATRIX_TABS: MatrixTab[] = [
         accentHex: "#B54D25",
         title: "Arch Agent Control Tower & Private RAG",
         summary:
-          "Embed deterministic agent workflows, read-only PostgreSQL views, pre-prompt PII redaction, and human-in-the-loop approval queues into your internal systems.",
+          "Deterministic agent workflows, read-only PostgreSQL views, PII masking, and human approval queues built into your stack.",
         specs: [
           "READ_ONLY_VIEW SQL roles (zero silent writes)",
           "WhatsApp & Mobile Money claim triage",
@@ -250,7 +250,7 @@ const MATRIX_TABS: MatrixTab[] = [
           "SKU stock sync & audit ledger",
           "Automated order-status AI support",
         ],
-        primaryAction: { label: "Retail Solution", href: "/solutions/retail-pos" },
+        primaryAction: { label: "Retail Solution", href: "/solutions/retail-smes" },
         secondaryAction: { label: "POS Sandbox", href: "/demos/commerce-pos-momo" },
         scopeHref: "/contact?service=Retail%20%26%20Commerce",
         Icon: ShoppingCart,
@@ -261,10 +261,10 @@ const MATRIX_TABS: MatrixTab[] = [
         accentHex: "#0284C7",
         title: "Clinics, Pharmacies & Diagnostic Centers",
         summary:
-          "Outpatient triage queues, role-locked clinician notes, pharmacy stock billing, and appointment booking via privacy-gated Arch Agent.",
+          "Outpatient triage queues, role-locked clinician notes, pharmacy stock billing, and privacy-gated Arch Agent booking.",
         specs: [
           "Reception, Clinician & Pharmacy isolation",
-          "Pre-storage PII masking for patient chats",
+          "Pattern-based PII masking for patient chats",
           "Mobile Money & Card receipt tracking",
         ],
         primaryAction: { label: "Healthcare Solution", href: "/solutions/healthcare" },
@@ -274,17 +274,17 @@ const MATRIX_TABS: MatrixTab[] = [
       },
       {
         id: "ind-enterprise",
-        badge: "SME · AUTO · HOSPITALITY",
+        badge: "SERVICES · NGO · FIELD OPS",
         accentHex: "#5B4CE6",
-        title: "Field Dispatch, Hospitality & Remote Teams",
+        title: "Professional Firms, Field Dispatch & Hospitality",
         summary:
-          "Workshop bays & roadside rescue, restaurant Kitchen Display Systems (KDS), rider dispatch, and multi-channel enterprise support hubs.",
+          "Client portals, workshop & roadside rescue, restaurant Kitchen Display Systems (KDS), and multi-channel enterprise support.",
         specs: [
           "Eddy Motors OBD2 & Wantoni bay demo",
           "Savannah Table KDS & net-margin P&L",
           "50+ seat Enterprise Arch Agent tiers",
         ],
-        primaryAction: { label: "SME Solutions", href: "/solutions/sme-operations" },
+        primaryAction: { label: "Services Solution", href: "/solutions/professional-services" },
         secondaryAction: { label: "Explore All Demos", href: "/demos" },
         scopeHref: "/contact?service=Enterprise%20Operations",
         Icon: Building2,
@@ -430,7 +430,7 @@ export function PlatformMatrixSection({
                         {item.title}
                       </h3>
 
-                      <p className="text-[13.5px] text-[#45474D] leading-[1.52] mb-4 line-clamp-3">
+                      <p className="text-[13.5px] text-[#45474D] leading-[1.52] mb-4">
                         {item.summary}
                       </p>
 
@@ -451,35 +451,34 @@ export function PlatformMatrixSection({
                       </ul>
                     </div>
 
-                    {/* 3-Action Footer Row */}
-                    <div className="pt-3 border-t border-[rgba(18,19,23,0.06)] flex flex-wrap items-center justify-between gap-2">
-                      {item.primaryAction.external ? (
-                        <a
-                          href={item.primaryAction.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="min-h-[44px] inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#121317] hover:text-[#B54D25] active:scale-[0.97] transition-all"
-                        >
-                          <span>{item.primaryAction.label}</span>
-                          <ArrowUpRight size={14} className="shrink-0" />
-                        </a>
-                      ) : (
-                        <Link
-                          to={item.primaryAction.href}
-                          className="min-h-[44px] inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#121317] hover:text-[#B54D25] active:scale-[0.97] transition-all"
-                        >
-                          <span>{item.primaryAction.label}</span>
-                          <ArrowRight size={14} className="shrink-0" />
-                        </Link>
-                      )}
+                      {/* 2-Action Clean Footer Row (Primary + Secondary) */}
+                      <div className="pt-3 border-t border-[rgba(18,19,23,0.06)] flex items-center justify-between gap-2">
+                        {item.primaryAction.external ? (
+                          <a
+                            href={item.primaryAction.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="min-h-[44px] inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#121317] hover:text-[#B54D25] active:scale-[0.97] transition-all"
+                          >
+                            <span>{item.primaryAction.label}</span>
+                            <ArrowUpRight size={14} className="shrink-0" />
+                          </a>
+                        ) : (
+                          <Link
+                            to={item.primaryAction.href}
+                            className="min-h-[44px] inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#121317] hover:text-[#B54D25] active:scale-[0.97] transition-all"
+                          >
+                            <span>{item.primaryAction.label}</span>
+                            <ArrowRight size={14} className="shrink-0" />
+                          </Link>
+                        )}
 
-                      <div className="flex items-center gap-3 text-[12px]">
                         {item.secondaryAction.external ? (
                           <a
                             href={item.secondaryAction.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="min-h-[44px] inline-flex items-center gap-1 font-medium text-[#4B5563] hover:text-[#121317] underline underline-offset-4 transition-colors"
+                            className="min-h-[44px] inline-flex items-center gap-1 text-[12.5px] font-medium text-[#4B5563] hover:text-[#121317] underline underline-offset-4 transition-colors"
                           >
                             <span>{item.secondaryAction.label}</span>
                             <ArrowUpRight size={12} className="shrink-0" />
@@ -487,19 +486,12 @@ export function PlatformMatrixSection({
                         ) : (
                           <Link
                             to={item.secondaryAction.href}
-                            className="min-h-[44px] inline-flex items-center font-medium text-[#4B5563] hover:text-[#121317] underline underline-offset-4 transition-colors"
+                            className="min-h-[44px] inline-flex items-center text-[12.5px] font-medium text-[#4B5563] hover:text-[#121317] underline underline-offset-4 transition-colors"
                           >
                             {item.secondaryAction.label}
                           </Link>
                         )}
-                        <Link
-                          to={item.scopeHref}
-                          className="min-h-[44px] inline-flex items-center font-medium text-[#B54D25] hover:text-[#121317] transition-colors"
-                        >
-                          Scope
-                        </Link>
                       </div>
-                    </div>
                   </article>
                 );
               })}

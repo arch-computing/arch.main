@@ -1,5 +1,6 @@
 import { useLocation } from "react-router";
 import { BRAND } from "../brand";
+import { sanitizeText } from "./enquiry";
 
 export interface PageContactContext {
   topic: string;
@@ -21,7 +22,7 @@ const ROUTE_CONTEXTS: Array<{ match: (path: string) => boolean; ctx: PageContact
     },
   },
   {
-    match: (p) => p.startsWith("/products/smart-report-engine") || p.startsWith("/demos/academic-control-room"),
+    match: (p) => p.startsWith("/products/smart-report-engine"),
     ctx: {
       topic: "Smart Report Engine",
       subject: "School Demo Inquiry — Smart Report Engine",
@@ -122,12 +123,12 @@ const ROUTE_CONTEXTS: Array<{ match: (path: string) => boolean; ctx: PageContact
   {
     match: (p) => p.startsWith("/demos/aura-ai-control-tower"),
     ctx: {
-      topic: "Aura AI Control Tower Sandbox",
-      subject: "Inquiry from Aura AI Control Tower Demo",
+      topic: "Arch Agent Control Tower Sandbox",
+      subject: "Inquiry from Arch Agent Control Tower Demo",
       whatsappText:
-        "Hello Arch Computing! I just tested the Aura AI Control Tower sandbox and want to discuss human-gated automation workflows.",
+        "Hello Arch Computing! I just tested the Arch Agent Control Tower sandbox and want to discuss human-gated AI workflows.",
       emailBody:
-        "Hello Arch Computing team,\n\nI explored the Aura AI Control Tower demo and want to scope a governed automation pilot.\n\nWorkflow goals:\n",
+        "Hello Arch Computing team,\n\nI explored the Arch Agent Control Tower demo and want to scope a governed AI pilot.\n\nWorkflow goals:\n",
     },
   },
   {
@@ -237,7 +238,7 @@ const DEFAULT_CONTEXT: PageContactContext = {
   whatsappText:
     "Hello Arch Computing! I'd like to discuss building a software platform, website, MoMo store, or digital campaign with your engineering team.",
   emailBody:
-    "Hello Arch Computing team,\n\nI'm reaching out from archcomputing.com to discuss a project.\n\nOrganization:\nWhat we're looking to build:\nPreferred Timeline:\n",
+    "Hello Arch Computing team,\n\nI'm reaching out via the Arch Computing website to discuss a project.\n\nOrganization:\nWhat we're looking to build:\nPreferred Timeline:\n",
 };
 
 export function getPageContactContext(pathnameOrTopic?: string): PageContactContext {
@@ -260,7 +261,7 @@ export function getPhoneHref(): string {
 
 export function getWhatsAppHref(pathnameOrTopic?: string, customText?: string): string {
   const ctx = getPageContactContext(pathnameOrTopic);
-  const message = customText || ctx.whatsappText;
+  const message = sanitizeText(customText || ctx.whatsappText, 1500);
   return `${BRAND.whatsappUrl}?text=${encodeURIComponent(message)}`;
 }
 
@@ -270,8 +271,8 @@ export function getMailtoHref(
   customBody?: string
 ): string {
   const ctx = getPageContactContext(pathnameOrTopic);
-  const subject = encodeURIComponent(customSubject || ctx.subject);
-  const body = encodeURIComponent(customBody || ctx.emailBody);
+  const subject = encodeURIComponent(sanitizeText(customSubject || ctx.subject, 200));
+  const body = encodeURIComponent(sanitizeText(customBody || ctx.emailBody, 1500));
   return `mailto:${BRAND.contactEmail}?subject=${subject}&body=${body}`;
 }
 

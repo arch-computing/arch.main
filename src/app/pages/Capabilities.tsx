@@ -6,7 +6,6 @@ import { WhatsAppIcon } from "../components/shared/ChannelBrandIcons";
 import { getWhatsAppHref } from "../utils/contactLinks";
 import { HeroAtmosphere } from "../components/shared/HeroAtmosphere";
 import { QuickAnswerSection } from "../components/QuickAnswerSection";
-import { PlatformMatrixSection } from "../components/shared/PlatformMatrixSection";
 import { ServicesSection } from "../components/ServicesSection";
 import { DeliveryPipelineSection } from "../components/shared/DeliveryPipelineSection";
 import { CommercialTrustSection } from "../components/shared/CommercialTrustSection";
@@ -185,9 +184,6 @@ export function Capabilities() {
 
       {/* 2. Quick Answer Summary & Verified Facts */}
       <QuickAnswerSection />
-
-      {/* 2b. Interactive Platform, Engineering & Industry Matrix */}
-      <PlatformMatrixSection surface="whisper" />
 
       {/* 3. Five Core Capabilities Showcase */}
       <ServicesSection />

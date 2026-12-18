@@ -12,7 +12,7 @@ interface InsightArticleCard {
 const INSIGHTS_BY_THEME: Partial<Record<DomainThemeKey, InsightArticleCard[]>> = {
   ai: [
     {
-      category: "AURA AI (BETA)",
+      category: "ARCH AGENT",
       title: "Why we wrap every AI assistant in read-only PostgreSQL views",
       summary: "How strict SELECT-only roles eliminate unauthorized database mutations while letting managers ask natural-language questions.",
       href: "/resources/insights",

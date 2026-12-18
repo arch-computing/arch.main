@@ -450,7 +450,7 @@ export function EddyMotorsDemo() {
                       </h2>
                     </div>
                     <span className="font-['JetBrains_Mono'] text-[11px] px-2.5 py-1 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200">
-                      Aura Auto-Triage Active
+                      Arch Agent Auto-Triage Active
                     </span>
                   </div>
 

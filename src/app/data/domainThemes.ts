@@ -31,7 +31,7 @@ export const DOMAIN_THEMES: Record<DomainThemeKey, DomainTheme> = {
   },
   ai: {
     key: "ai",
-    label: "Aura AI & Automation",
+    label: "Arch Agent & AI",
     accentHex: "#5B4CE6",
     accentDarkHex: "#4335C7",
     softBgHex: "#F5F3FF",

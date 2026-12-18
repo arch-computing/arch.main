@@ -40,14 +40,14 @@ export function Footer() {
       case "privacy":
         return {
           title: "Privacy Policy",
-          eyebrow: "UGANDA DPPA 2019 · PDPO REGULATED",
+          eyebrow: "PRIVACY & AI DATA NOTICE",
           standaloneHref: "/legal/privacy",
           content: <PrivacyPolicyContent />,
         };
       case "cookies":
         return {
-          title: "Cookie & Local Storage Policy",
-          eyebrow: "ZERO AD TRACKERS · LOCAL STORAGE",
+          title: "Cookie & Storage Policy",
+          eyebrow: "NO TRACKING OR AD COOKIES",
           standaloneHref: "/legal/cookies",
           content: <CookiePolicyContent />,
         };
@@ -142,7 +142,7 @@ export function Footer() {
                 </Link>
 
                 <p className="text-sm text-[#B8AFA6] leading-relaxed max-w-xs">
-                  Custom software, databases, storefronts, brand design, and Aura AI — engineered in Uganda with 100% source &amp; design ownership.
+                  Custom software, databases, storefronts, brand design, and Arch Agent AI — engineered in Uganda with 100% custom source &amp; design ownership.
                 </p>
 
                 <div className="space-y-2.5 text-[13px] min-w-0">

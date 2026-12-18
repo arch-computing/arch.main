@@ -17,6 +17,8 @@ import {
 interface Props {
   /** Pre-selected "what you need" value (must match NEED_OPTIONS). */
   defaultNeed?: string;
+  /** Optional pre-filled brief snippet (e.g. from selected plan tier). */
+  defaultBrief?: string;
   /** Tighter spacing for use inside a dialog. */
   compact?: boolean;
 }
@@ -31,7 +33,7 @@ const actionBase =
  * Zero-data enquiry form. Collects nothing server-side: it builds a message and
  * hands it to WhatsApp / email / phone, started by the visitor.
  */
-export function EnquiryComposer({ defaultNeed, compact = false }: Props) {
+export function EnquiryComposer({ defaultNeed, defaultBrief, compact = false }: Props) {
   const uid = useId();
   const needRef = useRef<HTMLSelectElement>(null);
   const briefRef = useRef<HTMLTextAreaElement>(null);
@@ -41,7 +43,7 @@ export function EnquiryComposer({ defaultNeed, compact = false }: Props) {
   );
   const [businessType, setBusinessType] = useState<string>(BUSINESS_TYPES[0]);
   const [timeline, setTimeline] = useState<string>(TIMELINE_CHOICES[0]);
-  const [brief, setBrief] = useState("");
+  const [brief, setBrief] = useState(defaultBrief ? sanitizeText(defaultBrief, BRIEF_MAX_CHARS) : "");
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -206,8 +208,7 @@ export function EnquiryComposer({ defaultNeed, compact = false }: Props) {
       </div>
 
       <div className="rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] px-4 py-3 text-[13.5px] text-[#121317] leading-relaxed">
-        Nothing is sent from this page. Tapping the button opens WhatsApp with your message ready; you choose whether to
-        send it.
+        Nothing entered in this scoping form is submitted to a server. Tapping a button opens WhatsApp, your email app, or copies the text locally so you choose whether to send it.
       </div>
 
       <div className="space-y-2.5 sm:space-y-0 sm:flex sm:flex-wrap sm:gap-3">

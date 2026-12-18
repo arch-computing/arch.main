@@ -97,9 +97,9 @@ const CONTINUITY_PILLARS = [
     icon: RefreshCw,
     num: "03",
     title: "Focused feature & automation sprints",
-    desc: "As your operations grow, add new modules, Mobile Money integrations, or Aura AI (Beta) automations in focused 1–2 week or 2–4 week increments.",
+    desc: "As your operations grow, add new modules, Mobile Money integrations, or Arch Agent AI workflows in focused 1–2 week or 2–4 week increments.",
     points: [
-      "1–2 weeks for focused automation & Aura AI (Beta)",
+      "1–2 weeks for focused automation & Arch Agent custom sprints",
       "2–4 weeks for new portals, modules, or integrations",
     ],
   },
@@ -110,7 +110,7 @@ const QUICK_LINKS = [
     icon: HelpCircle,
     eyebrow: "ANSWERS",
     title: "Frequently Asked Questions",
-    desc: "Timelines, MTN MoMo & Airtel Money milestones, Source Code ownership, and Aura AI (Beta) scope.",
+    desc: "Timelines, MTN MoMo & Airtel Money milestones, Source Code ownership, and Arch Agent plans.",
     to: "/resources/faqs",
     cta: "Browse FAQs",
   },
@@ -147,7 +147,7 @@ const SUPPORT_FAQS: FAQItem[] = [
   },
   {
     q: "How are post-launch upgrades or new automations billed?",
-    a: "New capabilities are scoped into clear written milestones—typically 1–2 weeks for focused automations or Aura AI (Beta) workflows, and 2–4 weeks for larger feature modules—payable via Mobile Money (MTN MoMo & Airtel Money) or Card.",
+    a: "New capabilities are scoped into clear written milestones—typically 1–2 weeks for focused custom AI workflows, and 2–4 weeks for larger feature modules—payable via Mobile Money (MTN MoMo & Airtel Money) or Card.",
   },
   {
     q: "Can Arch Computing support systems built for low-bandwidth or Ugandan school environments?",
@@ -248,11 +248,11 @@ const CONTINUITY_TRACKS: ContinuityTrack[] = [
     code: "03",
     label: "03 Focused Feature Sprint",
     windowLabel: "1–2 wks or 2–4 wks",
-    headline: "Ship new modules, MoMo integrations, or Aura AI (Beta) workflows.",
+    headline: "Ship new modules, MoMo integrations, or Arch Agent AI workflows.",
     summary:
       "Expand an existing platform incrementally without rewriting what already works—scoped in tight, inspectable delivery windows.",
     inclusions: [
-      "1–2 week sprints for Aura AI (Beta) automations, WhatsApp routing, or read-only SQL views",
+      "1–2 week sprints for Arch Agent custom automations, WhatsApp routing, or read-only SQL views",
       "2–4 week sprints for new portals, MTN MoMo / Airtel Money APIs, or reporting modules",
       "Written scope brief and acceptance checklist agreed before coding begins",
       "Staging preview on real workflows followed by updated staff handover notes",
@@ -295,7 +295,7 @@ const ISSUE_TYPES: {
   { id: "Operational Bug", hint: "Screen error, report layout, or sync issue", icon: Wrench },
   { id: "Access / Role Update", hint: "New staff account, role change, or permissions", icon: KeyRound },
   { id: "Database / Backup Check", hint: "Data export, backup audit, or ledger check", icon: Database },
-  { id: "New Feature / Sprint", hint: "1–2 wk Aura AI (Beta) or 2–4 wk module", icon: Sparkles },
+  { id: "New Feature / Sprint", hint: "1–2 wk Arch Agent AI or 2–4 wk module", icon: Sparkles },
 ];
 
 const SEVERITIES: {
@@ -540,7 +540,7 @@ export function Support() {
             <div className="inline-flex items-center gap-2.5 mb-2.5 sm:mb-3">
               <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
               <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-[#45474D]">
-                POST-LAUNCH SLA &amp; CONTINUITY SELECTOR
+                POST-LAUNCH CONTINUITY SELECTOR
               </span>
             </div>
             <h2 className="text-[clamp(1.6rem,5.8vw,2.25rem)] sm:text-4xl font-[450] tracking-[-0.025em] leading-[1.12] text-[#121317] mb-2.5 sm:mb-3">
@@ -903,7 +903,7 @@ export function Support() {
 
                 <div className="pt-2 space-y-1 text-[11px] text-white/70 leading-relaxed">
                   <p>
-                    Nothing is sent from this page. Tapping the button opens WhatsApp with your message ready; you choose whether to send it.
+                    Nothing entered in this triage helper is submitted to a server. Tapping a button opens WhatsApp or your email app with your draft ready; you choose whether to send it.
                   </p>
                   <p>
                     Please don&apos;t send ID numbers, passwords or payment details in your first message.

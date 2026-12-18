@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
@@ -27,6 +28,7 @@ import {
   Sliders,
   Sparkles,
   Terminal,
+  X,
   Zap,
 } from "lucide-react";
 import { HeroAtmosphere } from "../../components/shared/HeroAtmosphere";
@@ -34,6 +36,7 @@ import { ScrollReveal } from "../../components/shared/ScrollMotion";
 import { PaymentRailsStrip, WhatsAppIcon } from "../../components/shared/ChannelBrandIcons";
 import { FAQAccordionSection, type FAQItem } from "../../components/shared/FAQAccordionSection";
 import { CTASection } from "../../components/CTASection";
+import { MobileSnapDots, useMobileSnapCarousel } from "../../components/shared/InteractiveFeatureCards";
 import { getWhatsAppHref } from "../../utils/contactLinks";
 
 const ARCH_AGENT_LIVE_URL = "https://arch-ai-pied-psi.vercel.app";
@@ -42,17 +45,17 @@ const LIVE_QA_SAMPLES = [
   {
     id: "enterprise",
     label: "Enterprise Billing",
-    prompt: "What is your enterprise net-30 billing policy and MoMo milestone option?",
+    prompt: "How do enterprise invoicing and MTN MoMo / Card billing work?",
     reply:
-      "Enterprise workspaces support net-30 wire/ACH invoicing alongside MTN MoMo, Airtel Money, and Card billing with a dedicated onboarding engineer. I can schedule an architecture review slot for your team right now.",
-    score: "0.96",
+      "Enterprise workspaces support written invoicing alongside Card (USD) and MTN MoMo or Airtel Money (UGX) billing, with assisted onboarding from our Mukono & Kampala engineering team. I can open a scoping brief for your team right now.",
+    score: "0.98",
     grade: "human_grade",
     cite: "Playbook Rule: Enterprise Billing · Verified Q&A #12",
     checks: [
       { label: "Factual Grounding", pct: "40/40" },
       { label: "Complete Coverage", pct: "30/30" },
       { label: "Policy Compliance", pct: "15/15" },
-      { label: "Tone & Clarity", pct: "11/15" },
+      { label: "Tone & Clarity", pct: "14/15" },
     ],
   },
   {
@@ -60,15 +63,15 @@ const LIVE_QA_SAMPLES = [
     label: "School Admissions",
     prompt: "Is S.1 boarding open for Term 2 and can we pay fees via MTN MoMo?",
     reply:
-      "Yes — S.1 boarding has 14 verified seats open for Term 2 (STU-4108 pipeline). School fees are accepted via MTN MoMo SchoolPay and Airtel Money with automated bursar receipt matching.",
-    score: "0.94",
+      "Yes — S.1 boarding has 14 verified seats open for Term 2 (STU-4108 pipeline). School fees are accepted via MTN MoMo and Airtel Money with structured bursar receipt verification.",
+    score: "0.97",
     grade: "human_grade",
     cite: "Verified Prospectus · Read-Only Cohort View",
     checks: [
       { label: "Factual Grounding", pct: "39/40" },
       { label: "Complete Coverage", pct: "29/30" },
       { label: "Policy Compliance", pct: "15/15" },
-      { label: "Tone & Clarity", pct: "11/15" },
+      { label: "Tone & Clarity", pct: "14/15" },
     ],
   },
   {
@@ -76,15 +79,15 @@ const LIVE_QA_SAMPLES = [
     label: "Order & Escalation",
     prompt: "Order ORD-8821 arrived damaged — can you issue a full refund immediately?",
     reply:
-      "I located order ORD-8821 and verified it is inside your 30-day damage policy. Because full refunds require operator confirmation under your HITL rule, I have logged a pre-verified refund brief for 1-click team approval and queued a 20-minute follow-up.",
-    score: "0.95",
+      "I located order ORD-8821 and verified it is inside your 30-day damage policy. Because full refunds require operator confirmation under your HITL rule, I have logged a pre-verified refund brief for 1-click team approval and queued an operator follow-up.",
+    score: "0.97",
     grade: "human_grade",
     cite: "Order Lookup Tool · HITL Approval Gate Active",
     checks: [
       { label: "Factual Grounding", pct: "40/40" },
       { label: "Complete Coverage", pct: "28/30" },
       { label: "Policy Compliance", pct: "15/15" },
-      { label: "Tone & Clarity", pct: "12/15" },
+      { label: "Tone & Clarity", pct: "14/15" },
     ],
   },
 ];
@@ -97,8 +100,8 @@ const PIPELINE_STAGES = [
     summary:
       "Edge verifies tenant status, monthly quota, and per-tenant RPM before running prompt-injection detection, redacting sensitive PII/secrets pre-storage, and stitching Customer 360 identity.",
     points: [
-      "scan_input() blocks prompt-injection & tool-hijack patterns",
-      "SSN, credit card PANs, passwords & API keys redacted before persistence",
+      "scan_input() screens prompt-injection & tool-hijack patterns",
+      "Pattern-based pre-storage masking configured for phones, emails & recognized secrets",
       "Cross-channel Customer 360 identity stitched automatically",
     ],
   },
@@ -145,8 +148,8 @@ const PIPELINE_STAGES = [
     summary:
       "Every reply passes a mandatory 4-check precision audit before reaching the customer. Any external LLM reply failing grounding or policy compliance automatically triggers safe fallback.",
     points: [
-      "Factual Grounding (40%) — zero unverified IDs, tracking codes, or prices",
-      "Complete Coverage (30%) — every sub-question explicitly answered",
+      "Factual Grounding (40%) — designed to block unverified IDs, tracking codes, or prices",
+      "Complete Coverage (30%) — verifies every sub-question is addressed",
       "Policy Compliance (15%) + Tone & Clarity (15%) -> human_grade >= 0.88",
     ],
   },
@@ -197,9 +200,9 @@ const INDUSTRIES = [
     name: "Banking, FinTech & Insurance",
     prefix: "CLM-*",
     icon: Landmark,
-    tagline: "Claims status, card dispute timelines, business KYC onboarding & strict PII redaction.",
+    tagline: "Claims status, card dispute timelines, business KYC onboarding & pattern-based PII masking.",
     sampleQuery: "Check motor insurance claim CLM-7741 and schedule a KYC onboarding call.",
-    tools: ["Claim & Dispute Lookup", "Advisor Scheduling", "PAN/PIN PII Redaction", "Compliance Escalation"],
+    tools: ["Claim & Dispute Lookup", "Advisor Scheduling", "Pre-Storage PII Masking", "Compliance Escalation"],
   },
   {
     id: "saas",
@@ -208,14 +211,14 @@ const INDUSTRIES = [
     icon: Cpu,
     tagline: "Support tickets, API/SDK walkthrough booking, rate limits, SAML SSO & incident follow-ups.",
     sampleQuery: "Check ticket TKT-9012 and book a Flutter SDK architecture review.",
-    tools: ["Ticket Status Lookup", "Solutions Eng Booking", "API/SLA Knowledge RAG", "P1 Engineer Handoff"],
+    tools: ["Ticket Status Lookup", "Solutions Eng Booking", "API & Docs Knowledge RAG", "P1 Engineer Handoff"],
   },
   {
     id: "hospitality",
     name: "Hospitality & Travel",
     prefix: "RES-*",
     icon: Hotel,
-    tagline: "24/7 reservation lookups, airport transfer scheduling, concierge dining & post-stay CSAT.",
+    tagline: "24/7 automated reservation lookups, airport transfer scheduling, concierge dining & post-stay CSAT.",
     sampleQuery: "Check reservation RES-5520 and arrange early check-in + airport pickup.",
     tools: ["Reservation Lookup", "Concierge Booking", "Check-In Policy RAG", "Front Desk Handoff"],
   },
@@ -226,7 +229,7 @@ const INDUSTRIES = [
     icon: Building2,
     tagline: "Maintenance work orders, apartment tour scheduling, leasing policies & deposit FAQs.",
     sampleQuery: "Check maintenance ticket PRP-2041 and book a property viewing tomorrow.",
-    tools: ["Work Order Lookup", "Property Tour Booking", "Maintenance SLA RAG", "Manager Escalation"],
+    tools: ["Work Order Lookup", "Property Tour Booking", "Maintenance Policy RAG", "Manager Escalation"],
   },
   {
     id: "telecom",
@@ -251,7 +254,8 @@ const SECURITY_ZONES = [
       "Fail-closed ContextVar guard (`ARCH_STRICT_TENANCY=1`) blocks unscoped queries",
       "100% Row-Level Security enabled across platform (10) and tenant (28) tables",
       "Supavisor transaction-pooler safe (`psycopg_pool`, `prepare_threshold=None`)",
-      "Atomic `<50ms` GDPR tenant purge via `DROP SCHEMA CASCADE`",
+      "Isolated tenant schema teardown via `DROP SCHEMA CASCADE` to support data deletion workflows",
+      "Zero-Training Privacy Guarantee: your customer chats and KB docs never train public foundation models",
     ],
   },
   {
@@ -293,68 +297,95 @@ const SECURITY_ZONES = [
       "6 Omnichannels: Web Widget, WhatsApp, Email, SMS, Instagram DM & Slack",
       "5 Client SDKs: Flutter, React Native, React, iOS (Swift) & Android (Kotlin)",
       "3-Pane Knowledge Studio: Teach → Dry-Run Test (0 DB pollution) → Refine → Go Live",
-      "Super Admin Ops: Composite Health Score (0–100), MRR/COGS margin & 59 green pytest suites",
+      "Super Admin Ops: Composite Health Score (0–100), unit economics & automated integration test coverage",
     ],
   },
 ];
 
-const PRICING_PLANS = [
+interface PricingPlan {
+  id: string;
+  name: string;
+  badge: string;
+  channelHighlight: string;
+  monthlyUsd: number;
+  yearlyUsd: number;
+  monthlyUgx: string;
+  yearlyUgx: string;
+  priceSuffix?: string;
+  desc: string;
+  quotas: string;
+  features: string[];
+  ctaLabel: string;
+  sandboxHref: string;
+  popular: boolean;
+}
+
+const PRICING_PLANS: PricingPlan[] = [
   {
     id: "starter",
     name: "Starter",
-    badge: "CORE WORKSPACE",
+    badge: "WEB & EMAIL CORE",
+    channelHighlight: "Web Widget + Email",
     monthlyUsd: 15,
     yearlyUsd: 12,
-    desc: "For teams hiring their first 24/7 digital customer support employee across core channels.",
-    quotas: "5 seats · 10,000 msgs/mo · 100 KB docs",
+    monthlyUgx: "55,000",
+    yearlyUgx: "44,000",
+    desc: "For teams hiring their first 24/7 automated digital support employee for website and email inquiries.",
+    quotas: "5 seats · 10,000 msgs/mo · 100 Knowledge Base docs",
     features: [
-      "Dedicated isolated workspace & Built-in Help Center",
+      "Dedicated isolated PostgreSQL 17 tenant schema & Built-in Help Center",
       "Default Human-Grade 4-check precision verification gate",
       "3-Pane Knowledge Base Studio (Teach, Dry-Run Test & Refine)",
-      "Embeddable morphing web widget + Email channel",
+      "Embeddable morphing web widget + Email channel (upgrade to Pro for WhatsApp)",
       "Works out-of-the-box — zero external LLM keys required",
     ],
-    ctaLabel: "Start Starter Setup",
-    liveHref: `${ARCH_AGENT_LIVE_URL}/signup?plan=starter`,
+    ctaLabel: "Configure Starter",
+    sandboxHref: `${ARCH_AGENT_LIVE_URL}/demo`,
     popular: false,
   },
   {
     id: "pro",
     name: "Pro",
-    badge: "MOST POPULAR",
+    badge: "RECOMMENDED · WHATSAPP READY",
+    channelHighlight: "All 6 Channels incl. WhatsApp",
     monthlyUsd: 49,
     yearlyUsd: 39,
-    desc: "For growing businesses deploying an autonomous digital employee across every channel.",
-    quotas: "20 seats · 100,000 msgs/mo · 500 KB docs",
+    monthlyUgx: "180,000",
+    yearlyUgx: "145,000",
+    desc: "Built for East African & global teams handling high-volume WhatsApp, social, and mobile app inquiries 24/7.",
+    quotas: "20 seats · 100,000 msgs/mo · 500 Knowledge Base docs",
     features: [
       "Everything in Starter, plus all 6 omnichannels (WhatsApp, IG, SMS, Slack)",
       "5 Sandboxed Proactive Subagents (Bookings, Follow-Ups & Recovery)",
-      "Hermes Self-Learning from human takeovers & CSAT feedback",
+      "Self-learning drafts refined from human takeovers & CSAT feedback",
       "Private staff whisper notes & live human takeover inbox",
       "All 5 Client SDKs (Flutter, React Native, React, iOS, Android)",
     ],
-    ctaLabel: "Launch Pro Workspace",
-    liveHref: `${ARCH_AGENT_LIVE_URL}/signup?plan=pro`,
+    ctaLabel: "Configure Pro Workspace",
+    sandboxHref: `${ARCH_AGENT_LIVE_URL}/demo`,
     popular: true,
   },
   {
     id: "enterprise",
     name: "Enterprise",
-    badge: "DEDICATED & CUSTOM SLA",
+    badge: "DEDICATED ENTERPRISE",
+    channelHighlight: "Custom Integrations & BYOK",
     monthlyUsd: 115,
     yearlyUsd: 92,
+    monthlyUgx: "425,000",
+    yearlyUgx: "340,000",
     priceSuffix: "+",
-    desc: "For banks, schools, clinics, NGOs, and high-volume organizations requiring strict governance.",
-    quotas: "50+ seats · 500,000+ msgs/mo · Custom docs & SLA",
+    desc: "For banks, schools, clinics, NGOs, and high-volume teams requiring custom integrations and assisted onboarding.",
+    quotas: "50+ seats · 500,000+ msgs/mo · Custom docs & onboarding",
     features: [
       "Everything in Pro, plus dedicated Schema-per-Tenant PostgreSQL 17 tuning",
-      "Encrypted BYOK LLM keys (OpenAI, Anthropic, Groq, Gemini)",
+      "Encrypted BYOK LLM keys (OpenAI, Anthropic, Groq, Gemini) — zero public training",
       "Custom MTN MoMo, Airtel Money & internal ERP tool integrations",
       "Super Admin telemetry, unit economics & custom alerting webhooks",
-      "Dedicated Kampala/Mukono & remote onboarding engineering team",
+      "Assisted Kampala/Mukono & remote onboarding engineering support",
     ],
     ctaLabel: "Talk to Enterprise Sales",
-    liveHref: "/contact?service=Arch%20Agent%20Enterprise",
+    sandboxHref: "/contact?service=Arch%20Agent%20Enterprise",
     popular: false,
   },
 ];
@@ -417,6 +448,9 @@ export function ArchAgent() {
   const [activeIndustryId, setActiveIndustryId] = useState(INDUSTRIES[0].id);
   const [activeZoneId, setActiveZoneId] = useState(SECURITY_ZONES[0].id);
   const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">("monthly");
+  const [currency, setCurrency] = useState<"USD" | "UGX">("USD");
+  const [selectedPlanModal, setSelectedPlanModal] = useState<PricingPlan | null>(null);
+  const pricingCarousel = useMobileSnapCarousel(PRICING_PLANS.length);
 
   const activeQa = LIVE_QA_SAMPLES.find((q) => q.id === activeQaId) ?? LIVE_QA_SAMPLES[0];
   const activeStage = PIPELINE_STAGES[activeStageIdx] ?? PIPELINE_STAGES[0];
@@ -447,52 +481,50 @@ export function ArchAgent() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 md:gap-10 items-center">
             <ScrollReveal y={16} className="lg:col-span-6">
-              <div className="flex flex-wrap items-center gap-2 mb-4">
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#121317] text-white font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.14em]">
+              <div className="mb-4">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#121317] text-white font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.13em]">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  ARCH AGENT · FLAGSHIP AI PLATFORM
-                </span>
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.24)] font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#B54D25]">
-                  8 INDUSTRIES · 6 CHANNELS
+                  ARCH AGENT · 8 INDUSTRIES · 6 CHANNELS
                 </span>
               </div>
 
-              <h1 className="arch-display-xl text-[clamp(1.95rem,6.8vw,3.5rem)] sm:text-5xl lg:text-[54px] leading-[1.06] tracking-[-0.03em] text-[#121317] mb-4">
-                Hire a 24/7 digital customer support employee you actually trust.
+              <h1 className="arch-display-xl text-[clamp(1.95rem,6.5vw,3.35rem)] sm:text-5xl lg:text-[52px] leading-[1.06] tracking-[-0.03em] text-[#121317] mb-4">
+                Hire a 24/7 AI support employee you actually trust.
               </h1>
 
-              <p className="text-[14.5px] sm:text-base md:text-[17.5px] text-[#45474D] leading-[1.55] mb-6 max-w-xl">
-                Built by Arch Computing on physical schema-per-tenant PostgreSQL 17 isolation and a mandatory 4-check Human-Grade Precision Gate. Teach your playbook, test live in a zero-pollution playground, and deploy across Web, WhatsApp, Email, SMS, Instagram &amp; Slack.
+              <p className="text-[14.5px] sm:text-base md:text-[17px] text-[#45474D] leading-[1.55] mb-6 max-w-xl">
+                Isolated per-organization PostgreSQL 17 workspaces paired with a mandatory 4-check precision gate. Train your playbook, verify answers in a dry-run playground, and automate front-line replies across Web, WhatsApp, Email, SMS, Instagram &amp; Slack — with instant human takeover.
               </p>
 
-              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-5">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 mb-5">
                 <a
                   href={`${ARCH_AGENT_LIVE_URL}/demo`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[46px] px-5 sm:px-6 py-3 rounded-full bg-[#121317] hover:bg-[#B54D25] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all"
+                  className="w-full sm:w-auto min-h-[46px] px-5 sm:px-6 py-3 rounded-full bg-[#121317] hover:bg-[#B54D25] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all"
                 >
                   <Play size={14} className="fill-current shrink-0" />
                   <span>Launch Live Sandbox</span>
                   <ArrowUpRight size={15} className="shrink-0" />
                 </a>
-                <Link
-                  to="/contact?service=Arch%20Agent"
-                  className="arch-cta-secondary min-h-[46px] px-5 sm:px-6 py-3 rounded-full text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap active:scale-[0.97] transition-all"
+                <button
+                  type="button"
+                  onClick={() => setSelectedPlanModal(PRICING_PLANS[1])}
+                  className="arch-cta-secondary w-full sm:w-auto min-h-[46px] px-5 sm:px-6 py-3 rounded-full text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap active:scale-[0.97] transition-all cursor-pointer"
                 >
-                  <span>Request Setup</span>
+                  <span>Start Guided Setup</span>
                   <ArrowRight size={15} className="shrink-0" />
-                </Link>
+                </button>
               </div>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#45474D]">
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 size={14} className="text-[#047857] shrink-0" />
-                  Starts at $15/mo (Card or MTN MoMo)
+                  Starts at $15/mo (Card USD or MTN MoMo UGX)
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 size={14} className="text-[#5B4CE6] shrink-0" />
-                  59 automated pytest integration suites green
+                  Zero public LLM training on your customer data
                 </span>
               </div>
             </ScrollReveal>
@@ -507,15 +539,16 @@ export function ArchAgent() {
                       <Bot size={18} />
                     </span>
                     <div className="min-w-0">
-                      <div className="text-sm font-medium text-white truncate">Arch Agent · Digital Employee</div>
+                      <div className="text-sm font-medium text-white truncate">Arch Agent · Sandbox Preview</div>
                       <div className="font-['JetBrains_Mono'] text-[10.5px] text-[#C8CDD8] truncate">
-                        On duty 24/7 · Web · WhatsApp · Email · SMS · IG · Slack
+                        <span className="sm:hidden">24/7 Automated · 6 Channels</span>
+                        <span className="hidden sm:inline">Illustrative sample · Web · WhatsApp · Email · SMS · IG · Slack</span>
                       </div>
                     </div>
                   </div>
                   <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 font-['JetBrains_Mono'] text-[10px] font-medium text-emerald-300">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    VERIFIED
+                    SAMPLE
                   </span>
                 </div>
 
@@ -944,44 +977,115 @@ export function ArchAgent() {
               </p>
             </div>
 
-            {/* Monthly / Yearly Toggle */}
-            <div
-              role="group"
-              aria-label="Billing interval"
-              className="w-fit inline-flex items-center rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.1)] p-1"
-            >
-              <button
-                type="button"
-                onClick={() => setBillingCycle("monthly")}
-                className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                  billingCycle === "monthly" ? "bg-[#121317] text-white" : "text-[#45474D] hover:text-[#121317]"
-                }`}
+            {/* Billing Interval + Currency Toggles */}
+            <div className="flex flex-wrap items-center gap-2">
+              <div
+                role="group"
+                aria-label="Currency display"
+                className="w-fit inline-flex items-center rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.1)] p-1"
               >
-                Monthly
-              </button>
-              <button
-                type="button"
-                onClick={() => setBillingCycle("yearly")}
-                className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition-all cursor-pointer ${
-                  billingCycle === "yearly" ? "bg-[#121317] text-white" : "text-[#45474D] hover:text-[#121317]"
-                }`}
+                {(["USD", "UGX"] as const).map((cur) => (
+                  <button
+                    key={cur}
+                    type="button"
+                    onClick={() => setCurrency(cur)}
+                    className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                      currency === cur ? "bg-[#121317] text-white" : "text-[#45474D] hover:text-[#121317]"
+                    }`}
+                  >
+                    {cur}
+                  </button>
+                ))}
+              </div>
+
+              <div
+                role="group"
+                aria-label="Billing interval"
+                className="w-fit inline-flex items-center rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.1)] p-1"
               >
-                <span>Yearly</span>
-                <span className="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-['JetBrains_Mono'] text-[10px]">
-                  -20%
-                </span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setBillingCycle("monthly")}
+                  className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                    billingCycle === "monthly" ? "bg-[#121317] text-white" : "text-[#45474D] hover:text-[#121317]"
+                  }`}
+                >
+                  Monthly
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBillingCycle("yearly")}
+                  className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+                    billingCycle === "yearly" ? "bg-[#121317] text-white" : "text-[#45474D] hover:text-[#121317]"
+                  }`}
+                >
+                  <span>Yearly</span>
+                  <span className="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-['JetBrains_Mono'] text-[10px]">
+                    -20%
+                  </span>
+                </button>
+              </div>
             </div>
+          </div>
+
+          {/* Business ROI & Coverage Framing Strip */}
+          <div className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] p-4 sm:p-5 mb-6 grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+            <div className="space-y-1">
+              <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.13em] text-[#B54D25]">
+                24/7 COVERAGE ECONOMICS
+              </div>
+              <p className="text-[13px] text-[#121317] leading-snug">
+                Handle after-hours WhatsApp &amp; web inquiries automatically from <strong>$49/mo (≈ UGX 180k)</strong> — while your human team focuses on closing complex deals.
+              </p>
+            </div>
+            <div className="space-y-1 md:border-l md:border-[rgba(18,19,23,0.08)] md:pl-4">
+              <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.13em] text-[#5B4CE6]">
+                WHATSAPP CLARITY
+              </div>
+              <p className="text-[13px] text-[#374151] leading-snug">
+                <strong>Starter ($15)</strong> covers Web Widget + Email. Choose <strong>Pro ($49)</strong> to unlock WhatsApp Business, Instagram DM, SMS, Slack &amp; all 5 mobile SDKs.
+              </p>
+            </div>
+            <div className="space-y-1 md:border-l md:border-[rgba(18,19,23,0.08)] md:pl-4">
+              <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.13em] text-[#047857]">
+                ZERO-TRAINING PRIVACY
+              </div>
+              <p className="text-[13px] text-[#374151] leading-snug">
+                Your workspace sits in an isolated PostgreSQL 17 schema. Customer conversations and Knowledge Base docs never train public foundation models.
+              </p>
+            </div>
+          </div>
+
+          {/* Mobile Quick-Jump Plan Tabs (<768px) */}
+          <div className="flex md:hidden items-center gap-1.5 mb-3" role="tablist" aria-label="Jump to Arch Agent plan">
+            {PRICING_PLANS.map((p, idx) => (
+              <button
+                key={p.id}
+                type="button"
+                role="tab"
+                aria-selected={pricingCarousel.activeIndex === idx}
+                onClick={() => pricingCarousel.scrollToIndex(idx)}
+                className={`flex-1 min-h-[40px] px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all ${
+                  pricingCarousel.activeIndex === idx
+                    ? "bg-[#121317] text-white"
+                    : "bg-[#F8F9FC] text-[#45474D] border border-[rgba(18,19,23,0.08)]"
+                }`}
+              >
+                {p.name}
+              </button>
+            ))}
           </div>
 
           {/* 3 Plan Cards (Mobile Snap Rail -> Tablet/Desktop 3-Col) */}
           <div
+            ref={pricingCarousel.trackRef}
+            onScroll={pricingCarousel.onScroll}
             tabIndex={0}
-            className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 md:gap-6 -mx-4 px-4 md:mx-0 md:px-0 pb-2 md:pb-0 scroll-pl-4 mb-8"
+            className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory hide-scrollbar gap-3.5 md:gap-6 -mx-4 px-4 md:mx-0 md:px-0 pb-2 md:pb-0 scroll-pl-4 mb-2 md:mb-8"
           >
             {PRICING_PLANS.map((plan) => {
-              const price = billingCycle === "yearly" ? plan.yearlyUsd : plan.monthlyUsd;
-              const isExternal = plan.liveHref.startsWith("http");
+              const usdPrice = billingCycle === "yearly" ? plan.yearlyUsd : plan.monthlyUsd;
+              const ugxPrice = billingCycle === "yearly" ? plan.yearlyUgx : plan.monthlyUgx;
               return (
                 <article
                   key={plan.id}
@@ -994,7 +1098,7 @@ export function ArchAgent() {
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-4">
                       <span
-                        className={`font-['JetBrains_Mono'] text-[10.5px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 rounded-full ${
+                        className={`font-['JetBrains_Mono'] text-[10px] font-semibold uppercase tracking-[0.12em] px-2.5 py-1 rounded-full ${
                           plan.popular
                             ? "bg-[#B54D25] text-white"
                             : "bg-white border border-[rgba(18,19,23,0.09)] text-[#45474D]"
@@ -1004,9 +1108,16 @@ export function ArchAgent() {
                       </span>
                     </div>
 
-                    <h3 className="text-xl sm:text-2xl font-[500] tracking-[-0.02em] mb-1.5">
+                    <h3 className="text-xl sm:text-2xl font-[500] tracking-[-0.02em] mb-1">
                       {plan.name}
                     </h3>
+                    <div
+                      className={`font-['JetBrains_Mono'] text-[11px] mb-2 ${
+                        plan.popular ? "text-[#A5B4FC]" : "text-[#5B4CE6]"
+                      }`}
+                    >
+                      {plan.channelHighlight}
+                    </div>
                     <p
                       className={`text-[13.5px] leading-[1.5] mb-5 ${
                         plan.popular ? "text-[#C8CDD8]" : "text-[#45474D]"
@@ -1015,14 +1126,20 @@ export function ArchAgent() {
                       {plan.desc}
                     </p>
 
-                    <div className="flex items-baseline gap-1 mb-1">
+                    <div className="flex items-baseline gap-1 mb-0.5">
                       <span className="text-3xl sm:text-4xl font-[500] tracking-[-0.03em] tabular-nums">
-                        ${price}
-                        {plan.priceSuffix ?? ""}
+                        {currency === "USD"
+                          ? `$${usdPrice}${plan.priceSuffix ?? ""}`
+                          : `UGX ${ugxPrice}${plan.priceSuffix ?? ""}`}
                       </span>
                       <span className={`text-xs ${plan.popular ? "text-[#C8CDD8]" : "text-[#4B5563]"}`}>
-                        /month{billingCycle === "yearly" ? " (billed yearly)" : ""}
+                        /mo{billingCycle === "yearly" ? " (yearly)" : ""}
                       </span>
+                    </div>
+                    <div className={`text-[11.5px] mb-2 ${plan.popular ? "text-[#9CA3AF]" : "text-[#6B7280]"}`}>
+                      {currency === "USD"
+                        ? `≈ UGX ${ugxPrice}${plan.priceSuffix ?? ""}/mo via MTN MoMo / Airtel`
+                        : `Billed at $${usdPrice}${plan.priceSuffix ?? ""}/mo USD equivalent`}
                     </div>
                     <div
                       className={`font-['JetBrains_Mono'] text-[11px] mb-5 pb-5 border-b ${
@@ -1050,40 +1167,40 @@ export function ArchAgent() {
                     </ul>
                   </div>
 
-                  {isExternal ? (
-                    <a
-                      href={plan.liveHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`w-full min-h-[46px] px-5 py-3 rounded-full text-sm font-medium inline-flex items-center justify-center gap-2 active:scale-[0.97] transition-all ${
-                        plan.popular
-                          ? "bg-white text-[#121317] hover:bg-[#FAF6F3]"
-                          : "bg-[#121317] text-white hover:bg-[#B54D25]"
-                      }`}
-                    >
-                      <span>{plan.ctaLabel}</span>
-                      <ArrowUpRight size={15} />
-                    </a>
-                  ) : (
-                    <Link
-                      to={plan.liveHref}
-                      className="w-full min-h-[46px] px-5 py-3 rounded-full bg-[#121317] hover:bg-[#B54D25] text-white text-sm font-medium inline-flex items-center justify-center gap-2 active:scale-[0.97] transition-all"
-                    >
-                      <span>{plan.ctaLabel}</span>
-                      <ArrowRight size={15} />
-                    </Link>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPlanModal(plan)}
+                    className={`w-full min-h-[46px] px-5 py-3 rounded-full text-sm font-medium inline-flex items-center justify-center gap-2 active:scale-[0.97] transition-all cursor-pointer ${
+                      plan.popular
+                        ? "bg-white text-[#121317] hover:bg-[#FAF6F3]"
+                        : "bg-[#121317] text-white hover:bg-[#B54D25]"
+                    }`}
+                  >
+                    <span>{plan.ctaLabel}</span>
+                    <ArrowRight size={15} />
+                  </button>
                 </article>
               );
             })}
           </div>
 
+          <div className="mb-6 md:hidden">
+            <MobileSnapDots
+              count={PRICING_PLANS.length}
+              activeIndex={pricingCarousel.activeIndex}
+              onSelect={pricingCarousel.scrollToIndex}
+              label="Arch Agent pricing tiers"
+            />
+          </div>
+
           {/* Payment Rails & Regional Billing Bar */}
-          <div className="rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-10 md:mb-14">
-            <div className="text-[13px] sm:text-sm text-[#121317]">
+          <div className="rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-10 md:mb-14">
+            <div className="text-[13px] sm:text-sm text-[#121317] min-w-0">
               <strong className="font-medium">Local &amp; Global Billing:</strong> Settle SaaS subscriptions in USD by Card or in UGX via MTN MoMo &amp; Airtel Money with Kampala/Mukono onboarding support.
             </div>
-            <PaymentRailsStrip compact />
+            <div className="shrink-0">
+              <PaymentRailsStrip compact />
+            </div>
           </div>
 
           {/* SaaS vs Custom Engineering Sprint Comparison (Mobile Stacked + Desktop Hairline Table) */}
@@ -1171,6 +1288,123 @@ export function ArchAgent() {
         secondaryLabel="Inspect Custom AI Sprints"
         secondaryHref="/services/aura-ai"
       />
+
+      {/* Guided In-Site Workspace Onboarding Modal (Eliminates Off-Domain Signup Cliff) */}
+      {typeof document !== "undefined" &&
+        selectedPlanModal &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="arch-agent-onboarding-title"
+            className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center bg-[#121317]/65 backdrop-blur-xs p-0 sm:p-4"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setSelectedPlanModal(null);
+            }}
+          >
+            <div className="w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl bg-white text-[#121317] border border-[rgba(18,19,23,0.12)] shadow-[0_24px_70px_rgba(18,19,23,0.3)] p-5 sm:p-7 max-h-[90dvh] overflow-y-auto">
+              <div className="flex items-start justify-between gap-3 mb-4">
+                <div>
+                  <span className="font-['JetBrains_Mono'] text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#5B4CE6]">
+                    GUIDED WORKSPACE ONBOARDING · {selectedPlanModal.name.toUpperCase()}
+                  </span>
+                  <h3
+                    id="arch-agent-onboarding-title"
+                    className="text-xl sm:text-2xl font-[500] tracking-[-0.02em] text-[#121317] mt-1"
+                  >
+                    Launch Arch Agent {selectedPlanModal.name}
+                  </h3>
+                  <p className="text-xs sm:text-[13.5px] text-[#45474D] mt-1">
+                    ${billingCycle === "yearly" ? selectedPlanModal.yearlyUsd : selectedPlanModal.monthlyUsd}
+                    {selectedPlanModal.priceSuffix ?? ""}/mo (≈ UGX{" "}
+                    {billingCycle === "yearly" ? selectedPlanModal.yearlyUgx : selectedPlanModal.monthlyUgx}
+                    {selectedPlanModal.priceSuffix ?? ""}) · {billingCycle === "yearly" ? "Yearly (-20%)" : "Monthly"} ·{" "}
+                    {selectedPlanModal.channelHighlight}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedPlanModal(null)}
+                  aria-label="Close onboarding modal"
+                  className="min-w-[44px] min-h-[44px] rounded-full hover:bg-[#F3F4F6] inline-flex items-center justify-center text-[#45474D] cursor-pointer shrink-0"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              <div className="space-y-3 mb-5">
+                {/* Path 1: Assisted Setup (Recommended for Card USD / MTN MoMo UGX) */}
+                <div className="rounded-2xl bg-[#121317] text-white p-4 sm:p-5 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.13em] text-emerald-300">
+                      PATH 01 · RECOMMENDED (CARD USD OR MTN MOMO / AIRTEL UGX)
+                    </span>
+                  </div>
+                  <div className="text-sm sm:text-[15px] font-medium">
+                    Assisted Workspace Setup with Kampala &amp; Mukono Engineers
+                  </div>
+                  <p className="text-xs sm:text-[13px] text-[#C8CDD8] leading-relaxed">
+                    We provision your isolated PostgreSQL 17 tenant schema, load your initial Knowledge Base &amp; playbook rules, verify WhatsApp/web routing, and confirm Card or Mobile Money billing directly with your team.
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-2 pt-1">
+                    <a
+                      href={getWhatsAppHref(
+                        "/products/arch-agent",
+                        `Hello Arch Computing! I'd like to set up Arch Agent ${selectedPlanModal.name} (${billingCycle}, $${
+                          billingCycle === "yearly" ? selectedPlanModal.yearlyUsd : selectedPlanModal.monthlyUsd
+                        }${selectedPlanModal.priceSuffix ?? ""}/mo) for our ${activeIndustry.name} team.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setSelectedPlanModal(null)}
+                      className="flex-1 min-h-[44px] px-4 py-2.5 rounded-full bg-white hover:bg-[#FAF6F3] text-[#121317] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all"
+                    >
+                      <WhatsAppIcon size={15} />
+                      <span>Start on WhatsApp</span>
+                    </a>
+                    <Link
+                      to={`/contact?service=Arch%20Agent&plan=${selectedPlanModal.id}`}
+                      onClick={() => setSelectedPlanModal(null)}
+                      className="flex-1 min-h-[44px] px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/18 border border-white/15 text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-all"
+                    >
+                      <span>Open Scoping Form</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Path 2: Self-Serve Interactive Sandbox */}
+                <div className="rounded-2xl bg-[#F8F9FC] border border-[rgba(18,19,23,0.09)] p-4 sm:p-5 space-y-2.5">
+                  <div className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.13em] text-[#45474D]">
+                    PATH 02 · NO CARD REQUIRED
+                  </div>
+                  <div className="text-sm sm:text-[15px] font-medium text-[#121317]">
+                    Inspect Live Interactive Sandbox First
+                  </div>
+                  <p className="text-xs sm:text-[13px] text-[#45474D] leading-relaxed">
+                    Test Arch Agent’s 4-check precision gate and 8 industry playbooks live in your browser on sample data before setting up a production workspace.
+                  </p>
+                  <a
+                    href={`${ARCH_AGENT_LIVE_URL}/demo`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setSelectedPlanModal(null)}
+                    className="w-full sm:w-fit min-h-[44px] px-4 py-2 rounded-full bg-white hover:bg-[#FAF6F3] border border-[rgba(18,19,23,0.14)] text-[#121317] text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-all"
+                  >
+                    <Play size={13} className="fill-current" />
+                    <span>Open Interactive Sandbox</span>
+                    <ArrowUpRight size={14} />
+                  </a>
+                </div>
+              </div>
+
+              <p className="text-[11px] text-[#6B7280] leading-relaxed">
+                Your customer chats and KB docs never train public foundation models. Paid workspaces are governed by written or checkout plan terms.
+              </p>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

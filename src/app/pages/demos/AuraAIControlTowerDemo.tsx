@@ -473,26 +473,26 @@ export function AuraAIControlTowerDemo() {
             Live Demos
           </Link>
           <ChevronRight size={12} className="opacity-50" />
-          <span className="text-[#121317] font-medium">Aura AI Control Tower</span>
+          <span className="text-[#121317] font-medium">Arch Agent Control Tower</span>
         </nav>
 
         <div className="flex flex-wrap items-center gap-2.5 mb-5">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#45474D]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#B54D25]" />
-            AURA AI · CONTROL TOWER SANDBOX
+            ARCH AGENT · CONTROL TOWER SANDBOX
           </span>
           <span className="inline-flex items-center px-3 py-1 rounded-full bg-[rgba(205,94,51,0.1)] border border-[rgba(205,94,51,0.22)] font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B54D25]">
             Beta · Human-Gated
           </span>
           <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EFF2F7] text-[12px] font-medium text-[#121317]">
-            1–2 week Aura AI Beta sprints
+            1–2 week Arch Agent sprints
           </span>
         </div>
 
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl">
             <h1 className="text-3xl sm:text-4xl md:text-[50px] font-[450] tracking-[-0.03em] leading-[1.08] text-[#121317] mb-4">
-              Aura AI Control Tower &amp; Governance Sandbox
+              Arch Agent Control Tower &amp; Governance Sandbox
             </h1>
             <p className="text-base md:text-lg text-[#45474D] leading-[1.6]">
               Inspect deterministic multi-step orchestration built by Arch Computing in Kampala &amp; Mukono. Toggle live safety boundaries, replay the 4-node execution trace, and resolve pending items in the human review queue.
@@ -504,7 +504,7 @@ export function AuraAIControlTowerDemo() {
               to="/services/aura-ai"
               className="px-5 py-2.5 rounded-full bg-[#F8F9FC] hover:bg-[#EFF2F7] border border-[rgba(18,19,23,0.1)] text-xs font-medium text-[#121317] inline-flex items-center gap-2 transition-colors"
             >
-              <span>Aura AI (Beta) Specs</span>
+              <span>Arch Agent Specs</span>
               <ArrowRight size={14} />
             </Link>
           </div>
@@ -524,7 +524,7 @@ export function AuraAIControlTowerDemo() {
                 </div>
                 <div>
                   <div className="font-['JetBrains_Mono'] text-xs font-semibold tracking-wider uppercase text-white">
-                    AURA AI CONTROL TOWER · BETA
+                    ARCH AGENT CONTROL TOWER · BETA
                   </div>
                   <div className="text-[11px] text-[#A1A6B3]">
                     Synthetic Ugandan Ops Simulation · Read-Only SQL &amp; Human Gate Boundaries
@@ -704,7 +704,7 @@ export function AuraAIControlTowerDemo() {
                     <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 px-3.5 py-2.5 flex items-start gap-2.5 text-[11.5px] text-amber-200">
                       <ShieldAlert size={15} className="text-amber-300 shrink-0 mt-0.5" />
                       <span>
-                        Sandbox override active: in live Arch Computing deployments, Aura AI (Beta) enforces read-only database roles and explicit human sign-off at the infrastructure layer.
+                        Sandbox override active: in live Arch Computing deployments, Arch Agent enforces read-only database roles and explicit human sign-off at the infrastructure layer.
                       </span>
                     </div>
                   )}
@@ -989,17 +989,17 @@ export function AuraAIControlTowerDemo() {
           <div className="rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.2)] p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-2xl space-y-1.5">
               <div className="font-['JetBrains_Mono'] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B54D25]">
-                ARCH COMPUTING · AURA AI (BETA) SPRINT MODEL
+                ARCH COMPUTING · ARCH AGENT SPRINT MODEL
               </div>
               <p className="text-sm md:text-[15px] text-[#121317] leading-relaxed">
-                Built in Kampala &amp; Mukono (3 years engineering experience). Aura AI (Beta) sprints deliver in 1–2 weeks (2–4 weeks for full custom systems), billed by milestone via Mobile Money (MTN MoMo &amp; Airtel Money) or Card, with 100% Source Code &amp; Design ownership on full payment.
+                Built in Kampala &amp; Mukono (3 years engineering experience). Arch Agent sprints deliver in 1–2 weeks (2–4 weeks for full custom systems), billed by milestone via Mobile Money (MTN MoMo &amp; Airtel Money) or Card, with 100% Source Code &amp; Design ownership on full payment.
               </p>
             </div>
             <Link
               to="/contact"
               className="px-6 py-3 rounded-full bg-[#121317] hover:bg-[#2F3034] text-white text-sm font-medium inline-flex items-center gap-2 shrink-0 self-start md:self-center transition-colors"
             >
-              <span>Scope an Aura AI Pilot</span>
+              <span>Scope an Arch Agent Pilot</span>
               <ArrowRight size={15} />
             </Link>
           </div>

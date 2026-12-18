@@ -399,7 +399,7 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
           },
           {
             label: "Professional Services",
-            desc: "Client intake portals, milestones & Aura AI triage",
+            desc: "Client intake portals, milestones & Arch Agent triage",
             href: "/solutions/professional-services",
             iconName: "briefcase",
             themeKey: "professional",
@@ -438,7 +438,7 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
           },
           {
             label: "Interactive Sandboxes Hub",
-            desc: "Test School, POS MoMo, Aura AI & Clinic demos live",
+            desc: "Test School, POS MoMo, Arch Agent AI & Clinic demos live",
             href: "/demos",
             iconName: "play",
             themeKey: "brand",
@@ -506,8 +506,8 @@ export const MEGA_MENUS: Record<MegaMenuConfig["key"], MegaMenuConfig> = {
         heading: "Start a Project",
         items: [
           {
-            label: "Interactive Project Scoping",
-            desc: "3-step scope builder with live milestone plan",
+            label: "Direct Project Scoping",
+            desc: "One-step brief with WhatsApp, email, and phone handoff",
             href: "/contact",
             iconName: "message",
             themeKey: "brand",

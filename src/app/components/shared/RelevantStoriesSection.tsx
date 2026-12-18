@@ -64,9 +64,9 @@ const STORIES_BY_THEME: Partial<Record<DomainThemeKey, RelevantStoryItem[]>> = {
     {
       eyebrow: "READ-ONLY GROUNDING",
       title: "Wrapping natural-language manager queries in PostgreSQL SELECT-only reporting views.",
-      body: "Rather than giving language models broad database credentials, Aura AI (Beta) executes queries strictly through read-only views with explicit row caps and parameter logging.",
+      body: "Rather than giving language models broad database credentials, Arch Agent executes queries strictly through read-only views with explicit row caps and parameter logging.",
       role: "AI Systems Architecture",
-      discipline: "Aura AI Governance",
+      discipline: "Arch Agent Governance",
       href: "/services/aura-ai/rag-knowledge-systems",
       linkLabel: "Inspect SQL guardrails",
       icon: Layers,
@@ -181,9 +181,9 @@ const DEFAULT_STORIES: RelevantStoryItem[] = [
   },
   {
     eyebrow: "GOVERNED AUTOMATION",
-    title: "Adding 1–2 week Aura AI (Beta) sprints with human sign-off on top of clean data.",
+    title: "Adding 1–2 week Arch Agent sprints with human sign-off on top of clean data.",
     body: "Connects WhatsApp triage and natural-language SQL queries to existing operations without exposing unguarded database writes.",
-    role: "Aura AI (Beta)",
+    role: "Arch Agent",
     discipline: "Human-Gated Workflows",
     href: "/demos/aura-ai-control-tower",
     linkLabel: "Inspect Control Tower",

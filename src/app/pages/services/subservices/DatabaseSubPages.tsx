@@ -62,7 +62,7 @@ const POSTGRES_SUPABASE_CONFIG: ServicePageConfig = {
     "Multi-branch retailers needing real-time stock, supplier, and Mobile Money reconciliation tables.",
     "Clinics and service organizations enforcing strict staff privacy via PostgreSQL Row-Level Security.",
     "Product teams moving off flat spreadsheets or prototype NoSQL stores onto disciplined relational SQL.",
-    "Operations leaders preparing clean read-only database views for dashboards and Aura AI (Beta) queries.",
+    "Operations leaders preparing clean read-only database views for dashboards and Arch Agent queries.",
   ],
   problemsSolved: [
     {

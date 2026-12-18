@@ -98,7 +98,7 @@ const USE_CASES: UseCaseCard[] = [
       "Structured online admissions forms paired with automated WhatsApp parent updates and fee balance reconciliation.",
     deliveryWindow: "1–2 weeks",
     deliveryNote: "Automation sprint",
-    verifiedBadge: "Education workflow · Aura AI (Beta) compatible",
+    verifiedBadge: "Education workflow · Arch Agent compatible",
     painPoints: [
       "Bursars manually matching Mobile Money screenshots against student ledgers",
       "Parents repeatedly calling the front office for term dates and fee instructions",
@@ -106,10 +106,10 @@ const USE_CASES: UseCaseCard[] = [
     modules: [
       "Digital admissions & document intake",
       "MoMo & Card receipt matching",
-      "WhatsApp enquiry triage (Aura AI Beta)",
+      "WhatsApp enquiry triage (Arch Agent)",
       "Scheduled leadership summaries",
     ],
-    contactService: "Automation & Aura AI (Beta)",
+    contactService: "Arch Agent Custom AI Sprint",
   },
   {
     id: "sme-pos-inventory",
@@ -194,11 +194,11 @@ const USE_CASES: UseCaseCard[] = [
       "After-hours patient enquiries going unanswered until morning",
     ],
     modules: [
-      "WhatsApp booking intake (Aura AI Beta)",
+      "WhatsApp booking intake (Arch Agent)",
       "Scheduled appointment reminders",
       "Staff escalation routing",
     ],
-    contactService: "Automation & Aura AI (Beta)",
+    contactService: "Arch Agent Custom AI Sprint",
   },
   {
     id: "ngo-field-data",
@@ -241,7 +241,7 @@ const USE_CASES: UseCaseCard[] = [
       "Scheduled weekly/monthly digests",
       "Branded PDF summary generator",
     ],
-    contactService: "Automation & Aura AI (Beta)",
+    contactService: "Arch Agent Custom AI Sprint",
   },
   {
     id: "pro-client-portal",
@@ -284,7 +284,7 @@ const USE_CASES: UseCaseCard[] = [
       "Receipt & milestone matching (Beta)",
       "Automated weekly pipeline digest",
     ],
-    contactService: "Automation & Aura AI (Beta)",
+    contactService: "Arch Agent Custom AI Sprint",
   },
 ];
 
@@ -346,7 +346,7 @@ const SECTOR_MEDIA_MAP: Record<Exclude<SectorId, "all">, string> = {
 };
 
 function getUseCaseMedia(item: UseCaseCard): string {
-  if (item.contactService.includes("Aura AI")) {
+  if (item.contactService.includes("Arch Agent")) {
     return "/assets/arch/media/aura-ring-stage.jpg";
   }
   if (item.id === "sme-storefront-momo" || item.id === "pro-client-portal") {

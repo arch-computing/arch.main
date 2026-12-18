@@ -44,7 +44,7 @@ const DOCK_ICONS: Array<{
   { Icon: Code2, label: "Web Platforms", accent: "#0F766E", href: "/services/web" },
   { Icon: Database, label: "PostgreSQL & RLS", accent: "#1D63DC", href: "/services/database/postgresql-supabase-architecture" },
   { Icon: TerminalSquare, label: "Internal Tools & ERP", accent: "#CD5E33", href: "/services/software-development/internal-tools-erp" },
-  { Icon: Sparkles, label: "Aura AI (Beta)", accent: "#5B4CE6", href: "/services/aura-ai" },
+  { Icon: Sparkles, label: "Arch Agent", accent: "#5B4CE6", href: "/services/aura-ai" },
   { Icon: ShieldCheck, label: "AI Governance", accent: "#5B4CE6", href: "/services/aura-ai/ai-governance-security" },
   { Icon: Workflow, label: "Agentic Workflows", accent: "#5B4CE6", href: "/services/aura-ai/agentic-workflows" },
   { Icon: Cpu, label: "RAG Knowledge", accent: "#5B4CE6", href: "/services/aura-ai/rag-knowledge-systems" },
