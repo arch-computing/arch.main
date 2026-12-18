@@ -37,12 +37,10 @@ export function AuraAISection() {
             {/* Left Copy & Outcome Grid */}
             <div className="lg:col-span-7">
               <ScrollReveal>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 mb-3 sm:mb-4">
-                  <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-white">
-                    ARCH AGENT
-                  </span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#5B4CE6]/30 font-['JetBrains_Mono'] text-[10px] font-semibold uppercase tracking-wider text-[#C7D2FE]">
-                    FLAGSHIP AI · FROM $15/MO
+                <div className="inline-flex items-center gap-2.5 mb-3 sm:mb-4">
+                  <span className="w-5 h-px bg-[#A5B4FC]" aria-hidden="true" />
+                  <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#A5B4FC]">
+                    ARCH AGENT · FLAGSHIP AI · FROM $15/MO
                   </span>
                 </div>
 
@@ -101,17 +99,17 @@ export function AuraAISection() {
               <div className="rounded-2xl bg-[#1A1C22] border border-white/12 p-4 sm:p-5 space-y-3.5 shadow-[0_20px_48px_rgba(0,0,0,0.35)]">
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-8 h-8 rounded-xl bg-[#5B4CE6]/25 border border-[#A5B4FC]/30 text-[#C7D2FE] inline-flex items-center justify-center shrink-0">
-                      <Bot size={16} />
+                    <span className="w-8 h-8 rounded-lg bg-[#5B4CE6]/25 border border-[#A5B4FC]/30 text-[#C7D2FE] inline-flex items-center justify-center shrink-0">
+                      <ShieldCheck size={16} />
                     </span>
                     <div className="min-w-0">
                       <div className="text-[13px] font-medium text-white truncate">4-Check Verification Gate</div>
-                      <div className="font-['JetBrains_Mono'] text-[10px] text-[#C8CDD8] truncate">
+                      <div className="font-['JetBrains_Mono'] text-[10px] text-[#9CA3AF] truncate">
                         ILLUSTRATIVE PLAYBOOK AUDIT
                       </div>
                     </div>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 font-['JetBrains_Mono'] text-[10px] text-emerald-300 shrink-0">
+                  <span className="font-['JetBrains_Mono'] text-[11px] font-semibold text-emerald-300 shrink-0">
                     0.98 PASS
                   </span>
                 </div>

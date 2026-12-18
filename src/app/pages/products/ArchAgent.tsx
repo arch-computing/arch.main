@@ -481,73 +481,67 @@ export function ArchAgent() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 md:gap-10 items-center">
             <ScrollReveal y={16} className="lg:col-span-6">
-              <div className="mb-4">
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#121317] text-white font-['JetBrains_Mono'] text-[10.5px] font-medium uppercase tracking-[0.13em]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <div className="inline-flex items-center gap-2.5 mb-3.5">
+                <span className="w-5 h-px bg-[#5B4CE6]" aria-hidden="true" />
+                <span className="font-['JetBrains_Mono'] text-[11px] font-medium uppercase tracking-[0.14em] text-[#45474D]">
                   ARCH AGENT · 8 INDUSTRIES · 6 CHANNELS
                 </span>
               </div>
 
-              <h1 className="arch-display-xl text-[clamp(1.95rem,6.5vw,3.35rem)] sm:text-5xl lg:text-[52px] leading-[1.06] tracking-[-0.03em] text-[#121317] mb-4">
+              <h1 className="arch-display-xl text-[clamp(1.9rem,6vw,3.25rem)] sm:text-5xl lg:text-[50px] leading-[1.06] tracking-[-0.03em] text-[#121317] mb-4">
                 Hire a 24/7 AI support employee you actually trust.
               </h1>
 
-              <p className="text-[14.5px] sm:text-base md:text-[17px] text-[#45474D] leading-[1.55] mb-6 max-w-xl">
+              <p className="text-[14.5px] sm:text-base md:text-[16.5px] text-[#45474D] leading-[1.58] mb-6 max-w-xl">
                 Isolated per-organization PostgreSQL 17 workspaces paired with a mandatory 4-check precision gate. Train your playbook, verify answers in a dry-run playground, and automate front-line replies across Web, WhatsApp, Email, SMS, Instagram &amp; Slack — with instant human takeover.
               </p>
 
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 mb-5">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 mb-5">
                 <a
                   href={`${ARCH_AGENT_LIVE_URL}/demo`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto min-h-[46px] px-5 sm:px-6 py-3 rounded-full bg-[#121317] hover:bg-[#B54D25] active:scale-[0.97] text-white text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all"
+                  className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-full bg-[#121317] hover:bg-[#B54D25] active:scale-[0.97] text-white text-[13.5px] font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all"
                 >
-                  <Play size={14} className="fill-current shrink-0" />
+                  <Play size={13} className="fill-current shrink-0" />
                   <span>Launch Live Sandbox</span>
-                  <ArrowUpRight size={15} className="shrink-0" />
+                  <ArrowUpRight size={14} className="shrink-0" />
                 </a>
                 <button
                   type="button"
                   onClick={() => setSelectedPlanModal(PRICING_PLANS[1])}
-                  className="arch-cta-secondary w-full sm:w-auto min-h-[46px] px-5 sm:px-6 py-3 rounded-full text-sm font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap active:scale-[0.97] transition-all cursor-pointer"
+                  className="arch-cta-secondary w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-full text-[13.5px] font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap active:scale-[0.97] transition-all cursor-pointer"
                 >
                   <span>Start Guided Setup</span>
-                  <ArrowRight size={15} className="shrink-0" />
+                  <ArrowRight size={14} className="shrink-0" />
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#45474D]">
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 size={14} className="text-[#047857] shrink-0" />
-                  Starts at $15/mo (Card USD or MTN MoMo UGX)
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 size={14} className="text-[#5B4CE6] shrink-0" />
-                  Zero public LLM training on your customer data
-                </span>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12.5px] text-[#4B5563]">
+                <span>Starts at $15/mo (Card USD or MTN MoMo UGX)</span>
+                <span aria-hidden="true" className="hidden sm:inline text-[#D1D5DB]">·</span>
+                <span>Zero public LLM training on customer data</span>
               </div>
             </ScrollReveal>
 
             {/* Right Interactive Live Precision Verification Stage */}
             <div className="lg:col-span-6">
-              <div className="rounded-2xl sm:rounded-[28px] bg-[#121317] text-white border border-white/10 p-4 sm:p-6 shadow-[0_24px_60px_rgba(18,19,23,0.18)]">
+              <div className="rounded-2xl sm:rounded-3xl bg-[#121317] text-white border border-white/10 p-4 sm:p-6 shadow-[0_20px_54px_rgba(18,19,23,0.16)]">
                 {/* Stage Header */}
-                <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-white/10">
+                <div className="flex items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-white/10">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-9 h-9 rounded-xl bg-[#5B4CE6]/20 border border-[#818CF8]/30 text-[#A5B4FC] flex items-center justify-center shrink-0">
-                      <Bot size={18} />
+                    <span className="w-8 h-8 rounded-lg bg-[#5B4CE6]/20 border border-[#818CF8]/30 text-[#A5B4FC] flex items-center justify-center shrink-0">
+                      <ShieldCheck size={16} />
                     </span>
                     <div className="min-w-0">
-                      <div className="text-sm font-medium text-white truncate">Arch Agent · Sandbox Preview</div>
-                      <div className="font-['JetBrains_Mono'] text-[10.5px] text-[#C8CDD8] truncate">
+                      <div className="text-[13.5px] font-medium text-white truncate">Arch Agent Precision Gate</div>
+                      <div className="font-['JetBrains_Mono'] text-[10px] text-[#9CA3AF] truncate">
                         <span className="sm:hidden">24/7 Automated · 6 Channels</span>
                         <span className="hidden sm:inline">Illustrative sample · Web · WhatsApp · Email · SMS · IG · Slack</span>
                       </div>
                     </div>
                   </div>
-                  <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 font-['JetBrains_Mono'] text-[10px] font-medium text-emerald-300">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="shrink-0 font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.12em] text-[#A5B4FC]">
                     SAMPLE
                   </span>
                 </div>
@@ -567,11 +561,10 @@ export function ArchAgent() {
                         role="tab"
                         aria-selected={active}
                         onClick={() => setActiveQaId(sample.id)}
-                        className={`shrink-0 min-h-[38px] px-3 py-1.5 rounded-full text-xs font-medium transition-all active:scale-[0.97] cursor-pointer ${
-                          active
-                            ? "bg-white text-[#121317]"
-                            : "bg-[#1A1C22] text-[#C8CDD8] hover:text-white border border-white/10"
-                        }`}
+                        className={`shrink-0 min-h-[38px] px-3 py-1.5 rounded-full text-xs font-medium transition-all active:scale-[0.97] cursor-pointer ${active
+                          ? "bg-white text-[#121317]"
+                          : "bg-[#1A1C22] text-[#C8CDD8] hover:text-white border border-white/10"
+                          }`}
                       >
                         {sample.label}
                       </button>
@@ -687,24 +680,21 @@ export function ArchAgent() {
                     role="tab"
                     aria-selected={selected}
                     onClick={() => setActiveStageIdx(idx)}
-                    className={`min-w-[144px] md:min-w-0 shrink-0 snap-start min-h-[52px] text-left rounded-xl p-3 border transition-all active:scale-[0.97] cursor-pointer ${
-                      selected
-                        ? "bg-[#121317] text-white border-[#121317]"
-                        : "bg-[#F8F9FC] text-[#121317] border-[rgba(18,19,23,0.08)] hover:bg-white hover:border-[rgba(18,19,23,0.2)]"
-                    }`}
+                    className={`min-w-[144px] md:min-w-0 shrink-0 snap-start min-h-[52px] text-left rounded-xl p-3 border transition-all active:scale-[0.97] cursor-pointer ${selected
+                      ? "bg-[#121317] text-white border-[#121317]"
+                      : "bg-[#F8F9FC] text-[#121317] border-[rgba(18,19,23,0.08)] hover:bg-white hover:border-[rgba(18,19,23,0.2)]"
+                      }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <span
-                        className={`font-['JetBrains_Mono'] text-[10.5px] font-semibold ${
-                          selected ? "text-[#A5B4FC]" : "text-[#5B4CE6]"
-                        }`}
+                        className={`font-['JetBrains_Mono'] text-[10.5px] font-semibold ${selected ? "text-[#A5B4FC]" : "text-[#5B4CE6]"
+                          }`}
                       >
                         {stage.num}
                       </span>
                       <span
-                        className={`font-['JetBrains_Mono'] text-[10px] ${
-                          selected ? "text-[#C8CDD8]" : "text-[#4B5563]"
-                        }`}
+                        className={`font-['JetBrains_Mono'] text-[10px] ${selected ? "text-[#C8CDD8]" : "text-[#4B5563]"
+                          }`}
                       >
                         {stage.latency}
                       </span>
@@ -798,11 +788,10 @@ export function ArchAgent() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveIndustryId(ind.id)}
-                  className={`shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium border inline-flex items-center gap-2 transition-all active:scale-[0.97] cursor-pointer ${
-                    active
-                      ? "bg-[#121317] text-white border-[#121317]"
-                      : "bg-[#F8F9FC] text-[#374151] border-[rgba(18,19,23,0.09)] hover:bg-white hover:border-[rgba(18,19,23,0.2)]"
-                  }`}
+                  className={`shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium border inline-flex items-center gap-2 transition-all active:scale-[0.97] cursor-pointer ${active
+                    ? "bg-[#121317] text-white border-[#121317]"
+                    : "bg-[#F8F9FC] text-[#374151] border-[rgba(18,19,23,0.09)] hover:bg-white hover:border-[rgba(18,19,23,0.2)]"
+                    }`}
                 >
                   <Icon size={14} className={active ? "text-[#E87A4F]" : "text-[#B54D25]"} />
                   <span>{ind.name}</span>
@@ -907,11 +896,10 @@ export function ArchAgent() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveZoneId(z.id)}
-                  className={`shrink-0 min-h-[44px] px-4 py-2.5 rounded-xl text-left text-xs sm:text-sm font-medium border transition-all active:scale-[0.97] cursor-pointer ${
-                    active
-                      ? "bg-white text-[#121317] border-white"
-                      : "bg-[#1A1C22] text-[#C8CDD8] border-white/10 hover:bg-[#23262F] hover:text-white"
-                  }`}
+                  className={`shrink-0 min-h-[44px] px-4 py-2.5 rounded-xl text-left text-xs sm:text-sm font-medium border transition-all active:scale-[0.97] cursor-pointer ${active
+                    ? "bg-white text-[#121317] border-white"
+                    : "bg-[#1A1C22] text-[#C8CDD8] border-white/10 hover:bg-[#23262F] hover:text-white"
+                    }`}
                 >
                   {z.tab}
                 </button>
@@ -989,9 +977,8 @@ export function ArchAgent() {
                     key={cur}
                     type="button"
                     onClick={() => setCurrency(cur)}
-                    className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                      currency === cur ? "bg-[#121317] text-white" : "text-[#45474D] hover:text-[#121317]"
-                    }`}
+                    className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${currency === cur ? "bg-[#121317] text-white" : "text-[#45474D] hover:text-[#121317]"
+                      }`}
                   >
                     {cur}
                   </button>
@@ -1006,18 +993,16 @@ export function ArchAgent() {
                 <button
                   type="button"
                   onClick={() => setBillingCycle("monthly")}
-                  className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                    billingCycle === "monthly" ? "bg-[#121317] text-white" : "text-[#45474D] hover:text-[#121317]"
-                  }`}
+                  className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${billingCycle === "monthly" ? "bg-[#121317] text-white" : "text-[#45474D] hover:text-[#121317]"
+                    }`}
                 >
                   Monthly
                 </button>
                 <button
                   type="button"
                   onClick={() => setBillingCycle("yearly")}
-                  className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition-all cursor-pointer ${
-                    billingCycle === "yearly" ? "bg-[#121317] text-white" : "text-[#45474D] hover:text-[#121317]"
-                  }`}
+                  className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition-all cursor-pointer ${billingCycle === "yearly" ? "bg-[#121317] text-white" : "text-[#45474D] hover:text-[#121317]"
+                    }`}
                 >
                   <span>Yearly</span>
                   <span className="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-['JetBrains_Mono'] text-[10px]">
@@ -1065,11 +1050,10 @@ export function ArchAgent() {
                 role="tab"
                 aria-selected={pricingCarousel.activeIndex === idx}
                 onClick={() => pricingCarousel.scrollToIndex(idx)}
-                className={`flex-1 min-h-[40px] px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all ${
-                  pricingCarousel.activeIndex === idx
-                    ? "bg-[#121317] text-white"
-                    : "bg-[#F8F9FC] text-[#45474D] border border-[rgba(18,19,23,0.08)]"
-                }`}
+                className={`flex-1 min-h-[40px] px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all ${pricingCarousel.activeIndex === idx
+                  ? "bg-[#121317] text-white"
+                  : "bg-[#F8F9FC] text-[#45474D] border border-[rgba(18,19,23,0.08)]"
+                  }`}
               >
                 {p.name}
               </button>
@@ -1089,19 +1073,16 @@ export function ArchAgent() {
               return (
                 <article
                   key={plan.id}
-                  className={`w-[84vw] max-w-[324px] shrink-0 snap-start md:w-auto md:max-w-none rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col justify-between border transition-all ${
-                    plan.popular
-                      ? "bg-[#121317] text-white border-[#121317] shadow-[0_20px_50px_rgba(18,19,23,0.16)]"
-                      : "bg-[#F8F9FC] text-[#121317] border-[rgba(18,19,23,0.09)]"
-                  }`}
+                  className={`w-[84vw] max-w-[324px] shrink-0 snap-start md:w-auto md:max-w-none rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col justify-between border transition-all ${plan.popular
+                    ? "bg-[#121317] text-white border-[#121317] shadow-[0_20px_50px_rgba(18,19,23,0.16)]"
+                    : "bg-[#F8F9FC] text-[#121317] border-[rgba(18,19,23,0.09)]"
+                    }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
+                    <div className="mb-3">
                       <span
-                        className={`font-['JetBrains_Mono'] text-[10px] font-semibold uppercase tracking-[0.12em] px-2.5 py-1 rounded-full ${
-                          plan.popular
-                            ? "bg-[#B54D25] text-white"
-                            : "bg-white border border-[rgba(18,19,23,0.09)] text-[#45474D]"
+                        className={`font-['JetBrains_Mono'] text-[10.5px] font-semibold uppercase tracking-[0.13em] ${
+                          plan.popular ? "text-[#E87A4F]" : "text-[#6B7280]"
                         }`}
                       >
                         {plan.badge}
@@ -1112,16 +1093,14 @@ export function ArchAgent() {
                       {plan.name}
                     </h3>
                     <div
-                      className={`font-['JetBrains_Mono'] text-[11px] mb-2 ${
-                        plan.popular ? "text-[#A5B4FC]" : "text-[#5B4CE6]"
-                      }`}
+                      className={`font-['JetBrains_Mono'] text-[11px] mb-2 ${plan.popular ? "text-[#A5B4FC]" : "text-[#5B4CE6]"
+                        }`}
                     >
                       {plan.channelHighlight}
                     </div>
                     <p
-                      className={`text-[13.5px] leading-[1.5] mb-5 ${
-                        plan.popular ? "text-[#C8CDD8]" : "text-[#45474D]"
-                      }`}
+                      className={`text-[13.5px] leading-[1.5] mb-5 ${plan.popular ? "text-[#C8CDD8]" : "text-[#45474D]"
+                        }`}
                     >
                       {plan.desc}
                     </p>
@@ -1142,9 +1121,8 @@ export function ArchAgent() {
                         : `Billed at $${usdPrice}${plan.priceSuffix ?? ""}/mo USD equivalent`}
                     </div>
                     <div
-                      className={`font-['JetBrains_Mono'] text-[11px] mb-5 pb-5 border-b ${
-                        plan.popular ? "text-[#E87A4F] border-white/10" : "text-[#B54D25] border-[rgba(18,19,23,0.08)]"
-                      }`}
+                      className={`font-['JetBrains_Mono'] text-[11px] mb-5 pb-5 border-b ${plan.popular ? "text-[#E87A4F] border-white/10" : "text-[#B54D25] border-[rgba(18,19,23,0.08)]"
+                        }`}
                     >
                       {plan.quotas}
                     </div>
@@ -1153,9 +1131,8 @@ export function ArchAgent() {
                       {plan.features.map((feat) => (
                         <li
                           key={feat}
-                          className={`flex items-start gap-2.5 text-[13px] leading-[1.45] ${
-                            plan.popular ? "text-[#E5E7EB]" : "text-[#374151]"
-                          }`}
+                          className={`flex items-start gap-2.5 text-[13px] leading-[1.45] ${plan.popular ? "text-[#E5E7EB]" : "text-[#374151]"
+                            }`}
                         >
                           <CheckCircle2
                             size={15}
@@ -1170,7 +1147,7 @@ export function ArchAgent() {
                   <button
                     type="button"
                     onClick={() => setSelectedPlanModal(plan)}
-                    className={`w-full min-h-[46px] px-5 py-3 rounded-full text-sm font-medium inline-flex items-center justify-center gap-2 active:scale-[0.97] transition-all cursor-pointer ${
+                    className={`w-full min-h-[44px] px-5 py-2.5 rounded-full text-[13.5px] font-medium inline-flex items-center justify-center gap-2 active:scale-[0.97] transition-all cursor-pointer ${
                       plan.popular
                         ? "bg-white text-[#121317] hover:bg-[#FAF6F3]"
                         : "bg-[#121317] text-white hover:bg-[#B54D25]"
@@ -1350,8 +1327,7 @@ export function ArchAgent() {
                     <a
                       href={getWhatsAppHref(
                         "/products/arch-agent",
-                        `Hello Arch Computing! I'd like to set up Arch Agent ${selectedPlanModal.name} (${billingCycle}, $${
-                          billingCycle === "yearly" ? selectedPlanModal.yearlyUsd : selectedPlanModal.monthlyUsd
+                        `Hello Arch Computing! I'd like to set up Arch Agent ${selectedPlanModal.name} (${billingCycle}, $${billingCycle === "yearly" ? selectedPlanModal.yearlyUsd : selectedPlanModal.monthlyUsd
                         }${selectedPlanModal.priceSuffix ?? ""}/mo) for our ${activeIndustry.name} team.`
                       )}
                       target="_blank"

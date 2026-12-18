@@ -139,9 +139,9 @@ export function TrustSection() {
         {/* Header */}
         <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-4 md:mb-4">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.08)] mb-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="font-['JetBrains_Mono'] text-[11px] font-medium tracking-[0.14em] uppercase text-[#121317]">
+            <div className="inline-flex items-center gap-2.5 mb-2">
+              <span className="w-5 h-px bg-[#0F4D25]" aria-hidden="true" />
+              <span className="font-['JetBrains_Mono'] text-[11px] font-medium tracking-[0.14em] uppercase text-[#0F4D25]">
                 VERIFIED IN PRODUCTION
               </span>
             </div>
@@ -249,8 +249,7 @@ export function TrustSection() {
                         </span>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] text-emerald-400 font-['JetBrains_Mono']">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <span className="text-[10px] sm:text-[11px] text-[#9CA3AF] font-['JetBrains_Mono']">
                           LIVE PRODUCTION
                         </span>
                       </div>
@@ -293,9 +292,8 @@ export function TrustSection() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
                           transition={{ duration: 0.24, delay: reduceMotion ? 0 : 0.08 }}
-                          className="hidden sm:inline-flex items-center gap-2 absolute bottom-2.5 left-2.5 px-3 py-1 rounded-full bg-[#121317]/92 backdrop-blur-md border border-white/15 font-['JetBrains_Mono'] text-[10.5px] text-white shadow-lg"
+                          className="hidden sm:inline-flex items-center gap-2 absolute bottom-2.5 left-2.5 px-3 py-1 rounded-md bg-[#121317]/92 backdrop-blur-md border border-white/15 font-['JetBrains_Mono'] text-[10.5px] text-white shadow-lg"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
                           <span>{LIVE_STATUS_TOASTS[activeTab]}</span>
                         </motion.div>
                       </AnimatePresence>

@@ -906,8 +906,7 @@ export function AdsMotionContentWidget() {
             <span className="px-2.5 py-1 rounded-full bg-[#CD5E33]/20 border border-[#CD5E33]/40 font-['JetBrains_Mono'] text-[10px] text-[#F4A282]">
               {activeSpec.aspectBadge}
             </span>
-            <span className="font-['JetBrains_Mono'] text-[10.5px] text-emerald-400 inline-flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="font-['JetBrains_Mono'] text-[10.5px] text-[#9CA3AF]">
               {activeSpec.fpsBadge}
             </span>
           </div>

@@ -235,85 +235,85 @@ export function DemosHub() {
       <section className="relative overflow-hidden pt-20 sm:pt-24 md:pt-28 lg:pt-36 pb-6 md:pb-12 lg:pb-16">
         <HeroAtmosphere variant="brand" />
         <div className="relative z-10 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
-        <nav
-          aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-1.5 text-xs text-[#6B7280] mb-4 md:mb-6"
-        >
-          <Link to="/" className="hover:text-[#121317] transition-colors py-1">
-            Home
-          </Link>
-          <ChevronRight size={12} className="opacity-50" />
-          <span className="text-[#121317] font-medium">Live Demos</span>
-        </nav>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 items-end">
-          <div className="lg:col-span-8">
-            <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] mb-4 md:mb-5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#B54D25] shrink-0" />
-              <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] text-[#45474D]">
-                INTERACTIVE ENGINEERING SANDBOXES
-              </span>
-            </div>
-
-            <h1 className="text-[clamp(1.85rem,6.8vw,3.5rem)] sm:text-5xl md:text-[56px] font-[450] tracking-[-0.03em] leading-[1.08] break-words text-[#121317] mb-4 md:mb-5">
-              Explore live working prototypes before we scope a single line.
-            </h1>
-
-            <p className="text-[15px] sm:text-base md:text-[18px] text-[#45474D] leading-[1.6] md:leading-[1.65] max-w-2xl">
-              Built in Kampala &amp; Mukono across 3 years of engineering experience. Test our
-              multi-role permissions, offline IndexedDB queuing, UGX Mobile Money settlement, and
-              Arch Agent AI precision guardrails directly in your browser.
-            </p>
-          </div>
-
-          <div className="lg:col-span-4">
-            <div className="rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] p-4 sm:p-5 space-y-2">
-              <div className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] uppercase tracking-[0.14em] text-[#B54D25]">
-                DELIVERY &amp; OWNERSHIP GUARANTEE
-              </div>
-              <p className="text-sm text-[#121317] font-medium leading-snug">
-                2–4 weeks standard delivery · 1–2 weeks automation sprints.
-              </p>
-              <p className="text-xs text-[#45474D] leading-relaxed">
-                Milestone payments via MTN MoMo, Airtel Money &amp; Card. 100% Source Code &amp;
-                Design Files handed over on full payment.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Verified School Production Proof Strip */}
-        <div className="mt-7 md:mt-10 rounded-2xl sm:rounded-3xl bg-[#121317] text-white p-4 sm:p-6 md:p-8 border border-white/10">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-white/10">
-            <div>
-              <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] uppercase tracking-[0.14em] text-[#F4A282] mb-1.5">
-                <ShieldCheck size={14} className="shrink-0" />
-                <span>VERIFIED PRODUCTION SYSTEM · UGANDA</span>
-              </div>
-              <h2 className="text-lg md:text-xl font-medium text-white">
-                Smart Report Engine &amp; Academic Control Room
-              </h2>
-            </div>
-            <Link
-              to="/demos/academic-control-room"
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#B54D25] hover:bg-[#B54D25] active:scale-[0.97] text-white text-xs sm:text-sm font-medium w-full sm:w-fit transition-all"
-            >
-              <span>Launch Academic Sandbox</span>
-              <ArrowRight size={15} className="shrink-0" />
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-1.5 text-xs text-[#6B7280] mb-4 md:mb-6"
+          >
+            <Link to="/" className="hover:text-[#121317] transition-colors py-1">
+              Home
             </Link>
+            <ChevronRight size={12} className="opacity-50" />
+            <span className="text-[#121317] font-medium">Live Demos</span>
+          </nav>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 items-end">
+            <div className="lg:col-span-8">
+              <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.08)] mb-4 md:mb-5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#B54D25] shrink-0" />
+                <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] text-[#45474D]">
+                  INTERACTIVE ENGINEERING SANDBOXES
+                </span>
+              </div>
+
+              <h1 className="text-[clamp(1.85rem,6.8vw,3.5rem)] sm:text-5xl md:text-[56px] font-[450] tracking-[-0.03em] leading-[1.08] break-words text-[#121317] mb-4 md:mb-5">
+                Explore live working prototypes before we scope a single line.
+              </h1>
+
+              <p className="text-[15px] sm:text-base md:text-[18px] text-[#45474D] leading-[1.6] md:leading-[1.65] max-w-2xl">
+                Built in Kampala &amp; Mukono across 3 years of engineering experience. Test our
+                multi-role permissions, offline IndexedDB queuing, UGX Mobile Money settlement, and
+                Arch Agent AI precision guardrails directly in your browser.
+              </p>
+            </div>
+
+            <div className="lg:col-span-4">
+              <div className="rounded-2xl bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] p-4 sm:p-5 space-y-2">
+                <div className="font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] uppercase tracking-[0.14em] text-[#B54D25]">
+                  DELIVERY &amp; OWNERSHIP GUARANTEE
+                </div>
+                <p className="text-sm text-[#121317] font-medium leading-snug">
+                  2–4 weeks standard delivery · 1–2 weeks automation sprints.
+                </p>
+                <p className="text-xs text-[#45474D] leading-relaxed">
+                  Milestone payments via MTN MoMo, Airtel Money &amp; Card. 100% Source Code &amp;
+                  Design Files handed over on full payment.
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 min-[360px]:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-4 pt-4 sm:pt-6">
-            {PRODUCTION_METRICS.map((metric) => (
-              <div key={metric.label} className="rounded-xl sm:rounded-2xl bg-white/5 border border-white/10 p-3 sm:p-3.5">
-                <div className="text-xl sm:text-2xl font-medium text-white tracking-tight">
-                  {metric.value}
+          {/* Verified School Production Proof Strip */}
+          <div className="mt-7 md:mt-10 rounded-2xl sm:rounded-3xl bg-[#121317] text-white p-4 sm:p-6 md:p-8 border border-white/10">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-white/10">
+              <div>
+                <div className="inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[10px] sm:text-[10.5px] uppercase tracking-[0.14em] text-[#F4A282] mb-1.5">
+                  <ShieldCheck size={14} className="shrink-0" />
+                  <span>VERIFIED PRODUCTION SYSTEM · UGANDA</span>
                 </div>
-                <div className="text-[11px] sm:text-[11.5px] text-[#A1A6B3] mt-0.5 leading-snug">{metric.label}</div>
+                <h2 className="text-lg md:text-xl font-medium text-white">
+                  Smart Report Engine &amp; Academic Control Room
+                </h2>
               </div>
-            ))}
+              <Link
+                to="/demos/academic-control-room"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#B54D25] hover:bg-[#B54D25] active:scale-[0.97] text-white text-xs sm:text-sm font-medium w-full sm:w-fit transition-all"
+              >
+                <span>Launch Academic Sandbox</span>
+                <ArrowRight size={15} className="shrink-0" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 min-[360px]:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-4 pt-4 sm:pt-6">
+              {PRODUCTION_METRICS.map((metric) => (
+                <div key={metric.label} className="rounded-xl sm:rounded-2xl bg-white/5 border border-white/10 p-3 sm:p-3.5">
+                  <div className="text-xl sm:text-2xl font-medium text-white tracking-tight">
+                    {metric.value}
+                  </div>
+                  <div className="text-[11px] sm:text-[11.5px] text-[#A1A6B3] mt-0.5 leading-snug">{metric.label}</div>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
         </div>
       </section>
 
@@ -344,11 +344,10 @@ export function DemosHub() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSelectedCategory(category)}
-                    className={`shrink-0 min-h-[44px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium border active:scale-[0.97] transition-all ${
-                      active
-                        ? "bg-[#121317] text-white border-[#121317] shadow-[0_6px_16px_rgba(18,19,23,0.12)]"
-                        : "bg-white hover:bg-[#EFF2F7] text-[#45474D] border-[rgba(18,19,23,0.1)]"
-                    }`}
+                    className={`shrink-0 min-h-[44px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium border active:scale-[0.97] transition-all ${active
+                      ? "bg-[#121317] text-white border-[#121317] shadow-[0_6px_16px_rgba(18,19,23,0.12)]"
+                      : "bg-white hover:bg-[#EFF2F7] text-[#45474D] border-[rgba(18,19,23,0.1)]"
+                      }`}
                   >
                     {category}
                   </button>
@@ -370,18 +369,18 @@ export function DemosHub() {
                   proto.badgeTone === "orange"
                     ? "bg-[rgba(205,94,51,0.1)] border-[rgba(205,94,51,0.24)] text-[#B54D25]"
                     : proto.badgeTone === "obsidian"
-                    ? "bg-[#121317] border-[#121317] text-white"
-                    : "bg-[#F8F9FC] border-[rgba(18,19,23,0.1)] text-[#45474D]";
+                      ? "bg-[#121317] border-[#121317] text-white"
+                      : "bg-[#F8F9FC] border-[rgba(18,19,23,0.1)] text-[#45474D]";
                 const iconColorClass =
                   proto.category === "Arch Agent & AI"
                     ? "text-[#5B4CE6]"
                     : proto.category === "Commerce & MoMo"
-                    ? "text-[#059669]"
-                    : proto.category === "Healthcare"
-                    ? "text-[#0F9D76]"
-                    : proto.category === "Luxury Couture" || proto.category === "Food & Quick-Commerce"
-                    ? "text-[#CD5E33]"
-                    : "text-[#2563EB]";
+                      ? "text-[#059669]"
+                      : proto.category === "Healthcare"
+                        ? "text-[#0F9D76]"
+                        : proto.category === "Luxury Couture" || proto.category === "Food & Quick-Commerce"
+                          ? "text-[#CD5E33]"
+                          : "text-[#2563EB]";
 
                 return (
                   <motion.article
@@ -391,11 +390,10 @@ export function DemosHub() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={reduceMotion ? undefined : { opacity: 0, scale: 0.98 }}
                     transition={{ duration: 0.2 }}
-                    className={`${
-                      filteredPrototypes.length > 1
-                        ? "w-[82vw] max-w-[316px] shrink-0 snap-start md:w-auto md:max-w-none"
-                        : "w-full"
-                    } rounded-2xl sm:rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-4 sm:p-6 lg:p-8 flex flex-col justify-between shadow-[0_1px_2px_rgba(18,19,23,0.03)] hover:border-[rgba(18,19,23,0.18)] md:hover:-translate-y-0.5 md:hover:shadow-[0_14px_34px_rgba(18,19,23,0.06)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]`}
+                    className={`${filteredPrototypes.length > 1
+                      ? "w-[82vw] max-w-[316px] shrink-0 snap-start md:w-auto md:max-w-none"
+                      : "w-full"
+                      } rounded-2xl sm:rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-4 sm:p-6 lg:p-8 flex flex-col justify-between shadow-[0_1px_2px_rgba(18,19,23,0.03)] hover:border-[rgba(18,19,23,0.18)] md:hover:-translate-y-0.5 md:hover:shadow-[0_14px_34px_rgba(18,19,23,0.06)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]`}
                   >
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 mb-3.5 sm:mb-5">

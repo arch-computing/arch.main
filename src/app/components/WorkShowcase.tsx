@@ -270,9 +270,9 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
           ) : (
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
               <div className="max-w-3xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[rgba(18,19,23,0.08)] mb-4">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="font-['JetBrains_Mono'] text-[11px] font-medium tracking-[0.14em] uppercase text-[#121317]">
+                <div className="inline-flex items-center gap-2.5 mb-3.5">
+                  <span className="w-5 h-px bg-[#0F4D25]" aria-hidden="true" />
+                  <span className="font-['JetBrains_Mono'] text-[11px] font-medium tracking-[0.14em] uppercase text-[#0F4D25]">
                     LIVE PRODUCTION · EDUCATION
                   </span>
                 </div>
@@ -367,8 +367,7 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                           production // {activeScreen.id}
                         </span>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 font-['JetBrains_Mono'] shrink-0">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="text-[11px] text-[#9CA3AF] font-['JetBrains_Mono'] shrink-0">
                         LIVE SYSTEM
                       </span>
                       {isPlaying && (
@@ -405,9 +404,8 @@ export function WorkShowcase({ showIntro = true }: { showIntro?: boolean }) {
                           animate={{ opacity: 1, y: 0 }}
                           exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
                           transition={{ duration: 0.24, delay: reduceMotion ? 0 : 0.08 }}
-                          className="hidden sm:inline-flex items-center gap-2 absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-[#121317]/92 backdrop-blur-md border border-white/15 font-['JetBrains_Mono'] text-[10.5px] text-white shadow-lg"
+                          className="hidden sm:inline-flex items-center gap-2 absolute bottom-3 left-3 px-3 py-1.5 rounded-md bg-[#121317]/92 backdrop-blur-md border border-white/15 font-['JetBrains_Mono'] text-[10.5px] text-white shadow-lg"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
                           <span>{WORK_STATUS_TOASTS[activeIndex]}</span>
                         </motion.div>
                       </AnimatePresence>

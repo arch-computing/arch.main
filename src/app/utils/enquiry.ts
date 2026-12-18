@@ -13,12 +13,10 @@ export const ENQUIRY_MAX_CHARS = 1500;
 export const BRIEF_MAX_CHARS = 900;
 
 export const NEED_OPTIONS = [
-  "Arch Agent SaaS ($15–$115+/mo)",
-  "Arch Agent Custom AI Sprint",
-  "Smart Report Engine (School Platform)",
   "Software & Data Systems",
   "Web & E-Commerce",
   "Database Architecture",
+  "Automation & Aura AI (Beta)",
   "Brand & Product Design",
   "Digital Ads, Motion & Content",
   "Not sure yet — need advice",

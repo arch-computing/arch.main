@@ -234,51 +234,38 @@ export function SmartReportEngine() {
           </div>
 
           <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/95 border border-[rgba(18,19,23,0.09)] shadow-2xs mb-4 md:mb-6 max-w-full">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-              <span className="font-['JetBrains_Mono'] text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.13em] text-[#121317] truncate">
-                FLAGSHIP ACADEMIC PLATFORM · LIVE PRODUCTION IN UGANDA
+            <div className="inline-flex items-center gap-2.5 mb-3.5 md:mb-5">
+              <span className="w-5 h-px bg-[#0F4D25]" aria-hidden="true" />
+              <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] text-[#0F4D25]">
+                FLAGSHIP ACADEMIC PLATFORM · LIVE IN UGANDA
               </span>
             </div>
 
-            <h1 className="arch-display-xl text-[clamp(2rem,7.2vw,4.5rem)] leading-[1.06] break-words text-[#121317] mb-4 md:mb-6">
+            <h1 className="arch-display-xl text-[clamp(2rem,6.8vw,4rem)] leading-[1.06] break-words text-[#121317] mb-4 md:mb-5">
               Smart Report Engine.
             </h1>
 
-            <p className="text-[15.5px] sm:text-lg md:text-[21px] text-[#45474D] leading-[1.58] max-w-3xl mb-6 md:mb-8">
+            <p className="text-[15px] sm:text-lg md:text-[19px] text-[#45474D] leading-[1.58] max-w-3xl mb-6 md:mb-8">
               An offline-first academic control room, dual-curriculum assessment matrix, and print-locked A4 bilingual report card engine built by Arch Computing for Ugandan and East African schools — uniting{" "}
               <strong className="font-medium text-[#121317]">UNEB D1–F9</strong> and{" "}
               <strong className="font-medium text-[#121317]">Arabic Theology RTL</strong> in one accountable system.
             </p>
 
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 mb-8 md:mb-12">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 mb-8 md:mb-10">
               <Link
                 to="/demos/academic-control-room"
-                className="arch-cta-primary min-h-[46px] px-6 sm:px-7 py-3.5 rounded-full text-white text-sm font-medium inline-flex items-center justify-center gap-2 active:scale-[0.97]"
+                className="arch-cta-primary min-h-[44px] px-5 sm:px-6 py-2.5 rounded-full text-white text-[13.5px] font-medium inline-flex items-center justify-center gap-2 active:scale-[0.97]"
               >
-                <Play size={14} className="text-[#CD5E33] fill-current" />
-                <span>Launch Live Interactive Sandbox</span>
-                <ArrowRight size={15} />
+                <Play size={13} className="text-[#CD5E33] fill-current" />
+                <span>Launch Live Sandbox</span>
+                <ArrowRight size={14} />
               </Link>
-
-              <a
-                href={getWhatsAppHref(
-                  "Smart Report Engine",
-                  "Hello Arch Computing! I would like to book a live walkthrough of the Smart Report Engine for our school."
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[46px] px-6 py-3.5 rounded-full bg-white hover:bg-[#FAF7F2] border border-[rgba(18,19,23,0.14)] text-[#121317] text-sm font-medium inline-flex items-center justify-center gap-2.5 transition-all active:scale-[0.97]"
-              >
-                <WhatsAppIcon size={17} />
-                <span>Book School Demo on WhatsApp</span>
-              </a>
 
               <Link
                 to="/contact?service=Smart%20Report%20Engine"
-                className="min-h-[46px] px-5 py-3.5 rounded-full bg-[#F2F4F8] hover:bg-[#E7EBF2] active:scale-[0.97] text-[#121317] text-sm font-medium inline-flex items-center justify-center gap-2 transition-all"
+                className="min-h-[44px] px-5 sm:px-6 py-2.5 rounded-full bg-white hover:bg-[#FAF7F2] border border-[rgba(18,19,23,0.14)] text-[#121317] text-[13.5px] font-medium inline-flex items-center justify-center gap-2 transition-all active:scale-[0.97]"
               >
-                <span>Request Onboarding Quote</span>
+                <span>Request School Walkthrough</span>
               </Link>
             </div>
           </div>
@@ -295,8 +282,7 @@ export function SmartReportEngine() {
                     arch-smart-engine // reporting-cycle-control-room
                   </span>
                 </div>
-                <span className="hidden sm:inline-flex items-center gap-2 font-['JetBrains_Mono'] text-[11px] text-emerald-400 shrink-0">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="hidden sm:inline font-['JetBrains_Mono'] text-[10.5px] text-[#9CA3AF] shrink-0">
                   POWERSYNC WA-SQLITE · OFFLINE-FIRST
                 </span>
               </div>

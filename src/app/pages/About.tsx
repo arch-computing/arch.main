@@ -606,9 +606,9 @@ export function About() {
           <div className="rounded-2xl sm:rounded-3xl bg-white border border-[rgba(18,19,23,0.08)] p-5 sm:p-7 md:p-8 lg:p-11">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-8 mb-5 sm:mb-8">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF6F3] border border-[rgba(205,94,51,0.22)] mb-3 sm:mb-4">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                  <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] text-[#121317]">
+                <div className="inline-flex items-center gap-2.5 mb-3 sm:mb-4">
+                  <span className="w-5 h-px bg-[#B54D25]" aria-hidden="true" />
+                  <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] text-[#B54D25]">
                     VERIFIED PRODUCTION PROOF
                   </span>
                 </div>

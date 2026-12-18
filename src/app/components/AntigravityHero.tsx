@@ -111,8 +111,7 @@ export const AntigravityHero = () => {
               className="group w-[78vw] max-w-[288px] sm:w-auto sm:max-w-none shrink-0 snap-start rounded-2xl bg-white/95 backdrop-blur-md border border-[rgba(18,19,23,0.08)] hover:border-[#047857]/40 p-3.5 sm:p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(18,19,23,0.06)] active:scale-[0.97]"
             >
               <div className="flex items-center justify-between gap-2 mb-1.5 sm:mb-2">
-                <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-xs font-medium uppercase tracking-[0.11em] text-[#047857] inline-flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="font-['JetBrains_Mono'] text-[10.5px] sm:text-xs font-medium uppercase tracking-[0.11em] text-[#047857]">
                   01 · LIVE PRODUCTION
                 </span>
                 <svg width="44" height="16" viewBox="0 0 48 16" fill="none" aria-hidden="true" className="shrink-0">

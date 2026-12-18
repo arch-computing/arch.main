@@ -55,8 +55,8 @@ export function CTASection({
 
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-10">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1A1C22] border border-white/12 text-[11px] sm:text-xs font-['JetBrains_Mono'] uppercase tracking-[0.14em] text-[#F8F9FC] mb-3.5 sm:mb-6">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <div className="inline-flex items-center gap-2.5 text-[11px] font-['JetBrains_Mono'] uppercase tracking-[0.14em] text-[#E87A4F] mb-3.5 sm:mb-5">
+                  <span className="w-5 h-px bg-[#E87A4F]" aria-hidden="true" />
                   <span>{eyebrow}</span>
                 </div>
 

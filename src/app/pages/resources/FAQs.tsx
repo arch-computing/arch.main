@@ -26,7 +26,7 @@ type FAQCategory =
   | "Process & Timelines"
   | "Pricing & Payments"
   | "Ownership & Support"
-  | "Arch Agent & Tech";
+  | "Aura AI & Tech";
 
 interface BuyerFAQLink {
   label: string;
@@ -46,7 +46,7 @@ const CATEGORIES: FAQCategory[] = [
   "Process & Timelines",
   "Pricing & Payments",
   "Ownership & Support",
-  "Arch Agent & Tech",
+  "Aura AI & Tech",
 ];
 
 const BUYER_FAQS: BuyerFAQ[] = [
@@ -54,7 +54,7 @@ const BUYER_FAQS: BuyerFAQ[] = [
     id: "timelines",
     category: "Process & Timelines",
     q: "How long does a typical software or web project take?",
-    a: "Standard custom software platforms, web portals, and e-commerce builds are scoped for 2–4 weeks. Focused custom AI workflow sprints typically ship in 1–2 weeks once requirements are agreed, while Arch Agent SaaS workspaces ($15+/mo) onboard immediately.",
+    a: "Standard custom software platforms, web portals, and e-commerce builds are scoped for 2–4 weeks. Focused workflow automations and Aura AI (Beta) integrations typically ship in 1–2 weeks once requirements are agreed.",
     links: [{ label: "Explore capabilities", to: "/capabilities" }],
   },
   {
@@ -68,10 +68,10 @@ const BUYER_FAQS: BuyerFAQ[] = [
     id: "interactive-demos-sandbox",
     category: "Process & Timelines",
     q: "How can we test Arch Computing's /demos interactive sandboxes before committing to build?",
-    a: "Visit /demos to launch seven browser-based interactive prototypes running local synthetic data—covering the Academic Control Room (modeled on our Smart Report Engine), Retail POS & MTN MoMo / Airtel Money Settlement, Arch Agent Control Tower, Clinic Patient Ops, Kasra Couture Atelier, Eddy Motors OBD2 Rescue, and Savannah Table KDS. You can switch staff roles, simulate Mobile Money pushes, and test read-only SQL and PII guardrails with zero setup or login required.",
+    a: "Visit /demos to launch four browser-based interactive prototypes running local synthetic data—covering the Academic Control Room (modeled on our Smart Report Engine), Retail POS & MTN MoMo / Airtel Money Settlement, Aura AI (Beta) Control Tower, and Clinic Patient Ops. You can switch staff roles, simulate Mobile Money pushes, and test read-only SQL and PII guardrails with zero setup or login required.",
     links: [
       { label: "Open /demos hub", to: "/demos" },
-      { label: "Arch Agent Control Tower demo", to: "/demos/aura-ai-control-tower" },
+      { label: "Aura AI Control Tower demo", to: "/demos/aura-ai-control-tower" },
     ],
   },
   {
@@ -104,10 +104,10 @@ const BUYER_FAQS: BuyerFAQ[] = [
     id: "engagement-models",
     category: "Pricing & Payments",
     q: "Which engagement models does Arch Computing offer?",
-    a: "We structure work around four transparent models: (1) Fixed-Milestone Scope for standard 2–4 week software, web, or portal builds with upfront pricing; (2) Focused Automation Sprint for 1–2 week Arch Agent custom workflows, WhatsApp routing, or reporting pipelines; (3) Discovery & Prototype Sprint when you want clickable UI/UX screens and a relational schema validated before engineering; and (4) Post-Launch Continuity for launch handover, ongoing maintenance, or incremental feature sprints — alongside Arch Agent SaaS subscriptions starting at $15/mo.",
+    a: "We structure work around four transparent models: (1) Fixed-Milestone Scope for standard 2–4 week software, web, or portal builds with upfront pricing; (2) Focused Automation Sprint for 1–2 week Aura AI (Beta), WhatsApp, or reporting workflows; (3) Discovery & Prototype Sprint when you want clickable UI/UX screens and a relational schema validated before engineering; and (4) Post-Launch SLA for launch handover, ongoing continuity maintenance, or incremental feature sprints.",
     links: [
       { label: "Explore capabilities", to: "/capabilities" },
-      { label: "Post-Launch Continuity & Support", to: "/support" },
+      { label: "Post-Launch SLA & Support", to: "/support" },
     ],
   },
   {
@@ -139,7 +139,7 @@ const BUYER_FAQS: BuyerFAQ[] = [
     category: "Ownership & Support",
     q: "What happens after our system goes live?",
     a: "We conduct role-based Launch Handover sessions so your administrators, teachers, or operators know every workflow confidently. After launch, you can choose ongoing Continuity Maintenance or Focused Feature Sprints via our Support hub—reaching our Kampala & Mukono engineers directly on WhatsApp and email.",
-    links: [{ label: "Open Support & Continuity hub", to: "/support" }],
+    links: [{ label: "Open Support & SLA hub", to: "/support" }],
   },
   {
     id: "data-migration",
@@ -150,34 +150,31 @@ const BUYER_FAQS: BuyerFAQ[] = [
   },
   {
     id: "arch-ai-beta",
-    category: "Arch Agent & Tech",
-    q: "What is Arch Agent and how does it differ from custom AI sprints?",
-    a: "Arch Agent is our flagship 24/7 digital customer support employee platform (Starter $15/mo, Pro $49/mo, Enterprise $115+/mo) running on isolated PostgreSQL 17 tenant schemas, <2ms RAG retrieval, and a 4-check precision gate across 6 omnichannels. When you need bespoke internal pipelines — such as custom read-only SQL views or Mobile Money receipt matching — we deliver those as 1–2 week custom AI engineering sprints.",
-    links: [
-      { label: "Explore Arch Agent Hub", to: "/products/arch-agent" },
-      { label: "Inspect Control Tower sandbox", to: "/demos/aura-ai-control-tower" },
-    ],
+    category: "Aura AI & Tech",
+    q: "What is Aura AI (Beta) and what does it actually automate?",
+    a: "Aura AI is currently in Beta. Rather than vague chatbots, we build focused 1–2 week automations anchored to your real data—such as WhatsApp enquiry routing, structured intake capture, Mobile Money receipt matching, and automated operational summaries with human handoff.",
+    links: [{ label: "Inspect Aura AI sandbox", to: "/demos/aura-ai-control-tower" }],
   },
   {
     id: "aura-ai-governance",
-    category: "Arch Agent & Tech",
-    q: "How does Arch Agent handle read-only SQL views, PII masking, and human escalation gates?",
-    a: "Every Arch Agent workflow is engineered with infrastructure-level guardrails rather than prompt-only promises: custom database assistants run against dedicated read-only SQL views (SELECT-only roles with zero write/delete permissions), pattern-based middleware masks common PII tokens before storage, and confidence thresholds or monetary limits trigger mandatory human escalation gates so staff approve high-stakes actions.",
+    category: "Aura AI & Tech",
+    q: "How does Aura AI (Beta) handle read-only SQL views, PII redaction, and human escalation gates?",
+    a: "Every Aura AI (Beta) workflow is engineered with infrastructure-level guardrails rather than prompt-only promises: database assistants run against dedicated read-only SQL views (SELECT-only roles with zero write/delete permissions), pre-prompt middleware scrubs sensitive PII (phone numbers, guardian contacts, private ledger columns) before external model calls, and confidence thresholds or monetary limits trigger mandatory human escalation gates so staff approve high-stakes actions before anything is sent or committed.",
     links: [
       { label: "AI Governance & Security", to: "/services/aura-ai/ai-governance-security" },
-      { label: "Try Arch Agent Control Tower", to: "/demos/aura-ai-control-tower" },
+      { label: "Try Aura AI Control Tower", to: "/demos/aura-ai-control-tower" },
     ],
   },
   {
     id: "tech-stack",
-    category: "Arch Agent & Tech",
+    category: "Aura AI & Tech",
     q: "What technology stack do you build with?",
     a: "We engineer with React, TypeScript, modern CSS, relational SQL databases (including PostgreSQL and Supabase), server-side PDF report pipelines, and direct Mobile Money (MTN MoMo / Airtel Money) and WhatsApp APIs.",
     links: [{ label: "Browse all capabilities", to: "/capabilities" }],
   },
   {
     id: "low-bandwidth",
-    category: "Arch Agent & Tech",
+    category: "Aura AI & Tech",
     q: "Will our software still feel fast on slower connections?",
     a: "Yes. We optimize payloads, avoid heavy visual bloat, and design resilient data-entry flows so staff on mobile data or uneven school Wi-Fi can complete marks entry, billing, or roster updates reliably.",
   },
@@ -249,7 +246,7 @@ export function FAQs() {
           </h1>
 
           <p className="text-[14.5px] sm:text-lg text-[#45474D] leading-[1.55] max-w-2xl mb-5 md:mb-7">
-            Direct answers on unbundled services, engagement models, Mobile Money and Card milestones, Source Code ownership, Arch Agent AI guardrails, and interactive sandboxes.
+            Direct answers on unbundled services, engagement models, Mobile Money and Card milestones, Source Code ownership, Aura AI (Beta) guardrails, and interactive sandboxes.
           </p>
 
           {/* Quick Cross-Links to /demos & /capabilities */}
@@ -282,7 +279,7 @@ export function FAQs() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search timelines, unbundled services, MoMo, Arch Agent guardrails, /demos..."
+              placeholder="Search timelines, unbundled services, MoMo, Aura AI guardrails, /demos..."
               aria-label="Search frequently asked questions"
               className="w-full rounded-full bg-[#F8F9FC] border border-[rgba(18,19,23,0.1)] focus:border-[#CD5E33] focus:bg-white focus:outline-none py-3.5 pl-12 pr-12 text-[15px] text-[#121317] placeholder:text-[#4B5563] transition-colors"
             />
